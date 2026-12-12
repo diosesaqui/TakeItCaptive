@@ -6,9 +6,9 @@ final class PoliciesTests: XCTestCase {
     // MARK: - Free allowance and entitlement
 
     func testTwoFreeCapturesAfterOnboarding() {
-        XCTAssertEqual(FreeAllowance.freeCapturesAfterOnboarding, 2)
+        XCTAssertEqual(FreeAllowance.freeCapturesAfterOnboarding, 1)
         XCTAssertTrue(FreeAllowance.canCapture(isSubscribed: false, postOnboardingCaptures: 0))
-        XCTAssertTrue(FreeAllowance.canCapture(isSubscribed: false, postOnboardingCaptures: 1))
+        XCTAssertFalse(FreeAllowance.canCapture(isSubscribed: false, postOnboardingCaptures: 1))
         XCTAssertFalse(FreeAllowance.canCapture(isSubscribed: false, postOnboardingCaptures: 2))
         XCTAssertFalse(FreeAllowance.canCapture(isSubscribed: false, postOnboardingCaptures: 50))
     }
@@ -21,8 +21,8 @@ final class PoliciesTests: XCTestCase {
     }
 
     func testRemainingFreeCaptures() {
-        XCTAssertEqual(FreeAllowance.remainingFreeCaptures(isSubscribed: false, postOnboardingCaptures: 0), 2)
-        XCTAssertEqual(FreeAllowance.remainingFreeCaptures(isSubscribed: false, postOnboardingCaptures: 1), 1)
+        XCTAssertEqual(FreeAllowance.remainingFreeCaptures(isSubscribed: false, postOnboardingCaptures: 0), 1)
+        XCTAssertEqual(FreeAllowance.remainingFreeCaptures(isSubscribed: false, postOnboardingCaptures: 1), 0)
         XCTAssertEqual(FreeAllowance.remainingFreeCaptures(isSubscribed: false, postOnboardingCaptures: 7), 0)
     }
 

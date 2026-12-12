@@ -29,14 +29,33 @@ final class AppRouter: ObservableObject {
         }
     }
 
+    /// A rating request earned on Captured, made by Home once it is back on
+    /// screen, so the system prompt never draws over the moment itself.
+    struct PendingReview: Equatable {
+        let id = UUID()
+        let placement: ReviewPlacement
+    }
+
     @Published var path: [Route] = []
     @Published var cover: Cover?
+    /// Set by `popToRoot(requestingReview:)`; Home takes it and clears it.
+    @Published var pendingReview: PendingReview?
 
     func push(_ route: Route) { path.append(route) }
     func popToRoot() { path.removeAll() }
 
+    /// Back to Home, which then asks for the rating when one was earned.
+    func popToRoot(requestingReview placement: ReviewPlacement?) {
+        if let placement {
+            pendingReview = PendingReview(placement: placement)
+        }
+        path.removeAll()
+    }
+
     func showCrisis() {
-        // The crisis screen replaces whatever was on screen.
+        // The crisis screen replaces whatever was on screen, and no rating
+        // prompt follows it.
+        pendingReview = nil
         path.removeAll()
         cover = .crisis
     }
@@ -45,6 +64,7 @@ final class AppRouter: ObservableObject {
 
     /// Opened from a "speak it again" notification.
     func openReminder(thoughtID: UUID) {
+        pendingReview = nil
         cover = nil
         path = [.speakAgain(thoughtID)]
     }

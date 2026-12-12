@@ -51,31 +51,30 @@ struct SpeakItView: View {
     // MARK: - Content
 
     private var content: some View {
-        VStack(spacing: 0) {
-            ScrollView {
-                VStack(spacing: Theme.Space.l) {
-                    Text("Speak it out loud")
-                        .themeText(.title)
-                        .foregroundColor(Theme.Colors.textPrimary)
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityAddTraits(.isHeader)
-                        .themeAppear(appeared)
+        ScrollView {
+            VStack(spacing: Theme.Space.l) {
+                Text("Speak it out loud")
+                    .themeText(.title)
+                    .foregroundColor(Theme.Colors.textPrimary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                    .themeAppear(appeared)
 
-                    // Name it, Answer it, Beat it, in order. They say the
-                    // rebuke, then the declaration; the verse is read.
-                    SpokenAnswerParts(rebuke: model.rebuke,
-                                      verseText: model.verseText,
-                                      reference: model.verseReference,
-                                      declaration: model.declaration,
-                                      appeared: appeared)
-                }
-                .padding(.horizontal, Theme.Space.screen)
-                .padding(.top, Theme.Space.xl)
-                .padding(.bottom, Theme.Space.l)
-                .frame(maxWidth: .infinity)
+                // Name it, Answer it, Beat it, in order. They say the
+                // rebuke, then the declaration; the verse is read.
+                SpokenAnswerParts(rebuke: model.rebuke,
+                                  verseText: model.verseText,
+                                  reference: model.verseReference,
+                                  declaration: model.declaration,
+                                  appeared: appeared)
             }
-
+            .padding(.horizontal, Theme.Space.screen)
+            .padding(.top, Theme.Space.xl)
+            .padding(.bottom, Theme.Space.l)
+            .frame(maxWidth: .infinity)
+        }
+        .pinnedActions {
             VStack(spacing: Theme.Space.xs) {
                 // Paced for both lines: the rebuke, then the declaration.
                 HoldToSpeakMic(declaration: model.spokenLines) { holdMs in
@@ -98,9 +97,7 @@ struct SpeakItView: View {
                             .accessibilityLabel("Saving")
                     }
                 }
-                .padding(.horizontal, Theme.Space.screen)
             }
-            .padding(.bottom, Theme.Space.screenBottom)
             .themeAppear(appeared, delay: 0.45)
         }
     }

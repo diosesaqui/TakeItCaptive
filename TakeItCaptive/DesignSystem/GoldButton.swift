@@ -15,6 +15,10 @@
 //
 //  All of them sink to 97 to 98 percent under the thumb and spring back.
 //
+//    .pinnedActions { }   pins a screen's buttons to the bottom with
+//                  `.safeAreaInset(edge: .bottom)`, on a fade, so scrolling
+//                  content always ends above them and never sits under them.
+//
 
 import SwiftUI
 
@@ -88,6 +92,46 @@ private struct GoldSurface: View {
         }
         .modifier(GoldShimmer(active: shimmer))
         .accessibilityHidden(true)
+    }
+}
+
+// MARK: - Pinned actions
+
+extension View {
+    /// Pins a screen's actions (a GoldButton, and maybe a QuietButton under
+    /// it) to the bottom edge with `.safeAreaInset(edge: .bottom)`. Apply it
+    /// to the screen's ScrollView (or a GeometryReader around it): the scroll
+    /// content is inset by the bar's height, so its last line always scrolls
+    /// clear of the buttons, at any Dynamic Type size and text length, and
+    /// whatever passes beneath fades out instead of meeting a hard edge.
+    ///
+    /// The bar gets the screen's side margin and bottom margin; don't add
+    /// them again.
+    func pinnedActions<Actions: View>(@ViewBuilder _ actions: () -> Actions) -> some View {
+        modifier(PinnedActions(actions: actions()))
+    }
+}
+
+private struct PinnedActions<Actions: View>: ViewModifier {
+    let actions: Actions
+
+    func body(content: Content) -> some View {
+        content.safeAreaInset(edge: .bottom, spacing: 0) {
+            actions
+                .frame(maxWidth: .infinity)
+                .padding(.horizontal, Theme.Space.screen)
+                .padding(.top, Theme.Space.m)
+                .padding(.bottom, Theme.Space.screenBottom)
+                .background {
+                    // Content fades out under the buttons.
+                    LinearGradient(stops: [Gradient.Stop(color: Theme.Colors.nightDeep.opacity(0), location: 0),
+                                           Gradient.Stop(color: Theme.Colors.nightDeep.opacity(0.92), location: 0.5)],
+                                   startPoint: .top, endPoint: .bottom)
+                        .ignoresSafeArea(edges: .bottom)
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                }
+        }
     }
 }
 

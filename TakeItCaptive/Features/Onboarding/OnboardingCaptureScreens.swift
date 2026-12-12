@@ -11,11 +11,13 @@
 //    shows its three parts in order: Name it (the rebuke), Answer it (the
 //    verse from the bundled Bible), Beat it (the declaration, in gold).
 //    Beat it: they say the rebuke, then the declaration, out loud on the
-//    shared mic (HoldToSpeakMic). The mark's gold bubble rises, the counter
-//    lands on 1, and 1.5 seconds later the App Store rating prompt is
-//    requested.
+//    shared mic (HoldToSpeakMic). Then the moment alone: the mark's gold
+//    bubble rises, "Taken captive.", the counter lands on 1, one line, and
+//    Continue.
 //    Reminder: 5 times a day weighted to their hardest time, then the iOS
-//    permission prompt.
+//    permission prompt. The App Store rating prompt Beat it earned is
+//    requested here, a moment after this screen appears, never over the
+//    moment itself.
 //
 
 import SwiftUI
@@ -33,37 +35,36 @@ struct OnboardingNameItScreen: View {
     init(model: OnboardingViewModel) { self.model = model }
 
     var body: some View {
-        VStack(spacing: 0) {
-            ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: OnboardingMetrics.section) {
-                    ThemeEyebrow(model.answer == nil
-                                 ? String(localized: "Name it")
-                                 : String(localized: "It is written"))
-                        .themeAppear(visible)
-                    if let answer = model.answer {
-                        answerCard(answer)
-                    } else {
-                        prompt
-                        if let declined = model.declinedMessage {
-                            declinedCard(declined)
-                                .transition(.opacity)
-                        }
-                    }
-                    if let message = model.errorMessage {
-                        Text(message)
-                            .themeText(.callout)
-                            .foregroundStyle(Theme.Colors.textSecondary)
-                            .fixedSize(horizontal: false, vertical: true)
+        ScrollView(showsIndicators: false) {
+            VStack(alignment: .leading, spacing: OnboardingMetrics.section) {
+                ThemeEyebrow(model.answer == nil
+                             ? String(localized: "Name it")
+                             : String(localized: "It is written"))
+                    .themeAppear(visible)
+                if let answer = model.answer {
+                    answerCard(answer)
+                } else {
+                    prompt
+                    if let declined = model.declinedMessage {
+                        declinedCard(declined)
+                            .transition(.opacity)
                     }
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, Theme.Space.screen)
-                .padding(.top, OnboardingMetrics.top)
-                .padding(.bottom, Theme.Space.l)
+                if let message = model.errorMessage {
+                    Text(message)
+                        .themeText(.callout)
+                        .foregroundStyle(Theme.Colors.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
-            .scrollBounceBehavior(.basedOnSize)
-            .scrollDismissesKeyboard(.interactively)
-
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, Theme.Space.screen)
+            .padding(.top, OnboardingMetrics.top)
+            .padding(.bottom, Theme.Space.l)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .scrollDismissesKeyboard(.interactively)
+        .pinnedActions {
             VStack(spacing: Theme.Space.xs) {
                 if model.answer == nil {
                     GoldButton(title: String(localized: "Answer it"), isLoading: model.isAnswering) {
@@ -80,8 +81,6 @@ struct OnboardingNameItScreen: View {
                     }
                 }
             }
-            .padding(.horizontal, Theme.Space.screen)
-            .padding(.bottom, Theme.Space.screenBottom)
         }
         .animation(.easeInOut(duration: 0.35), value: model.answer)
         .animation(.easeOut(duration: 0.25), value: model.declinedMessage)
@@ -169,11 +168,9 @@ struct OnboardingNameItScreen: View {
 struct OnboardingBeatItScreen: View {
     @ObservedObject var model: OnboardingViewModel
 
-    @Environment(\.requestReview) private var requestReview
     @State private var visible = false
     @State private var counter = 0
     @State private var landed = false
-    @State private var reviewRequested = false
     /// The mark's gold bubble, risen in front of the cloud once it is spoken.
     @State private var markRevealed: Bool
     /// They used "I said it out loud" rather than the mic.
@@ -187,9 +184,9 @@ struct OnboardingBeatItScreen: View {
     private var isSpoken: Bool { model.spoken != nil }
 
     var body: some View {
-        VStack(spacing: 0) {
+        GeometryReader { proxy in
             ScrollView(showsIndicators: false) {
-                VStack(spacing: OnboardingMetrics.section) {
+                VStack(spacing: isSpoken ? Theme.Space.xl : OnboardingMetrics.section) {
                     // The signature capture: the thought cloud waits while they
                     // speak; once it is spoken the gold bubble rises in front of
                     // it. Exactly one capture haptic: HoldToSpeakMic fires it on
@@ -198,24 +195,24 @@ struct OnboardingBeatItScreen: View {
                     CaptiveMark(revealed: markRevealed, glow: true, haptic: false)
                         .frame(width: 120, height: 120)
                         .themeAppear(visible)
-                    VStack(spacing: Theme.Space.s) {
-                        Text(isSpoken ? String(localized: "Taken captive.") : String(localized: "Speak it out loud."))
-                            .themeText(.title)
-                            .foregroundStyle(Theme.Colors.textPrimary)
-                            .multilineTextAlignment(.center)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .accessibilityAddTraits(.isHeader)
-                            .contentTransition(.opacity)
-                            .animation(.easeInOut(duration: 0.35), value: isSpoken)
-                            .themeAppear(visible, delay: 0.2)
-                    }
-                    if let answer = model.answer {
+                    Text(isSpoken ? String(localized: "Taken captive.") : String(localized: "Speak it out loud."))
+                        .themeText(isSpoken ? ThemeTextStyle.display : ThemeTextStyle.title)
+                        .foregroundStyle(Theme.Colors.textPrimary)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
+                        .contentTransition(.opacity)
+                        .themeAppear(visible, delay: 0.2)
+                    if isSpoken {
+                        // The moment alone: the counter and one line. The
+                        // three parts stay on the screens before it.
+                        spokenMoment
+                            .transition(.opacity)
+                    } else if let answer = model.answer {
                         // Name it, Answer it, Beat it. They say the rebuke,
                         // then the declaration.
                         SpokenAnswerParts(answer: answer, appeared: visible)
-                    }
-                    if isSpoken {
-                        spokenMoment
+                            .transition(.opacity)
                     }
                     if let message = model.errorMessage {
                         Text(message)
@@ -227,15 +224,15 @@ struct OnboardingBeatItScreen: View {
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.horizontal, Theme.Space.screen)
-                .padding(.top, Theme.Space.xxxl)
-                .padding(.bottom, Theme.Space.l)
+                .padding(.vertical, Theme.Space.xl)
+                // Vertically centered when it fits, scrolling when it doesn't
+                // (large Dynamic Type, a long Spanish line).
+                .frame(minHeight: proxy.size.height)
+                .animation(.easeInOut(duration: 0.45), value: isSpoken)
             }
             .scrollBounceBehavior(.basedOnSize)
-
-            bottom
-                .padding(.horizontal, Theme.Space.screen)
-                .padding(.bottom, Theme.Space.screenBottom)
         }
+        .pinnedActions { bottom }
         .onAppear { visible = true }
         .onChange(of: model.spoken) { _, spoken in
             guard let spoken else { return }
@@ -254,6 +251,8 @@ struct OnboardingBeatItScreen: View {
     @ViewBuilder
     private var bottom: some View {
         if isSpoken || model.errorMessage != nil {
+            // The rating prompt this moment earned is requested on the next
+            // screen, after Continue, never over the moment itself.
             GoldButton(title: String(localized: "Continue")) {
                 model.advance(from: .beatIt)
             }
@@ -285,12 +284,12 @@ struct OnboardingBeatItScreen: View {
         }
     }
 
+    /// The counter rolling up to their first, then one line.
     private var spokenMoment: some View {
-        VStack(spacing: Theme.Space.s) {
+        VStack(spacing: Theme.Space.m) {
             RollingCounter(value: counter, font: ThemeTextStyle.counter.font,
                            accessibilityText: String(localized: "\(counter) thoughts taken captive")) {
                 withAnimation(Theme.Motion.land) { landed = true }
-                requestReviewSoon()
             }
             .tracking(ThemeTextStyle.counter.tracking)
             .foregroundStyle(Theme.Gradients.goldText)
@@ -298,29 +297,11 @@ struct OnboardingBeatItScreen: View {
             .scaleEffect(landed ? 1.06 : 1)
             Text("That's how Jesus did it.")
                 .themeText(.headline)
-                .foregroundStyle(Theme.Colors.textPrimary)
+                .foregroundStyle(Theme.Colors.textSecondary)
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
                 .opacity(landed ? 1 : 0)
                 .animation(.easeOut(duration: 0.5), value: landed)
-        }
-        .padding(.vertical, Theme.Space.l)
-        .padding(.horizontal, Theme.Space.xl)
-        .premiumGlass(cornerRadius: Theme.Radius.xLarge)
-        .transition(.opacity)
-    }
-
-    /// The emotional high point of onboarding: ask once the counter lands.
-    /// Apple decides whether to show it; the code requests and moves on.
-    @MainActor
-    private func requestReviewSoon() {
-        guard !reviewRequested else { return }
-        reviewRequested = true
-        // CaptureService applies the session rules (never after a crisis entry).
-        guard model.spoken?.requestReview != nil else { return }
-        Task { @MainActor in
-            try? await Task.sleep(nanoseconds: 1_500_000_000)
-            requestReview()
-            model.trackReviewRequested()
         }
     }
 }
@@ -329,37 +310,38 @@ struct OnboardingBeatItScreen: View {
 
 struct OnboardingReminderScreen: View {
     @ObservedObject var model: OnboardingViewModel
+
+    @Environment(\.requestReview) private var requestReview
     @State private var visible = false
 
     init(model: OnboardingViewModel) { self.model = model }
 
     var body: some View {
-        VStack(spacing: 0) {
-            ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: OnboardingMetrics.section) {
-                    ThemeEyebrow(String(localized: "Speak it again"))
-                        .themeAppear(visible)
-                    VStack(alignment: .leading, spacing: Theme.Space.s) {
-                        // The owner is choosing new wording for this headline;
-                        // keep the text as it is until then.
-                        OnboardingTitle("The more you speak it, the more you beat it.")
-                            .themeAppear(visible, delay: 0.2)
-                        Text("Want us to send this verse back to you through the day?")
-                            .themeText(.body)
-                            .foregroundStyle(Theme.Colors.textSecondary)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .themeAppear(visible, delay: 0.6)
-                    }
-                    schedule
-                        .themeAppear(visible, delay: 1.0)
+        ScrollView(showsIndicators: false) {
+            VStack(alignment: .leading, spacing: OnboardingMetrics.section) {
+                ThemeEyebrow(String(localized: "Speak it again"))
+                    .themeAppear(visible)
+                VStack(alignment: .leading, spacing: Theme.Space.s) {
+                    // The owner is choosing new wording for this headline;
+                    // keep the text as it is until then.
+                    OnboardingTitle("The more you speak it, the more you beat it.")
+                        .themeAppear(visible, delay: 0.2)
+                    Text("Want us to send this verse back to you through the day?")
+                        .themeText(.body)
+                        .foregroundStyle(Theme.Colors.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .themeAppear(visible, delay: 0.6)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, Theme.Space.screen)
-                .padding(.top, OnboardingMetrics.top)
-                .padding(.bottom, Theme.Space.l)
+                schedule
+                    .themeAppear(visible, delay: 1.0)
             }
-            .scrollBounceBehavior(.basedOnSize)
-
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, Theme.Space.screen)
+            .padding(.top, OnboardingMetrics.top)
+            .padding(.bottom, Theme.Space.l)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .pinnedActions {
             VStack(spacing: Theme.Space.xs) {
                 GoldButton(title: String(localized: "Yes, send it to me"), isLoading: model.isRequestingReminders) {
                     Task { await model.decideReminders(allow: true) }
@@ -369,11 +351,22 @@ struct OnboardingReminderScreen: View {
                 }
                 .disabled(model.isRequestingReminders)
             }
-            .padding(.horizontal, Theme.Space.screen)
-            .padding(.bottom, Theme.Space.screenBottom)
             .themeAppear(visible, delay: 1.3)
         }
         .onAppear { visible = true }
+        .task { await requestEarnedReview() }
+    }
+
+    /// The rating prompt Beat it earned, asked once they have left that
+    /// moment: a beat after this screen appears, so it never draws over the
+    /// "Taken captive" animation. Apple decides whether to show it; the code
+    /// requests and moves on.
+    @MainActor
+    private func requestEarnedReview() async {
+        try? await Task.sleep(nanoseconds: 600_000_000)
+        guard !Task.isCancelled, model.takeEarnedReviewRequest() else { return }
+        requestReview()
+        model.trackReviewRequested()
     }
 
     private var schedule: some View {

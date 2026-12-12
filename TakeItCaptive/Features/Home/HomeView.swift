@@ -1,4 +1,5 @@
 import SwiftUI
+import StoreKit
 import CaptiveCore
 
 /// Home: calm and mostly empty. The gold counter at the top (or, before the
@@ -8,8 +9,11 @@ struct HomeView: View {
 
     @EnvironmentObject private var router: AppRouter
     @StateObject private var model: HomeViewModel
+    @Environment(\.requestReview) private var requestReview
     @FocusState private var fieldFocused: Bool
     @State private var appeared = false
+
+    private let analytics: AnalyticsTracking
 
     @MainActor
     init(env: AppEnvironment) {
@@ -18,6 +22,7 @@ struct HomeView: View {
             storage: env.storage,
             speech: env.speech
         ))
+        analytics = env.analytics
     }
 
     var body: some View {
@@ -70,18 +75,19 @@ struct HomeView: View {
                 .animation(.easeOut(duration: 0.25), value: model.declinedMessage)
             }
             .scrollDismissesKeyboard(.interactively)
-
-            GoldButton(title: String(localized: "Answer it"), isLoading: model.isSubmitting) {
-                submit()
+            .pinnedActions {
+                GoldButton(title: String(localized: "Answer it"), isLoading: model.isSubmitting) {
+                    submit()
+                }
+                .disabled(!model.canSubmit && !model.isSubmitting)
+                .accessibilityHint(Text("Writes a rebuke, a verse and a declaration that answer your thought."))
             }
-            .disabled(!model.canSubmit && !model.isSubmitting)
-            .accessibilityHint(Text("Writes a rebuke, a verse and a declaration that answer your thought."))
-            .padding(.horizontal, Theme.Space.screen)
-            .padding(.top, Theme.Space.s)
-            .padding(.bottom, Theme.Space.screenBottom)
         }
         .premiumBackground(glow: 0.4)
         .toolbar(.hidden, for: .navigationBar)
+        // A rating request Captured earned is made here, once Home is back
+        // on screen, never over the "Taken captive" moment.
+        .task(id: router.pendingReview) { await requestPendingReview() }
         .onAppear {
             appeared = true
             Task { @MainActor in await model.refreshCounter() }
@@ -91,6 +97,22 @@ struct HomeView: View {
         }
         .onDisappear { model.stopDictation() }
         .onChange(of: model.text) { _, _ in model.textDidChange() }
+    }
+
+    // MARK: - Rating prompt
+
+    /// Asks for the rating Captured earned, a beat after Done brings Home
+    /// back (the pop has finished by then). Taken once: if anything else is
+    /// on screen by then, it is skipped rather than shown over it.
+    @MainActor
+    private func requestPendingReview() async {
+        guard let pending = router.pendingReview else { return }
+        try? await Task.sleep(nanoseconds: 600_000_000)
+        guard !Task.isCancelled, router.pendingReview == pending else { return }
+        router.pendingReview = nil
+        guard router.path.isEmpty, router.cover == nil else { return }
+        requestReview()
+        analytics.track(.reviewPromptRequested(placement: pending.placement))
     }
 
     // MARK: - Top

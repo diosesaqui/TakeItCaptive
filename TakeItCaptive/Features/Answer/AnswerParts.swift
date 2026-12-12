@@ -5,12 +5,17 @@ import CaptiveCore
 /// Name it (the rebuke, spoken to the thing), Answer it (the verse and its
 /// reference in the user's language), Beat it (the declaration, in gold).
 ///
-/// Shared by the Answer screen, onboarding's answer card and Captured, so the
-/// order and look never drift between them. Display only.
+/// The hierarchy: each part opens with a small gold eyebrow; the rebuke is
+/// a plain headline, the verse is quieter Playfair with its reference in a
+/// small caption, and the declaration is the gold emphasis. On the Answer
+/// screen hairlines and wide space keep the three apart.
+///
+/// Shared by the Answer screen and onboarding's answer card, so the order
+/// and look never drift between them. Display only.
 struct AnswerParts: View {
 
     enum Size {
-        /// The Answer screen: big verse, wide spacing.
+        /// The Answer screen: wide spacing, a hairline between parts.
         case large
         /// Inside a card (onboarding, History detail).
         case compact
@@ -25,14 +30,25 @@ struct AnswerParts: View {
     /// Drives the staggered rise-in; pass true to show everything at once.
     var appeared: Bool = true
 
+    /// Between a part's eyebrow and its words.
+    private var labelGap: CGFloat { size == .large ? Theme.Space.s : Theme.Space.xs }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: size == .large ? Theme.Space.xxl : Theme.Space.l) {
+        VStack(alignment: .leading, spacing: Theme.Space.l) {
             if !rebuke.isEmpty {
                 nameIt
                     .themeAppear(appeared, delay: 0.15)
+                if size == .large {
+                    divider
+                        .themeAppear(appeared, delay: 0.25)
+                }
             }
             answerIt
                 .themeAppear(appeared, delay: 0.35)
+            if size == .large {
+                divider
+                    .themeAppear(appeared, delay: 0.5)
+            }
             beatIt
                 .themeAppear(appeared, delay: 0.6)
         }
@@ -41,8 +57,17 @@ struct AnswerParts: View {
 
     // MARK: - Parts
 
+    /// A hairline between parts on the Answer screen (a card uses space alone).
+    private var divider: some View {
+        Rectangle()
+            .fill(Theme.Colors.hairline)
+            .frame(height: 1)
+            .padding(.vertical, Theme.Space.xs)
+            .accessibilityHidden(true)
+    }
+
     private var nameIt: some View {
-        VStack(alignment: .leading, spacing: Theme.Space.s) {
+        VStack(alignment: .leading, spacing: labelGap) {
             ThemeEyebrow(String(localized: "Name it"))
                 .accessibilityAddTraits(.isHeader)
             Text(rebuke)
@@ -54,25 +79,25 @@ struct AnswerParts: View {
     }
 
     private var answerIt: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        VStack(alignment: .leading, spacing: labelGap) {
             ThemeEyebrow(String(localized: "Answer it"))
                 .accessibilityAddTraits(.isHeader)
-            Text(verseText)
-                .themeText(size == .large ? .verseLarge : .verse)
-                .foregroundColor(Theme.Colors.textPrimary)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, size == .large ? Theme.Space.m : Theme.Space.s)
-            Text(reference)
-                .themeText(.eyebrow)
-                .foregroundColor(Theme.Colors.muted)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, size == .large ? Theme.Space.m : Theme.Space.xs)
+            VStack(alignment: .leading, spacing: Theme.Space.xs) {
+                Text(verseText)
+                    .themeText(.verse)
+                    .foregroundColor(Theme.Colors.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(reference)
+                    .themeText(.caption)
+                    .foregroundColor(Theme.Colors.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .accessibilityElement(children: .combine)
     }
 
     private var beatIt: some View {
-        VStack(alignment: .leading, spacing: Theme.Space.s) {
+        VStack(alignment: .leading, spacing: labelGap) {
             ThemeEyebrow(String(localized: "Beat it"))
                 .accessibilityAddTraits(.isHeader)
             Text(declaration)

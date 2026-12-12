@@ -292,6 +292,8 @@ final class OnboardingViewModel: ObservableObject {
     @Published private(set) var spoken: SpokenResult?
     @Published private(set) var isSavingSpoken = false
     @Published var errorMessage: String?
+    /// The rating prompt Beat it earned has been asked for (or skipped).
+    private var reviewRequestTaken = false
 
     /// Act 5.
     @Published private(set) var isRequestingReminders = false
@@ -594,6 +596,17 @@ final class OnboardingViewModel: ObservableObject {
 
     var spokenCount: Int { spoken?.totalSpoken ?? 1 }
 
+    /// True once, when the first speaking earned the rating prompt. The
+    /// screen after Beat it asks; CaptureService already applied the session
+    /// rules (never after a crisis entry), so this only makes sure it is
+    /// asked at most once.
+    func takeEarnedReviewRequest() -> Bool {
+        guard !reviewRequestTaken, spoken?.requestReview != nil else { return false }
+        reviewRequestTaken = true
+        return true
+    }
+
+    /// Logged at the moment the prompt is requested.
     func trackReviewRequested() {
         env?.analytics.track(.reviewPromptRequested(placement: .onboarding))
     }

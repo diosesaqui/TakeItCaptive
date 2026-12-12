@@ -125,7 +125,7 @@ final class CaptureServiceTests: XCTestCase {
         XCTAssertTrue(onboardingResult.record.isOnboardingCapture)
         XCTAssertEqual(onboardingResult.requestReview, .onboarding)
 
-        for expected in 1...2 {
+        for expected in 1...FreeAllowance.freeCapturesAfterOnboarding {
             let outcome = await h.service.submit(thought: "I'm so anxious", inputMethod: .typed, isOnboarding: false)
             let answer = try XCTUnwrap(answered(outcome))
             let result = try await h.service.completeCapture(answer, holdDurationMs: 800, isOnboarding: false)
@@ -134,7 +134,8 @@ final class CaptureServiceTests: XCTestCase {
 
         let blocked = await h.service.submit(thought: "I'm so anxious", inputMethod: .typed, isOnboarding: false)
         XCTAssertEqual(blocked, .needsPaywall)
-        XCTAssertEqual(h.answers.calls, 3, "The paywall attempt never reaches the answer engine")
+        XCTAssertEqual(h.answers.calls, FreeAllowance.freeCapturesAfterOnboarding + 1,
+                       "The paywall attempt never reaches the answer engine")
     }
 
     func testSubscriberIsNeverSentToThePaywall() async throws {

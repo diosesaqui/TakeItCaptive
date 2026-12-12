@@ -1,11 +1,12 @@
 import Foundation
 
 /// The free allowance: the onboarding capture is free and never counts, then
-/// two more captures, then the paywall on the next capture attempt.
+/// one more capture, then the paywall on the next capture attempt.
 /// History and the counter stay visible either way.
 public enum FreeAllowance {
 
-    public static let freeCapturesAfterOnboarding = 2
+    /// The one place the limit lives (Franchiz set it to 1 on Dec 12, 2026).
+    public static let freeCapturesAfterOnboarding = 1
 
     /// Whether a new post-onboarding capture may go ahead. Onboarding's capture
     /// is never checked here (`CaptureService` skips the check for it), and a

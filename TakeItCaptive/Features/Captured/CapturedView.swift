@@ -1,29 +1,32 @@
 import SwiftUI
 import UIKit
-import StoreKit
 import CaptiveCore
 
-/// "Taken captive", the signature moment and the one people film:
+/// "Taken captive", the signature moment and the one people film. The
+/// moment alone, centered, with room around it:
 ///
 ///   0.35 s  the thought dissolves: letters warm toward gold, drift up, blur
-///           and fade, staggered in reading order
+///           and fade, staggered in reading order; the mark's gold bubble
+///           rises in front of its cloud
 ///   0.55 s  a soft gold bloom rises behind the counter
 ///   0.95 s  the counter rolls up to the new total; the capture haptic lands
 ///           with it and the number gives a small pop
-///   1.35 s  "Taken captive" in Playfair takes the thought's place
-///   1.90 s  the answer's three parts (Name it, Answer it, Beat it), the
-///           SpeakLife bridge card (when due) and Done
+///   1.35 s  "Taken captive." in Playfair takes the thought's place
+///   1.90 s  the SpeakLife bridge card (when due) and Done
 ///
-/// About 2.3 s in all. Under Reduce Motion the same beats play as plain
-/// fades, with no drift, rise, roll or pop.
+/// About 2.3 s in all. The answer's three parts are not repeated here: they
+/// were on the Answer and Speak it screens. The rating prompt, when earned,
+/// is requested by Home after Done, never over this screen. Under Reduce
+/// Motion the same beats play as plain fades, with no drift, rise, roll or
+/// pop.
 struct CapturedView: View {
 
     @EnvironmentObject private var router: AppRouter
     @StateObject private var model: CapturedViewModel
-    @Environment(\.requestReview) private var requestReview
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var displayedTotal: Int
+    @State private var markRevealed = false
     @State private var dissolving = false
     @State private var bloom = false
     @State private var counterPop = false
@@ -31,66 +34,68 @@ struct CapturedView: View {
     @State private var showFooter = false
 
     @MainActor
-    init(result: SpokenResult, env: AppEnvironment) {
-        _model = StateObject(wrappedValue: CapturedViewModel(result: result, analytics: env.analytics))
+    init(result: SpokenResult) {
+        _model = StateObject(wrappedValue: CapturedViewModel(result: result))
         _displayedTotal = State(initialValue: max(result.totalSpoken - 1, 0))
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            GeometryReader { proxy in
-                ScrollView(showsIndicators: false) {
-                    VStack(spacing: 0) {
-                        Spacer(minLength: Theme.Space.l)
+        GeometryReader { proxy in
+            ScrollView(showsIndicators: false) {
+                VStack(spacing: 0) {
+                    // The cloud waits; the gold bubble rises as the thought
+                    // dissolves. Silent: the one capture haptic lands with
+                    // the counter.
+                    CaptiveMark(revealed: markRevealed, glow: true, haptic: false)
+                        .frame(width: 120, height: 120)
 
-                        ZStack {
-                            DissolvingThoughtText(text: model.result.record.text,
-                                                  dissolving: dissolving,
-                                                  reduceMotion: reduceMotion)
-                                .accessibilityHidden(true)
+                    ZStack {
+                        DissolvingThoughtText(text: model.result.record.text,
+                                              dissolving: dissolving,
+                                              reduceMotion: reduceMotion)
+                            .accessibilityHidden(true)
 
-                            Text("Taken captive")
-                                .themeText(.display)
-                                .foregroundColor(Theme.Colors.textPrimary)
-                                .multilineTextAlignment(.center)
-                                .themeAppear(showTitle)
-                                .accessibilityAddTraits(.isHeader)
-                                .accessibilityHidden(!showTitle)
-                        }
-                        .padding(.horizontal, Theme.Space.screen)
+                        Text("Taken captive.")
+                            .themeText(.display)
+                            .foregroundColor(Theme.Colors.textPrimary)
+                            .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .themeAppear(showTitle)
+                            .accessibilityAddTraits(.isHeader)
+                            .accessibilityHidden(!showTitle)
+                    }
+                    .padding(.top, Theme.Space.xl)
+                    .padding(.horizontal, Theme.Space.screen)
 
-                        counter
+                    counter
+                        .padding(.top, Theme.Space.xl)
+
+                    if let placement = model.bridgePlacement {
+                        SpeakLifeBridgeCard(placement: placement)
                             .padding(.top, Theme.Space.xxl)
-
-                        // What they spoke, in order: Name it, Answer it, Beat it.
-                        answerCard
-                            .padding(.top, Theme.Space.xl)
                             .padding(.horizontal, Theme.Space.screen)
                             .themeAppear(showFooter)
-                            .accessibilityHidden(!showFooter)
-
-                        if let placement = model.bridgePlacement {
-                            SpeakLifeBridgeCard(placement: placement)
-                                .padding(.top, Theme.Space.m)
-                                .padding(.horizontal, Theme.Space.screen)
-                                .themeAppear(showFooter)
-                                .allowsHitTesting(showFooter)
-                                .onAppear { model.bridgeCardShown() }
-                        }
-
-                        Spacer(minLength: Theme.Space.l)
+                            .allowsHitTesting(showFooter)
+                            .onAppear { model.bridgeCardShown() }
                     }
-                    .frame(maxWidth: .infinity)
-                    .frame(minHeight: proxy.size.height)
                 }
-                .scrollBounceBehavior(.basedOnSize)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, Theme.Space.xl)
+                // Vertically centered when it fits, scrolling when it doesn't.
+                .frame(minHeight: proxy.size.height)
             }
-
-            footer
-                .themeAppear(showFooter)
-                .allowsHitTesting(showFooter)
+            .scrollBounceBehavior(.basedOnSize)
         }
-        .padding(.bottom, Theme.Space.screenBottom)
+        .pinnedActions {
+            GoldButton(title: String(localized: "Done")) {
+                // Home asks for the rating, if this capture earned one, once
+                // it is back on screen.
+                router.popToRoot(requestingReview: model.takeReviewPlacement())
+            }
+            .accessibilityHint("Returns to the home screen.")
+            .themeAppear(showFooter)
+            .allowsHitTesting(showFooter)
+        }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .premiumBackground(glow: 1)
         .navigationBarBackButtonHidden(true)
@@ -98,53 +103,34 @@ struct CapturedView: View {
         .task { await play() }
     }
 
-    /// The thought's answer on glass, compact. A v1 thought shows its verse
-    /// and declaration only.
-    private var answerCard: some View {
-        AnswerParts(record: model.result.record, size: .compact, appeared: true)
-            .padding(Theme.Space.card)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .themeCard()
-    }
-
     // MARK: - Counter
 
+    /// The number and its one line ("declarations spoken").
     private var counter: some View {
-        ZStack {
+        VStack(spacing: Theme.Space.xxs) {
+            Text(displayedTotal.formatted())
+                .themeText(.counter)
+                .foregroundStyle(Theme.Gradients.goldText)
+                .contentTransition(reduceMotion ? ContentTransition.identity : ContentTransition.numericText(value: Double(displayedTotal)))
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+                .shadow(color: Theme.Colors.gold.opacity(bloom ? 0.5 : 0.2), radius: bloom ? 24 : 12)
+                .scaleEffect(counterPop ? 1.08 : 1)
+
+            Text("counter.caption \(displayedTotal)",
+                 comment: "Under the big counter: 'declaration spoken' / 'declarations spoken'. The number is shown above, so the value leaves it out.")
+                .themeText(.caption)
+                .foregroundColor(Theme.Colors.textSecondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.horizontal, Theme.Space.screen)
+        // The bloom glows behind without taking any room in the layout.
+        .background {
             CaptureBloom(active: bloom, reduceMotion: reduceMotion)
-
-            VStack(spacing: Theme.Space.xxs) {
-                Text(displayedTotal.formatted())
-                    .themeText(.counter)
-                    .foregroundStyle(Theme.Gradients.goldText)
-                    .contentTransition(reduceMotion ? ContentTransition.identity : ContentTransition.numericText(value: Double(displayedTotal)))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.5)
-                    .shadow(color: Theme.Colors.gold.opacity(bloom ? 0.5 : 0.2), radius: bloom ? 24 : 12)
-                    .scaleEffect(counterPop ? 1.08 : 1)
-
-                Text("counter.caption \(displayedTotal)",
-                     comment: "Under the big counter: 'declaration spoken' / 'declarations spoken'. The number is shown above, so the value leaves it out.")
-                    .themeText(.caption)
-                    .foregroundColor(Theme.Colors.textSecondary)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("\(model.result.totalSpoken) declarations spoken"))
-    }
-
-    // MARK: - Footer
-
-    private var footer: some View {
-        VStack(spacing: Theme.Space.m) {
-            GoldButton(title: String(localized: "Done")) {
-                router.popToRoot()
-            }
-            .accessibilityHint("Returns to the home screen.")
-            .padding(.horizontal, Theme.Space.screen)
-        }
     }
 
     // MARK: - Schedule
@@ -160,6 +146,8 @@ struct CapturedView: View {
             // Each letter carries its own staggered animation (see Drift).
             dissolving = true
         }
+        // The mark animates its own rise.
+        markRevealed = true
 
         await pause(0.2)
         guard !Task.isCancelled else { return }
@@ -192,13 +180,6 @@ struct CapturedView: View {
         await pause(0.55)
         guard !Task.isCancelled else { return }
         showFooter = true
-
-        // Once the screen has settled.
-        await pause(1.0)
-        guard !Task.isCancelled else { return }
-        if model.takeReviewPlacement() != nil {
-            requestReview()
-        }
     }
 
     private func pause(_ seconds: Double) async {

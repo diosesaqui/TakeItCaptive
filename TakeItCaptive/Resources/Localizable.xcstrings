@@ -3191,16 +3191,6 @@
         }
       }
     },
-    "Taken captive": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Llevado cautivo"
-          }
-        }
-      }
-    },
     "Taken captive.": {
       "localizations": {
         "es": {

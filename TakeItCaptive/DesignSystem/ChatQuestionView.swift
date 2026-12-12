@@ -69,63 +69,73 @@ struct ChatQuestionView: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 12) {
-                    ChatHeaderMark()
-                    if let echo {
-                        ChatEchoView(echo: echo)
-                    }
-                    if let reaction {
-                        TypewriterText(reaction, delay: 0.35) { reactionDone = true }
-                            .themeText(.bodyEmphasis)
-                            .foregroundColor(Theme.Colors.textSecondary)
-                            .padding(.bottom, 10)
-                    }
-                    if reactionDone || reaction == nil {
-                        TypewriterText(question, delay: 0.25) { questionDone = true }
-                            .themeText(.headline)
-                            .foregroundColor(Theme.Colors.textPrimary)
-                            .padding(.bottom, 6)
-                            .accessibilityAddTraits(.isHeader)
-                    }
-                    if allowsMultiple {
-                        ChipFlow(spacing: 10) {
-                            ForEach(options.indices, id: \.self) { index in
-                                chip(options[index])
-                                    .opacity(index < revealed ? 1 : 0)
-                                    .offset(y: index < revealed ? 0 : 14)
-                                    .allowsHitTesting(index < revealed)
-                            }
+        page
+            .onChange(of: questionDone) { _, done in
+                guard done else { return }
+                cascade()
+            }
+    }
+
+    /// The conversation scrolls; a multiple-choice question pins Continue
+    /// below it, so the last chip always scrolls clear of the button.
+    @ViewBuilder
+    private var page: some View {
+        if allowsMultiple {
+            conversation
+                .pinnedActions {
+                    GoldButton(title: continueTitle) { submit() }
+                        .disabled(picked.isEmpty)
+                        .opacity(revealed >= options.count ? 1 : 0)
+                }
+        } else {
+            conversation
+        }
+    }
+
+    private var conversation: some View {
+        ScrollView(showsIndicators: false) {
+            VStack(alignment: .leading, spacing: 12) {
+                ChatHeaderMark()
+                if let echo {
+                    ChatEchoView(echo: echo)
+                }
+                if let reaction {
+                    TypewriterText(reaction, delay: 0.35) { reactionDone = true }
+                        .themeText(.bodyEmphasis)
+                        .foregroundColor(Theme.Colors.textSecondary)
+                        .padding(.bottom, 10)
+                }
+                if reactionDone || reaction == nil {
+                    TypewriterText(question, delay: 0.25) { questionDone = true }
+                        .themeText(.headline)
+                        .foregroundColor(Theme.Colors.textPrimary)
+                        .padding(.bottom, 6)
+                        .accessibilityAddTraits(.isHeader)
+                }
+                if allowsMultiple {
+                    ChipFlow(spacing: 10) {
+                        ForEach(options.indices, id: \.self) { index in
+                            chip(options[index])
+                                .opacity(index < revealed ? 1 : 0)
+                                .offset(y: index < revealed ? 0 : 14)
+                                .allowsHitTesting(index < revealed)
                         }
-                    } else {
-                        VStack(spacing: 10) {
-                            ForEach(options.indices, id: \.self) { index in
-                                row(options[index])
-                                    .opacity(index < revealed ? 1 : 0)
-                                    .offset(y: index < revealed ? 0 : 14)
-                                    .allowsHitTesting(index < revealed)
-                            }
+                    }
+                } else {
+                    VStack(spacing: 10) {
+                        ForEach(options.indices, id: \.self) { index in
+                            row(options[index])
+                                .opacity(index < revealed ? 1 : 0)
+                                .offset(y: index < revealed ? 0 : 14)
+                                .allowsHitTesting(index < revealed)
                         }
                     }
                 }
-                .padding(.horizontal, Theme.Space.screen)
-                .padding(.bottom, Theme.Space.xxl)
             }
-            .scrollBounceBehavior(.basedOnSize)
-
-            if allowsMultiple {
-                GoldButton(title: continueTitle) { submit() }
-                    .disabled(picked.isEmpty)
-                    .padding(.horizontal, Theme.Space.screen)
-                    .padding(.bottom, Theme.Space.screenBottom)
-                    .opacity(revealed >= options.count ? 1 : 0)
-            }
+            .padding(.horizontal, Theme.Space.screen)
+            .padding(.bottom, Theme.Space.xxl)
         }
-        .onChange(of: questionDone) { _, done in
-            guard done else { return }
-            cascade()
-        }
+        .scrollBounceBehavior(.basedOnSize)
     }
 
     // MARK: Choices

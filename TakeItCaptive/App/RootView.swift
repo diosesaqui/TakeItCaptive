@@ -72,7 +72,7 @@ struct RootView: View {
         case .speakAgain(let id):
             SpeakItView(mode: .again(id), env: env)
         case .captured(let box):
-            CapturedView(result: box.result, env: env)
+            CapturedView(result: box.result)
         case .history:
             HistoryView(env: env)
         case .settings:

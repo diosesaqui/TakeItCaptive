@@ -47,20 +47,18 @@ struct OnboardingPage<Content: View>: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: OnboardingMetrics.section) {
-                    content()
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, Theme.Space.screen)
-                .padding(.top, OnboardingMetrics.top)
-                .padding(.bottom, Theme.Space.l)
+        ScrollView(showsIndicators: false) {
+            VStack(alignment: .leading, spacing: OnboardingMetrics.section) {
+                content()
             }
-            .scrollBounceBehavior(.basedOnSize)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, Theme.Space.screen)
+            .padding(.top, OnboardingMetrics.top)
+            .padding(.bottom, Theme.Space.l)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .pinnedActions {
             GoldButton(title: cta, action: onNext)
-                .padding(.horizontal, Theme.Space.screen)
-                .padding(.bottom, Theme.Space.screenBottom)
                 .opacity(ctaVisible ? 1 : 0)
                 .disabled(!ctaVisible)
                 .animation(.easeOut(duration: 0.4), value: ctaVisible)
@@ -240,39 +238,36 @@ struct OnboardingNameScreen: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: Theme.Space.m) {
-                    ChatHeaderMark()
-                    TypewriterText(String(localized: "I'll help you answer the thoughts that keep coming back."), delay: 0.3)
-                        .themeText(.bodyEmphasis)
-                        .foregroundColor(Theme.Colors.textSecondary)
-                    TypewriterText(String(localized: "First, what's your name?"), delay: 1.6)
-                        .themeText(.headline)
-                        .foregroundColor(Theme.Colors.textPrimary)
-                        .accessibilityAddTraits(.isHeader)
-                    TextField("", text: $name, prompt: Text("Name").foregroundColor(Theme.Colors.muted))
-                        .textContentType(.givenName)
-                        .textInputAutocapitalization(.words)
-                        .autocorrectionDisabled()
-                        .submitLabel(.continue)
-                        .focused($focused)
-                        .onSubmit(onContinue)
-                        .glassField(isFocused: focused)
-                        .onChange(of: name) { _, _ in Haptics.selection() }
-                        .accessibilityLabel("Your first name")
-                        .padding(.top, Theme.Space.xs)
-                        .themeAppear(visible, delay: 2.2)
-                }
-                .padding(.horizontal, Theme.Space.screen)
-                .padding(.bottom, Theme.Space.xl)
+        ScrollView(showsIndicators: false) {
+            VStack(alignment: .leading, spacing: Theme.Space.m) {
+                ChatHeaderMark()
+                TypewriterText(String(localized: "I'll help you answer the thoughts that keep coming back."), delay: 0.3)
+                    .themeText(.bodyEmphasis)
+                    .foregroundColor(Theme.Colors.textSecondary)
+                TypewriterText(String(localized: "First, what's your name?"), delay: 1.6)
+                    .themeText(.headline)
+                    .foregroundColor(Theme.Colors.textPrimary)
+                    .accessibilityAddTraits(.isHeader)
+                TextField("", text: $name, prompt: Text("Name").foregroundColor(Theme.Colors.muted))
+                    .textContentType(.givenName)
+                    .textInputAutocapitalization(.words)
+                    .autocorrectionDisabled()
+                    .submitLabel(.continue)
+                    .focused($focused)
+                    .onSubmit(onContinue)
+                    .glassField(isFocused: focused)
+                    .onChange(of: name) { _, _ in Haptics.selection() }
+                    .accessibilityLabel("Your first name")
+                    .padding(.top, Theme.Space.xs)
+                    .themeAppear(visible, delay: 2.2)
             }
-            .scrollBounceBehavior(.basedOnSize)
-            .scrollDismissesKeyboard(.interactively)
-
+            .padding(.horizontal, Theme.Space.screen)
+            .padding(.bottom, Theme.Space.xl)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .scrollDismissesKeyboard(.interactively)
+        .pinnedActions {
             GoldButton(title: String(localized: "Continue"), action: onContinue)
-                .padding(.horizontal, Theme.Space.screen)
-                .padding(.bottom, Theme.Space.screenBottom)
                 .themeAppear(visible, delay: 2.5)
         }
         .task {
