@@ -7,22 +7,23 @@ description: Franchize, the locked AI host for Exceedingly (God-Sized Goals), th
 
 **The app.** Exceedingly: God-Sized Goals (Ephesians 3:20). The user names their biggest goal and gets a daily declaration and an action plan. Loop: **Name it. Speak it. Do it.**
 
-**The host** was picked by the user on 2026-12-12 (option 1 of 3), locked exactly as generated. The user says the look is modeled on them. His on-screen name is **Franchize**.
+**The host is the founder himself, Franchize.** He supplied his own photo (2026-12-12) and wants every render to look exactly like him. Always use his real photo as the face reference, never the AI-generated look-alike (kept only as a fallback record). His on-screen name is **Franchize**.
 
 ## Locked assets
 
 | Asset | Value |
 |---|---|
-| Face reference v1 (use this URL in renders) | `https://d8j0ntlcm91z4.cloudfront.net/user_3DRsvBazp2YFCbQEi5AD3vZknsb/hf_20261212_213358_c94cd6d3-0507-4f8a-b17d-cfe6e9828d4e.png` |
+| **Face reference (his real photo; use this in renders)** | `https://database.blotato.io/storage/v1/object/public/public_media/cab0cb1b-e231-458a-9212-3e4df259b040/b36175a9-8eb5-48d8-a2a7-8d023173b123.jpg` (local: `assets/franchize_real_ref.jpg`) |
+| Old AI look-alike v1 (do NOT use) | `https://d8j0ntlcm91z4.cloudfront.net/user_3DRsvBazp2YFCbQEi5AD3vZknsb/hf_20261212_213358_c94cd6d3-0507-4f8a-b17d-cfe6e9828d4e.png` |
 | Local copy | `assets/host_v1.jpg` |
 | Higgsfield job id (for edits) | `c94cd6d3-0507-4f8a-b17d-cfe6e9828d4e` (Soul 2.0) |
 | Video model | Genrok WAN 3.0 (`wan-3-0`), 9:16, 720p, 8s, audio off, 12 credits/clip. If Genrok runs short, fall back to Higgsfield Grok Video 1.5 (about 64 credits/clip), as in the hook-pan skill's Cost section. |
 
 ## His look (never change these)
 - **Who he is:** a Black man in his early 30s, confident, calm and warm. A builder type, not a hype guy.
-- **Hair:** long neat braids, pulled back with a few falling forward.
+- **Hair:** braids pulled back, with a long braid falling in front.
 - **Face:** full, well-groomed short beard, warm brown eyes.
-- **Accessories:** small stud earring, thin gold rope chain.
+- **Accessories:** stud earring, gold chains, neck tattoos, red sunglasses (his signature; keep them unless he says otherwise).
 - **Default outfit:** glossy black puffer jacket over a white ribbed tank. Rotate other outfits (plain tees, hoodies, an overshirt, a quarter-zip) but keep the chain and earring. No logos or text on clothing.
 - **Expression:** confident, closed-mouth half-smile. Never talking unless a voice script is supplied.
 
