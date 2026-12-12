@@ -28,46 +28,39 @@ struct FallbackOfferView: View {
     }
 
     var body: some View {
-        ZStack {
-            Theme.Colors.night.ignoresSafeArea()
-            ScrollView(showsIndicators: false) {
-                VStack(spacing: 18) {
-                    CaptiveLinkMark(locked: true)
-                        .frame(width: 72, height: 72)
-                        .padding(.top, 28)
-                    ThemeEyebrow("ONE TIME ONLY")
-                    Text("Before you go")
-                        .font(Theme.Fonts.ui(26, weight: .bold))
-                        .foregroundColor(Theme.Colors.textPrimary)
-                        .accessibilityAddTraits(.isHeader)
-                    Text(introLine)
-                        .font(Theme.Fonts.ui(22, weight: .semibold))
-                        .foregroundStyle(Theme.Gradients.goldText)
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Text("Keep answering every anxious thought with the Word, all year.")
-                        .font(Theme.Fonts.ui(15))
-                        .foregroundColor(Theme.Colors.textSecondary)
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
+        ScrollView(showsIndicators: false) {
+            VStack(spacing: Theme.Space.l) {
+                VStack(spacing: Theme.Space.m) {
+                    CaptiveMark(revealed: true, glow: true, haptic: false)
+                        .frame(width: 76, height: 76)
+                    VStack(spacing: Theme.Space.xs) {
+                        ThemeEyebrow("ONE TIME ONLY")
+                        Text("Before you go")
+                            .themeText(.title)
+                            .foregroundColor(Theme.Colors.textPrimary)
+                            .multilineTextAlignment(.center)
+                            .accessibilityAddTraits(.isHeader)
+                    }
+                }
+                .padding(.top, Theme.Space.xl)
+
+                offerCard
+
+                VStack(spacing: Theme.Space.xs) {
                     GoldButton(title: "Claim my first year", isLoading: model.isPurchasing) {
                         model.purchaseFallback()
                     }
                     .disabled(offer == nil)
-                    .padding(.top, 6)
-                    Text(renewalLine)
-                        .font(Theme.Fonts.ui(12))
-                        .foregroundColor(Theme.Colors.textSecondary)
-                        .multilineTextAlignment(.center)
-                    QuietButton(title: "No thanks") {
+                    QuietButton(title: "No thanks", style: .plain) {
                         model.declineFallback()
                     }
                     .disabled(model.isPurchasing)
                 }
-                .padding(.horizontal, 24)
-                .padding(.bottom, 24)
             }
+            .padding(.horizontal, Theme.Space.screen)
+            .padding(.bottom, Theme.Space.screenBottom)
         }
+        .premiumBackground(glow: 1)
         .environment(\.colorScheme, .dark)
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         // The paywall's own alert can't show over this sheet.
@@ -76,6 +69,45 @@ struct FallbackOfferView: View {
             Button("OK", role: .cancel) { model.alertMessage = nil }
         } message: {
             Text(model.alertMessage ?? "")
+        }
+    }
+
+    /// The offer itself: a glass card with a gold hairline, like the
+    /// paywall's plan card.
+    private var offerCard: some View {
+        let shape = RoundedRectangle(cornerRadius: Theme.Radius.large, style: .continuous)
+        return VStack(spacing: Theme.Space.s) {
+            Text(introLine)
+                .themeText(.declaration)
+                .foregroundStyle(Theme.Gradients.goldText)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(renewalLine)
+                .themeText(.caption)
+                .foregroundColor(Theme.Colors.textSecondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            Rectangle()
+                .fill(Theme.Colors.hairline)
+                .frame(height: 1)
+                .padding(.vertical, Theme.Space.xxs)
+                .accessibilityHidden(true)
+            Text("Keep answering every anxious thought with the Word, all year.")
+                .themeText(.body)
+                .foregroundColor(Theme.Colors.textSecondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(Theme.Space.card)
+        .frame(maxWidth: .infinity)
+        .premiumGlass(cornerRadius: Theme.Radius.large, tint: Theme.Colors.gold.opacity(0.07))
+        .overlay {
+            shape.strokeBorder(Theme.Gradients.goldText, lineWidth: 1)
+                .opacity(0.75)
+                .allowsHitTesting(false)
+        }
+        .background {
+            GoldHalo(shape: shape, strength: 0.22)
         }
     }
 }

@@ -23,11 +23,14 @@ struct OnboardingFlowView: View {
 
     var body: some View {
         ZStack {
-            ThemeBackground()
             screen
                 .id(model.step)
                 .transition(.opacity)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        // One canvas under every screen, outside the cross-fade, so the
+        // drifting light carries on from screen to screen.
+        .premiumBackground(glow: 1)
         .animation(.easeInOut(duration: 0.35), value: model.step)
         .environment(\.colorScheme, .dark)
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)

@@ -396,7 +396,8 @@ final class OnboardingViewModel: ObservableObject {
         errorMessage = nil
         do {
             spoken = try await env.capture.completeCapture(answer, holdDurationMs: holdDurationMs, isOnboarding: true)
-            Haptics.heavy()
+            // No haptic here: the capture haptic fires once, from the mic on a
+            // counted release, or from the Beat it screen for the tap path.
         } catch {
             errorMessage = "We couldn't save that one. You can keep going."
         }

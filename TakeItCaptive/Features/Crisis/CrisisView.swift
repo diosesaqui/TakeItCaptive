@@ -22,11 +22,6 @@ struct CrisisView: View {
     @EnvironmentObject private var router: AppRouter
     @Environment(\.openURL) private var openURL
 
-    private let headlineSize: CGFloat = 30
-    private let bodySize: CGFloat = 17
-    private let verseSize: CGFloat = 19
-    private let smallSize: CGFloat = 13
-
     /// - Parameters:
     ///   - closeTitle: the dismiss button's title.
     ///   - onClose: how to dismiss. Nil (the full-screen cover case) clears
@@ -38,96 +33,112 @@ struct CrisisView: View {
     }
 
     var body: some View {
-        ZStack {
-            Theme.Colors.night.ignoresSafeArea()
+        ScrollView {
+            VStack(spacing: 0) {
+                Image(systemName: "heart.fill")
+                    .font(.system(size: 28, weight: .regular))
+                    .foregroundColor(Theme.Colors.gold)
+                    .padding(.top, Theme.Space.xxl)
+                    .accessibilityHidden(true)
 
-            ScrollView {
-                VStack(spacing: 28) {
-                    Image(systemName: "heart.fill")
-                        .font(.system(size: 34))
-                        .foregroundStyle(Theme.Colors.gold)
-                        .padding(.top, 40)
-                        .accessibilityHidden(true)
-
-                    VStack(spacing: 14) {
-                        Text(CrisisScreenText.headline)
-                            .font(Theme.Fonts.verse(headlineSize))
-                            .foregroundStyle(Theme.Colors.textPrimary)
-                            .multilineTextAlignment(.center)
-                            .accessibilityAddTraits(.isHeader)
-                        Text(CrisisScreenText.subhead)
-                            .font(Theme.Fonts.ui(bodySize))
-                            .foregroundStyle(Theme.Colors.textSecondary)
-                            .multilineTextAlignment(.center)
-                    }
-                    .fixedSize(horizontal: false, vertical: true)
-
-                    VStack(spacing: 12) {
-                        helpButton(CrisisScreenText.call988, systemImage: "phone.fill",
-                                   url: CrisisLinks.call988, prominent: true,
-                                   hint: CrisisScreenText.call988Hint)
-                        helpButton(CrisisScreenText.text988, systemImage: "message.fill",
-                                   url: CrisisLinks.text988, prominent: true,
-                                   hint: CrisisScreenText.text988Hint)
-                        helpButton(CrisisScreenText.call911, systemImage: "staroflife.fill",
-                                   url: CrisisLinks.call911, prominent: false,
-                                   hint: CrisisScreenText.call911Hint)
-                    }
-
-                    Text(CrisisScreenText.lifelineNote)
-                        .font(Theme.Fonts.ui(smallSize))
-                        .foregroundStyle(Theme.Colors.textSecondary)
+                VStack(spacing: Theme.Space.s) {
+                    Text(CrisisScreenText.headline)
+                        .themeText(.title)
+                        .foregroundColor(Theme.Colors.textPrimary)
                         .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-
-                    // Comfort verse: below the buttons, never instead of them.
-                    VStack(spacing: 8) {
-                        Text(CrisisScreenText.verseText)
-                            .font(Theme.Fonts.verse(verseSize))
-                            .foregroundStyle(Theme.Colors.textPrimary)
-                            .multilineTextAlignment(.center)
-                        Text(CrisisScreenText.verseReference)
-                            .font(Theme.Fonts.ui(smallSize))
-                            .foregroundStyle(Theme.Colors.textSecondary)
-                    }
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.top, 8)
-                    .accessibilityElement(children: .combine)
-
-                    Button(action: close) {
-                        Text(closeTitle)
-                            .font(Theme.Fonts.ui(bodySize, weight: .medium))
-                            .foregroundStyle(Theme.Colors.textSecondary)
-                            .frame(maxWidth: .infinity, minHeight: 44)
-                    }
-                    .accessibilityLabel(closeTitle)
-                    .padding(.bottom, 24)
+                        .accessibilityAddTraits(.isHeader)
+                    Text(CrisisScreenText.subhead)
+                        .themeText(.body)
+                        .foregroundColor(Theme.Colors.textSecondary)
+                        .multilineTextAlignment(.center)
                 }
-                .padding(.horizontal, 24)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, Theme.Space.l)
+
+                // The help comes first, large and plain.
+                VStack(spacing: Theme.Space.s) {
+                    helpButton(CrisisScreenText.call988, systemImage: "phone.fill",
+                               url: CrisisLinks.call988, prominent: true,
+                               hint: CrisisScreenText.call988Hint)
+                    helpButton(CrisisScreenText.text988, systemImage: "message.fill",
+                               url: CrisisLinks.text988, prominent: true,
+                               hint: CrisisScreenText.text988Hint)
+                    helpButton(CrisisScreenText.call911, systemImage: "staroflife.fill",
+                               url: CrisisLinks.call911, prominent: false,
+                               hint: CrisisScreenText.call911Hint)
+                }
+                .padding(.top, Theme.Space.xl)
+
+                Text(CrisisScreenText.lifelineNote)
+                    .themeText(.caption)
+                    .foregroundColor(Theme.Colors.textSecondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, Theme.Space.m)
+
+                // Comfort verse: below the buttons, never instead of them.
+                VStack(spacing: Theme.Space.s) {
+                    Text(CrisisScreenText.verseText)
+                        .themeText(.verse)
+                        .foregroundColor(Theme.Colors.textPrimary)
+                        .multilineTextAlignment(.center)
+                    Text(CrisisScreenText.verseReference)
+                        .themeText(.eyebrow)
+                        .foregroundColor(Theme.Colors.muted)
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, Theme.Space.xxl)
+                .accessibilityElement(children: .combine)
+
+                QuietButton(title: closeTitle, style: .plain, action: close)
+                    .accessibilityLabel(closeTitle)
+                    .padding(.top, Theme.Space.xl)
+                    .padding(.bottom, Theme.Space.screenBottom)
             }
+            .padding(.horizontal, Theme.Space.screen)
+        }
+        .background {
+            // The canvas, held still: no grain, no gold, and no drifting
+            // light, so nothing on this screen moves but the person's thumb.
+            PremiumBackground(glow: 0, grain: false)
+                .transaction { transaction in
+                    transaction.animation = nil
+                    transaction.disablesAnimations = true
+                }
         }
         .preferredColorScheme(.dark)
     }
 
+    /// A large, plain help button. Solid gold (no shimmer, no glow) for the
+    /// lifeline, glass for the emergency number.
     private func helpButton(_ title: String, systemImage: String, url: URL,
                             prominent: Bool, hint: String) -> some View {
-        Button {
+        let shape = RoundedRectangle(cornerRadius: Theme.Radius.medium, style: .continuous)
+        return Button {
             openURL(url)
         } label: {
-            Label(title, systemImage: systemImage)
-                .font(Theme.Fonts.ui(bodySize, weight: .semibold))
-                .foregroundStyle(prominent ? Theme.Colors.ink : Theme.Colors.textPrimary)
-                .frame(maxWidth: .infinity, minHeight: 54)
-                .background(
-                    RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .fill(prominent ? Theme.Colors.gold : Theme.Colors.nightRaised)
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .stroke(prominent ? Color.clear : Theme.Colors.goldDim, lineWidth: 1)
-                )
+            HStack(spacing: Theme.Space.s) {
+                Image(systemName: systemImage)
+                    .font(.system(size: 18, weight: .semibold))
+                    .accessibilityHidden(true)
+                Text(title)
+                    .themeText(prominent ? ThemeTextStyle.headline : ThemeTextStyle.button)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .foregroundColor(prominent ? Theme.Colors.ink : Theme.Colors.textPrimary)
+            .padding(.horizontal, Theme.Space.m)
+            .padding(.vertical, Theme.Space.m)
+            .frame(maxWidth: .infinity, minHeight: 64)
+            .background {
+                if prominent {
+                    shape.fill(Theme.Colors.gold)
+                }
+            }
+            .contentShape(shape)
+            .modifier(CrisisGlassIfQuiet(prominent: prominent, cornerRadius: Theme.Radius.medium))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(GoldPressStyle(scale: 0.98, haptic: .selection))
         .accessibilityLabel(title)
         .accessibilityHint(hint)
     }
@@ -137,6 +148,21 @@ struct CrisisView: View {
             onClose()
         } else {
             router.cover = nil
+        }
+    }
+}
+
+/// Glass behind the quieter help button only; the gold ones stay solid.
+private struct CrisisGlassIfQuiet: ViewModifier {
+    let prominent: Bool
+    let cornerRadius: CGFloat
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if prominent {
+            content
+        } else {
+            content.premiumGlass(cornerRadius: cornerRadius)
         }
     }
 }

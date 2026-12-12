@@ -8,8 +8,8 @@
 //    thought pre-filled. It goes through the real capture service, so safety
 //    runs first; a crisis entry shows the crisis screen and stops here.
 //    Beat it: they speak the declaration out loud on the shared mic
-//    (HoldToSpeakMic). The counter lands on 1, and 1.5 seconds later the
-//    App Store rating prompt is requested.
+//    (HoldToSpeakMic). The mark's gold bubble rises, the counter lands on 1,
+//    and 1.5 seconds later the App Store rating prompt is requested.
 //    Reminder: 5 times a day weighted to their hardest time, then the iOS
 //    permission prompt.
 //
@@ -31,7 +31,7 @@ struct OnboardingNameItScreen: View {
     var body: some View {
         VStack(spacing: 0) {
             ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 18) {
+                VStack(alignment: .leading, spacing: OnboardingMetrics.section) {
                     ThemeEyebrow(model.answer == nil ? "NAME IT" : "ANSWER IT")
                         .themeAppear(visible)
                     if let answer = model.answer {
@@ -41,18 +41,20 @@ struct OnboardingNameItScreen: View {
                     }
                     if let message = model.errorMessage {
                         Text(message)
-                            .font(Theme.Fonts.ui(14))
-                            .foregroundColor(Theme.Colors.textSecondary)
+                            .themeText(.callout)
+                            .foregroundStyle(Theme.Colors.textSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
-                .padding(.horizontal, 24)
-                .padding(.top, 88)
-                .padding(.bottom, 24)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, Theme.Space.screen)
+                .padding(.top, OnboardingMetrics.top)
+                .padding(.bottom, Theme.Space.l)
             }
             .scrollBounceBehavior(.basedOnSize)
             .scrollDismissesKeyboard(.interactively)
 
-            VStack(spacing: 4) {
+            VStack(spacing: Theme.Space.xs) {
                 if model.answer == nil {
                     GoldButton(title: "Answer it", isLoading: model.isAnswering) {
                         focused = false
@@ -68,8 +70,8 @@ struct OnboardingNameItScreen: View {
                     }
                 }
             }
-            .padding(.horizontal, 24)
-            .padding(.bottom, 24)
+            .padding(.horizontal, Theme.Space.screen)
+            .padding(.bottom, Theme.Space.screenBottom)
         }
         .animation(.easeInOut(duration: 0.35), value: model.answer)
         .onAppear {
@@ -80,32 +82,23 @@ struct OnboardingNameItScreen: View {
 
     /// The Home prompt, pre-filled with the example thought for their first topic.
     private var prompt: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            Text("What thought is trying to take ground?")
-                .font(Theme.Fonts.ui(26, weight: .bold))
-                .foregroundColor(Theme.Colors.textPrimary)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
-                .themeAppear(visible, delay: 0.2)
-            Text("Here's one people often name. Make it yours, or keep it.")
-                .font(Theme.Fonts.ui(15))
-                .foregroundColor(Theme.Colors.textSecondary)
-                .fixedSize(horizontal: false, vertical: true)
-                .themeAppear(visible, delay: 0.5)
+        VStack(alignment: .leading, spacing: OnboardingMetrics.section) {
+            VStack(alignment: .leading, spacing: Theme.Space.s) {
+                OnboardingTitle("What thought is trying to take ground?")
+                    .themeAppear(visible, delay: 0.2)
+                Text("Here's one people often name. Make it yours, or keep it.")
+                    .themeText(.body)
+                    .foregroundStyle(Theme.Colors.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .themeAppear(visible, delay: 0.5)
+            }
             TextField("", text: $model.thoughtText,
                       prompt: Text("Type the thought").foregroundColor(Theme.Colors.muted),
                       axis: .vertical)
-                .font(Theme.Fonts.ui(18, weight: .medium))
-                .foregroundColor(Theme.Colors.textPrimary)
-                .tint(Theme.Colors.gold)
                 .lineLimit(2...6)
                 .focused($focused)
                 .submitLabel(.done)
-                .padding(18)
-                .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Theme.Colors.nightRaised))
-                .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous)
-                    .strokeBorder(focused ? Theme.Colors.gold.opacity(0.6) : Theme.Colors.hairline, lineWidth: 1))
-                .animation(.easeOut(duration: 0.25), value: focused)
+                .glassField(isFocused: focused, cornerRadius: Theme.Radius.large)
                 .accessibilityLabel("The thought")
                 .accessibilityHint("Edit it to say it your way, then tap Answer it.")
                 .themeAppear(visible, delay: 0.8)
@@ -114,42 +107,40 @@ struct OnboardingNameItScreen: View {
 
     /// The real verse and declaration, labeled "It is written".
     private func answerCard(_ answer: Answer) -> some View {
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: Theme.Space.l) {
             Text("\u{201C}\(answer.thought)\u{201D}")
-                .font(Theme.Fonts.ui(15, weight: .medium))
-                .foregroundColor(Theme.Colors.muted)
+                .themeText(.callout)
+                .foregroundStyle(Theme.Colors.muted)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityLabel("Your thought: \(answer.thought)")
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: Theme.Space.s) {
                 ThemeEyebrow("IT IS WRITTEN")
                 Text(answer.pair.verseText)
-                    .font(Theme.Fonts.verse(24))
-                    .foregroundColor(Theme.Colors.textPrimary)
+                    .themeText(.verse)
+                    .foregroundStyle(Theme.Colors.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
-                Text("\(answer.pair.verseReference) \u{00B7} \(answer.pair.translation)")
-                    .font(Theme.Fonts.ui(13, weight: .semibold))
-                    .foregroundColor(Theme.Colors.goldText)
+                OnboardingReference("\(answer.pair.verseReference) \u{00B7} \(answer.pair.translation)")
+                    .padding(.top, Theme.Space.xxs)
             }
             .accessibilityElement(children: .combine)
             Rectangle()
                 .fill(Theme.Colors.hairline)
                 .frame(height: 1)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 8) {
-                Text("SPEAK THIS")
-                    .font(Theme.Fonts.ui(12, weight: .semibold))
-                    .kerning(1.4)
-                    .foregroundColor(Theme.Colors.textSecondary)
+            VStack(alignment: .leading, spacing: Theme.Space.xs) {
+                Text("Speak this")
+                    .themeText(.eyebrow)
+                    .foregroundStyle(Theme.Colors.textSecondary)
                 Text(answer.declaration)
-                    .font(Theme.Fonts.declaration(22))
+                    .themeText(.declaration)
                     .foregroundStyle(Theme.Gradients.goldText)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .accessibilityElement(children: .combine)
         }
-        .padding(22)
+        .padding(Theme.Space.l)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .themeCard()
+        .premiumGlass(cornerRadius: Theme.Radius.large)
         .transition(.opacity.combined(with: .move(edge: .bottom)))
     }
 }
@@ -164,26 +155,46 @@ struct OnboardingBeatItScreen: View {
     @State private var counter = 0
     @State private var landed = false
     @State private var reviewRequested = false
+    /// The mark's gold bubble, risen in front of the cloud once it is spoken.
+    @State private var markRevealed: Bool
+    /// They used "I said it out loud" rather than the mic.
+    @State private var spokeByTap = false
 
-    init(model: OnboardingViewModel) { self.model = model }
+    init(model: OnboardingViewModel) {
+        self.model = model
+        _markRevealed = State(initialValue: model.spoken != nil)
+    }
 
     private var isSpoken: Bool { model.spoken != nil }
 
     var body: some View {
         VStack(spacing: 0) {
             ScrollView(showsIndicators: false) {
-                VStack(spacing: 22) {
-                    ThemeEyebrow("BEAT IT")
+                VStack(spacing: OnboardingMetrics.section) {
+                    // The signature capture: the thought cloud waits while they
+                    // speak; once it is spoken the gold bubble rises in front of
+                    // it. Exactly one capture haptic: HoldToSpeakMic fires it on
+                    // a counted release; for the tap path this screen fires it
+                    // when the save lands. The mark itself stays silent.
+                    CaptiveMark(revealed: markRevealed, glow: true, haptic: false)
+                        .frame(width: 120, height: 120)
                         .themeAppear(visible)
-                    Text(isSpoken ? "Taken captive." : "Speak it out loud.")
-                        .font(Theme.Fonts.ui(26, weight: .bold))
-                        .foregroundColor(Theme.Colors.textPrimary)
-                        .multilineTextAlignment(.center)
-                        .accessibilityAddTraits(.isHeader)
-                        .themeAppear(visible, delay: 0.2)
+                    VStack(spacing: Theme.Space.s) {
+                        ThemeEyebrow("BEAT IT")
+                            .themeAppear(visible)
+                        Text(isSpoken ? "Taken captive." : "Speak it out loud.")
+                            .themeText(.title)
+                            .foregroundStyle(Theme.Colors.textPrimary)
+                            .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityAddTraits(.isHeader)
+                            .contentTransition(.opacity)
+                            .animation(.easeInOut(duration: 0.35), value: isSpoken)
+                            .themeAppear(visible, delay: 0.2)
+                    }
                     if let answer = model.answer {
                         Text(answer.declaration)
-                            .font(Theme.Fonts.declaration(24))
+                            .themeText(.declaration)
                             .foregroundStyle(Theme.Gradients.goldText)
                             .multilineTextAlignment(.center)
                             .fixedSize(horizontal: false, vertical: true)
@@ -194,25 +205,30 @@ struct OnboardingBeatItScreen: View {
                     }
                     if let message = model.errorMessage {
                         Text(message)
-                            .font(Theme.Fonts.ui(14))
-                            .foregroundColor(Theme.Colors.textSecondary)
+                            .themeText(.callout)
+                            .foregroundStyle(Theme.Colors.textSecondary)
                             .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 .frame(maxWidth: .infinity)
-                .padding(.horizontal, 28)
-                .padding(.top, 88)
-                .padding(.bottom, 24)
+                .padding(.horizontal, Theme.Space.screen)
+                .padding(.top, Theme.Space.xxxl)
+                .padding(.bottom, Theme.Space.l)
             }
             .scrollBounceBehavior(.basedOnSize)
 
             bottom
-                .padding(.horizontal, 24)
-                .padding(.bottom, 24)
+                .padding(.horizontal, Theme.Space.screen)
+                .padding(.bottom, Theme.Space.screenBottom)
         }
         .onAppear { visible = true }
         .onChange(of: model.spoken) { _, spoken in
             guard let spoken else { return }
+            // The bubble rises; the tap path gets its capture haptic here
+            // (the mic already fired its own on release).
+            markRevealed = true
+            if spokeByTap { Haptics.capture() }
             // Let the screen change land, then roll the counter up.
             Task { @MainActor in
                 try? await Task.sleep(nanoseconds: 350_000_000)
@@ -229,15 +245,18 @@ struct OnboardingBeatItScreen: View {
             }
             .opacity(landed || model.errorMessage != nil ? 1 : 0)
             .disabled(!(landed || model.errorMessage != nil))
+            .animation(.easeOut(duration: 0.4), value: landed)
         } else if let answer = model.answer {
-            VStack(spacing: 6) {
+            VStack(spacing: Theme.Space.xs) {
                 HoldToSpeakMic(declaration: answer.declaration) { holdDurationMs in
+                    spokeByTap = false
                     Task { await model.completeSpoken(holdDurationMs: holdDurationMs) }
                 }
                 .disabled(model.isSavingSpoken)
                 // The tap alternative for anyone who can't hold the mic. The
                 // speaking is still out loud; nothing is recorded either way.
                 QuietButton(title: "I said it out loud") {
+                    spokeByTap = true
                     Task { await model.completeSpoken(holdDurationMs: 0) }
                 }
                 .disabled(model.isSavingSpoken)
@@ -251,22 +270,26 @@ struct OnboardingBeatItScreen: View {
     }
 
     private var spokenMoment: some View {
-        VStack(spacing: 10) {
-            RollingCounter(value: counter, font: Theme.Fonts.ui(72, weight: .bold),
+        VStack(spacing: Theme.Space.s) {
+            RollingCounter(value: counter, font: ThemeTextStyle.counter.font,
                            accessibilityUnit: counter == 1 ? "thought taken captive" : "declarations spoken") {
-                withAnimation(.spring(response: 0.35, dampingFraction: 0.5)) { landed = true }
+                withAnimation(Theme.Motion.land) { landed = true }
                 requestReviewSoon()
             }
+            .tracking(ThemeTextStyle.counter.tracking)
             .foregroundStyle(Theme.Gradients.goldText)
-            .shadow(color: Theme.Colors.gold.opacity(landed ? 0.55 : 0.2), radius: landed ? 22 : 8)
+            .shadow(color: Theme.Colors.gold.opacity(landed ? 0.5 : 0.15), radius: landed ? 20 : 8)
             .scaleEffect(landed ? 1.06 : 1)
             Text("That's how Jesus did it.")
-                .font(Theme.Fonts.ui(20, weight: .semibold))
-                .foregroundColor(Theme.Colors.textPrimary)
+                .themeText(.headline)
+                .foregroundStyle(Theme.Colors.textPrimary)
+                .multilineTextAlignment(.center)
                 .opacity(landed ? 1 : 0)
                 .animation(.easeOut(duration: 0.5), value: landed)
         }
-        .padding(.top, 8)
+        .padding(.vertical, Theme.Space.l)
+        .padding(.horizontal, Theme.Space.xl)
+        .premiumGlass(cornerRadius: Theme.Radius.xLarge)
         .transition(.opacity)
     }
 
@@ -297,40 +320,41 @@ struct OnboardingReminderScreen: View {
     var body: some View {
         VStack(spacing: 0) {
             ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 18) {
+                VStack(alignment: .leading, spacing: OnboardingMetrics.section) {
                     ThemeEyebrow("SPEAK IT AGAIN")
                         .themeAppear(visible)
-                    Text("The more you speak it, the more you answer it.")
-                        .font(Theme.Fonts.ui(26, weight: .bold))
-                        .foregroundColor(Theme.Colors.textPrimary)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityAddTraits(.isHeader)
-                        .themeAppear(visible, delay: 0.2)
-                    Text("Want us to send this verse back to you through the day?")
-                        .font(Theme.Fonts.ui(17, weight: .medium))
-                        .foregroundColor(Theme.Colors.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .themeAppear(visible, delay: 0.6)
+                    VStack(alignment: .leading, spacing: Theme.Space.s) {
+                        // The owner is choosing new wording for this headline;
+                        // keep the text as it is until then.
+                        OnboardingTitle("The more you speak it, the more you answer it.")
+                            .themeAppear(visible, delay: 0.2)
+                        Text("Want us to send this verse back to you through the day?")
+                            .themeText(.body)
+                            .foregroundStyle(Theme.Colors.textSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .themeAppear(visible, delay: 0.6)
+                    }
                     schedule
                         .themeAppear(visible, delay: 1.0)
                 }
-                .padding(.horizontal, 24)
-                .padding(.top, 88)
-                .padding(.bottom, 24)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, Theme.Space.screen)
+                .padding(.top, OnboardingMetrics.top)
+                .padding(.bottom, Theme.Space.l)
             }
             .scrollBounceBehavior(.basedOnSize)
 
-            VStack(spacing: 4) {
+            VStack(spacing: Theme.Space.xs) {
                 GoldButton(title: "Yes, send it to me", isLoading: model.isRequestingReminders) {
                     Task { await model.decideReminders(allow: true) }
                 }
-                QuietButton(title: "Not now") {
+                QuietButton(title: "Not now", style: .plain) {
                     Task { await model.decideReminders(allow: false) }
                 }
                 .disabled(model.isRequestingReminders)
             }
-            .padding(.horizontal, 24)
-            .padding(.bottom, 24)
+            .padding(.horizontal, Theme.Space.screen)
+            .padding(.bottom, Theme.Space.screenBottom)
             .themeAppear(visible, delay: 1.3)
         }
         .onAppear { visible = true }
@@ -338,36 +362,42 @@ struct OnboardingReminderScreen: View {
 
     private var schedule: some View {
         let times = model.reminderPreviewMinutes
-        return VStack(alignment: .leading, spacing: 14) {
+        return VStack(alignment: .leading, spacing: Theme.Space.m) {
             Text("\(times.count) times a day, more around \(model.resolvedHardestTime.reminderPhrase)")
-                .font(Theme.Fonts.ui(15, weight: .semibold))
-                .foregroundColor(Theme.Colors.textPrimary)
+                .themeText(.bodyEmphasis)
+                .foregroundStyle(Theme.Colors.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
-            ForEach(times, id: \.self) { minutes in
-                HStack(spacing: 12) {
-                    Image(systemName: "bell.fill")
-                        .font(Theme.Fonts.ui(13, weight: .semibold))
-                        .foregroundColor(Theme.Colors.goldText)
-                        .frame(width: 28, height: 28)
-                        .background(Circle().fill(Theme.Colors.gold.opacity(0.14)))
-                        .accessibilityHidden(true)
-                    Text(Self.timeLabel(minutes))
-                        .font(Theme.Fonts.ui(16, weight: .medium))
-                        .foregroundColor(Theme.Colors.textPrimary)
-                    Spacer(minLength: 0)
+            VStack(alignment: .leading, spacing: Theme.Space.s) {
+                ForEach(times, id: \.self) { minutes in
+                    HStack(spacing: Theme.Space.s) {
+                        Image(systemName: "bell.fill")
+                            .font(Theme.Fonts.ui(13, weight: .semibold))
+                            .foregroundStyle(Theme.Colors.goldText)
+                            .frame(width: Theme.Space.xl, height: Theme.Space.xl)
+                            .premiumGlass(in: Circle())
+                            .accessibilityHidden(true)
+                        Text(Self.timeLabel(minutes))
+                            .themeText(.bodyEmphasis)
+                            .foregroundStyle(Theme.Colors.textPrimary)
+                            .monospacedDigit()
+                        Spacer(minLength: 0)
+                    }
                 }
             }
             if let answer = model.answer {
+                Rectangle()
+                    .fill(Theme.Colors.hairline)
+                    .frame(height: 1)
+                    .accessibilityHidden(true)
                 Text("\u{201C}\(answer.declaration)\u{201D}")
-                    .font(Theme.Fonts.ui(14))
-                    .foregroundColor(Theme.Colors.muted)
+                    .themeText(.callout)
+                    .foregroundStyle(Theme.Colors.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
-                    .padding(.top, 4)
             }
         }
-        .padding(20)
+        .padding(Theme.Space.l)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .themeCard()
+        .premiumGlass(cornerRadius: Theme.Radius.large)
         .accessibilityElement(children: .combine)
     }
 

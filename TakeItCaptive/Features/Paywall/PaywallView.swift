@@ -54,21 +54,21 @@ struct PaywallView: View {
     }
 
     var body: some View {
-        ZStack {
-            ThemeBackground()
-            VStack(spacing: 0) {
-                topBar
-                slideshow
-                Spacer(minLength: 8)
-                footer
-            }
+        VStack(spacing: 0) {
+            topBar
+            slideshow
+            Spacer(minLength: Theme.Space.xs)
+            footer
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .premiumBackground(glow: 1)
         .environment(\.colorScheme, .dark)
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .sheet(isPresented: $model.showsFallback) {
             FallbackOfferView(model: model)
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
+                .presentationCornerRadius(Theme.Radius.xLarge)
         }
         .alert("Take It Captive", isPresented: Binding(get: { model.alertMessage != nil },
                                                        set: { if !$0 { model.alertMessage = nil } })) {
@@ -87,261 +87,403 @@ struct PaywallView: View {
             while !Task.isCancelled {
                 try? await Task.sleep(nanoseconds: 3_400_000_000)
                 guard !Task.isCancelled, !userPaged, !model.showsFallback else { continue }
-                withAnimation(.easeInOut(duration: 0.5)) { slide = (slide + 1) % Self.slideTitles.count }
+                withAnimation(.easeInOut(duration: 0.6)) { slide = (slide + 1) % Self.slideTitles.count }
             }
         }
     }
 
     // MARK: Top
 
+    /// The mark on the left, the page dots in the middle, the close button on
+    /// the right.
     private var topBar: some View {
         ZStack {
-            HStack(spacing: 8) {
-                ForEach(Self.slideTitles.indices, id: \.self) { index in
-                    Button {
-                        userPaged = true
-                        Haptics.tick()
-                        withAnimation(.easeInOut(duration: 0.4)) { slide = index }
-                    } label: {
-                        Capsule()
-                            .fill(index == slide ? Theme.Colors.gold : Color.white.opacity(0.3))
-                            .frame(width: index == slide ? 18 : 7, height: 7)
-                            // The dot is small; the tap target is not.
-                            .frame(minWidth: 28, minHeight: 44)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Slide \(index + 1) of \(Self.slideTitles.count): \(Self.slideTitles[index])")
-                    .accessibilityAddTraits(index == slide ? .isSelected : [])
-                }
-            }
-            .animation(.spring(response: 0.35, dampingFraction: 0.8), value: slide)
+            pageDots
 
             HStack {
+                CaptiveMark(revealed: true, glow: false, haptic: false)
+                    .frame(width: 30, height: 30)
+                    .frame(width: Theme.Space.tapTarget, height: Theme.Space.tapTarget)
                 Spacer()
-                Button {
-                    model.close()
-                } label: {
-                    Image(systemName: "xmark")
-                        .font(Theme.Fonts.ui(15, weight: .semibold))
-                        .foregroundColor(.white.opacity(0.45))
-                        .frame(width: 44, height: 44)
-                }
-                .accessibilityLabel("Close")
+                closeButton
             }
-            .padding(.trailing, 8)
+            .padding(.horizontal, Theme.Space.xs)
         }
-        .padding(.top, 8)
+        .padding(.top, Theme.Space.xs)
     }
+
+    private var pageDots: some View {
+        HStack(spacing: Theme.Space.xxs) {
+            ForEach(Self.slideTitles.indices, id: \.self) { index in
+                let isCurrent = index == slide
+                Button {
+                    guard index != slide else { return }
+                    userPaged = true
+                    Haptics.selection()
+                    withAnimation(.easeInOut(duration: 0.45)) { slide = index }
+                } label: {
+                    Capsule()
+                        .fill(isCurrent
+                              ? AnyShapeStyle(Theme.Gradients.goldFill)
+                              : AnyShapeStyle(Theme.Colors.muted.opacity(0.45)))
+                        .frame(width: isCurrent ? 22 : 6, height: 6)
+                        .shadow(color: Theme.Colors.goldDeep.opacity(isCurrent ? 0.5 : 0), radius: 6)
+                        // The dot is small; the tap target is not.
+                        .frame(minWidth: 28, minHeight: Theme.Space.tapTarget)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Slide \(index + 1) of \(Self.slideTitles.count): \(Self.slideTitles[index])")
+                .accessibilityAddTraits(isCurrent ? .isSelected : [])
+            }
+        }
+        .animation(Theme.Motion.select, value: slide)
+    }
+
+    /// A small glass circle.
+    private var closeButton: some View {
+        Button {
+            model.close()
+        } label: {
+            Image(systemName: "xmark")
+                .font(Theme.Fonts.ui(13, weight: .semibold))
+                .foregroundColor(Theme.Colors.textSecondary)
+                .frame(width: 32, height: 32)
+                .premiumGlass(in: Circle(), interactive: true)
+                .frame(width: Theme.Space.tapTarget, height: Theme.Space.tapTarget)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(GoldPressStyle(scale: 0.92, haptic: .selection))
+        .accessibilityLabel("Close")
+    }
+
+    // MARK: Slideshow
 
     private var slideshow: some View {
         TabView(selection: Binding(get: { slide }, set: { newValue in
             if newValue != slide {
                 userPaged = true
-                Haptics.tick()
+                Haptics.selection()
             }
             slide = newValue
         })) {
             ForEach(Self.slideTitles.indices, id: \.self) { index in
-                VStack(spacing: 18) {
+                VStack(spacing: Theme.Space.l) {
                     Text(Self.slideTitles[index])
-                        .font(Theme.Fonts.ui(24, weight: .bold))
+                        .themeText(.title)
                         .foregroundColor(Theme.Colors.textPrimary)
                         .multilineTextAlignment(.center)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.8)
                         .fixedSize(horizontal: false, vertical: true)
-                        .padding(.horizontal, 36)
+                        .padding(.horizontal, Theme.Space.xl)
                         .accessibilityAddTraits(.isHeader)
-                    ZStack {
-                        Circle()
-                            .fill(RadialGradient(colors: [Theme.Colors.gold.opacity(0.22), .clear],
-                                                 center: .center, startRadius: 0, endRadius: 170))
-                            .frame(width: 340, height: 340)
-                            .accessibilityHidden(true)
-                        slideCard(index)
-                            .frame(maxWidth: 300)
-                            .padding(.horizontal, 24)
-                    }
-                    .frame(height: 250)
+                    slideCard(index)
+                        .frame(maxWidth: 340)
+                        .padding(.horizontal, Theme.Space.screen)
+                        .background {
+                            // A warm pool of light behind the card.
+                            Circle()
+                                .fill(RadialGradient(colors: [Theme.Colors.gold.opacity(0.18), .clear],
+                                                     center: .center, startRadius: 0, endRadius: 180))
+                                .frame(width: 360, height: 360)
+                                .allowsHitTesting(false)
+                                .accessibilityHidden(true)
+                        }
                 }
+                .frame(maxHeight: .infinity)
                 .tag(index)
             }
         }
         .tabViewStyle(.page(indexDisplayMode: .never))
-        .frame(minHeight: 300, maxHeight: 360)
+        .frame(minHeight: 300, maxHeight: 380)
     }
 
     @ViewBuilder
     private func slideCard(_ index: Int) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: Theme.Space.s) {
             switch index {
             case 0:
                 ThemeEyebrow("THE THOUGHT")
                 Text("\u{201C}\(model.thought ?? "I'm afraid something bad is going to happen.")\u{201D}")
-                    .font(Theme.Fonts.ui(15, weight: .medium))
                     .strikethrough(true, color: Theme.Colors.muted)
+                    .themeText(.bodyEmphasis)
                     .foregroundColor(Theme.Colors.muted)
                     .lineLimit(3)
                 if let declaration = model.declaration {
                     Text(declaration)
-                        .font(Theme.Fonts.declaration(16))
+                        .themeText(.headline)
                         .foregroundStyle(Theme.Gradients.goldText)
                         .lineLimit(4)
+                        .minimumScaleFactor(0.85)
                 }
                 Text("Answered in under a minute")
-                    .font(Theme.Fonts.ui(13))
-                    .foregroundColor(Theme.Colors.muted)
+                    .themeText(.caption)
+                    .foregroundColor(Theme.Colors.textSecondary)
             case 1:
                 ThemeEyebrow("IT IS WRITTEN")
                 Text(model.verseText ?? "")
-                    .font(Theme.Fonts.verse(17))
+                    .themeText(.verse)
                     .foregroundColor(Theme.Colors.textPrimary)
                     .lineLimit(5)
+                    .minimumScaleFactor(0.85)
                 if let reference = model.verseReference {
                     Text(reference)
-                        .font(Theme.Fonts.ui(12, weight: .semibold))
+                        .themeText(.caption)
                         .foregroundColor(Theme.Colors.goldText)
                 }
                 if let declaration = model.declaration {
                     Text(declaration)
-                        .font(Theme.Fonts.declaration(15))
+                        .themeText(.bodyEmphasis)
                         .foregroundStyle(Theme.Gradients.goldText)
                         .lineLimit(3)
                 }
             case 2:
                 ThemeEyebrow("BEAT IT")
-                HStack(spacing: 14) {
+                HStack(spacing: Theme.Space.m) {
                     ZStack {
                         Circle()
-                            .stroke(Theme.Colors.gold.opacity(0.25), lineWidth: 6)
+                            .strokeBorder(Theme.Colors.gold.opacity(0.28), lineWidth: 5)
                             .frame(width: 64, height: 64)
                         Image(systemName: "mic.fill")
                             .font(.system(size: 22, weight: .bold))
                             .foregroundColor(Theme.Colors.ink)
-                            .frame(width: 52, height: 52)
+                            .frame(width: 50, height: 50)
                             .background(Circle().fill(Theme.Gradients.goldFill))
+                            .shadow(color: Theme.Colors.goldDeep.opacity(0.45), radius: 12, y: 4)
                     }
                     .accessibilityHidden(true)
                     Text("Hold, and say the answer out loud.")
-                        .font(Theme.Fonts.ui(15, weight: .semibold))
+                        .themeText(.bodyEmphasis)
                         .foregroundColor(Theme.Colors.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Text("Jesus answered every thought with the Word. Out loud.")
-                    .font(Theme.Fonts.ui(13))
-                    .foregroundColor(Theme.Colors.muted)
+                    .themeText(.caption)
+                    .foregroundColor(Theme.Colors.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             default:
                 ThemeEyebrow("THOUGHTS TAKEN CAPTIVE")
-                RollingCounter(value: max(model.totalSpoken, 1), font: Theme.Fonts.ui(48, weight: .bold), ticks: false,
+                RollingCounter(value: max(model.totalSpoken, 1), font: ThemeTextStyle.counter.font, ticks: false,
                                accessibilityUnit: "declarations spoken")
                     .foregroundStyle(Theme.Gradients.goldText)
                 Text("Every one you speak counts. The counter never resets.")
-                    .font(Theme.Fonts.ui(13))
-                    .foregroundColor(Theme.Colors.muted)
+                    .themeText(.caption)
+                    .foregroundColor(Theme.Colors.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .padding(20)
+        .padding(Theme.Space.card)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .themeCard()
+        .premiumGlass(cornerRadius: Theme.Radius.large)
         .accessibilityElement(children: .combine)
     }
 
     // MARK: Footer (always on screen)
 
     private var footer: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Theme.Space.s) {
             planCard
+                .padding(.bottom, Theme.Space.xxs)
             GoldButton(title: model.ctaTitle, isLoading: model.isPurchasing) {
                 model.purchaseMain()
             }
             .disabled(model.state != .ready)
             Text(model.finePrint)
-                .font(Theme.Fonts.ui(12))
+                .themeText(.caption)
                 .foregroundColor(Theme.Colors.textSecondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-            HStack(spacing: 26) {
-                if let terms = PaywallLinks.terms {
-                    Link("Terms", destination: terms)
-                }
-                if let privacy = PaywallLinks.privacy {
-                    Link("Privacy", destination: privacy)
-                }
-                Button("Restore") { model.restore() }
-                    .disabled(model.isPurchasing)
-            }
-            .font(Theme.Fonts.ui(12))
-            .foregroundColor(Theme.Colors.muted)
-            .tint(Theme.Colors.muted)
+                .padding(.horizontal, Theme.Space.xs)
+            legalLinks
         }
-        .padding(.horizontal, 20)
-        .padding(.bottom, 16)
+        .padding(.horizontal, Theme.Space.screen)
+        .padding(.bottom, Theme.Space.xs)
+    }
+
+    /// Terms, Privacy and Restore, each with a full 44 pt target.
+    private var legalLinks: some View {
+        HStack(spacing: 0) {
+            if let terms = PaywallLinks.terms {
+                Link(destination: terms) {
+                    legalLabel("Terms")
+                }
+                .accessibilityHint("Opens in Safari.")
+                legalSeparator
+            }
+            if let privacy = PaywallLinks.privacy {
+                Link(destination: privacy) {
+                    legalLabel("Privacy")
+                }
+                .accessibilityHint("Opens in Safari.")
+                legalSeparator
+            }
+            Button {
+                model.restore()
+            } label: {
+                legalLabel("Restore")
+            }
+            .buttonStyle(GoldPressStyle(scale: 0.96, haptic: .selection))
+            .disabled(model.isPurchasing)
+            .accessibilityLabel("Restore purchases")
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private func legalLabel(_ title: String) -> some View {
+        Text(title)
+            .themeText(.caption)
+            .foregroundColor(Theme.Colors.muted)
+            .padding(.horizontal, Theme.Space.s)
+            .frame(minWidth: Theme.Space.tapTarget, minHeight: Theme.Space.tapTarget)
+            .contentShape(Rectangle())
+    }
+
+    private var legalSeparator: some View {
+        Circle()
+            .fill(Theme.Colors.muted.opacity(0.5))
+            .frame(width: 3, height: 3)
+            .accessibilityHidden(true)
+    }
+
+    // MARK: Plan
+
+    private var planShape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: Theme.Radius.large, style: .continuous)
     }
 
     @ViewBuilder
     private var planCard: some View {
-        VStack(spacing: 12) {
+        VStack(alignment: .leading, spacing: Theme.Space.m) {
             switch model.state {
             case .loading:
                 ProgressView()
-                    .tint(.white)
-                    .frame(maxWidth: .infinity, minHeight: 80)
+                    .tint(Theme.Colors.gold)
+                    .frame(maxWidth: .infinity, minHeight: 72)
                     .accessibilityLabel("Loading the plan")
             case .failed:
-                VStack(spacing: 8) {
+                VStack(spacing: Theme.Space.xxs) {
                     Text("We couldn't reach the App Store.")
-                        .font(Theme.Fonts.ui(15))
+                        .themeText(.body)
                         .foregroundColor(Theme.Colors.textPrimary)
-                    Button("Try again") { model.retry() }
-                        .font(Theme.Fonts.ui(15, weight: .semibold))
-                        .foregroundColor(Theme.Colors.goldText)
+                        .multilineTextAlignment(.center)
+                    Button {
+                        model.retry()
+                    } label: {
+                        Text("Try again")
+                            .themeText(.callout)
+                            .foregroundColor(Theme.Colors.goldText)
+                            .padding(.horizontal, Theme.Space.m)
+                            .frame(minHeight: Theme.Space.tapTarget)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(GoldPressStyle(scale: 0.96, haptic: .selection))
                 }
-                .frame(maxWidth: .infinity, minHeight: 80)
+                .frame(maxWidth: .infinity, minHeight: 72)
             case .ready:
-                HStack(alignment: .firstTextBaseline) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Yearly")
-                            .font(Theme.Fonts.ui(17, weight: .semibold))
-                            .foregroundColor(Theme.Colors.textPrimary)
-                        Text("One plan. Everything included.")
-                            .font(Theme.Fonts.ui(13))
-                            .foregroundColor(Theme.Colors.muted)
-                    }
-                    Spacer()
-                    Text(model.priceText)
-                        .font(Theme.Fonts.ui(17, weight: .semibold))
-                        .foregroundColor(Theme.Colors.textPrimary)
-                }
-                .padding(.horizontal, 4)
-                .accessibilityElement(children: .combine)
+                planRow
                 if let trialLine = model.trialLine {
-                    HStack {
-                        Text(trialLine)
-                            .font(Theme.Fonts.ui(15, weight: .semibold))
-                            .foregroundColor(Theme.Colors.textPrimary)
-                            .fixedSize(horizontal: false, vertical: true)
-                        Spacer()
-                        Image(systemName: "checkmark")
-                            .font(.caption.weight(.heavy))
-                            .foregroundColor(Theme.Colors.ink)
-                            .frame(width: 24, height: 24)
-                            .background(Circle().fill(Theme.Colors.gold))
-                            .accessibilityHidden(true)
+                    Rectangle()
+                        .fill(Theme.Colors.hairline)
+                        .frame(height: 1)
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: Theme.Space.xs) {
+                        HStack(alignment: .center, spacing: Theme.Space.s) {
+                            Image(systemName: "gift.fill")
+                                .font(Theme.Fonts.ui(14, weight: .semibold))
+                                .foregroundColor(Theme.Colors.goldText)
+                                .frame(width: 24)
+                                .accessibilityHidden(true)
+                            Text(trialLine)
+                                .themeText(.bodyEmphasis)
+                                .foregroundColor(Theme.Colors.textPrimary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        HStack(alignment: .center, spacing: Theme.Space.s) {
+                            Image(systemName: "bell.fill")
+                                .font(Theme.Fonts.ui(13, weight: .semibold))
+                                .foregroundColor(Theme.Colors.muted)
+                                .frame(width: 24)
+                                .accessibilityHidden(true)
+                            Text("We'll remind you before your trial ends.")
+                                .themeText(.caption)
+                                .foregroundColor(Theme.Colors.textSecondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
                     }
-                    .padding(14)
-                    .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Theme.Colors.nightDeep.opacity(0.6)))
-                    .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .strokeBorder(Theme.Colors.gold.opacity(0.35), lineWidth: 1))
-                    Label("We'll remind you before your trial ends.", systemImage: "bell.fill")
-                        .font(Theme.Fonts.ui(13))
-                        .foregroundColor(Theme.Colors.textSecondary)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.horizontal, 4)
                 }
             }
         }
-        .padding(16)
-        .themeCard(cornerRadius: 26)
+        .padding(Theme.Space.card)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .premiumGlass(cornerRadius: Theme.Radius.large,
+                      tint: model.state == .ready ? Theme.Colors.gold.opacity(0.07) : nil)
+        .overlay {
+            // The gold hairline: this is the plan they're choosing.
+            planShape
+                .strokeBorder(Theme.Gradients.goldText, lineWidth: 1)
+                .opacity(model.state == .ready ? 0.75 : 0)
+                .allowsHitTesting(false)
+        }
+        .background {
+            GoldHalo(shape: planShape, strength: model.state == .ready ? 0.22 : 0)
+        }
+        .overlay(alignment: .top) {
+            if model.state == .ready {
+                planTag
+                    .alignmentGuide(VerticalAlignment.top) { dimensions in
+                        dimensions[VerticalAlignment.center]
+                    }
+            }
+        }
+        .animation(.easeOut(duration: 0.3), value: model.state)
+    }
+
+    /// An honest label on the card's top edge: what the plan is, not a
+    /// discount.
+    private var planTag: some View {
+        Text("Everything included")
+            .themeText(.eyebrow)
+            .foregroundColor(Theme.Colors.ink)
+            .lineLimit(1)
+            .padding(.horizontal, Theme.Space.s)
+            .padding(.vertical, Theme.Space.xxs)
+            .background(Capsule().fill(Theme.Gradients.goldFill))
+            .shadow(color: Theme.Colors.goldDeep.opacity(0.35), radius: 8, y: 2)
+            .accessibilityHidden(true)
+    }
+
+    private var planRow: some View {
+        HStack(alignment: .center, spacing: Theme.Space.s) {
+            // The one plan, shown as chosen.
+            Image(systemName: "checkmark")
+                .font(Theme.Fonts.ui(12, weight: .bold))
+                .foregroundColor(Theme.Colors.ink)
+                .frame(width: 24, height: 24)
+                .background(Circle().fill(Theme.Gradients.goldFill))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Yearly")
+                    .themeText(.headline)
+                    .foregroundColor(Theme.Colors.textPrimary)
+                Text("One plan. Everything included.")
+                    .themeText(.caption)
+                    .foregroundColor(Theme.Colors.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: Theme.Space.xs)
+            VStack(alignment: .trailing, spacing: 2) {
+                Text(model.priceText)
+                    .themeText(.headline)
+                    .foregroundColor(Theme.Colors.textPrimary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                Text("per year")
+                    .themeText(.caption)
+                    .foregroundColor(Theme.Colors.muted)
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isSelected)
     }
 }

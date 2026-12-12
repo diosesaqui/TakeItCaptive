@@ -8,35 +8,39 @@ import CaptiveCore
 ///
 /// Static content, no services, so it has no view model.
 struct HowJesusAnsweredView: View {
-    private let eyebrowSize: CGFloat = 12
-    private let titleSize: CGFloat = 26
-    private let bodySize: CGFloat = 16
-    private let verseSize: CGFloat = 20
-    private let smallSize: CGFloat = 13
-    private let methodSize: CGFloat = 22
-
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 44) {
+            VStack(alignment: .leading, spacing: Theme.Space.xxxl) {
                 whyItHappens
                 howJesusAnswered
                 spokeToTheStorm
                 yourTurn
             }
-            .padding(.horizontal, 22)
-            .padding(.vertical, 28)
+            .padding(.horizontal, Theme.Space.screen)
+            .padding(.top, Theme.Space.xl)
+            .padding(.bottom, Theme.Space.xxxl)
         }
-        .background(Theme.Colors.night.ignoresSafeArea())
+        .premiumBackground(glow: 0.4)
         .navigationTitle("How Jesus answered")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(Theme.Colors.night, for: .navigationBar)
+        .toolbar {
+            ToolbarItem(placement: .principal) {
+                Text("How Jesus answered")
+                    .themeText(.button)
+                    .foregroundColor(Theme.Colors.textPrimary)
+                    .lineLimit(1)
+                    .accessibilityAddTraits(.isHeader)
+            }
+        }
+        .toolbarBackground(.ultraThinMaterial, for: .navigationBar)
+        .toolbarColorScheme(.dark, for: .navigationBar)
         .preferredColorScheme(.dark)
     }
 
     // MARK: - Sections
 
     private var whyItHappens: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Theme.Space.l) {
             sectionHeader(eyebrow: "Why it happens", title: "A mind that isn't renewed keeps agreeing")
             verseBlock(HowJesusAnsweredContent.romans12_2)
             bodyText(HowJesusAnsweredContent.whyItHappensLine)
@@ -44,18 +48,20 @@ struct HowJesusAnsweredView: View {
     }
 
     private var howJesusAnswered: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Theme.Space.l) {
             sectionHeader(eyebrow: "Matthew 4:1-11", title: "How Jesus answered")
             bodyText(HowJesusAnsweredContent.wildernessIntro)
-            ForEach(HowJesusAnsweredContent.temptations) { card in
-                temptationCard(card)
+            VStack(spacing: Theme.Space.m) {
+                ForEach(HowJesusAnsweredContent.temptations) { card in
+                    temptationCard(card)
+                }
             }
             bodyText(HowJesusAnsweredContent.wildernessOutro)
         }
     }
 
     private var spokeToTheStorm: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Theme.Space.l) {
             sectionHeader(eyebrow: "Mark 4:39", title: "He spoke to the storm")
             verseBlock(HowJesusAnsweredContent.mark4_39)
             bodyText(HowJesusAnsweredContent.stormLine)
@@ -63,50 +69,55 @@ struct HowJesusAnsweredView: View {
     }
 
     private var yourTurn: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Theme.Space.l) {
             sectionHeader(eyebrow: "Your turn", title: "Take every thought captive")
             verseBlock(HowJesusAnsweredContent.corinthians10_5)
 
-            Text(HowJesusAnsweredContent.method)
-                .font(Theme.Fonts.declaration(methodSize))
-                .foregroundStyle(Theme.Colors.gold)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
+            VStack(alignment: .leading, spacing: Theme.Space.m) {
+                Text(HowJesusAnsweredContent.method)
+                    .themeText(.declaration)
+                    .foregroundStyle(Theme.Gradients.goldText)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
 
-            VStack(alignment: .leading, spacing: 10) {
-                ForEach(HowJesusAnsweredContent.methodSteps) { step in
-                    HStack(alignment: .firstTextBaseline, spacing: 10) {
-                        Text(step.title)
-                            .font(Theme.Fonts.ui(bodySize, weight: .semibold))
-                            .foregroundStyle(Theme.Colors.textPrimary)
-                        Text(step.detail)
-                            .font(Theme.Fonts.ui(bodySize))
-                            .foregroundStyle(Theme.Colors.textSecondary)
-                            .fixedSize(horizontal: false, vertical: true)
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(Array(HowJesusAnsweredContent.methodSteps.enumerated()), id: \.element.id) { index, step in
+                        if index > 0 {
+                            Rectangle()
+                                .fill(Theme.Colors.hairline)
+                                .frame(height: 1)
+                                .accessibilityHidden(true)
+                        }
+                        methodStepRow(number: index + 1, step: step)
                     }
-                    .accessibilityElement(children: .combine)
                 }
+                .padding(.horizontal, Theme.Space.card)
+                .padding(.vertical, Theme.Space.xs)
+                .premiumGlass(cornerRadius: Theme.Radius.large)
             }
 
             Text(HowJesusAnsweredContent.closingLine)
-                .font(Theme.Fonts.verse(verseSize))
-                .foregroundStyle(Theme.Colors.textPrimary)
+                .themeText(.verseLarge)
+                .foregroundColor(Theme.Colors.textPrimary)
+                .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, 8)
+                .frame(maxWidth: .infinity)
+                .padding(.top, Theme.Space.l)
+
+            CaptiveMark(revealed: true, glow: true, haptic: false)
+                .frame(width: 56, height: 56)
+                .frame(maxWidth: .infinity)
         }
     }
 
     // MARK: - Building blocks
 
     private func sectionHeader(eyebrow: String, title: String) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(eyebrow.uppercased())
-                .font(Theme.Fonts.ui(eyebrowSize, weight: .semibold))
-                .tracking(1.5)
-                .foregroundStyle(Theme.Colors.gold)
+        VStack(alignment: .leading, spacing: Theme.Space.xs) {
+            ThemeEyebrow(eyebrow)
             Text(title)
-                .font(Theme.Fonts.verse(titleSize))
-                .foregroundStyle(Theme.Colors.textPrimary)
+                .themeText(.title)
+                .foregroundColor(Theme.Colors.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityElement(children: .combine)
@@ -115,64 +126,91 @@ struct HowJesusAnsweredView: View {
 
     private func bodyText(_ text: String) -> some View {
         Text(text)
-            .font(Theme.Fonts.ui(bodySize))
-            .foregroundStyle(Theme.Colors.textSecondary)
+            .themeText(.body)
+            .foregroundColor(Theme.Colors.textSecondary)
             .fixedSize(horizontal: false, vertical: true)
     }
 
+    /// A verse standing on its own: a gold rule, the verse in Playfair, the
+    /// reference under it.
     private func verseBlock(_ verse: HowJesusAnsweredContent.Verse) -> some View {
-        HStack(alignment: .top, spacing: 14) {
-            Rectangle()
-                .fill(Theme.Colors.gold)
+        HStack(alignment: .top, spacing: Theme.Space.m) {
+            Capsule()
+                .fill(Theme.Gradients.goldText)
                 .frame(width: 2)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: Theme.Space.s) {
                 Text(verse.text)
-                    .font(Theme.Fonts.verse(verseSize))
-                    .foregroundStyle(Theme.Colors.textPrimary)
+                    .themeText(.verseLarge)
+                    .foregroundColor(Theme.Colors.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
-                Text("\(verse.reference) \u{00B7} \(verse.translation)")
-                    .font(Theme.Fonts.ui(smallSize))
-                    .foregroundStyle(Theme.Colors.textSecondary)
+                referenceText(verse)
             }
         }
+        .padding(.vertical, Theme.Space.xxs)
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityElement(children: .combine)
     }
 
+    private func referenceText(_ verse: HowJesusAnsweredContent.Verse) -> some View {
+        Text("\(verse.reference) \u{00B7} \(verse.translation)")
+            .themeText(.caption)
+            .foregroundColor(Theme.Colors.goldText)
+    }
+
     private func temptationCard(_ card: HowJesusAnsweredContent.Temptation) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: Theme.Space.s) {
             Text("\(card.number) of 3 \u{00B7} The thought")
-                .font(Theme.Fonts.ui(eyebrowSize, weight: .semibold))
-                .foregroundStyle(Theme.Colors.chainGrey)
+                .themeText(.eyebrow)
+                .foregroundColor(Theme.Colors.thought)
             Text(card.thought)
-                .font(Theme.Fonts.ui(bodySize))
                 .italic()
-                .foregroundStyle(Theme.Colors.textSecondary)
+                .themeText(.body)
+                .foregroundColor(Theme.Colors.thought)
                 .fixedSize(horizontal: false, vertical: true)
 
-            Divider().overlay(Theme.Colors.goldDim)
+            Rectangle()
+                .fill(LinearGradient(colors: [Theme.Colors.gold.opacity(0.5), Theme.Colors.gold.opacity(0)],
+                                     startPoint: .leading, endPoint: .trailing))
+                .frame(height: 1)
+                .padding(.vertical, Theme.Space.xs)
+                .accessibilityHidden(true)
 
-            Text("It is written")
-                .font(Theme.Fonts.ui(eyebrowSize, weight: .semibold))
-                .tracking(1.5)
-                .foregroundStyle(Theme.Colors.gold)
+            ThemeEyebrow("It is written")
             Text(card.answer.text)
-                .font(Theme.Fonts.verse(verseSize))
-                .foregroundStyle(Theme.Colors.textPrimary)
+                .themeText(.verse)
+                .foregroundColor(Theme.Colors.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
-            Text("\(card.answer.reference) \u{00B7} \(card.answer.translation)")
-                .font(Theme.Fonts.ui(smallSize))
-                .foregroundStyle(Theme.Colors.textSecondary)
+            referenceText(card.answer)
         }
-        .padding(18)
+        .padding(Theme.Space.card)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .fill(Theme.Colors.nightRaised)
-        )
+        .premiumGlass(cornerRadius: Theme.Radius.large)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Temptation \(card.number) of 3. The thought: \(card.thought). Jesus answered, it is written: \(card.answer.text) \(card.answer.reference).")
+    }
+
+    private func methodStepRow(number: Int, step: HowJesusAnsweredContent.MethodStep) -> some View {
+        HStack(alignment: .top, spacing: Theme.Space.s) {
+            Text("\(number)")
+                .themeText(.callout)
+                .foregroundColor(Theme.Colors.ink)
+                .frame(width: 26, height: 26)
+                .background(Circle().fill(Theme.Gradients.goldFill))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(step.title)
+                    .themeText(.bodyEmphasis)
+                    .foregroundColor(Theme.Colors.textPrimary)
+                Text(step.detail)
+                    .themeText(.body)
+                    .foregroundColor(Theme.Colors.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(.vertical, Theme.Space.s)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
     }
 }
 

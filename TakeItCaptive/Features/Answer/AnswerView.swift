@@ -1,9 +1,10 @@
 import SwiftUI
 import CaptiveCore
 
-/// The answer: the thought small and dim, the verse in large serif with its
-/// reference and translation beneath, "It is written", the declaration in
-/// gold, and "Speak it" pinned to the bottom.
+/// The answer: the thought small and dim, then "It is written" over the verse
+/// in large serif with plenty of air, its reference and translation in a
+/// small tracked caption, then the declaration in gold, and "Speak it" pinned
+/// to the bottom. Each part rises in after the one before it.
 ///
 /// Display only, so it needs no view model.
 struct AnswerView: View {
@@ -11,107 +12,93 @@ struct AnswerView: View {
     let answer: Answer
 
     @EnvironmentObject private var router: AppRouter
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    @State private var showVerse = false
-    @State private var showDeclaration = false
+    @State private var appeared = false
 
     var body: some View {
-        ZStack {
-            Theme.Colors.night.ignoresSafeArea()
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                thought
+                    .themeAppear(appeared)
 
-            ScrollView {
-                VStack(alignment: .leading, spacing: 28) {
-                    thought
-                    verse
-                    declaration
-                }
-                .padding(.horizontal, 28)
-                .padding(.top, 12)
-                .padding(.bottom, 32)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                verse
+                    .padding(.top, Theme.Space.xxl)
+                    .themeAppear(appeared, delay: 0.2)
+
+                declaration
+                    .padding(.top, Theme.Space.xxl)
+                    .themeAppear(appeared, delay: 0.5)
             }
+            .padding(.horizontal, Theme.Space.screen)
+            .padding(.top, Theme.Space.l)
+            .padding(.bottom, Theme.Space.xxl)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .safeAreaInset(edge: .bottom) {
             GoldButton(title: "Speak it") {
                 router.push(.speakNew(AnswerBox(answer: answer)))
             }
             .accessibilityHint("Opens the mic so you can speak the declaration out loud.")
-            .padding(.horizontal, 24)
-            .padding(.top, 12)
-            .padding(.bottom, 16)
-            .background(Theme.Colors.night.opacity(0.96).ignoresSafeArea(edges: .bottom))
+            .padding(.horizontal, Theme.Space.screen)
+            .padding(.top, Theme.Space.l)
+            .padding(.bottom, Theme.Space.xs)
+            .background {
+                // Content fades out under the button instead of meeting a hard edge.
+                LinearGradient(colors: [Theme.Colors.nightDeep.opacity(0),
+                                        Theme.Colors.nightDeep.opacity(0.92)],
+                               startPoint: .top, endPoint: .bottom)
+                    .ignoresSafeArea(edges: .bottom)
+                    .allowsHitTesting(false)
+            }
+            .themeAppear(appeared, delay: 0.7)
         }
+        .premiumBackground(glow: 0.5)
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.hidden, for: .navigationBar)
-        .onAppear(perform: reveal)
+        .onAppear { appeared = true }
     }
 
     // MARK: - Sections
 
     private var thought: some View {
         Text("\u{201C}\(answer.thought)\u{201D}")
-            .font(Theme.Fonts.ui(15))
-            .foregroundColor(Theme.Colors.textSecondary)
+            .themeText(.callout)
+            .foregroundColor(Theme.Colors.thought)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityLabel("Your thought: \(answer.thought)")
     }
 
     private var verse: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("It is written")
-                .font(Theme.Fonts.ui(13, weight: .semibold))
-                .textCase(.uppercase)
-                .tracking(1.6)
-                .foregroundColor(Theme.Colors.goldText)
+        VStack(alignment: .leading, spacing: 0) {
+            ThemeEyebrow("It is written")
                 .accessibilityAddTraits(.isHeader)
 
             Text(answer.pair.verseText)
-                .font(Theme.Fonts.verse(30))
+                .themeText(.verseLarge)
                 .foregroundColor(Theme.Colors.textPrimary)
-                .lineSpacing(4)
                 .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, Theme.Space.m)
 
-            Text("\(answer.pair.verseReference) · \(answer.pair.translation)")
-                .font(Theme.Fonts.ui(13))
-                .foregroundColor(Theme.Colors.textSecondary)
+            Text("\(answer.pair.verseReference)  ·  \(answer.pair.translation)")
+                .themeText(.eyebrow)
+                .foregroundColor(Theme.Colors.muted)
+                .padding(.top, Theme.Space.m)
                 .accessibilityLabel("\(answer.pair.verseReference), \(answer.pair.translation)")
         }
-        .opacity(showVerse ? 1 : 0)
-        .offset(y: showVerse || reduceMotion ? 0 : 8)
         .accessibilityElement(children: .combine)
     }
 
     private var declaration: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Declare it")
-                .font(Theme.Fonts.ui(13, weight: .semibold))
-                .textCase(.uppercase)
-                .tracking(1.6)
-                .foregroundColor(Theme.Colors.goldText)
+        VStack(alignment: .leading, spacing: Theme.Space.s) {
+            ThemeEyebrow("Declare it")
                 .accessibilityAddTraits(.isHeader)
 
             Text(answer.declaration)
-                .font(Theme.Fonts.declaration(22))
-                .foregroundColor(Theme.Colors.gold)
-                .lineSpacing(3)
+                .themeText(.declaration)
+                .foregroundStyle(Theme.Gradients.goldText)
+                .shadow(color: Theme.Colors.gold.opacity(0.22), radius: 14)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .opacity(showDeclaration ? 1 : 0)
-        .offset(y: showDeclaration || reduceMotion ? 0 : 8)
         .accessibilityElement(children: .combine)
-    }
-
-    // MARK: - Motion
-
-    private func reveal() {
-        guard !showVerse else { return }
-        if reduceMotion {
-            showVerse = true
-            showDeclaration = true
-            return
-        }
-        withAnimation(.easeOut(duration: 0.5)) { showVerse = true }
-        withAnimation(.easeOut(duration: 0.5).delay(0.45)) { showDeclaration = true }
     }
 }

@@ -3,8 +3,18 @@ import UIKit
 import StoreKit
 import CaptiveCore
 
-/// "Taken captive": the thought visibly breaks up and drifts away while the
-/// counter ticks up to the new total. The shareable moment.
+/// "Taken captive", the signature moment and the one people film:
+///
+///   0.35 s  the thought dissolves: letters warm toward gold, drift up, blur
+///           and fade, staggered in reading order
+///   0.55 s  a soft gold bloom rises behind the counter
+///   0.95 s  the counter rolls up to the new total; the capture haptic lands
+///           with it and the number gives a small pop
+///   1.35 s  "Taken captive" in Playfair takes the thought's place
+///   1.90 s  the SpeakLife bridge card (when due) and Done
+///
+/// About 2.3 s in all. Under Reduce Motion the same beats play as plain
+/// fades, with no drift, rise, roll or pop.
 struct CapturedView: View {
 
     @EnvironmentObject private var router: AppRouter
@@ -13,7 +23,9 @@ struct CapturedView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var displayedTotal: Int
-    @State private var breaking = false
+    @State private var dissolving = false
+    @State private var bloom = false
+    @State private var counterPop = false
     @State private var showTitle = false
     @State private var showFooter = false
 
@@ -24,68 +36,76 @@ struct CapturedView: View {
     }
 
     var body: some View {
-        ZStack {
-            Theme.Colors.night.ignoresSafeArea()
+        VStack(spacing: 0) {
+            Spacer(minLength: Theme.Space.l)
 
-            RadialGradient(
-                colors: [Theme.Colors.gold.opacity(breaking ? 0.18 : 0.04), .clear],
-                center: .center,
-                startRadius: 10,
-                endRadius: 360
-            )
-            .ignoresSafeArea()
-            .allowsHitTesting(false)
-            .animation(.easeInOut(duration: 1.0), value: breaking)
+            ZStack {
+                DissolvingThoughtText(text: model.result.record.text,
+                                      dissolving: dissolving,
+                                      reduceMotion: reduceMotion)
+                    .accessibilityHidden(true)
 
-            VStack(spacing: 28) {
-                Spacer(minLength: 24)
-
-                ZStack {
-                    BreakingThoughtText(text: model.result.record.text,
-                                        breaking: breaking,
-                                        reduceMotion: reduceMotion)
-                        .accessibilityHidden(true)
-
-                    Text("Taken captive")
-                        .font(Theme.Fonts.verse(38))
-                        .foregroundColor(Theme.Colors.textPrimary)
-                        .multilineTextAlignment(.center)
-                        .opacity(showTitle ? 1 : 0)
-                        .scaleEffect(showTitle || reduceMotion ? 1 : 0.92)
-                        .accessibilityAddTraits(.isHeader)
-                }
-                .padding(.horizontal, 28)
-
-                VStack(spacing: 4) {
-                    RollingCounter(value: displayedTotal, font: Theme.Fonts.ui(56, weight: .bold))
-                        .foregroundColor(Theme.Colors.gold)
-                    Text(displayedTotal == 1 ? "declaration spoken" : "declarations spoken")
-                        .font(Theme.Fonts.ui(14))
-                        .foregroundColor(Theme.Colors.textSecondary)
-                }
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(model.result.totalSpoken) declarations spoken")
-
-                Spacer(minLength: 24)
-
-                footer
-                    .opacity(showFooter ? 1 : 0)
-                    .allowsHitTesting(showFooter)
+                Text("Taken captive")
+                    .themeText(.display)
+                    .foregroundColor(Theme.Colors.textPrimary)
+                    .multilineTextAlignment(.center)
+                    .themeAppear(showTitle)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityHidden(!showTitle)
             }
-            .padding(.bottom, 16)
+            .padding(.horizontal, Theme.Space.screen)
+
+            counter
+                .padding(.top, Theme.Space.xxl)
+
+            Spacer(minLength: Theme.Space.l)
+
+            footer
+                .themeAppear(showFooter)
+                .allowsHitTesting(showFooter)
         }
+        .padding(.bottom, Theme.Space.screenBottom)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .premiumBackground(glow: 1)
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .navigationBar)
         .task { await play() }
     }
 
+    // MARK: - Counter
+
+    private var counter: some View {
+        ZStack {
+            CaptureBloom(active: bloom, reduceMotion: reduceMotion)
+
+            VStack(spacing: Theme.Space.xxs) {
+                Text(displayedTotal.formatted())
+                    .themeText(.counter)
+                    .foregroundStyle(Theme.Gradients.goldText)
+                    .contentTransition(reduceMotion ? ContentTransition.identity : ContentTransition.numericText(value: Double(displayedTotal)))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+                    .shadow(color: Theme.Colors.gold.opacity(bloom ? 0.5 : 0.2), radius: bloom ? 24 : 12)
+                    .scaleEffect(counterPop ? 1.08 : 1)
+
+                Text(displayedTotal == 1 ? "declaration spoken" : "declarations spoken")
+                    .themeText(.caption)
+                    .foregroundColor(Theme.Colors.textSecondary)
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(model.result.totalSpoken == 1
+                            ? "1 declaration spoken"
+                            : "\(model.result.totalSpoken) declarations spoken")
+    }
+
     // MARK: - Footer
 
     private var footer: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: Theme.Space.m) {
             if let placement = model.bridgePlacement {
                 SpeakLifeBridgeCard(placement: placement)
-                    .padding(.horizontal, 20)
+                    .padding(.horizontal, Theme.Space.screen)
                     .onAppear { model.bridgeCardShown() }
             }
 
@@ -93,7 +113,7 @@ struct CapturedView: View {
                 router.popToRoot()
             }
             .accessibilityHint("Returns to the home screen.")
-            .padding(.horizontal, 24)
+            .padding(.horizontal, Theme.Space.screen)
         }
     }
 
@@ -102,28 +122,46 @@ struct CapturedView: View {
     /// Runs inside `.task`, so it stops if the screen goes away.
     @MainActor
     private func play() async {
-        guard !breaking else { return }
+        guard !dissolving else { return }
 
-        await pause(0.5)
+        await pause(0.35)
         guard !Task.isCancelled else { return }
-        Haptics.firm()
-        withAnimation(reduceMotion ? .easeOut(duration: 0.4) : .easeIn(duration: 0.9)) {
-            breaking = true
+        withAnimation(reduceMotion ? Animation.easeOut(duration: 0.4) : nil) {
+            // Each letter carries its own staggered animation (see Drift).
+            dissolving = true
         }
+
+        await pause(0.2)
+        guard !Task.isCancelled else { return }
+        withAnimation(.easeOut(duration: reduceMotion ? 0.4 : 0.9)) { bloom = true }
 
         await pause(0.4)
         guard !Task.isCancelled else { return }
-        displayedTotal = model.result.totalSpoken
+        if reduceMotion {
+            displayedTotal = model.result.totalSpoken
+        } else {
+            withAnimation(Theme.Motion.land) { displayedTotal = model.result.totalSpoken }
+        }
 
-        await pause(0.6)
+        // The landing: one capture haptic and a small pop.
+        await pause(reduceMotion ? 0 : 0.18)
         guard !Task.isCancelled else { return }
-        withAnimation(.spring(response: 0.5, dampingFraction: 0.8)) { showTitle = true }
+        Haptics.capture()
+        if !reduceMotion {
+            withAnimation(Theme.Motion.press) { counterPop = true }
+            await pause(0.22)
+            withAnimation(Theme.Motion.land) { counterPop = false }
+        }
+
+        await pause(0.2)
+        guard !Task.isCancelled else { return }
+        showTitle = true
         UIAccessibility.post(notification: .announcement,
                              argument: "Taken captive. \(model.result.totalSpoken) declarations spoken.")
 
-        await pause(0.5)
+        await pause(0.55)
         guard !Task.isCancelled else { return }
-        withAnimation(.easeOut(duration: 0.4)) { showFooter = true }
+        showFooter = true
 
         // Once the screen has settled.
         await pause(1.0)
@@ -134,19 +172,56 @@ struct CapturedView: View {
     }
 
     private func pause(_ seconds: Double) async {
+        guard seconds > 0 else { return }
         try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
     }
 }
 
-// MARK: - Breaking thought
+// MARK: - Bloom
 
-/// The thought set as letters that drift, tumble and blur out when `breaking`
-/// turns true. Long thoughts break up word by word instead, to keep the view
-/// count sane. Under Reduce Motion it simply fades.
-private struct BreakingThoughtText: View {
+/// The soft gold light that rises behind the counter: a wide warm wash with
+/// a brighter core. Under Reduce Motion it only fades in.
+private struct CaptureBloom: View {
+    let active: Bool
+    let reduceMotion: Bool
+
+    var body: some View {
+        ZStack {
+            Circle()
+                .fill(RadialGradient(colors: [Theme.Colors.bubbleGold.opacity(0.36),
+                                              Theme.Colors.gold.opacity(0.12),
+                                              Theme.Colors.gold.opacity(0)],
+                                     center: .center,
+                                     startRadius: 0,
+                                     endRadius: 190))
+                .frame(width: 380, height: 380)
+
+            Circle()
+                .fill(RadialGradient(colors: [Theme.Colors.goldLight.opacity(0.45),
+                                              Theme.Colors.goldLight.opacity(0)],
+                                     center: .center,
+                                     startRadius: 0,
+                                     endRadius: 80))
+                .frame(width: 160, height: 160)
+        }
+        .scaleEffect(active || reduceMotion ? 1 : 0.45)
+        .offset(y: active || reduceMotion ? 0 : 80)
+        .opacity(active ? 1 : 0)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
+// MARK: - Dissolving thought
+
+/// The thought set as letters that warm toward gold, drift up, blur and fade
+/// when `dissolving` turns true, staggered in reading order. Long thoughts
+/// break up word by word instead, to keep the view count sane. Under Reduce
+/// Motion it simply fades.
+private struct DissolvingThoughtText: View {
 
     let text: String
-    let breaking: Bool
+    let dissolving: Bool
     let reduceMotion: Bool
 
     private struct Piece: Identifiable {
@@ -178,21 +253,20 @@ private struct BreakingThoughtText: View {
     var body: some View {
         if reduceMotion {
             Text(text)
-                .font(Theme.Fonts.ui(22))
-                .foregroundColor(Theme.Colors.chainGrey)
+                .themeText(.headline)
+                .foregroundColor(Theme.Colors.thought)
                 .multilineTextAlignment(.center)
-                .opacity(breaking ? 0 : 1)
+                .opacity(dissolving ? 0 : 1)
         } else {
             let words = self.words
             let total = max(words.reduce(0) { $0 + $1.count }, 1)
-            WrapLayout(spacing: 7, lineSpacing: 6) {
+            WrapLayout(spacing: 6, lineSpacing: Theme.Space.xs) {
                 ForEach(Array(words.enumerated()), id: \.offset) { _, pieces in
                     HStack(spacing: 0) {
                         ForEach(pieces) { piece in
                             Text(piece.text)
-                                .font(Theme.Fonts.ui(22))
-                                .foregroundColor(Theme.Colors.chainGrey)
-                                .modifier(Drift(index: piece.id, total: total, active: breaking))
+                                .font(ThemeTextStyle.headline.font)
+                                .modifier(Drift(index: piece.id, total: total, active: dissolving))
                         }
                     }
                 }
@@ -201,8 +275,8 @@ private struct BreakingThoughtText: View {
     }
 }
 
-/// One piece drifting away: a fixed pseudo-random direction per index so the
-/// break-up looks scattered but never jumps between renders.
+/// One piece rising away: a fixed pseudo-random drift per index so the
+/// dissolve looks scattered but never jumps between renders.
 private struct Drift: ViewModifier {
     let index: Int
     let total: Int
@@ -214,16 +288,19 @@ private struct Drift: ViewModifier {
     }
 
     func body(content: Content) -> some View {
-        let horizontal = CGFloat(noise(12.9898) - 0.5) * 80
-        let vertical = -CGFloat(24 + noise(78.233) * 70)
-        let spin = (noise(39.425) - 0.5) * 70
-        let delay = Double(index) / Double(total) * 0.6
+        let horizontal = CGFloat(noise(12.9898) - 0.5) * 60
+        let vertical = -CGFloat(44 + noise(78.233) * 86)
+        let spin = (noise(39.425) - 0.5) * 40
+        // Reading order, spread over 0.45 s.
+        let delay = Double(index) / Double(max(total - 1, 1)) * 0.45
         return content
+            .foregroundColor(active ? Theme.Colors.goldLight : Theme.Colors.thought)
+            .scaleEffect(active ? 1.15 : 1)
             .offset(x: active ? horizontal : 0, y: active ? vertical : 0)
             .rotationEffect(.degrees(active ? spin : 0))
-            .blur(radius: active ? 6 : 0)
+            .blur(radius: active ? 8 : 0)
             .opacity(active ? 0 : 1)
-            .animation(.easeIn(duration: 0.9).delay(delay), value: active)
+            .animation(.easeIn(duration: 0.8).delay(delay), value: active)
     }
 }
 

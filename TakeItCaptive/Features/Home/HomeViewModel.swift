@@ -8,6 +8,9 @@ final class HomeViewModel: ObservableObject {
 
     @Published var text: String = ""
     @Published private(set) var totalSpoken: Int = 0
+    /// True once the counter has been read at least once, so Home never
+    /// flashes its first-launch line before the real total arrives.
+    @Published private(set) var hasLoadedCounter = false
     @Published private(set) var isSubmitting = false
     @Published private(set) var isListening = false
     /// A short, plain line shown under the field (dictation problems).
@@ -42,6 +45,7 @@ final class HomeViewModel: ObservableObject {
         if let total = try? await storage.totalSpoken() {
             totalSpoken = total
         }
+        hasLoadedCounter = true
     }
 
     // MARK: - Dictation
@@ -55,6 +59,7 @@ final class HomeViewModel: ObservableObject {
         notice = nil
         guard await speech.requestAuthorization() else {
             notice = "Microphone or speech access is off. You can type your thought instead, or turn access on in Settings."
+            Haptics.warning()
             return
         }
 
@@ -66,11 +71,12 @@ final class HomeViewModel: ObservableObject {
                 self.text = self.textBeforeDictation + partial
                 if !partial.isEmpty { self.usedVoice = true }
             }
+            // The mic button's own press already gave the selection tick.
             isListening = true
-            Haptics.soft()
         } catch {
             isListening = false
             notice = "Dictation isn't available right now. You can type your thought instead."
+            Haptics.warning()
         }
     }
 
@@ -82,7 +88,8 @@ final class HomeViewModel: ObservableObject {
             text = textBeforeDictation + heard
             usedVoice = true
         }
-        Haptics.tick()
+        // No haptic here: the mic button ticks on press, and submit's
+        // GoldButton already fires confirm(); two on one moment is noise.
     }
 
     // MARK: - Submit

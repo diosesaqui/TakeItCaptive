@@ -10,9 +10,8 @@ struct SpeakLifeBridgeCard: View {
 
     @EnvironmentObject private var env: AppEnvironment
 
-    private let titleSize: CGFloat = 17
-    private let bodySize: CGFloat = 14
     @ScaledMetric(relativeTo: .headline) private var iconSize: CGFloat = 52
+    @ScaledMetric(relativeTo: .footnote) private var arrowSize: CGFloat = 32
 
     init(placement: BridgePlacement) {
         self.placement = placement
@@ -20,7 +19,7 @@ struct SpeakLifeBridgeCard: View {
 
     var body: some View {
         Button {
-            Haptics.soft()
+            // The confirm haptic lands on touch-down, from the press style.
             SpeakLifeOpener.open(placement: placement, analytics: env.analytics)
         } label: {
             if placement == .settings {
@@ -29,83 +28,98 @@ struct SpeakLifeBridgeCard: View {
                 card
             }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(GoldPressStyle(scale: 0.98, haptic: .confirm))
         .accessibilityLabel(accessibilityText)
         .accessibilityHint("Opens SpeakLife, or its App Store page if it isn't installed.")
     }
 
     // MARK: - Styles
 
-    /// Settings: icon, "Get SpeakLife", one line.
-    private var settingsRow: some View {
-        HStack(spacing: 14) {
-            icon
-            VStack(alignment: .leading, spacing: 2) {
-                Text(BridgeCopy.settingsTitle)
-                    .font(Theme.Fonts.ui(titleSize, weight: .semibold))
-                    .foregroundStyle(Theme.Colors.textPrimary)
-                Text(BridgeCopy.settingsLine)
-                    .font(Theme.Fonts.ui(bodySize))
-                    .foregroundStyle(Theme.Colors.textSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            Spacer(minLength: 8)
-            Image(systemName: "arrow.up.right")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(Theme.Colors.gold)
-        }
-        .padding(.vertical, 6)
-        .contentShape(Rectangle())
+    private var shape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: Theme.Radius.large, style: .continuous)
     }
 
-    /// After a capture: a raised card with a gold call to action.
+    /// Settings: the featured card at the top. Icon, "Get SpeakLife", one
+    /// line, and a gold arrow.
+    private var settingsRow: some View {
+        HStack(spacing: Theme.Space.m) {
+            icon
+            VStack(alignment: .leading, spacing: Theme.Space.xxs) {
+                Text(BridgeCopy.settingsTitle)
+                    .themeText(.headline)
+                    .foregroundColor(Theme.Colors.textPrimary)
+                Text(BridgeCopy.settingsLine)
+                    .themeText(.caption)
+                    .foregroundColor(Theme.Colors.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: Theme.Space.xs)
+            Image(systemName: "arrow.up.right")
+                .font(Theme.Fonts.ui(13, weight: .bold))
+                .foregroundColor(Theme.Colors.ink)
+                .frame(width: arrowSize, height: arrowSize)
+                .background(Circle().fill(Theme.Gradients.goldFill))
+                .shadow(color: Theme.Colors.goldDeep.opacity(0.4), radius: 8, y: 3)
+                .accessibilityHidden(true)
+        }
+        .padding(Theme.Space.m)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .goldAccentGlass(shape: shape)
+        .contentShape(shape)
+    }
+
+    /// After a capture: a glass card with a gold call to action.
     private var card: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(alignment: .top, spacing: 14) {
+        VStack(alignment: .leading, spacing: Theme.Space.m) {
+            HStack(alignment: .top, spacing: Theme.Space.m) {
                 icon
                 Text(BridgeCopy.cardLine)
-                    .font(Theme.Fonts.ui(titleSize, weight: .medium))
-                    .foregroundStyle(Theme.Colors.textPrimary)
+                    .themeText(.bodyEmphasis)
+                    .foregroundColor(Theme.Colors.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
             }
             HStack {
                 Spacer()
-                Text(BridgeCopy.cardAction)
-                    .font(Theme.Fonts.ui(bodySize, weight: .semibold))
-                    .foregroundStyle(Theme.Colors.ink)
-                    .padding(.horizontal, 18)
-                    .padding(.vertical, 10)
-                    .background(Capsule().fill(Theme.Colors.gold))
+                HStack(spacing: Theme.Space.xs) {
+                    Text(BridgeCopy.cardAction)
+                        .themeText(.callout)
+                    Image(systemName: "arrow.up.right")
+                        .font(Theme.Fonts.ui(12, weight: .bold))
+                        .accessibilityHidden(true)
+                }
+                .foregroundColor(Theme.Colors.ink)
+                .padding(.horizontal, Theme.Space.m + Theme.Space.xxs)
+                .frame(minHeight: Theme.Space.tapTarget)
+                .background(Capsule().fill(Theme.Gradients.goldFill))
+                .shadow(color: Theme.Colors.goldDeep.opacity(0.35), radius: 12, y: 5)
             }
         }
-        .padding(18)
-        .background(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .fill(Theme.Colors.nightRaised)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .stroke(Theme.Colors.goldDim, lineWidth: 1)
-        )
-        .contentShape(Rectangle())
+        .padding(Theme.Space.card)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .goldAccentGlass(shape: shape)
+        .contentShape(shape)
     }
 
     /// TODO(assets): add SpeakLife's app icon to the "SpeakLifeIcon" image set
-    /// in Assets.xcassets. Until then the gold-on-night tile shows alone.
+    /// in Assets.xcassets. Until then the gold-on-navy tile shows alone.
     private var icon: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: iconSize * 0.225, style: .continuous)
-                .fill(Theme.Colors.nightRaised)
+        let tile = RoundedRectangle(cornerRadius: iconSize * 0.225, style: .continuous)
+        return ZStack {
+            tile.fill(Theme.Gradients.card)
             Image(systemName: "text.bubble.fill")
                 .font(.system(size: iconSize * 0.42))
-                .foregroundStyle(Theme.Colors.gold)
+                .foregroundStyle(Theme.Gradients.goldFill)
             Image("SpeakLifeIcon")
                 .resizable()
                 .scaledToFill()
         }
         .frame(width: iconSize, height: iconSize)
-        .clipShape(RoundedRectangle(cornerRadius: iconSize * 0.225, style: .continuous))
+        .clipShape(tile)
+        .overlay {
+            tile.strokeBorder(Theme.Gradients.cardEdge, lineWidth: 1)
+        }
+        .shadow(color: Theme.Colors.nightDeep.opacity(0.5), radius: 8, y: 4)
         .accessibilityHidden(true)
     }
 
@@ -113,6 +127,22 @@ struct SpeakLifeBridgeCard: View {
         placement == .settings
             ? "\(BridgeCopy.settingsTitle). \(BridgeCopy.settingsLine)"
             : BridgeCopy.cardLine
+    }
+}
+
+private extension View {
+    /// Glass with a faint gold wash, a gold hairline and a soft gold glow.
+    func goldAccentGlass(shape: RoundedRectangle) -> some View {
+        self
+            .premiumGlass(cornerRadius: Theme.Radius.large, tint: Theme.Colors.gold.opacity(0.08))
+            .overlay {
+                shape.strokeBorder(Theme.Gradients.goldText, lineWidth: 1)
+                    .opacity(0.6)
+                    .allowsHitTesting(false)
+            }
+            .background {
+                GoldHalo(shape: shape, strength: 0.2)
+            }
     }
 }
 

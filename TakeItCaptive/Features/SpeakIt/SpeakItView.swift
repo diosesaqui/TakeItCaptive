@@ -18,10 +18,10 @@ struct SpeakItView: View {
         ))
     }
 
+    @State private var appeared = false
+
     var body: some View {
         ZStack {
-            Theme.Colors.night.ignoresSafeArea()
-
             switch model.state {
             case .loading:
                 ProgressView()
@@ -33,9 +33,12 @@ struct SpeakItView: View {
                 content
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .premiumBackground(glow: 0.6)
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.hidden, for: .navigationBar)
         .task { await model.load() }
+        .onAppear { appeared = true }
         .alert("Not saved", isPresented: errorBinding) {
             Button("OK", role: .cancel) { model.errorMessage = nil }
         } message: {
@@ -48,77 +51,72 @@ struct SpeakItView: View {
     private var content: some View {
         VStack(spacing: 0) {
             ScrollView {
-                VStack(spacing: 16) {
-                    Text("Speak it out loud")
-                        .font(Theme.Fonts.ui(13, weight: .semibold))
-                        .textCase(.uppercase)
-                        .tracking(1.6)
-                        .foregroundColor(Theme.Colors.textSecondary)
+                VStack(spacing: Theme.Space.m) {
+                    ThemeEyebrow("Speak it out loud")
                         .accessibilityAddTraits(.isHeader)
+                        .themeAppear(appeared)
 
                     Text(model.declaration)
-                        .font(Theme.Fonts.declaration(26))
-                        .foregroundColor(Theme.Colors.gold)
+                        .themeText(.declaration)
+                        .foregroundStyle(Theme.Gradients.goldText)
+                        .shadow(color: Theme.Colors.gold.opacity(0.22), radius: 14)
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
+                        .themeAppear(appeared, delay: 0.15)
 
                     if !model.verseReference.isEmpty {
                         Text(model.verseReference)
-                            .font(Theme.Fonts.ui(13))
-                            .foregroundColor(Theme.Colors.textSecondary)
+                            .themeText(.eyebrow)
+                            .foregroundColor(Theme.Colors.muted)
+                            .padding(.top, Theme.Space.xs)
+                            .themeAppear(appeared, delay: 0.3)
                     }
                 }
-                .padding(.horizontal, 28)
-                .padding(.top, 24)
+                .padding(.horizontal, Theme.Space.screen)
+                .padding(.top, Theme.Space.xl)
+                .padding(.bottom, Theme.Space.l)
                 .frame(maxWidth: .infinity)
             }
 
-            VStack(spacing: 14) {
+            VStack(spacing: Theme.Space.xs) {
                 HoldToSpeakMic(declaration: model.declaration) { holdMs in
                     speak(holdMs)
                 }
                 .disabled(model.state == .saving)
 
-                // The typed alternative to holding the mic.
-                Button {
+                // The typed alternative to holding the mic. While saving, a
+                // small spinner stands in its place.
+                QuietButton(title: "I spoke it", style: .plain) {
                     speak(0)
-                } label: {
-                    Text("I spoke it")
-                        .font(Theme.Fonts.ui(16, weight: .medium))
-                        .underline()
-                        .foregroundColor(Theme.Colors.textSecondary)
-                        .padding(.vertical, 10)
-                        .padding(.horizontal, 20)
-                        .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
                 .disabled(model.state == .saving)
-                .accessibilityLabel("I spoke it")
                 .accessibilityHint("Counts the declaration as spoken without holding the mic.")
-            }
-            .padding(.bottom, 24)
-            .overlay {
-                if model.state == .saving {
-                    ProgressView()
-                        .tint(Theme.Colors.gold)
-                        .accessibilityLabel("Saving")
+                .opacity(model.state == .saving ? 0 : 1)
+                .overlay {
+                    if model.state == .saving {
+                        ProgressView()
+                            .tint(Theme.Colors.gold)
+                            .accessibilityLabel("Saving")
+                    }
                 }
+                .padding(.horizontal, Theme.Space.screen)
             }
+            .padding(.bottom, Theme.Space.screenBottom)
+            .themeAppear(appeared, delay: 0.45)
         }
     }
 
     private var missingState: some View {
-        VStack(spacing: 20) {
+        VStack(spacing: Theme.Space.l) {
             Text("This thought isn't here anymore.")
-                .font(Theme.Fonts.ui(18, weight: .medium))
+                .themeText(.headline)
                 .foregroundColor(Theme.Colors.textPrimary)
                 .multilineTextAlignment(.center)
             GoldButton(title: "Back home") {
                 router.popToRoot()
             }
-            .padding(.horizontal, 28)
         }
-        .padding(28)
+        .padding(.horizontal, Theme.Space.screen)
     }
 
     // MARK: - Actions

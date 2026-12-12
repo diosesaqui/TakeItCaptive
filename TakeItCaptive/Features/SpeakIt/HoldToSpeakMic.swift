@@ -15,6 +15,13 @@ import SwiftUI
 ///
 /// Reused by onboarding's "Beat it" screen. Screens that use it should also
 /// offer a typed alternative (SpeakItView's "I spoke it" button).
+///
+/// Look: a gold core inside a ring of glass. At rest a soft gold glow
+/// breathes behind it; under the thumb the ring fills with gold at the pace
+/// of the line. Haptics: a selection tick on press, a tick when the hold
+/// starts to count, the capture haptic on a counted release. Reduce Motion
+/// keeps the ring fill (it is information) and drops the breathing, the
+/// pulse, the press scale and the sparks.
 struct HoldToSpeakMic: View {
 
     let declaration: String
@@ -39,6 +46,8 @@ struct HoldToSpeakMic: View {
     @State private var chargeTask: Task<Void, Never>?
 
     private let size: CGFloat = 132
+    /// The charge ring's diameter.
+    private var ringSize: CGFloat { size + 26 }
 
     init(declaration: String, onSpoken: @escaping (Int) -> Void) {
         self.declaration = declaration
@@ -46,48 +55,63 @@ struct HoldToSpeakMic: View {
     }
 
     var body: some View {
-        VStack(spacing: 18) {
+        VStack(spacing: Theme.Space.m) {
             ZStack {
+                // At rest, a slow gold breath behind the mic.
+                MicBreathingGlow(size: size, active: !isPressing && isEnabled, reduceMotion: reduceMotion)
+
+                // The glass ring the charge runs around.
+                Color.clear
+                    .frame(width: ringSize + 22, height: ringSize + 22)
+                    .premiumGlass(in: Circle())
+
                 if !reduceMotion {
                     pulseRings
                 }
 
                 // Track.
                 Circle()
-                    .stroke(Theme.Colors.goldDim.opacity(0.35), lineWidth: 6)
-                    .frame(width: size + 26, height: size + 26)
+                    .stroke(Theme.Colors.hairlineStrong, lineWidth: 5)
+                    .frame(width: ringSize, height: ringSize)
 
-                // The charge: fills at the pace of the line.
+                // The charge: fills with gold at the pace of the line.
                 Circle()
                     .trim(from: 0, to: progress)
-                    .stroke(Theme.Colors.gold, style: StrokeStyle(lineWidth: 6, lineCap: .round))
+                    .stroke(Theme.Gradients.goldFill, style: StrokeStyle(lineWidth: 5, lineCap: .round))
                     .rotationEffect(.degrees(-90))
-                    .frame(width: size + 26, height: size + 26)
-                    .shadow(color: Theme.Colors.gold.opacity(isPressing ? 0.6 : 0), radius: 10)
+                    .frame(width: ringSize, height: ringSize)
+                    .shadow(color: Theme.Colors.gold.opacity(isPressing ? 0.7 : 0.3), radius: 8)
 
-                Circle()
-                    .fill(
-                        RadialGradient(
-                            colors: [Theme.Colors.gold, Theme.Colors.goldDim],
-                            center: .center,
-                            startRadius: 4,
-                            endRadius: size * 0.6
-                        )
-                    )
-                    .frame(width: size, height: size)
-                    .shadow(color: Theme.Colors.gold.opacity(isPressing ? 0.55 : 0.25),
-                            radius: isPressing ? 24 : 12)
+                // The gold core.
+                ZStack {
+                    Circle().fill(Theme.Gradients.goldFill)
+                    // A soft sheen over the top half.
+                    Circle()
+                        .fill(LinearGradient(colors: [Color.white.opacity(0.32), Color.white.opacity(0)],
+                                             startPoint: .top, endPoint: .center))
+                        .padding(2)
+                    Circle()
+                        .strokeBorder(LinearGradient(colors: [Color.white.opacity(0.6),
+                                                              Color.white.opacity(0.05),
+                                                              Theme.Colors.bubbleOrange.opacity(0.5)],
+                                                     startPoint: .top, endPoint: .bottom),
+                                      lineWidth: 1)
+                }
+                .frame(width: size, height: size)
+                .shadow(color: Theme.Colors.goldDeep.opacity(isPressing ? 0.6 : 0.35),
+                        radius: isPressing ? 26 : 16, x: 0, y: isPressing ? 4 : 8)
 
                 Image(systemName: isFull ? "checkmark" : "mic.fill")
-                    .font(.system(size: 44, weight: .semibold))
-                    .foregroundColor(Theme.Colors.night)
+                    .font(.system(size: 42, weight: .semibold))
+                    .foregroundColor(Theme.Colors.ink)
+                    .contentTransition(.symbolEffect(.replace))
                     .accessibilityHidden(true)
 
                 MicBurst(trigger: burstID, reduceMotion: reduceMotion)
             }
             .frame(width: size + 80, height: size + 80)
-            .scaleEffect(isPressing ? 1.06 : 1)
-            .animation(.spring(response: 0.3, dampingFraction: 0.6), value: isPressing)
+            .scaleEffect(isPressing && !reduceMotion ? 1.05 : 1)
+            .animation(Theme.Motion.press, value: isPressing)
             .contentShape(Circle())
             .gesture(
                 DragGesture(minimumDistance: 0)
@@ -112,8 +136,8 @@ struct HoldToSpeakMic: View {
             }
 
             Text(hint)
-                .font(Theme.Fonts.ui(15, weight: .medium))
-                .foregroundColor(isPressing || showShortHint ? Theme.Colors.gold : Theme.Colors.textSecondary)
+                .themeText(.callout)
+                .foregroundColor(isPressing || showShortHint ? Theme.Colors.goldText : Theme.Colors.textSecondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .animation(.easeInOut(duration: 0.2), value: hint)
@@ -128,7 +152,7 @@ struct HoldToSpeakMic: View {
         ZStack {
             ForEach(0..<2, id: \.self) { ring in
                 Circle()
-                    .stroke(Theme.Colors.gold.opacity(ring == 0 ? 0.45 : 0.25), lineWidth: 2)
+                    .stroke(Theme.Colors.gold.opacity(ring == 0 ? 0.4 : 0.22), lineWidth: 1.5)
                     .frame(width: size, height: size)
                     .scaleEffect(isPressing && pulse ? 1.55 + CGFloat(ring) * 0.2 : 1)
                     .opacity(isPressing && pulse ? 0 : (isPressing ? 1 : 0))
@@ -170,7 +194,7 @@ struct HoldToSpeakMic: View {
         isFull = false
         showShortHint = false
         pulse = false
-        Haptics.soft()
+        Haptics.selection()
 
         let duration = chargeDuration
         progress = 0
@@ -208,7 +232,7 @@ struct HoldToSpeakMic: View {
         reachedMinimum = false
 
         if counted {
-            Haptics.firm()
+            Haptics.capture()
             burstID += 1
             withAnimation(.easeOut(duration: 0.3)) { progress = 1 }
             onSpoken(heldMs)
@@ -217,6 +241,7 @@ struct HoldToSpeakMic: View {
                 withAnimation(.easeOut(duration: 0.3)) { progress = 0 }
             }
         } else {
+            // Too short to count: a quiet tick and a hint, no warning buzz.
             Haptics.tick()
             withAnimation(.easeOut(duration: 0.25)) { progress = 0 }
             showShortHint = true
@@ -241,6 +266,38 @@ struct HoldToSpeakMic: View {
     }
 }
 
+/// A soft gold glow behind the mic that slowly swells and settles while it
+/// waits to be pressed. Static under Reduce Motion; gone while pressed.
+private struct MicBreathingGlow: View {
+    let size: CGFloat
+    let active: Bool
+    let reduceMotion: Bool
+
+    @State private var breathing = false
+
+    var body: some View {
+        Circle()
+            .fill(RadialGradient(colors: [Theme.Colors.bubbleGold.opacity(0.42),
+                                          Theme.Colors.gold.opacity(0.14),
+                                          Theme.Colors.gold.opacity(0)],
+                                 center: .center,
+                                 startRadius: size * 0.3,
+                                 endRadius: size * 0.95))
+            .frame(width: size * 1.9, height: size * 1.9)
+            .scaleEffect(breathing ? 1.08 : 0.92)
+            .opacity(active ? (breathing ? 1 : 0.55) : 0)
+            .animation(.easeOut(duration: 0.3), value: active)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+            .onAppear {
+                guard !reduceMotion else { return }
+                withAnimation(.easeInOut(duration: 2.6).repeatForever(autoreverses: true)) {
+                    breathing = true
+                }
+            }
+    }
+}
+
 /// Gold ring and sparks thrown out once per counted release. Adapted from
 /// SpeakLife's `GoldBurst` (Views/Guard/GuardMotion.swift).
 private struct MicBurst: View {
@@ -256,7 +313,7 @@ private struct MicBurst: View {
     var body: some View {
         ZStack {
             Circle()
-                .stroke(Theme.Colors.gold.opacity(0.7), lineWidth: 2)
+                .stroke(Theme.Colors.goldLight.opacity(0.8), lineWidth: 2)
                 .frame(width: 120, height: 120)
                 .scaleEffect(fired ? 1.9 : 0.9)
                 .opacity(visible && !fired ? 1 : 0)
@@ -267,7 +324,7 @@ private struct MicBurst: View {
                     let reach: CGFloat = index % 3 == 0 ? radius * 0.75 : radius
                     let travel: CGFloat = fired ? reach : reach * 0.35
                     Circle()
-                        .fill(index % 4 == 0 ? Color.white : Theme.Colors.gold)
+                        .fill(index % 4 == 0 ? Theme.Colors.goldLight : Theme.Colors.bubbleGold)
                         .frame(width: index.isMultiple(of: 2) ? 6 : 4,
                                height: index.isMultiple(of: 2) ? 6 : 4)
                         .offset(x: CGFloat(cos(angle)) * travel, y: CGFloat(sin(angle)) * travel)
@@ -293,5 +350,5 @@ private struct MicBurst: View {
 #Preview {
     HoldToSpeakMic(declaration: "Fear, you have no place in me. I have peace that passes understanding.") { _ in }
         .padding()
-        .background(Theme.Colors.night)
+        .premiumBackground(glow: 0.4)
 }

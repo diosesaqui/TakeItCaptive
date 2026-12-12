@@ -19,13 +19,19 @@ struct RootView: View {
     }
 
     var body: some View {
-        Group {
+        ZStack {
             if hasCompletedOnboarding {
                 mainStack
+                    .transition(.opacity)
             } else {
                 OnboardingFlowView(onFinish: { finishOnboarding() })
+                    .transition(.opacity)
             }
         }
+        // One navy canvas under everything, so a push, a pop or the
+        // onboarding hand-off never flashes the system background between
+        // screens. Each screen still draws its own `.premiumBackground()`.
+        .premiumBackground(glow: 0.4)
         .fullScreenCover(item: $router.cover) { cover in
             switch cover {
             case .crisis:
