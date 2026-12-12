@@ -1,0 +1,100 @@
+---
+name: speaklife-hook-pan-reels
+description: Make and schedule SpeakLife "hook-pan" reels — silent 8s selfie clips of Elizabeth (the locked AI host) with a slow handheld orbit, a 4-line confession hook burned in at the top, a soft piano bed, a deep numbered-confession caption, and a comment-keyword auto-DM that sends a declaration. Default cadence is 5 reels a day across Instagram, TikTok, YouTube Shorts, Threads and X via Blotato. Trigger on "hook pan reels", "make today's 5 reels", "5 a day", "next day's hook reels", "embarrassed to admit reels", "selfie pan reels", or any request to batch-produce or schedule this format.
+---
+
+# SpeakLife hook-pan reels
+
+The format copies a proven organic reel: a quiet, reflective selfie with a slow camera orbit, no talking. The **hook overlay** stops the scroll, and the **caption** carries the story. The hook ends on a curiosity gap ("And I'm embarrassed to admit:"), which pushes people to open the caption.
+
+## Locked assets
+
+| Asset | Value |
+|---|---|
+| Host | Elizabeth (see `speaklife-content-engine` for full identity) |
+| Face reference **v2** (tamed brows; use this, not v1) | `https://d8j0ntlcm91z4.cloudfront.net/user_3DRsvBazp2YFCbQEi5AD3vZknsb/hf_20261212_051958_7b562e13-f594-4338-ab5a-6cb45183cfa6.png` (Higgsfield image job `7b562e13-f594-4338-ab5a-6cb45183cfa6`) |
+| Piano bed | `https://d8j0ntlcm91z4.cloudfront.net/user_3DRsvBazp2YFCbQEi5AD3vZknsb/hf_20261212_043112_e2f230bc-690e-4095-bdaa-1802ff5935d4.mp3` (30s, ElevenLabs Music v2.5 via Higgsfield). Make a fresh one every week or two so audio doesn't repeat. |
+| Overlay script | `scripts/hook_overlay.py` (Inter Bold, white + black stroke, top-centered, auto-shrinks) |
+| Blotato accounts | IG `49725` (@speaklifeapp) · TikTok `44189` (@speaklife.app) · YouTube `38151` (Devotionals playlist `PLqc67EVyk2hmhzSSWt83dRj24nMKOOqWs`) · Threads `7023` · X `19271` |
+
+## Generator choice (tested 2026-12-12)
+
+| Model | Where | Cost / 8s | Use for |
+|---|---|---|---|
+| **WAN 3.0** (`wan-3-0`) | Genrok `generate_raw` | **12 credits** | Default. Close to Grok, colorful backgrounds, strong orbit. |
+| Grok Video 1.5 (`grok_video_v15`) | Higgsfield `generate_video` | 64 credits | Hero posts. Most natural. 720p max with a face reference. |
+| Seedance (any) | Genrok | — | Don't use. Refuses Elizabeth's face reference (`content_refused`). |
+| Blotato templates | Blotato | — | Don't use for generation. The selfie template forces narration; the story template letterboxes. Use Blotato only to post. |
+
+## Daily cadence (ET)
+
+5 reels a day at **8:00 AM · 11:00 AM · 1:00 PM · 4:00 PM · 8:00 PM**. Each reel goes to all 5 accounts at the same time.
+
+## Step 1 — Write the batch file
+
+Write `batch_YYYY-MM-DD.json` (see `templates/batch_example.json`) with one entry per reel:
+
+- **theme**: one battle per reel. Rotate: anxiety/peace, shame/condemnation, provision/money, overthinking/thoughts, identity/worth, fear of the future, rejection/loneliness, sleep, purity, waiting/hope, anger/offense, health (careful, see guardrails). No repeats within 3 days.
+- **hook**: 4 lines split with `|`, each about 34 characters or fewer. The pattern:
+  1. Time span + what they tried ("I begged God for peace for 3 years.")
+  2. "Nothing changed" beat ("Nothing changed. Then I read")
+  3. The turn, pointing at Jesus / a verse ("how Jesus actually prayed.")
+  4. The curiosity gap ("And I'm embarrassed to admit:" / "Here's what I'm admitting:" / "And it wrecked me:")
+  Vary line 4 so the feed doesn't feel templated.
+- **scene**: outfit + setting + light. Never repeat an outfit within a week. Mix city, nature, home, car (parked), café, beach, golden hour, overcast. No phone visible (it's a selfie). No logos or brands.
+- **caption**: the reference format, a numbered confession:
+  - Opener: "After [time] of [struggle], here's what I'm admitting:"
+  - 6–7 numbered beats: the failed approach → the verse where Jesus SPEAKS to the thing → the reframe (we speak to the storm, we don't describe it to God) → what she says out loud now (an actual quoted declaration) → honest line ("some nights my voice shakes") → identity close.
+  - Closing paragraph: "you're not alone" + the one-line reframe.
+  - CTA: `Comment "KEYWORD" and I'll send you the declaration…`
+- **keyword**: one distinctive word that people won't type by accident. ✅ PEACE, NOSHAME, PROVIDE, CAPTIVE, BELOVED. ❌ LOVED, FREE, YES, AMEN (too common).
+- **dm**: the declaration sent by the auto-DM (≤640 characters, scripture-cited, first person, authority not begging; see `speaklife-declarations`).
+- **short**: 2–3 line version for X (≤280 characters) and Threads (≤500).
+- **yt_title**: ≤100 characters, ends with `#shorts`.
+- **tags_ig**: **max 5** hashtags (Instagram rejects more). **tags_tt**: up to 8.
+
+Keyword automations persist. Before creating one, check `blotato_list_automations`. If the keyword already exists, reuse it and don't create a duplicate.
+
+## Step 2 — Render (Genrok WAN 3.0)
+
+For each reel, call `generate_raw` with `model: wan-3-0`, `aspect_ratio: 9:16`, `resolution: 720p`, `duration: 8`, `audio: false`, `references.images: [{url: <face ref v2>}]`, a unique `idempotency_key` (`speaklife-hookpan-YYYYMMDD-rN`), and this prompt with `{scene}` swapped in:
+
+```
+Vertical front-camera iPhone selfie video of the woman in @image1 (same face, same slim neatly groomed eyebrows, long straight jet-black hair), filmed handheld at arm's length from a low angle slightly below her chin. {scene} She does NOT speak, mouth closed, no talking. Quiet reflective expression: looks into the lens with a small knowing half-smile, then slowly glances up and off to the side as if remembering something, presses her lips together, then looks back at the camera with a soft vulnerable smile. Camera: slow smooth handheld orbit, the phone drifts gently from her left to her right around her face with slight natural wobble, so the background swings across the frame. Realistic matte skin texture, authentic UGC phone footage, no text, no captions.
+```
+
+Fire all 5 in parallel. Renders take about 2–4 min. Poll `get_raw_generation` every ~60s. A failed run refunds its credits.
+
+## Step 3 — Finish
+
+1. Download each output (`ouizoqulytewpbstzqah.supabase.co`, allowed in the Default environment).
+2. Look at a contact sheet (`ffmpeg -vf "fps=1,scale=240:-1,tile=8x1"`). Reject: talking mouth, warped face, phone/hands in frame, brows gone bushy again, text artifacts. Re-render rejects once.
+3. Burn in the hook and music:
+   `python3 scripts/hook_overlay.py raw.mp4 final.mp4 "<hook with |>" piano.mp3`
+4. Check one frame for overlay margins.
+
+## Step 4 — Upload and schedule (Blotato)
+
+1. `blotato_create_presigned_upload_url` → `curl -X PUT -H "Content-Type: video/mp4" --data-binary @final.mp4 <presignedUrl>` → use `publicUrl`.
+2. `blotato_create_post` per account with `scheduledTime: YYYY-MM-DDTHH:MM:00-05:00` (ET; use `-04:00` during daylight saving):
+   - **Instagram**: `mediaType: reel`, `shareToFeed: true`, `isAiGenerated: true`, caption + `tags_ig` (≤5).
+   - **TikTok**: `privacyLevel: PUBLIC_TO_EVERYONE`, all disabled* false, `isBrandedContent: false`, `isYourBrand: false`, `isAiGenerated: true`, caption + `tags_tt`.
+   - **YouTube**: `title: yt_title`, `privacyStatus: public`, `shouldNotifySubscribers: true`, `containsSyntheticMedia: true`, `isMadeForKids: false`, `playlistIds: [Devotionals]`. Description = caption without the comment CTA (the DM automation is Instagram-only).
+   - **Threads / X**: `short`.
+3. Keyword auto-DM (Instagram only): `blotato_create_automation` on account `49725`, `isActive: true`, triggers comment-received + message-received on the keyword (lowercase), `dmMessage: dm`, 3 custom `commentReply` variants using `{{mention}}`.
+
+## Step 5 — Report
+
+Give a table: slot · theme · hook · keyword · post IDs. Include credits used (Genrok balance via `get_account`) and any rejected or re-rendered clips.
+
+## Guardrails
+
+- Elizabeth is an AI host: always set the AI / synthetic flags (IG `isAiGenerated`, TikTok `isAiGenerated`, YouTube `containsSyntheticMedia`).
+- No medical outcome claims. Health reels speak faith over fear and never tell anyone to skip treatment or promise a cure.
+- No fabricated specifics that read as verifiable facts (employer names, dollar amounts, diagnoses). Time spans and emotions are fine.
+- Scripture must be quoted or paraphrased accurately with the reference.
+- TikTok has no keyword auto-DM. Comments there need a manual reply, or point TikTok viewers to the link in bio.
+
+## Cost
+
+5 reels/day × 12 Genrok credits = **60 credits/day**. Check the balance before each batch. If it's under 60, say so and offer Grok via Higgsfield or a smaller batch.
