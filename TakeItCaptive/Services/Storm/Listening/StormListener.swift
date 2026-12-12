@@ -17,9 +17,9 @@ import CaptiveCore
 ///
 /// The round's audio session is set once for the whole round
 /// (`activateSession`): `.playAndRecord` with the speaker as the default
-/// route and Bluetooth allowed, so thunder can play right after a strike
-/// without the session being reconfigured; `.ambient` when speech is not
-/// available.
+/// route and Bluetooth hands-free allowed, so thunder can play right after
+/// a strike without the session being reconfigured; `.ambient` when speech
+/// is not available.
 ///
 /// TODO(speech): test `SpeechAnalyzer` / `SpeechTranscriber` (iOS 26) against
 /// `SFSpeechRecognizer` with `requiresOnDeviceRecognition` for latency and
@@ -141,7 +141,7 @@ final class StormListener: ObservableObject {
         do {
             if recording {
                 try session.setCategory(.playAndRecord, mode: .measurement,
-                                        options: [.defaultToSpeaker, .allowBluetooth])
+                                        options: [.defaultToSpeaker, .allowBluetoothHFP])
                 // Strikes land right after the mic stops; keep their haptics.
                 try? session.setAllowHapticsAndSystemSoundsDuringRecording(true)
             } else {
