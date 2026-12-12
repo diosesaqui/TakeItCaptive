@@ -31,6 +31,14 @@ so the project can also be regenerated with XcodeGen
 (`brew install xcodegen && xcodegen generate`), which replaces the
 committed project.
 
+### Xcode Cloud
+
+`Config/Secrets.xcconfig` is not in git, so Xcode Cloud builds get it from
+`ci_scripts/ci_post_clone.sh`, which writes it from the workflow's secret
+environment variables `POSTHOG_API_KEY` and `CLAUDE_PROXY_URL` (plain
+`https://...` address; optional `POSTHOG_HOST`). The build stops if either
+required value is missing.
+
 The scheme uses the StoreKit configuration file
 `TakeItCaptive/Resources/Products.storekit`, so purchases, the 3-day trial and
 the $19.99 fallback offer work locally without App Store Connect. Use Debug >
