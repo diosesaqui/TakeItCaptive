@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl:*)",
+      "Bash(ffmpeg:*)",
+      "Bash(ffprobe:*)",
+      "Bash(python3:*)",
+      "Bash(mkdir:*)",
+      "Bash(ls:*)",
+      "Bash(cp:*)",
+      "Bash(mv:*)",
+      "Bash(git fetch:*)",
+      "mcp__Genrok__get_account",
+      "mcp__Genrok__generate_raw",
+      "mcp__Genrok__get_raw_generation",
+      "mcp__Genrok__estimate_raw_generation",
+      "mcp__Genrok__list_raw_models",
+      "mcp__blatato__blotato_list_accounts",
+      "mcp__blatato__blotato_list_schedules",
+      "mcp__blatato__blotato_list_automations",
+      "mcp__blatato__blotato_create_presigned_upload_url",
+      "mcp__blatato__blotato_create_post",
+      "mcp__blatato__blotato_create_automation",
+      "mcp__higgsfield__balance",
+      "mcp__higgsfield__jobs_wait",
+      "SendUserFile"
+    ]
+  }
+}
