@@ -20,14 +20,11 @@
 import SwiftUI
 import CaptiveCore
 
-/// Legal links on the paywall.
+/// Legal links on the paywall. App Review requires both here for a
+/// subscription; the addresses live in `LegalLinks`.
 enum PaywallLinks {
-    /// Apple's standard EULA, as SpeakLife uses.
-    /// TODO(legal): swap for Take It Captive's own terms if it has any.
-    static let terms = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")
-    /// TODO(legal): Take It Captive's privacy policy URL. App Review requires
-    /// it on the paywall; the link is hidden until this is set.
-    static let privacy: URL? = nil
+    static let terms: URL? = LegalLinks.terms
+    static let privacy: URL? = LegalLinks.privacy
 }
 
 struct PaywallView: View {

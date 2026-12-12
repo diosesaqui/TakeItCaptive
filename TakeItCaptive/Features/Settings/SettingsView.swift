@@ -594,15 +594,9 @@ private enum SettingsLinks {
         let systemImage: String
     }
 
-    /// TODO(legal): Apple's standard EULA is a stand-in. Replace with the
-    /// app's own Terms page if there is one, and keep it the same as the
-    /// paywall's Terms link and the App Store Connect EULA field.
-    static let terms = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")
-
-    /// TODO(legal): set the privacy policy URL (required by App Review for
-    /// subscription apps; must match App Store Connect). The row is hidden
-    /// until this is set.
-    static let privacy: URL? = nil
+    /// Both addresses live in `LegalLinks`, shared with the paywall.
+    static let terms: URL? = LegalLinks.terms
+    static let privacy: URL? = LegalLinks.privacy
 
     static var legal: [LegalLink] {
         var links: [LegalLink] = []
