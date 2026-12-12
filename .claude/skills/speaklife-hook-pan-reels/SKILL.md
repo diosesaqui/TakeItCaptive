@@ -63,6 +63,8 @@ Write `batch_YYYY-MM-DD.json` (see `templates/batch_example.json`) with one entr
   - CTA: `Comment "KEYWORD" and I'll send you the declaration…`
 - **keyword**: one distinctive word that people won't type by accident. ✅ PEACE, NOSHAME, PROVIDE, CAPTIVE, BELOVED. ❌ LOVED, FREE, YES, AMEN (too common).
 - **dm**: the declaration sent by the auto-DM (≤640 characters, scripture-cited, first person, authority not begging; see `speaklife-declarations`).
+- **Promise = delivery.** The caption's CTA must promise exactly what `dm` contains and nothing else. If the caption says "the declaration I say every night", the DM opens with that declaration, and it matches the line quoted in the caption. Never promise a PDF, guide, plan, prayer list or anything the DM doesn't hold. Before scheduling, read each caption CTA next to its `dm` and fix any mismatch.
+- **CTA per platform.** Instagram: `Comment "KEYWORD" and I'll send you …` (the automation answers comments and DMs). TikTok can't auto-DM, so its caption says `DM "KEYWORD" to @speaklifeapp on Instagram and I'll send you …` (the Instagram message-received trigger delivers it). YouTube: drop the CTA. Threads/X: no CTA.
 - **short**: 2–3 line version for X (≤280 characters) and Threads (≤500).
 - **yt_title**: ≤100 characters, ends with `#shorts`.
 - **tags_ig**: **max 5** hashtags (Instagram rejects more). **tags_tt**: up to 8.
@@ -112,7 +114,7 @@ Give a table: slot · theme · hook · keyword · post IDs. Include credits used
 - No medical outcome claims. Health reels speak faith over fear and never tell anyone to skip treatment or promise a cure.
 - No fabricated specifics that read as verifiable facts (employer names, dollar amounts, diagnoses). Time spans and emotions are fine.
 - Scripture must be quoted or paraphrased accurately with the reference.
-- TikTok has no keyword auto-DM. Comments there need a manual reply, or point TikTok viewers to the link in bio.
+- TikTok has no keyword auto-DM. TikTok captions always send people to DM the keyword on Instagram (see CTA per platform), never "comment and I'll send".
 
 ## Cost
 
