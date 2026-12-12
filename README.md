@@ -159,16 +159,12 @@ App Store Connect
 - [ ] Description states that the app is not a substitute for professional care.
 
 Services and keys (nothing secret goes in the app)
-- [ ] Deploy the Claude proxy (for example a Cloudflare Worker holding the
-      API key; sends only the thought and topic, stores nothing, 3 s timeout)
-      (`server/claude-proxy`; the key goes in with `wrangler secret put
-      ANTHROPIC_API_KEY`), then set `CLAUDE_PROXY_URL` in
-      `Config/Secrets.xcconfig`. SpeakLife's Firebase functions already hold
-      an `ANTHROPIC_API_KEY` secret, so an HTTPS function there could serve as
-      the proxy instead, with no Firebase SDK in this app.
-- [ ] Create the PostHog project, set `POSTHOG_API_KEY` in
-      `Config/Secrets.xcconfig`, and add
-      the `posthog-ios` Swift package (session replay off, text masked).
+- [x] Deploy the Claude proxy (`proxy/`, Cloudflare Worker; see
+      proxy/README.md), set its `ANTHROPIC_API_KEY` secret, then set
+      `CLAUDE_PROXY_URL` in `Config/Secrets.xcconfig`.
+- [ ] Create the PostHog project and set `POSTHOG_API_KEY` (and
+      `POSTHOG_HOST` for the EU cloud) in `Config/Secrets.xcconfig`. The
+      `posthog-ios` package is already linked (session replay off, text masked).
 - [ ] Add the Meta SDK for install, trial-start and subscribe events
       (Aggregated Event Measurement, no tracking prompt).
 

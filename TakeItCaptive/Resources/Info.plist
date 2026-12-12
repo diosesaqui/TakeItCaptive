@@ -59,6 +59,8 @@
 	<string>$(CLAUDE_PROXY_URL)</string>
 	<key>PostHogAPIKey</key>
 	<string>$(POSTHOG_API_KEY)</string>
+	<key>PostHogHost</key>
+	<string>$(POSTHOG_HOST)</string>
 
 	<!-- UI -->
 	<key>UILaunchScreen</key>

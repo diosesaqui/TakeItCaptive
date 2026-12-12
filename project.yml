@@ -31,6 +31,9 @@ settings:
 packages:
   CaptiveKit:
     path: Packages/CaptiveKit
+  PostHog:
+    url: https://github.com/PostHog/posthog-ios
+    from: 3.59.3
 targets:
   TakeItCaptive:
     type: application
@@ -40,6 +43,8 @@ targets:
     dependencies:
       - package: CaptiveKit
         product: CaptiveCore
+      - package: PostHog
+        product: PostHog
     settings:
       base:
         INFOPLIST_FILE: TakeItCaptive/Resources/Info.plist

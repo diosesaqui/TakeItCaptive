@@ -13,9 +13,9 @@ import PostHog
 ///   go to PostHog (session replay off), and are also logged in DEBUG builds.
 /// - Otherwise: events are only logged with `os.Logger`.
 ///
-/// TODO(analytics): add the posthog-ios Swift package
-/// (https://github.com/PostHog/posthog-ios) to project.yml; until then
-/// `canImport(PostHog)` is false and the app only logs.
+/// The posthog-ios package (3.59.3+, same as SpeakLife) is linked in the
+/// Xcode project. Key and host come from Config/Secrets.xcconfig
+/// (POSTHOG_API_KEY, POSTHOG_HOST); with no key the app only logs.
 /// TODO(analytics): Meta SDK (facebook-ios-sdk, FacebookCore) for Meta ads
 /// attribution: log install (automatic app events), trial start
 /// (`.subscription(.trialStarted)` -> `StartTrial`) and subscribe
@@ -28,7 +28,7 @@ enum AnalyticsService {
         let logger = LoggingAnalytics()
         #if canImport(PostHog)
         if let apiKey = postHogAPIKey {
-            let postHog = PostHogAnalytics(apiKey: apiKey)
+            let postHog = PostHogAnalytics(apiKey: apiKey, host: postHogHost)
             #if DEBUG
             return MultiAnalytics(sinks: [postHog, logger])
             #else
@@ -47,6 +47,14 @@ enum AnalyticsService {
         let key = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !key.isEmpty, !key.contains("$(") else { return nil }
         return key
+    }
+
+    /// `PostHogHost` from Info.plist, defaulting to PostHog's US cloud.
+    static var postHogHost: String {
+        let raw = (Bundle.main.object(forInfoDictionaryKey: "PostHogHost") as? String)?
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        guard raw.hasPrefix("https://"), !raw.contains("$(") else { return "https://us.i.posthog.com" }
+        return raw
     }
 
     /// Tags every event so one PostHog project can hold both apps' funnels.

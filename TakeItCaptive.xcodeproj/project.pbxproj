@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		878C4BC26698F2A193B12569 /* CaptiveCore in Frameworks */ = {isa = PBXBuildFile; productRef = E07036B5367EDC4E164C8BB4 /* CaptiveCore */; };
+		0B9802DC16146E05D802AF77 /* PostHog in Frameworks */ = {isa = PBXBuildFile; productRef = EAC16F59167EF3B5698F6033 /* PostHog */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -48,6 +49,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				878C4BC26698F2A193B12569 /* CaptiveCore in Frameworks */,
+				0B9802DC16146E05D802AF77 /* PostHog in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -104,6 +106,7 @@
 			name = TakeItCaptive;
 			packageProductDependencies = (
 				E07036B5367EDC4E164C8BB4 /* CaptiveCore */,
+				EAC16F59167EF3B5698F6033 /* PostHog */,
 			);
 			productName = TakeItCaptive;
 			productReference = 39336BD3A0262B77EFBBEFA1 /* TakeItCaptive.app */;
@@ -136,6 +139,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				715E1E3F015A64BA0327CAEF /* XCLocalSwiftPackageReference "Packages/CaptiveKit" */,
+				00B0E0AC332490BE14882382 /* XCRemoteSwiftPackageReference "posthog-ios" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 0A2C978E52A76F0AA9F68BB5 /* Products */;
@@ -379,10 +383,26 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		00B0E0AC332490BE14882382 /* XCRemoteSwiftPackageReference "posthog-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/PostHog/posthog-ios";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.59.3;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
 		E07036B5367EDC4E164C8BB4 /* CaptiveCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = CaptiveCore;
+		};
+		EAC16F59167EF3B5698F6033 /* PostHog */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 00B0E0AC332490BE14882382 /* XCRemoteSwiftPackageReference "posthog-ios" */;
+			productName = PostHog;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

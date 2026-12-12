@@ -1,5 +1,6 @@
 // Shared build settings. Local secrets come from Secrets.xcconfig, which is
 // gitignored; the build still works when it is missing.
 POSTHOG_API_KEY =
+POSTHOG_HOST = https:/$()/us.i.posthog.com
 CLAUDE_PROXY_URL =
 #include? "Secrets.xcconfig"
