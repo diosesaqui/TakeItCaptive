@@ -85,3 +85,21 @@ struct RollingCounter: View {
         onLanded?()
     }
 }
+
+/// The line under the big counter: "declaration spoken" / "declarations
+/// spoken". The number is drawn above it, and a String Catalog plural must
+/// contain its number, so one and many are two separate strings. English and
+/// Spanish both use the singular for exactly 1 only.
+struct SpokenCaption: View {
+    let count: Int
+
+    var body: some View {
+        if count == 1 {
+            Text("counter.caption.one",
+                 comment: "Under the big counter when it shows 1: 'declaration spoken'. The number is shown above.")
+        } else {
+            Text("counter.caption.other",
+                 comment: "Under the big counter for any number but 1: 'declarations spoken'. The number is shown above.")
+        }
+    }
+}

@@ -4261,42 +4261,34 @@
         }
       }
     },
-    "counter.caption %lld": {
+    "counter.caption.one": {
       "localizations": {
         "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "declaration spoken"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "declarations spoken"
-                }
-              }
-            }
+          "stringUnit": {
+            "state": "translated",
+            "value": "declaration spoken"
           }
         },
         "es": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "declaración pronunciada"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "declaraciones pronunciadas"
-                }
-              }
-            }
+          "stringUnit": {
+            "state": "translated",
+            "value": "declaración pronunciada"
+          }
+        }
+      }
+    },
+    "counter.caption.other": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "declarations spoken"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "declaraciones pronunciadas"
           }
         }
       }

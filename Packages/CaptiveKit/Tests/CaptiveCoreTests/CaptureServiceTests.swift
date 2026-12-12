@@ -85,15 +85,16 @@ final class CaptureServiceTests: XCTestCase {
     }
 
     func testCrisisEntryIsNotCounted() async throws {
-        let h = makeHarness(subscribed: false, records: [try record()])
+        let used = FreeAllowance.freeCapturesAfterOnboarding - 1
+        let h = makeHarness(subscribed: false, records: try (0..<used).map { _ in try record() })
         _ = await h.service.submit(thought: "I'm suicidal", inputMethod: .typed, isOnboarding: false)
         _ = await h.service.submit(thought: "I'm suicidal", inputMethod: .typed, isOnboarding: false)
 
-        // One capture used, crises not counted: the second free capture is still there.
+        // Crises not counted: the last free capture is still there.
         let outcome = await h.service.submit(thought: "What if everything falls apart?", inputMethod: .typed, isOnboarding: false)
         XCTAssertNotNil(answered(outcome))
         let stored = await h.storage.records.count
-        XCTAssertEqual(stored, 1)
+        XCTAssertEqual(stored, used)
     }
 
     func testSafetyRunsBeforeEverythingEvenWithAFakeVerdict() async {

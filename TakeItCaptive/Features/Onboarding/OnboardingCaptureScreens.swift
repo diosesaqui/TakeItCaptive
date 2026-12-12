@@ -35,34 +35,27 @@ struct OnboardingNameItScreen: View {
     init(model: OnboardingViewModel) { self.model = model }
 
     var body: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(alignment: .leading, spacing: OnboardingMetrics.section) {
-                ThemeEyebrow(model.answer == nil
-                             ? String(localized: "Name it")
-                             : String(localized: "It is written"))
-                    .themeAppear(visible)
-                if let answer = model.answer {
-                    answerCard(answer)
-                } else {
-                    prompt
-                    if let declined = model.declinedMessage {
-                        declinedCard(declined)
-                            .transition(.opacity)
-                    }
-                }
-                if let message = model.errorMessage {
-                    Text(message)
-                        .themeText(.callout)
-                        .foregroundStyle(Theme.Colors.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
+        CuedScroll {
+            ThemeEyebrow(model.answer == nil
+                         ? String(localized: "Name it")
+                         : String(localized: "It is written"))
+                .themeAppear(visible)
+            if let answer = model.answer {
+                answerCard(answer)
+            } else {
+                prompt
+                if let declined = model.declinedMessage {
+                    declinedCard(declined)
+                        .transition(.opacity)
                 }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, Theme.Space.screen)
-            .padding(.top, OnboardingMetrics.top)
-            .padding(.bottom, Theme.Space.l)
+            if let message = model.errorMessage {
+                Text(message)
+                    .themeText(.callout)
+                    .foregroundStyle(Theme.Colors.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
-        .scrollBounceBehavior(.basedOnSize)
         .scrollDismissesKeyboard(.interactively)
         .pinnedActions {
             VStack(spacing: Theme.Space.xs) {
@@ -168,6 +161,7 @@ struct OnboardingNameItScreen: View {
 struct OnboardingBeatItScreen: View {
     @ObservedObject var model: OnboardingViewModel
 
+    @State private var compact = false
     @State private var visible = false
     @State private var counter = 0
     @State private var landed = false
@@ -184,55 +178,52 @@ struct OnboardingBeatItScreen: View {
     private var isSpoken: Bool { model.spoken != nil }
 
     var body: some View {
-        GeometryReader { proxy in
-            ScrollView(showsIndicators: false) {
-                VStack(spacing: isSpoken ? Theme.Space.xl : OnboardingMetrics.section) {
-                    // The signature capture: the thought cloud waits while they
-                    // speak; once it is spoken the gold bubble rises in front of
-                    // it. Exactly one capture haptic: HoldToSpeakMic fires it on
-                    // a counted release; for the tap path this screen fires it
-                    // when the save lands. The mark itself stays silent.
-                    CaptiveMark(revealed: markRevealed, glow: true, haptic: false)
-                        .frame(width: 120, height: 120)
-                        .themeAppear(visible)
-                    Text(isSpoken ? String(localized: "Taken captive.") : String(localized: "Speak it out loud."))
-                        .themeText(isSpoken ? ThemeTextStyle.display : ThemeTextStyle.title)
-                        .foregroundStyle(Theme.Colors.textPrimary)
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityAddTraits(.isHeader)
-                        .contentTransition(.opacity)
-                        .themeAppear(visible, delay: 0.2)
-                    if isSpoken {
-                        // The moment alone: the counter and one line. The
-                        // three parts stay on the screens before it.
-                        spokenMoment
-                            .transition(.opacity)
-                    } else if let answer = model.answer {
-                        // Name it, Answer it, Beat it. They say the rebuke,
-                        // then the declaration.
-                        SpokenAnswerParts(answer: answer, appeared: visible)
-                            .transition(.opacity)
-                    }
-                    if let message = model.errorMessage {
-                        Text(message)
-                            .themeText(.callout)
-                            .foregroundStyle(Theme.Colors.textSecondary)
-                            .multilineTextAlignment(.center)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.horizontal, Theme.Space.screen)
-                .padding(.vertical, Theme.Space.xl)
-                // Vertically centered when it fits, scrolling when it doesn't
-                // (large Dynamic Type, a long Spanish line).
-                .frame(minHeight: proxy.size.height)
-                .animation(.easeInOut(duration: 0.45), value: isSpoken)
+        CuedScroll(alignment: .center, spacing: isSpoken ? Theme.Space.xl : compact ? Theme.Space.m : OnboardingMetrics.section,
+                   centered: true, cueVisible: !isSpoken) {
+            // The signature capture: the thought cloud waits while they
+            // speak; once it is spoken the gold bubble rises in front of
+            // it. Exactly one capture haptic: HoldToSpeakMic fires it on
+            // a counted release; for the tap path this screen fires it
+            // when the save lands. The mark itself stays silent. Small
+            // while they speak; on the smallest iPhones it and the title
+            // wait until after, so the words have the room (the mic's own
+            // label says the same thing).
+            if isSpoken || !compact {
+                CaptiveMark(revealed: markRevealed, glow: true, haptic: false)
+                    .frame(width: isSpoken ? 120 : 64, height: isSpoken ? 120 : 64)
+                    .themeAppear(visible)
+                Text(isSpoken ? String(localized: "Taken captive.") : String(localized: "Speak it out loud."))
+                    .themeText(isSpoken ? ThemeTextStyle.display : ThemeTextStyle.title)
+                    .foregroundStyle(Theme.Colors.textPrimary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                    .contentTransition(.opacity)
+                    .themeAppear(visible, delay: 0.2)
             }
-            .scrollBounceBehavior(.basedOnSize)
+            if isSpoken {
+                // The moment alone: the counter and one line. The
+                // three parts stay on the screens before it.
+                spokenMoment
+                    .transition(.opacity)
+            } else if let answer = model.answer {
+                // Only what they say: the rebuke, then the declaration. They
+                // read the verse on the screen before, and here it would push
+                // the declaration under the mic.
+                SpokenAnswerParts(answer: answer, showsVerse: false, appeared: visible)
+                    .transition(.opacity)
+            }
+            if let message = model.errorMessage {
+                Text(message)
+                    .themeText(.callout)
+                    .foregroundStyle(Theme.Colors.textSecondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
+        .animation(.easeInOut(duration: 0.45), value: isSpoken)
         .pinnedActions { bottom }
+        .readsCompactHeight($compact)
         .onAppear { visible = true }
         .onChange(of: model.spoken) { _, spoken in
             guard let spoken else { return }
@@ -263,7 +254,8 @@ struct OnboardingBeatItScreen: View {
             VStack(spacing: Theme.Space.xs) {
                 // Paced for both spoken lines: the rebuke, then the declaration.
                 HoldToSpeakMic(declaration: SpokenAnswerParts.spokenLines(rebuke: answer.rebuke,
-                                                                           declaration: answer.declaration)) { holdDurationMs in
+                                                                           declaration: answer.declaration),
+                               size: compact ? 72 : 100) { holdDurationMs in
                     spokeByTap = false
                     Task { await model.completeSpoken(holdDurationMs: holdDurationMs) }
                 }
@@ -317,30 +309,23 @@ struct OnboardingReminderScreen: View {
     init(model: OnboardingViewModel) { self.model = model }
 
     var body: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(alignment: .leading, spacing: OnboardingMetrics.section) {
-                ThemeEyebrow(String(localized: "Speak it again"))
-                    .themeAppear(visible)
-                VStack(alignment: .leading, spacing: Theme.Space.s) {
-                    // The owner is choosing new wording for this headline;
-                    // keep the text as it is until then.
-                    OnboardingTitle("The more you speak it, the more you beat it.")
-                        .themeAppear(visible, delay: 0.2)
-                    Text("Want us to send this verse back to you through the day?")
-                        .themeText(.body)
-                        .foregroundStyle(Theme.Colors.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .themeAppear(visible, delay: 0.6)
-                }
-                schedule
-                    .themeAppear(visible, delay: 1.0)
+        CuedScroll {
+            ThemeEyebrow(String(localized: "Speak it again"))
+                .themeAppear(visible)
+            VStack(alignment: .leading, spacing: Theme.Space.s) {
+                // The owner is choosing new wording for this headline;
+                // keep the text as it is until then.
+                OnboardingTitle("The more you speak it, the more you beat it.")
+                    .themeAppear(visible, delay: 0.2)
+                Text("Want us to send this verse back to you through the day?")
+                    .themeText(.body)
+                    .foregroundStyle(Theme.Colors.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .themeAppear(visible, delay: 0.6)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, Theme.Space.screen)
-            .padding(.top, OnboardingMetrics.top)
-            .padding(.bottom, Theme.Space.l)
+            schedule
+                .themeAppear(visible, delay: 1.0)
         }
-        .scrollBounceBehavior(.basedOnSize)
         .pinnedActions {
             VStack(spacing: Theme.Space.xs) {
                 GoldButton(title: String(localized: "Yes, send it to me"), isLoading: model.isRequestingReminders) {

@@ -19,18 +19,11 @@ struct AnswerView: View {
     @State private var appeared = false
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                thought
-                    .themeAppear(appeared)
+        CuedScroll(spacing: Theme.Space.xxl, top: Theme.Space.l) {
+            thought
+                .themeAppear(appeared)
 
-                AnswerParts(answer: answer, size: .large, appeared: appeared)
-                    .padding(.top, Theme.Space.xxl)
-            }
-            .padding(.horizontal, Theme.Space.screen)
-            .padding(.top, Theme.Space.l)
-            .padding(.bottom, Theme.Space.xxl)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            AnswerParts(answer: answer, size: .large, appeared: appeared)
         }
         .pinnedActions {
             GoldButton(title: String(localized: "Speak it")) {

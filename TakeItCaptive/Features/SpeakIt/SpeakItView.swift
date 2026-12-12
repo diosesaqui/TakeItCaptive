@@ -1,9 +1,8 @@
 import SwiftUI
 import CaptiveCore
 
-/// Speak it: the three parts in order (Name it, Answer it, Beat it), then
-/// hold the mic and say both spoken lines out loud, the rebuke first, then
-/// the declaration. Handles both
+/// Speak it: hold the mic and say both spoken lines out loud, the rebuke
+/// first (Name it), then the declaration (Beat it). Handles both
 /// `.speakNew(AnswerBox)` and `.speakAgain(UUID)`.
 struct SpeakItView: View {
 
@@ -21,6 +20,7 @@ struct SpeakItView: View {
     }
 
     @State private var appeared = false
+    @State private var compact = false
 
     var body: some View {
         ZStack {
@@ -36,6 +36,7 @@ struct SpeakItView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .readsCompactHeight($compact)
         .premiumBackground(glow: 0.6)
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.hidden, for: .navigationBar)
@@ -51,8 +52,10 @@ struct SpeakItView: View {
     // MARK: - Content
 
     private var content: some View {
-        ScrollView {
-            VStack(spacing: Theme.Space.l) {
+        CuedScroll(alignment: .center, spacing: compact ? Theme.Space.m : Theme.Space.l) {
+            // The smallest iPhones give its room to the two lines; the mic's
+            // own label says the same thing.
+            if !compact {
                 Text("Speak it out loud")
                     .themeText(.title)
                     .foregroundColor(Theme.Colors.textPrimary)
@@ -60,24 +63,23 @@ struct SpeakItView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
                     .themeAppear(appeared)
-
-                // Name it, Answer it, Beat it, in order. They say the
-                // rebuke, then the declaration; the verse is read.
-                SpokenAnswerParts(rebuke: model.rebuke,
-                                  verseText: model.verseText,
-                                  reference: model.verseReference,
-                                  declaration: model.declaration,
-                                  appeared: appeared)
             }
-            .padding(.horizontal, Theme.Space.screen)
-            .padding(.top, Theme.Space.xl)
-            .padding(.bottom, Theme.Space.l)
-            .frame(maxWidth: .infinity)
+
+            // Only what they say: the rebuke, then the declaration. They read
+            // the verse just before this (Answer, History, or the reminder);
+            // here it would push the declaration under the mic. A v1 thought
+            // has no rebuke, so it keeps its verse.
+            SpokenAnswerParts(rebuke: model.rebuke,
+                              verseText: model.verseText,
+                              reference: model.verseReference,
+                              declaration: model.declaration,
+                              showsVerse: model.rebuke.isEmpty,
+                              appeared: appeared)
         }
         .pinnedActions {
             VStack(spacing: Theme.Space.xs) {
                 // Paced for both lines: the rebuke, then the declaration.
-                HoldToSpeakMic(declaration: model.spokenLines) { holdMs in
+                HoldToSpeakMic(declaration: model.spokenLines, size: compact ? 72 : 100) { holdMs in
                     speak(holdMs)
                 }
                 .disabled(model.state == .saving)

@@ -146,6 +146,8 @@ struct SpokenAnswerParts: View {
     /// "Isaías 26:3 · RV1909".
     let reference: String
     let declaration: String
+    /// False leaves only the lines that are said out loud.
+    var showsVerse: Bool = true
     /// Drives the staggered rise-in; pass true to show everything at once.
     var appeared: Bool = true
 
@@ -159,7 +161,7 @@ struct SpokenAnswerParts: View {
                 nameIt
                     .themeAppear(appeared, delay: 0.15)
             }
-            if !verseText.isEmpty {
+            if showsVerse && !verseText.isEmpty {
                 answerIt
                     .themeAppear(appeared, delay: 0.3)
             }
@@ -223,10 +225,10 @@ struct SpokenAnswerParts: View {
 }
 
 extension SpokenAnswerParts {
-    init(answer: Answer, appeared: Bool = true) {
+    init(answer: Answer, showsVerse: Bool = true, appeared: Bool = true) {
         self.init(rebuke: answer.rebuke, verseText: answer.verseText,
                   reference: AnswerParts.referenceLine(answer.referenceDisplay, translation: answer.translation),
-                  declaration: answer.declaration, appeared: appeared)
+                  declaration: answer.declaration, showsVerse: showsVerse, appeared: appeared)
     }
 
     /// What is said out loud, in order, for the mic's pacing: the rebuke,

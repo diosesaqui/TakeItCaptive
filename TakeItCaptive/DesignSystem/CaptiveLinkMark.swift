@@ -112,33 +112,45 @@ struct CaptiveMark: View {
             .offset(x: floating ? side * 0.008 : 0, y: floating ? side * 0.004 : 0)
     }
 
+    // In two steps with the numbers worked out first: as one expression it is
+    // too long for the compiler to type-check.
     private func bubble(side: CGFloat) -> some View {
-        SpeechBubbleShape()
-            .fill(LinearGradient(colors: [Theme.Colors.bubbleGold, Theme.Colors.gold,
-                                          Theme.Colors.goldDeep, Theme.Colors.bubbleOrange],
-                                 startPoint: .topLeading, endPoint: .bottomTrailing))
-            // Inner edge light along the top.
-            .overlay(
-                SpeechBubbleShape()
-                    .stroke(LinearGradient(colors: [Color.white.opacity(0.6), Color.white.opacity(0)],
-                                           startPoint: .top, endPoint: .center),
-                            lineWidth: max(side * 0.016, 1))
-                    .clipShape(SpeechBubbleShape())
-            )
-            .frame(width: side * 0.52, height: side * 0.48)
+        let warmth: Double = glow && revealed ? 0.30 + 0.30 * bloom : 0
+        let rise: CGFloat = revealed ? 0 : side * 0.10
+        let bob: CGFloat = floating ? -side * 0.012 : 0
+        let motion: Animation = reduceMotion ? .easeOut(duration: 0.25) : Theme.Motion.land
+
+        return bubbleBody(side: side)
             // Lift off the cloud, then the warm glow.
             .shadow(color: Theme.Colors.nightDeep.opacity(0.45), radius: side * 0.035, x: 0, y: side * 0.02)
-            .shadow(color: Theme.Colors.bubbleGold.opacity(glow && revealed ? 0.30 + 0.30 * bloom : 0),
-                    radius: side * 0.07)
+            .shadow(color: Theme.Colors.bubbleGold.opacity(warmth), radius: side * 0.07)
             // The reveal: rise and grow from the tail's corner.
             .scaleEffect(revealed ? 1 : 0.55, anchor: .bottomTrailing)
             .opacity(revealed ? 1 : 0)
-            .offset(y: revealed ? 0 : side * 0.10)
-            .animation(reduceMotion ? .easeOut(duration: 0.25) : Theme.Motion.land, value: revealed)
+            .offset(y: rise)
+            .animation(motion, value: revealed)
             // Seated in front of the cloud, lower right.
             .offset(x: side * 0.14, y: side * 0.16)
             // Idle bob.
-            .offset(y: floating ? -side * 0.012 : 0)
+            .offset(y: bob)
+    }
+
+    private func bubbleBody(side: CGFloat) -> some View {
+        let fill = LinearGradient(colors: [Theme.Colors.bubbleGold, Theme.Colors.gold,
+                                           Theme.Colors.goldDeep, Theme.Colors.bubbleOrange],
+                                  startPoint: .topLeading, endPoint: .bottomTrailing)
+        let edgeLight = LinearGradient(colors: [Color.white.opacity(0.6), Color.white.opacity(0)],
+                                       startPoint: .top, endPoint: .center)
+
+        return SpeechBubbleShape()
+            .fill(fill)
+            // Inner edge light along the top.
+            .overlay(
+                SpeechBubbleShape()
+                    .stroke(edgeLight, lineWidth: max(side * 0.016, 1))
+                    .clipShape(SpeechBubbleShape())
+            )
+            .frame(width: side * 0.52, height: side * 0.48)
     }
 
     // MARK: Motion
@@ -262,11 +274,11 @@ struct SpeechBubbleShape: Shape {
         path.addLine(to: CGPoint(x: x1, y: y1 - corner))
         path.addArc(tangent1End: CGPoint(x: x1, y: y1), tangent2End: CGPoint(x: tailRight, y: y1), radius: corner)
         path.addQuadCurve(to: tip,
-                          control: CGPoint(x: tailRight + (tip.x - tailRight) * 0.15,
-                                           y: y1 + tailHeight * 0.65))
+                          control: CGPoint(x: tailRight + (tip.x - tailRight) * 0.55,
+                                           y: y1 + tailHeight * 0.45))
         path.addQuadCurve(to: CGPoint(x: tailLeft, y: y1),
-                          control: CGPoint(x: tailLeft + (tip.x - tailLeft) * 0.55,
-                                           y: y1 + tailHeight * 0.30))
+                          control: CGPoint(x: tailLeft + (tip.x - tailLeft) * 0.40,
+                                           y: y1 + tailHeight * 0.75))
         path.addLine(to: CGPoint(x: x0 + corner, y: y1))
         path.addArc(tangent1End: CGPoint(x: x0, y: y1), tangent2End: CGPoint(x: x0, y: y1 - corner), radius: corner)
         path.addLine(to: CGPoint(x: x0, y: y0 + corner))
