@@ -31,7 +31,7 @@ struct HomeView: View {
                 .padding(.horizontal, Theme.Space.screen)
                 .padding(.top, Theme.Space.xs)
 
-            ScrollView {
+            CuedScroll(alignment: .center, spacing: 0, top: 0) {
                 VStack(spacing: 0) {
                     counterHero
                         .padding(.top, Theme.Space.xs)
@@ -69,8 +69,6 @@ struct HomeView: View {
                     }
                     .padding(.top, Theme.Space.xxl)
                 }
-                .padding(.horizontal, Theme.Space.screen)
-                .padding(.bottom, Theme.Space.l)
                 .animation(.easeOut(duration: 0.25), value: model.notice)
                 .animation(.easeOut(duration: 0.25), value: model.declinedMessage)
             }
