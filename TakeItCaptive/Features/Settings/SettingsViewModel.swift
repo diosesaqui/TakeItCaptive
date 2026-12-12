@@ -55,6 +55,8 @@ final class SettingsViewModel: ObservableObject {
         Task {
             if enabled {
                 let granted = await environment.reminders.requestAuthorization()
+                environment.analytics.track(.reminderPermissionAnswered(placement: .settings,
+                                                                        allowTapped: true, granted: granted))
                 guard granted else {
                     remindersEnabled = false
                     showNotificationsDenied = true
