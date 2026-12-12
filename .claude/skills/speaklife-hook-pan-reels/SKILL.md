@@ -39,12 +39,7 @@ Write `batch_YYYY-MM-DD.json` (see `templates/batch_example.json`) with one entr
   1. Time span + what they tried ("I begged God for peace for 3 years.")
   2. "Nothing changed" beat ("Nothing changed. Then I read")
   3. The turn, pointing at Jesus / a verse ("how Jesus actually prayed.")
-  4. The curiosity gap: an open loop that sends people to the caption. Match it to the emotion of the theme, and **use "embarrassed" at most once per day** (5 a day on one account gets templated fast). Use each closer at most once per day and don't reuse yesterday's. Bank:
-     - Regret: "And I'm embarrassed to admit:" / "I wish I'd known sooner:" / "Honestly, it humbled me:"
-     - Revelation: "And it changed everything:" / "I'd been reading it wrong:" / "Nobody ever told me this:"
-     - Confession: "Here's what I'm admitting:" / "Here's the hard truth:" / "And I have to be honest:"
-     - Emotion: "And it wrecked me:" / "And I cried in my car:" (only if the scene fits) / "And I finally exhaled:"
-     - Direct: "Here's what I do now:" / "This is what broke it:" / "Read this before you pray tonight:"
+  4. The curiosity gap (the "closer"): an open loop that sends people to the caption. Pick it from the 25 in `templates/hook_closers.md`, which all say "I'm about to admit something real." **"Embarrassed" at most once per day. No closer twice in a day, and none reused within 5 days.** Store it in the reel's `closer` field.
   Also vary lines 1–3: not every hook needs "X years" + "Then I read". Mix in a question ("Why does God feel silent at 2am?"), a contrast ("I knew the verses. I still panicked."), or a Jesus fact ("Jesus never asked God to calm the storm.").
   The caption's opening line ("After 2 years of…, here's what I'm admitting:") should also echo that reel's line 4, not repeat the same phrase every time.
 - **scene**: outfit + setting + **pose/action** + light. Never repeat an outfit within a week. No phone visible (it's a selfie). No logos or brands.
