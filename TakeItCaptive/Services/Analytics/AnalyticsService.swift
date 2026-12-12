@@ -1,0 +1,104 @@
+import Foundation
+import os
+import CaptiveCore
+#if canImport(PostHog)
+import PostHog
+#endif
+
+/// The one analytics door. Everything goes through `AnalyticsTracking` with a
+/// typed `AnalyticsEvent`, whose properties are enums, numbers and fixed
+/// strings only, so thought text cannot reach any destination.
+///
+/// - `PostHogAPIKey` set in Info.plist and the PostHog package linked: events
+///   go to PostHog (session replay off), and are also logged in DEBUG builds.
+/// - Otherwise: events are only logged with `os.Logger`.
+///
+/// TODO(analytics): add the posthog-ios Swift package
+/// (https://github.com/PostHog/posthog-ios) to project.yml; until then
+/// `canImport(PostHog)` is false and the app only logs.
+/// TODO(analytics): Meta SDK (facebook-ios-sdk, FacebookCore) for Meta ads
+/// attribution: log install (automatic app events), trial start
+/// (`.subscription(.trialStarted)` -> `StartTrial`) and subscribe
+/// (`.subscription(.converted)` -> `Subscribe`). Rely on Aggregated Event
+/// Measurement; no tracking-permission prompt in v1. Add it here as a third
+/// `AnalyticsTracking` sink so no screen calls Meta directly.
+enum AnalyticsService {
+
+    static func live() -> AnalyticsTracking {
+        let logger = LoggingAnalytics()
+        #if canImport(PostHog)
+        if let apiKey = postHogAPIKey {
+            let postHog = PostHogAnalytics(apiKey: apiKey)
+            #if DEBUG
+            return MultiAnalytics(sinks: [postHog, logger])
+            #else
+            return postHog
+            #endif
+        }
+        #endif
+        return logger
+    }
+
+    /// `PostHogAPIKey` from Info.plist, or nil when missing, empty or an
+    /// unexpanded build setting. A PostHog project key is public and
+    /// write-only, so it may live in the app.
+    static var postHogAPIKey: String? {
+        guard let raw = Bundle.main.object(forInfoDictionaryKey: "PostHogAPIKey") as? String else { return nil }
+        let key = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !key.isEmpty, !key.contains("$(") else { return nil }
+        return key
+    }
+
+    /// Tags every event so one PostHog project can hold both apps' funnels.
+    static let appPropertyKey = "app"
+    static let appPropertyValue = "take_it_captive"
+}
+
+/// Writes the event name and its properties to the unified log. Never the
+/// thought: `AnalyticsEvent` cannot carry it.
+struct LoggingAnalytics: AnalyticsTracking {
+    private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "TakeItCaptive", category: "analytics")
+
+    func track(_ event: AnalyticsEvent) {
+        let properties = event.properties
+            .sorted { $0.key < $1.key }
+            .map { "\($0.key)=\($0.value)" }
+            .joined(separator: " ")
+        logger.info("\(event.name, privacy: .public) \(properties, privacy: .public)")
+    }
+}
+
+/// Sends each event to several sinks.
+struct MultiAnalytics: AnalyticsTracking {
+    let sinks: [AnalyticsTracking]
+
+    func track(_ event: AnalyticsEvent) {
+        for sink in sinks { sink.track(event) }
+    }
+}
+
+#if canImport(PostHog)
+/// PostHog, configured for privacy: anonymous ids by default, no session
+/// replay, no autocaptured screens, text inputs masked should replay ever be
+/// turned on.
+final class PostHogAnalytics: AnalyticsTracking, @unchecked Sendable {
+
+    init(apiKey: String, host: String = "https://us.i.posthog.com") {
+        // Same setup as SpeakLife's PostHogAnalyticsProvider.
+        let config = PostHogConfig(projectToken: apiKey, host: host)
+        config.captureScreenViews = false
+        config.captureApplicationLifecycleEvents = false
+        config.sessionReplay = false
+        config.sessionReplayConfig.maskAllTextInputs = true
+        config.sessionReplayConfig.maskAllImages = true
+        PostHogSDK.shared.setup(config)
+    }
+
+    func track(_ event: AnalyticsEvent) {
+        var properties: [String: Any] = [:]
+        for (key, value) in event.properties { properties[key] = value }
+        properties[AnalyticsService.appPropertyKey] = AnalyticsService.appPropertyValue
+        PostHogSDK.shared.capture(event.name, properties: properties)
+    }
+}
+#endif

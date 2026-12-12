@@ -1,0 +1,113 @@
+import Foundation
+import CaptiveCore
+
+/// Home: the counter, the thought field, dictation and submit.
+@MainActor
+final class HomeViewModel: ObservableObject {
+
+    @Published var text: String = ""
+    @Published private(set) var totalSpoken: Int = 0
+    @Published private(set) var isSubmitting = false
+    @Published private(set) var isListening = false
+    /// A short, plain line shown under the field (dictation problems).
+    @Published var notice: String?
+
+    private let capture: CaptureHandling
+    private let storage: StorageService
+    private let speech: SpeechTranscribing
+
+    /// True once dictation added words to the field, for `capture_submitted`.
+    private var usedVoice = false
+    /// Whatever was in the field before dictation started.
+    private var textBeforeDictation = ""
+
+    init(capture: CaptureHandling, storage: StorageService, speech: SpeechTranscribing) {
+        self.capture = capture
+        self.storage = storage
+        self.speech = speech
+    }
+
+    var canSubmit: Bool {
+        !trimmedText.isEmpty && !isSubmitting
+    }
+
+    private var trimmedText: String {
+        text.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    // MARK: - Counter
+
+    func refreshCounter() async {
+        if let total = try? await storage.totalSpoken() {
+            totalSpoken = total
+        }
+    }
+
+    // MARK: - Dictation
+
+    func toggleDictation() async {
+        if isListening {
+            stopDictation()
+            return
+        }
+
+        notice = nil
+        guard await speech.requestAuthorization() else {
+            notice = "Microphone or speech access is off. You can type your thought instead, or turn access on in Settings."
+            return
+        }
+
+        let base = trimmedText
+        textBeforeDictation = base.isEmpty ? "" : base + " "
+        do {
+            try speech.start { [weak self] partial in
+                guard let self else { return }
+                self.text = self.textBeforeDictation + partial
+                if !partial.isEmpty { self.usedVoice = true }
+            }
+            isListening = true
+            Haptics.soft()
+        } catch {
+            isListening = false
+            notice = "Dictation isn't available right now. You can type your thought instead."
+        }
+    }
+
+    func stopDictation() {
+        guard isListening else { return }
+        let heard = speech.stop()
+        isListening = false
+        if !heard.isEmpty {
+            text = textBeforeDictation + heard
+            usedVoice = true
+        }
+        Haptics.tick()
+    }
+
+    // MARK: - Submit
+
+    /// Runs the thought through the capture service (safety first, inside the
+    /// service). Returns nil when there was nothing to submit.
+    func submit() async -> CaptureOutcome? {
+        stopDictation()
+        let thought = trimmedText
+        guard !thought.isEmpty, !isSubmitting else { return nil }
+
+        isSubmitting = true
+        notice = nil
+        let method: InputMethod = usedVoice ? .voice : .typed
+        let outcome = await capture.submit(thought: thought, inputMethod: method, isOnboarding: false)
+        isSubmitting = false
+
+        switch outcome {
+        case .crisis, .answered:
+            // Clear the field so Home is empty when they come back.
+            text = ""
+            usedVoice = false
+        case .needsPaywall:
+            // Keep their words so they can answer it after subscribing.
+            break
+        }
+        return outcome
+    }
+}

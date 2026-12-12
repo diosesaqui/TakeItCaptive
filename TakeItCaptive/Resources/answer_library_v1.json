@@ -1,0 +1,3427 @@
+{
+  "version": 1,
+  "pairs": [
+    {
+      "id": "anx-001",
+      "topic": "anxiety",
+      "verseText": "Cast all your anxiety on him because he cares for you.",
+      "verseReference": "1 Peter 5:7",
+      "translation": "NIV",
+      "declaration": "I cast every care on God, because He cares for me.",
+      "keywords": [
+        "anxious",
+        "anxiety",
+        "worried",
+        "worry",
+        "can't stop worrying",
+        "stressed",
+        "on edge",
+        "nervous"
+      ]
+    },
+    {
+      "id": "anx-002",
+      "topic": "anxiety",
+      "verseText": "And the peace of God, which transcends all understanding, will guard your hearts and your minds in Christ Jesus.",
+      "verseReference": "Philippians 4:7",
+      "translation": "NIV",
+      "declaration": "God's peace guards my heart and mind in Christ.",
+      "keywords": [
+        "anxious",
+        "no peace",
+        "heart racing",
+        "mind racing",
+        "uneasy",
+        "restless",
+        "on edge"
+      ]
+    },
+    {
+      "id": "anx-003",
+      "topic": "anxiety",
+      "verseText": "But he was pierced for our transgressions, he was crushed for our iniquities; the punishment that brought us peace was on him, and by his wounds we are healed.",
+      "verseReference": "Isaiah 53:5",
+      "translation": "NIV",
+      "declaration": "Jesus was pierced for my peace, and that peace is mine.",
+      "keywords": [
+        "anxiety",
+        "no peace",
+        "panic",
+        "tormented",
+        "dread",
+        "sick with worry",
+        "can't calm down"
+      ]
+    },
+    {
+      "id": "anx-004",
+      "topic": "anxiety",
+      "verseText": "For to us a child is born, to us a son is given, and the government will be on his shoulders. And he will be called Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace.",
+      "verseReference": "Isaiah 9:6",
+      "translation": "NIV",
+      "declaration": "Jesus, the Prince of Peace, carries the weight of my life.",
+      "keywords": [
+        "too much",
+        "weight on my shoulders",
+        "carrying everything",
+        "pressure",
+        "overwhelmed",
+        "stressed out"
+      ]
+    },
+    {
+      "id": "anx-005",
+      "topic": "anxiety",
+      "verseText": "Cast your cares on the LORD and he will sustain you; he will never let the righteous be shaken.",
+      "verseReference": "Psalm 55:22",
+      "translation": "NIV",
+      "declaration": "Jesus sustains me, and I am never shaken.",
+      "keywords": [
+        "shaking",
+        "shaky",
+        "falling apart",
+        "can't handle this",
+        "breaking down",
+        "overwhelmed",
+        "fragile"
+      ]
+    },
+    {
+      "id": "anx-006",
+      "topic": "anxiety",
+      "verseText": "So do not fear, for I am with you; do not be dismayed, for I am your God. I will strengthen you and help you; I will uphold you with my righteous right hand.",
+      "verseReference": "Isaiah 41:10",
+      "translation": "NIV",
+      "declaration": "Christ strengthens me and holds me up with His righteous right hand.",
+      "keywords": [
+        "weak",
+        "can't hold on",
+        "falling",
+        "dizzy",
+        "losing it",
+        "giving out",
+        "dismayed"
+      ]
+    },
+    {
+      "id": "anx-007",
+      "topic": "anxiety",
+      "verseText": "Come to me, all you who are weary and burdened, and I will give you rest.",
+      "verseReference": "Matthew 11:28",
+      "translation": "NIV",
+      "declaration": "I come to Jesus, and He gives me rest.",
+      "keywords": [
+        "exhausted",
+        "tired",
+        "burned out",
+        "weary",
+        "drained",
+        "heavy",
+        "burden"
+      ]
+    },
+    {
+      "id": "anx-008",
+      "topic": "anxiety",
+      "verseText": "Now may the Lord of peace himself give you peace at all times and in every way. The Lord be with all of you.",
+      "verseReference": "2 Thessalonians 3:16",
+      "translation": "NIV",
+      "declaration": "Jesus, the Lord of peace, gives me peace at all times.",
+      "keywords": [
+        "never at peace",
+        "always anxious",
+        "constant worry",
+        "all the time",
+        "every day",
+        "no relief"
+      ]
+    },
+    {
+      "id": "anx-009",
+      "topic": "anxiety",
+      "verseText": "When anxiety was great within me, your consolation brought me joy.",
+      "verseReference": "Psalm 94:19",
+      "translation": "NIV",
+      "declaration": "My Father's comfort fills my thoughts and floods my heart with joy.",
+      "keywords": [
+        "anxiety",
+        "anxious thoughts",
+        "dread",
+        "sinking feeling",
+        "heavy heart",
+        "can't shake it"
+      ]
+    },
+    {
+      "id": "anx-010",
+      "topic": "anxiety",
+      "verseText": "In peace I will lie down and sleep, for you alone, LORD, make me dwell in safety.",
+      "verseReference": "Psalm 4:8",
+      "translation": "NIV",
+      "declaration": "I sleep in peace, because Jesus keeps me safe.",
+      "keywords": [
+        "can't sleep",
+        "awake at night",
+        "insomnia",
+        "3am",
+        "lying awake",
+        "not safe",
+        "night"
+      ]
+    },
+    {
+      "id": "anx-011",
+      "topic": "anxiety",
+      "verseText": "I sought the LORD, and he answered me; he delivered me from all my fears.",
+      "verseReference": "Psalm 34:4",
+      "translation": "NIV",
+      "declaration": "I seek Jesus, and He frees me from every fear.",
+      "keywords": [
+        "afraid",
+        "scared",
+        "fear",
+        "terrified",
+        "panic",
+        "phobia",
+        "frightened"
+      ]
+    },
+    {
+      "id": "anx-012",
+      "topic": "anxiety",
+      "verseText": "God is our refuge and strength, an ever-present help in trouble.",
+      "verseReference": "Psalm 46:1",
+      "translation": "NIV",
+      "declaration": "Christ is my refuge and strength, my ever-present help.",
+      "keywords": [
+        "panic attack",
+        "emergency",
+        "help",
+        "need help now",
+        "freaking out",
+        "crisis",
+        "trouble"
+      ]
+    },
+    {
+      "id": "anx-013",
+      "topic": "anxiety",
+      "verseText": "This is what the Sovereign LORD, the Holy One of Israel, says: 'In repentance and rest is your salvation, in quietness and trust is your strength.'",
+      "verseReference": "Isaiah 30:15",
+      "translation": "NIV",
+      "declaration": "In quietness and trust I am strong.",
+      "keywords": [
+        "can't sit still",
+        "restless",
+        "jittery",
+        "hyper",
+        "racing",
+        "calm down",
+        "quiet"
+      ]
+    },
+    {
+      "id": "anx-014",
+      "topic": "anxiety",
+      "verseText": "The eternal God is your refuge, and underneath are the everlasting arms. He will drive out your enemies before you, saying, 'Destroy them!'",
+      "verseReference": "Deuteronomy 33:27",
+      "translation": "NIV",
+      "declaration": "God's everlasting arms are underneath me, holding my whole weight.",
+      "keywords": [
+        "falling apart",
+        "can't hold it together",
+        "collapse",
+        "sinking",
+        "nothing to hold onto",
+        "drowning"
+      ]
+    },
+    {
+      "id": "anx-015",
+      "topic": "anxiety",
+      "verseText": "He makes me lie down in green pastures, he leads me beside quiet waters, he refreshes my soul.",
+      "verseReference": "Psalm 23:2-3",
+      "translation": "NIV",
+      "declaration": "The Lord leads me beside quiet waters and refreshes my soul.",
+      "keywords": [
+        "chaos",
+        "noise",
+        "overstimulated",
+        "frazzled",
+        "worn out",
+        "need a break",
+        "calm"
+      ]
+    },
+    {
+      "id": "anx-016",
+      "topic": "anxiety",
+      "verseText": "But I have calmed and quieted myself, I am like a weaned child with its mother; like a weaned child I am content.",
+      "verseReference": "Psalm 131:2",
+      "translation": "NIV",
+      "declaration": "My soul is calm and content, like a child in its mother's arms.",
+      "keywords": [
+        "calm",
+        "settle down",
+        "can't relax",
+        "tense",
+        "wound up",
+        "uptight",
+        "nervous"
+      ]
+    },
+    {
+      "id": "anx-017",
+      "topic": "anxiety",
+      "verseText": "Return to your rest, my soul, for the LORD has been good to you.",
+      "verseReference": "Psalm 116:7",
+      "translation": "NIV",
+      "declaration": "My soul is at rest, because the Lord is good to me.",
+      "keywords": [
+        "can't rest",
+        "unsettled",
+        "stirred up",
+        "keyed up",
+        "on edge",
+        "anxious"
+      ]
+    },
+    {
+      "id": "anx-018",
+      "topic": "anxiety",
+      "verseText": "The Spirit you received does not make you slaves, so that you live in fear again; rather, the Spirit you received brought about your adoption to sonship. And by him we cry, 'Abba, Father.'",
+      "verseReference": "Romans 8:15",
+      "translation": "NIV",
+      "declaration": "The Spirit made me God's own child, and I run to my Father freely.",
+      "keywords": [
+        "living in fear",
+        "fear",
+        "slave to fear",
+        "trapped",
+        "scared all the time",
+        "afraid"
+      ]
+    },
+    {
+      "id": "anx-019",
+      "topic": "anxiety",
+      "verseText": "Great peace have those who love your law, and nothing can make them stumble.",
+      "verseReference": "Psalm 119:165",
+      "translation": "NIV",
+      "declaration": "I love God's Word, so I have great peace and never stumble.",
+      "keywords": [
+        "stumble",
+        "mess up",
+        "unstable",
+        "peace",
+        "shaken",
+        "nervous"
+      ]
+    },
+    {
+      "id": "anx-020",
+      "topic": "anxiety",
+      "verseText": "Peace I leave with you; my peace I give you. I do not give to you as the world gives. Do not let your hearts be troubled and do not be afraid.",
+      "verseReference": "John 14:27",
+      "translation": "NIV",
+      "declaration": "Jesus gives me His peace, and my heart is steady.",
+      "keywords": [
+        "troubled",
+        "afraid",
+        "heart racing",
+        "fear",
+        "uneasy",
+        "worried",
+        "peace"
+      ]
+    },
+    {
+      "id": "anx-021",
+      "topic": "anxiety",
+      "verseText": "I have told you these things, so that in me you may have peace. In this world you will have trouble. But take heart! I have overcome the world.",
+      "verseReference": "John 16:33",
+      "translation": "NIV",
+      "declaration": "Jesus has overcome the world, so I have peace in Him.",
+      "keywords": [
+        "trouble",
+        "bad news",
+        "world is scary",
+        "everything is going wrong",
+        "chaos",
+        "news"
+      ]
+    },
+    {
+      "id": "anx-022",
+      "topic": "anxiety",
+      "verseText": "The Lord will fight for you; you need only to be still.",
+      "verseReference": "Exodus 14:14",
+      "translation": "NIV",
+      "declaration": "Jesus fights for me, so I stand still and rest.",
+      "keywords": [
+        "fight",
+        "battle",
+        "too much",
+        "can't fix it",
+        "out of my control",
+        "overwhelmed",
+        "helpless"
+      ]
+    },
+    {
+      "id": "anx-023",
+      "topic": "anxiety",
+      "verseText": "Praise be to the Lord, to God our Savior, who daily bears our burdens.",
+      "verseReference": "Psalm 68:19",
+      "translation": "NIV",
+      "declaration": "My Savior Jesus bears my burdens daily, and I walk light.",
+      "keywords": [
+        "burden",
+        "heavy",
+        "weighed down",
+        "too much on me",
+        "pressure",
+        "carrying it all"
+      ]
+    },
+    {
+      "id": "anx-024",
+      "topic": "anxiety",
+      "verseText": "The name of the Lord is a fortified tower; the righteous run to it and are safe.",
+      "verseReference": "Proverbs 18:10",
+      "translation": "NIV",
+      "declaration": "I run to the name of Jesus, and I am safe.",
+      "keywords": [
+        "unsafe",
+        "not safe",
+        "panic",
+        "run",
+        "escape",
+        "danger",
+        "threatened"
+      ]
+    },
+    {
+      "id": "anx-025",
+      "topic": "anxiety",
+      "verseText": "I keep my eyes always on the Lord. With him at my right hand, I will not be shaken.",
+      "verseReference": "Psalm 16:8",
+      "translation": "NIV",
+      "declaration": "With Jesus at my right hand, nothing shakes me.",
+      "keywords": [
+        "shaking",
+        "shaken",
+        "unsteady",
+        "off balance",
+        "nervous",
+        "shaky"
+      ]
+    },
+    {
+      "id": "anx-026",
+      "topic": "anxiety",
+      "verseText": "Trust in him at all times, you people; pour out your hearts to him, for God is our refuge.",
+      "verseReference": "Psalm 62:8",
+      "translation": "NIV",
+      "declaration": "I pour out my heart to Jesus, and He is my refuge at all times.",
+      "keywords": [
+        "need to vent",
+        "bottled up",
+        "no one to talk to",
+        "crying",
+        "overwhelmed",
+        "heart heavy"
+      ]
+    },
+    {
+      "id": "anx-027",
+      "topic": "anxiety",
+      "verseText": "You are my hiding place; you will protect me from trouble and surround me with songs of deliverance.",
+      "verseReference": "Psalm 32:7",
+      "translation": "NIV",
+      "declaration": "Jesus is my hiding place, and He surrounds me with songs of deliverance.",
+      "keywords": [
+        "hide",
+        "want to hide",
+        "trouble",
+        "need protection",
+        "overwhelmed",
+        "scared"
+      ]
+    },
+    {
+      "id": "anx-028",
+      "topic": "anxiety",
+      "verseText": "Because of the LORD's great love we are not consumed, for his compassions never fail. They are new every morning; great is your faithfulness.",
+      "verseReference": "Lamentations 3:22-23",
+      "translation": "NIV",
+      "declaration": "His mercies are new every morning, so I wake up steady.",
+      "keywords": [
+        "morning anxiety",
+        "dread waking up",
+        "another day",
+        "wake up anxious",
+        "mornings",
+        "dread"
+      ]
+    },
+    {
+      "id": "anx-029",
+      "topic": "anxiety",
+      "verseText": "The angel of the Lord encamps around those who fear him, and he delivers them.",
+      "verseReference": "Psalm 34:7",
+      "translation": "NIV",
+      "declaration": "The angel of the Lord camps around me and delivers me.",
+      "keywords": [
+        "something bad will happen",
+        "danger",
+        "harm",
+        "attack",
+        "unsafe",
+        "afraid"
+      ]
+    },
+    {
+      "id": "anx-030",
+      "topic": "anxiety",
+      "verseText": "The Lord will keep you from all harm; he will watch over your life.",
+      "verseReference": "Psalm 121:7",
+      "translation": "NIV",
+      "declaration": "My Shepherd Jesus keeps me from all harm and watches over my life.",
+      "keywords": [
+        "something bad",
+        "harm",
+        "bad feeling",
+        "worst case",
+        "danger",
+        "what if something happens"
+      ]
+    },
+    {
+      "id": "fut-001",
+      "topic": "fear_of_future",
+      "verseText": "Have I not commanded you? Be strong and courageous. Do not be afraid; do not be discouraged, for the LORD your God will be with you wherever you go.",
+      "verseReference": "Joshua 1:9",
+      "translation": "NIV",
+      "declaration": "Wherever I go, Jesus goes with me, and I am never alone.",
+      "keywords": [
+        "alone",
+        "moving",
+        "new place",
+        "new job",
+        "going alone",
+        "what if",
+        "unknown"
+      ]
+    },
+    {
+      "id": "fut-002",
+      "topic": "fear_of_future",
+      "verseText": "The LORD himself goes before you and will be with you; he will never leave you nor forsake you. Do not be afraid; do not be discouraged.",
+      "verseReference": "Deuteronomy 31:8",
+      "translation": "NIV",
+      "declaration": "My Shepherd Jesus goes before me, so I step forward boldly.",
+      "keywords": [
+        "what's next",
+        "next step",
+        "unknown",
+        "new chapter",
+        "future",
+        "uncertain"
+      ]
+    },
+    {
+      "id": "fut-003",
+      "topic": "fear_of_future",
+      "verseText": "For I know the plans I have for you, declares the Lord, plans to prosper you and not to harm you, plans to give you hope and a future.",
+      "verseReference": "Jeremiah 29:11",
+      "translation": "NIV",
+      "declaration": "In Christ, God's plans prosper me, never harm me, and fill my future with hope.",
+      "keywords": [
+        "future",
+        "what if",
+        "plans",
+        "no hope",
+        "no future",
+        "everything falls apart",
+        "uncertain"
+      ]
+    },
+    {
+      "id": "fut-004",
+      "topic": "fear_of_future",
+      "verseText": "There is surely a future hope for you, and your hope will not be cut off.",
+      "verseReference": "Proverbs 23:18",
+      "translation": "NIV",
+      "declaration": "In Christ my future is sure, and my hope will never be cut off.",
+      "keywords": [
+        "no future",
+        "hopeless",
+        "hope",
+        "future",
+        "cut off",
+        "give up"
+      ]
+    },
+    {
+      "id": "fut-005",
+      "topic": "fear_of_future",
+      "verseText": "My times are in your hands.",
+      "verseReference": "Psalm 31:15",
+      "translation": "NIV",
+      "declaration": "My times are in God's hands.",
+      "keywords": [
+        "timing",
+        "out of time",
+        "running out of time",
+        "when",
+        "too late",
+        "waiting",
+        "future"
+      ]
+    },
+    {
+      "id": "fut-006",
+      "topic": "fear_of_future",
+      "verseText": "Jesus Christ is the same yesterday and today and forever.",
+      "verseReference": "Hebrews 13:8",
+      "translation": "NIV",
+      "declaration": "Jesus is the same yesterday, today, and forever, so my courage holds.",
+      "keywords": [
+        "change",
+        "everything is changing",
+        "nothing stays the same",
+        "unstable",
+        "future",
+        "what if"
+      ]
+    },
+    {
+      "id": "fut-007",
+      "topic": "fear_of_future",
+      "verseText": "Therefore we will not fear, though the earth give way and the mountains fall into the heart of the sea.",
+      "verseReference": "Psalm 46:2",
+      "translation": "NIV",
+      "declaration": "Though the earth gives way, God holds me and my footing is sure.",
+      "keywords": [
+        "everything falls apart",
+        "collapse",
+        "world ending",
+        "disaster",
+        "crash",
+        "falling apart",
+        "economy"
+      ]
+    },
+    {
+      "id": "fut-008",
+      "topic": "fear_of_future",
+      "verseText": "Have no fear of sudden disaster or of the ruin that overtakes the wicked, for the LORD will be at your side and will keep your foot from being snared.",
+      "verseReference": "Proverbs 3:25-26",
+      "translation": "NIV",
+      "declaration": "My steps are secure, because the Lord is at my side.",
+      "keywords": [
+        "sudden disaster",
+        "something bad",
+        "catastrophe",
+        "worst case",
+        "what if",
+        "ruin"
+      ]
+    },
+    {
+      "id": "fut-009",
+      "topic": "fear_of_future",
+      "verseText": "Even though I walk through the darkest valley, I will fear no evil, for you are with me; your rod and your staff, they comfort me.",
+      "verseReference": "Psalm 23:4",
+      "translation": "NIV",
+      "declaration": "In the darkest valley Jesus is with me, and I fear no evil.",
+      "keywords": [
+        "dark times",
+        "hard season",
+        "valley",
+        "evil",
+        "worst",
+        "dark"
+      ]
+    },
+    {
+      "id": "fut-010",
+      "topic": "fear_of_future",
+      "verseText": "For I am the LORD your God who takes hold of your right hand and says to you, Do not fear; I will help you.",
+      "verseReference": "Isaiah 41:13",
+      "translation": "NIV",
+      "declaration": "The Lord holds my right hand, and I am unafraid.",
+      "keywords": [
+        "afraid",
+        "scared",
+        "next step",
+        "help",
+        "can't do this",
+        "what if"
+      ]
+    },
+    {
+      "id": "fut-011",
+      "topic": "fear_of_future",
+      "verseText": "There is no fear in love. But perfect love drives out fear, because fear has to do with punishment. The one who fears is not made perfect in love.",
+      "verseReference": "1 John 4:18",
+      "translation": "NIV",
+      "declaration": "The perfect love of Jesus fills me and drives out all fear.",
+      "keywords": [
+        "afraid",
+        "fear",
+        "scared of the future",
+        "terrified",
+        "fearful",
+        "dread"
+      ]
+    },
+    {
+      "id": "fut-012",
+      "topic": "fear_of_future",
+      "verseText": "And we know that in all things God works for the good of those who love him, who have been called according to his purpose.",
+      "verseReference": "Romans 8:28",
+      "translation": "NIV",
+      "declaration": "God works all things for my good, because I love Him.",
+      "keywords": [
+        "what if it goes wrong",
+        "bad outcome",
+        "everything goes wrong",
+        "mistake",
+        "plans failed",
+        "wrong"
+      ]
+    },
+    {
+      "id": "fut-013",
+      "topic": "fear_of_future",
+      "verseText": "being confident of this, that he who began a good work in you will carry it on to completion until the day of Christ Jesus.",
+      "verseReference": "Philippians 1:6",
+      "translation": "NIV",
+      "declaration": "God began a good work in me, and He finishes it.",
+      "keywords": [
+        "unfinished",
+        "half done",
+        "god gave up",
+        "not finished",
+        "stuck",
+        "incomplete"
+      ]
+    },
+    {
+      "id": "fut-014",
+      "topic": "fear_of_future",
+      "verseText": "For the revelation awaits an appointed time; it speaks of the end and will not prove false. Though it linger, wait for it; it will certainly come and will not delay.",
+      "verseReference": "Habakkuk 2:3",
+      "translation": "NIV",
+      "declaration": "God's promise to me has an appointed time, and it comes on time.",
+      "keywords": [
+        "waiting",
+        "delay",
+        "taking too long",
+        "never happen",
+        "promise",
+        "when"
+      ]
+    },
+    {
+      "id": "fut-015",
+      "topic": "fear_of_future",
+      "verseText": "In their hearts humans plan their course, but the Lord establishes their steps.",
+      "verseReference": "Proverbs 16:9",
+      "translation": "NIV",
+      "declaration": "I make my plans, and the Lord establishes my steps.",
+      "keywords": [
+        "plans",
+        "plans falling through",
+        "no plan",
+        "direction",
+        "steps",
+        "path"
+      ]
+    },
+    {
+      "id": "fut-016",
+      "topic": "fear_of_future",
+      "verseText": "\"For my thoughts are not your thoughts, neither are your ways my ways,\" declares the Lord.",
+      "verseReference": "Isaiah 55:8",
+      "translation": "NIV",
+      "declaration": "God's thoughts and ways are beyond mine, so I trust Him with my whole future.",
+      "keywords": [
+        "don't understand",
+        "why",
+        "makes no sense",
+        "confused",
+        "future",
+        "trust"
+      ]
+    },
+    {
+      "id": "fut-017",
+      "topic": "fear_of_future",
+      "verseText": "See, I am doing a new thing! Now it springs up; do you not perceive it? I am making a way in the wilderness and streams in the wasteland.",
+      "verseReference": "Isaiah 43:19",
+      "translation": "NIV",
+      "declaration": "The risen Jesus is doing a new thing in me, and it springs up now.",
+      "keywords": [
+        "change",
+        "new season",
+        "starting over",
+        "unknown",
+        "fresh start",
+        "transition"
+      ]
+    },
+    {
+      "id": "fut-018",
+      "topic": "fear_of_future",
+      "verseText": "There is a time for everything, and a season for every activity under the heavens.",
+      "verseReference": "Ecclesiastes 3:1",
+      "translation": "NIV",
+      "declaration": "I stand in the season God appointed, right on time.",
+      "keywords": [
+        "behind",
+        "too late",
+        "falling behind",
+        "late",
+        "everyone else",
+        "on time",
+        "season"
+      ]
+    },
+    {
+      "id": "fut-019",
+      "topic": "fear_of_future",
+      "verseText": "I will go before you and will level the mountains; I will break down gates of bronze and cut through bars of iron.",
+      "verseReference": "Isaiah 45:2",
+      "translation": "NIV",
+      "declaration": "The Lord goes before me, levels every mountain, and breaks down every gate.",
+      "keywords": [
+        "obstacles",
+        "blocked",
+        "closed doors",
+        "mountain",
+        "stuck",
+        "impossible",
+        "no way"
+      ]
+    },
+    {
+      "id": "fut-020",
+      "topic": "fear_of_future",
+      "verseText": "But the plans of the Lord stand firm forever, the purposes of his heart through all generations.",
+      "verseReference": "Psalm 33:11",
+      "translation": "NIV",
+      "declaration": "The Lord's plans stand firm forever, and my life rests inside them.",
+      "keywords": [
+        "plans",
+        "no plan",
+        "purpose",
+        "future",
+        "what if",
+        "uncertain"
+      ]
+    },
+    {
+      "id": "fut-021",
+      "topic": "fear_of_future",
+      "verseText": "I am the Lord, the God of all mankind. Is anything too hard for me?",
+      "verseReference": "Jeremiah 32:27",
+      "translation": "NIV",
+      "declaration": "Nothing in my life is too hard for the Lord.",
+      "keywords": [
+        "impossible",
+        "too hard",
+        "no way out",
+        "hopeless",
+        "can't be fixed",
+        "too big"
+      ]
+    },
+    {
+      "id": "fut-022",
+      "topic": "fear_of_future",
+      "verseText": "He named it Ebenezer, saying, 'Thus far the Lord has helped us.'",
+      "verseReference": "1 Samuel 7:12",
+      "translation": "NIV",
+      "declaration": "The Lord has helped me this far, and He is not finished with me.",
+      "keywords": [
+        "what now",
+        "is god done",
+        "finished",
+        "abandoned",
+        "next",
+        "help"
+      ]
+    },
+    {
+      "id": "fut-023",
+      "topic": "fear_of_future",
+      "verseText": "I am the Alpha and the Omega, says the Lord God, who is, and who was, and who is to come, the Almighty.",
+      "verseReference": "Revelation 1:8",
+      "translation": "NIV",
+      "declaration": "My future is safe with Jesus, the Alpha and the Omega.",
+      "keywords": [
+        "end times",
+        "end of the world",
+        "future",
+        "how it ends",
+        "what happens",
+        "world ending"
+      ]
+    },
+    {
+      "id": "fut-024",
+      "topic": "fear_of_future",
+      "verseText": "Let us hold unswervingly to the hope we profess, for he who promised is faithful.",
+      "verseReference": "Hebrews 10:23",
+      "translation": "NIV",
+      "declaration": "I hold fast to my hope, because He who promised is faithful.",
+      "keywords": [
+        "losing hope",
+        "give up",
+        "promise",
+        "hold on",
+        "doubt",
+        "waiting"
+      ]
+    },
+    {
+      "id": "fut-025",
+      "topic": "fear_of_future",
+      "verseText": "We have this hope as an anchor for the soul, firm and secure. It enters the inner sanctuary behind the curtain,",
+      "verseReference": "Hebrews 6:19",
+      "translation": "NIV",
+      "declaration": "Hope anchors my soul in God's presence, where Jesus went ahead of me.",
+      "keywords": [
+        "unstable",
+        "drifting",
+        "lost",
+        "anchor",
+        "hope",
+        "unsure"
+      ]
+    },
+    {
+      "id": "fut-026",
+      "topic": "fear_of_future",
+      "verseText": "But our citizenship is in heaven. And we eagerly await a Savior from there, the Lord Jesus Christ.",
+      "verseReference": "Philippians 3:20",
+      "translation": "NIV",
+      "declaration": "I am a citizen of heaven, and my Savior Jesus holds my future secure.",
+      "keywords": [
+        "world is ending",
+        "heaven",
+        "future",
+        "news",
+        "country",
+        "politics"
+      ]
+    },
+    {
+      "id": "fut-027",
+      "topic": "fear_of_future",
+      "verseText": "Neither death nor life, neither angels nor demons, neither the present nor the future, nor any powers, neither height nor depth, nor anything else in all creation, will be able to separate us from the love of God that is in Christ Jesus our Lord.",
+      "verseReference": "Romans 8:38-39",
+      "translation": "NIV",
+      "declaration": "Nothing in life or death can separate me from God's love in Christ.",
+      "keywords": [
+        "death",
+        "dying",
+        "future",
+        "separated",
+        "lose everything",
+        "what happens to me"
+      ]
+    },
+    {
+      "id": "fut-028",
+      "topic": "fear_of_future",
+      "verseText": "The LORD will watch over your coming and going both now and forevermore.",
+      "verseReference": "Psalm 121:8",
+      "translation": "NIV",
+      "declaration": "The Lord watches over my coming and going, so I walk secure.",
+      "keywords": [
+        "travel",
+        "trip",
+        "flight",
+        "driving",
+        "leaving home",
+        "going somewhere",
+        "safe"
+      ]
+    },
+    {
+      "id": "fut-029",
+      "topic": "fear_of_future",
+      "verseText": "Wait for the Lord; be strong and take heart and wait for the Lord.",
+      "verseReference": "Psalm 27:14",
+      "translation": "NIV",
+      "declaration": "I wait for the Lord, and my heart is strong.",
+      "keywords": [
+        "waiting",
+        "uncertain",
+        "don't know what's next",
+        "limbo",
+        "in between",
+        "patience"
+      ]
+    },
+    {
+      "id": "fut-030",
+      "topic": "fear_of_future",
+      "verseText": "The LORD is my light and my salvation—whom shall I fear? The LORD is the stronghold of my life—of whom shall I be afraid?",
+      "verseReference": "Psalm 27:1",
+      "translation": "NIV",
+      "declaration": "Jesus is my light and my stronghold, so I stand bold.",
+      "keywords": [
+        "afraid",
+        "who to trust",
+        "scared",
+        "darkness",
+        "fear",
+        "bold"
+      ]
+    },
+    {
+      "id": "ovt-001",
+      "topic": "overthinking",
+      "verseText": "Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God.",
+      "verseReference": "Philippians 4:6",
+      "translation": "NIV",
+      "declaration": "I give every request to God with thanks, and I am at peace.",
+      "keywords": [
+        "overthinking",
+        "can't stop thinking",
+        "what if",
+        "worrying",
+        "racing thoughts",
+        "spiraling"
+      ]
+    },
+    {
+      "id": "ovt-002",
+      "topic": "overthinking",
+      "verseText": "Finally, brothers and sisters, whatever is true, whatever is noble, whatever is right, whatever is pure, whatever is lovely, whatever is admirable, if anything is excellent or praiseworthy, think about such things.",
+      "verseReference": "Philippians 4:8",
+      "translation": "NIV",
+      "declaration": "My thoughts stay on what is true, pure, and lovely.",
+      "keywords": [
+        "negative thoughts",
+        "dark thoughts",
+        "intrusive thoughts",
+        "bad thoughts",
+        "thinking the worst",
+        "worst case"
+      ]
+    },
+    {
+      "id": "ovt-003",
+      "topic": "overthinking",
+      "verseText": "You will keep in perfect peace those whose minds are steadfast, because they trust in you.",
+      "verseReference": "Isaiah 26:3",
+      "translation": "NIV",
+      "declaration": "Jesus keeps me in perfect peace, because my mind is fixed on Him.",
+      "keywords": [
+        "racing thoughts",
+        "mind won't stop",
+        "overthinking",
+        "busy mind",
+        "scattered",
+        "focus"
+      ]
+    },
+    {
+      "id": "ovt-004",
+      "topic": "overthinking",
+      "verseText": "For the Spirit God gave us does not make us timid, but gives us power, love and self-discipline.",
+      "verseReference": "2 Timothy 1:7",
+      "translation": "NIV",
+      "declaration": "The Spirit of Jesus in me gives power, love, and self-discipline. My mind is strong.",
+      "keywords": [
+        "no control over my thoughts",
+        "weak mind",
+        "out of control",
+        "discipline",
+        "thoughts",
+        "mind"
+      ]
+    },
+    {
+      "id": "ovt-005",
+      "topic": "overthinking",
+      "verseText": "Do not conform to the pattern of this world, but be transformed by the renewing of your mind. Then you will be able to test and approve what God’s will is, his good, pleasing and perfect will.",
+      "verseReference": "Romans 12:2",
+      "translation": "NIV",
+      "declaration": "My mind is renewed, and I know God's good and perfect will.",
+      "keywords": [
+        "same thoughts",
+        "thought patterns",
+        "stuck in my head",
+        "negative",
+        "mindset",
+        "change my thinking"
+      ]
+    },
+    {
+      "id": "ovt-006",
+      "topic": "overthinking",
+      "verseText": "We demolish arguments and every pretension that sets itself up against the knowledge of God, and we take captive every thought to make it obedient to Christ.",
+      "verseReference": "2 Corinthians 10:5",
+      "translation": "NIV",
+      "declaration": "I take every thought captive and make it obedient to Christ.",
+      "keywords": [
+        "intrusive thoughts",
+        "lies",
+        "thoughts",
+        "take thoughts captive",
+        "arguments in my head",
+        "voices",
+        "lie"
+      ]
+    },
+    {
+      "id": "ovt-007",
+      "topic": "overthinking",
+      "verseText": "for, “Who has known the mind of the Lord so as to instruct him?” But we have the mind of Christ.",
+      "verseReference": "1 Corinthians 2:16",
+      "translation": "NIV",
+      "declaration": "I have the mind of Christ. My thinking is clear and sound.",
+      "keywords": [
+        "confused",
+        "foggy",
+        "brain fog",
+        "can't think straight",
+        "muddled",
+        "unclear"
+      ]
+    },
+    {
+      "id": "ovt-008",
+      "topic": "overthinking",
+      "verseText": "The mind governed by the flesh is death, but the mind governed by the Spirit is life and peace.",
+      "verseReference": "Romans 8:6",
+      "translation": "NIV",
+      "declaration": "My mind is governed by the Spirit, so it is full of life and peace.",
+      "keywords": [
+        "spiraling",
+        "dark thoughts",
+        "thinking too much",
+        "mind",
+        "peace",
+        "heavy thoughts"
+      ]
+    },
+    {
+      "id": "ovt-009",
+      "topic": "overthinking",
+      "verseText": "Let the peace of Christ rule in your hearts, since as members of one body you were called to peace. And be thankful.",
+      "verseReference": "Colossians 3:15",
+      "translation": "NIV",
+      "declaration": "The peace of Christ rules my heart and my decisions.",
+      "keywords": [
+        "can't decide",
+        "decision",
+        "second guessing",
+        "indecisive",
+        "choices",
+        "doubt myself"
+      ]
+    },
+    {
+      "id": "ovt-010",
+      "topic": "overthinking",
+      "verseText": "If any of you lacks wisdom, you should ask God, who gives generously to all without finding fault, and it will be given to you.",
+      "verseReference": "James 1:5",
+      "translation": "NIV",
+      "declaration": "God gives me wisdom generously, and my mind is clear in every decision.",
+      "keywords": [
+        "wrong choice",
+        "which one",
+        "decide",
+        "don't know what to do",
+        "choice",
+        "stuck"
+      ]
+    },
+    {
+      "id": "ovt-011",
+      "topic": "overthinking",
+      "verseText": "He says, “Be still, and know that I am God; I will be exalted among the nations, I will be exalted in the earth.”",
+      "verseReference": "Psalm 46:10",
+      "translation": "NIV",
+      "declaration": "My mind is still, and I know that God is God.",
+      "keywords": [
+        "can't turn my brain off",
+        "noisy mind",
+        "still",
+        "quiet",
+        "busy head",
+        "racing"
+      ]
+    },
+    {
+      "id": "ovt-012",
+      "topic": "overthinking",
+      "verseText": "He makes me lie down in green pastures, he leads me beside quiet waters,",
+      "verseReference": "Psalm 23:2",
+      "translation": "NIV",
+      "declaration": "My Shepherd Jesus leads me beside quiet waters, and my thoughts are calm.",
+      "keywords": [
+        "racing thoughts",
+        "calm my mind",
+        "noise",
+        "thoughts",
+        "busy head",
+        "overstimulated"
+      ]
+    },
+    {
+      "id": "ovt-013",
+      "topic": "overthinking",
+      "verseText": "How precious to me are your thoughts, God! How vast is the sum of them!",
+      "verseReference": "Psalm 139:17",
+      "translation": "NIV",
+      "declaration": "God's thoughts toward me are precious and more than I can count.",
+      "keywords": [
+        "what they think of me",
+        "what people think",
+        "judged",
+        "embarrassed",
+        "replaying",
+        "they think"
+      ]
+    },
+    {
+      "id": "ovt-014",
+      "topic": "overthinking",
+      "verseText": "I lie down and sleep; I wake again, because the LORD sustains me.",
+      "verseReference": "Psalm 3:5",
+      "translation": "NIV",
+      "declaration": "I lie down and sleep, and I wake again because Jesus sustains me.",
+      "keywords": [
+        "can't sleep",
+        "up all night thinking",
+        "brain won't shut off",
+        "lying awake",
+        "night",
+        "thinking at night"
+      ]
+    },
+    {
+      "id": "ovt-015",
+      "topic": "overthinking",
+      "verseText": "Trust in the Lord with all your heart and lean not on your own understanding;",
+      "verseReference": "Proverbs 3:5",
+      "translation": "NIV",
+      "declaration": "I trust the Lord with all my heart, not my own understanding.",
+      "keywords": [
+        "figure it out",
+        "analyzing",
+        "overanalyzing",
+        "make sense of it",
+        "understand",
+        "need answers"
+      ]
+    },
+    {
+      "id": "ovt-016",
+      "topic": "overthinking",
+      "verseText": "Therefore do not worry about tomorrow, for tomorrow will worry about itself. Each day has enough trouble of its own.",
+      "verseReference": "Matthew 6:34",
+      "translation": "NIV",
+      "declaration": "Jesus holds my tomorrow, so I live at rest today.",
+      "keywords": [
+        "tomorrow",
+        "what if",
+        "planning every scenario",
+        "worst case",
+        "future",
+        "scenarios"
+      ]
+    },
+    {
+      "id": "ovt-017",
+      "topic": "overthinking",
+      "verseText": "It is because of him that you are in Christ Jesus, who has become for us wisdom from God—that is, our righteousness, holiness and redemption.",
+      "verseReference": "1 Corinthians 1:30",
+      "translation": "NIV",
+      "declaration": "Christ is my wisdom from God, and every answer I need is in Him.",
+      "keywords": [
+        "need answers",
+        "figure out",
+        "no answers",
+        "solve it",
+        "problem",
+        "stuck"
+      ]
+    },
+    {
+      "id": "ovt-018",
+      "topic": "overthinking",
+      "verseText": "For this reason, since the day we heard about you, we have not stopped praying for you. We continually ask God to fill you with the knowledge of his will through all the wisdom and understanding that the Spirit gives.",
+      "verseReference": "Colossians 1:9",
+      "translation": "NIV",
+      "declaration": "God fills me with the knowledge of His will, so I know what to do.",
+      "keywords": [
+        "what should i do",
+        "god's will",
+        "don't know what to do",
+        "direction",
+        "guidance",
+        "decide"
+      ]
+    },
+    {
+      "id": "ovt-019",
+      "topic": "overthinking",
+      "verseText": "Whether you turn to the right or to the left, your ears will hear a voice behind you, saying, \"This is the way; walk in it.\"",
+      "verseReference": "Isaiah 30:21",
+      "translation": "NIV",
+      "declaration": "I hear the voice of Jesus say this is the way, and I walk in it.",
+      "keywords": [
+        "which way",
+        "direction",
+        "lost",
+        "wrong path",
+        "which path",
+        "decision"
+      ]
+    },
+    {
+      "id": "ovt-020",
+      "topic": "overthinking",
+      "verseText": "Her ways are pleasant ways, and all her paths are peace.",
+      "verseReference": "Proverbs 3:17",
+      "translation": "NIV",
+      "declaration": "I walk in the ways of Jesus, and all my paths are peace.",
+      "keywords": [
+        "anxious mind",
+        "path",
+        "peace",
+        "unsettled",
+        "conflicted",
+        "torn"
+      ]
+    },
+    {
+      "id": "ovt-021",
+      "topic": "overthinking",
+      "verseText": "I keep my eyes always on the LORD. With him at my right hand, I will not be shaken.",
+      "verseReference": "Psalm 16:8",
+      "translation": "NIV",
+      "declaration": "I keep my eyes on Jesus, and my mind stands firm.",
+      "keywords": [
+        "distracted",
+        "scattered",
+        "can't focus",
+        "unfocused",
+        "attention",
+        "mind wandering"
+      ]
+    },
+    {
+      "id": "ovt-022",
+      "topic": "overthinking",
+      "verseText": "May the God of hope fill you with all joy and peace as you trust in him, so that you may overflow with hope by the power of the Holy Spirit.",
+      "verseReference": "Romans 15:13",
+      "translation": "NIV",
+      "declaration": "The Holy Spirit fills my mind with joy and peace, and I overflow with hope.",
+      "keywords": [
+        "negative",
+        "pessimistic",
+        "hopeless thoughts",
+        "glass half empty",
+        "gloomy",
+        "mind"
+      ]
+    },
+    {
+      "id": "ovt-023",
+      "topic": "overthinking",
+      "verseText": "Be still before the Lord and wait patiently for him; do not fret when people succeed in their ways, when they carry out their wicked schemes.",
+      "verseReference": "Psalm 37:7",
+      "translation": "NIV",
+      "declaration": "I am still before the Lord and wait patiently for Him.",
+      "keywords": [
+        "comparing",
+        "fretting",
+        "stewing",
+        "jealous",
+        "why them",
+        "resentful",
+        "dwelling"
+      ]
+    },
+    {
+      "id": "ovt-024",
+      "topic": "overthinking",
+      "verseText": "The LORD watches over you, the LORD is your shade at your right hand;",
+      "verseReference": "Psalm 121:5",
+      "translation": "NIV",
+      "declaration": "Jesus watches over me and stays at my right hand, so my mind rests secure.",
+      "keywords": [
+        "insecure",
+        "mind",
+        "unsafe",
+        "on guard",
+        "hypervigilant",
+        "watching"
+      ]
+    },
+    {
+      "id": "ovt-025",
+      "topic": "overthinking",
+      "verseText": "He gives strength to the weary and increases the power of the weak.",
+      "verseReference": "Isaiah 40:29",
+      "translation": "NIV",
+      "declaration": "In Christ my power increases, and my mind is fresh and strong.",
+      "keywords": [
+        "mentally exhausted",
+        "brain fried",
+        "burned out",
+        "tired of thinking",
+        "drained",
+        "worn out"
+      ]
+    },
+    {
+      "id": "ovt-026",
+      "topic": "overthinking",
+      "verseText": "He reveals deep and hidden things; he knows what lies in darkness, and light dwells with him.",
+      "verseReference": "Daniel 2:22",
+      "translation": "NIV",
+      "declaration": "God reveals what is hidden, and I walk in the light of Jesus.",
+      "keywords": [
+        "don't know",
+        "confusion",
+        "hidden",
+        "unclear",
+        "mystery",
+        "what's going on"
+      ]
+    },
+    {
+      "id": "ovt-027",
+      "topic": "overthinking",
+      "verseText": "for anyone who enters God's rest also rests from their works, just as God did from his.",
+      "verseReference": "Hebrews 4:10",
+      "translation": "NIV",
+      "declaration": "In Christ I have entered God's rest, and I am done striving.",
+      "keywords": [
+        "perfectionist",
+        "striving",
+        "trying too hard",
+        "not doing enough",
+        "pressure",
+        "perfect"
+      ]
+    },
+    {
+      "id": "ovt-028",
+      "topic": "overthinking",
+      "verseText": "He lifted me out of the slimy pit, out of the mud and mire; he set my feet on a rock and gave me a firm place to stand.",
+      "verseReference": "Psalm 40:2",
+      "translation": "NIV",
+      "declaration": "Jesus lifted me out of the pit and set my feet on solid rock.",
+      "keywords": [
+        "spiraling",
+        "stuck in my head",
+        "rabbit hole",
+        "pit",
+        "sinking",
+        "going down"
+      ]
+    },
+    {
+      "id": "ovt-029",
+      "topic": "overthinking",
+      "verseText": "Come to me, all you who are weary and burdened, and I will give you rest.",
+      "verseReference": "Matthew 11:28",
+      "translation": "NIV",
+      "declaration": "I come to Jesus, and He gives me rest deep in my soul.",
+      "keywords": [
+        "tired of thinking",
+        "weary",
+        "can't rest",
+        "worn out",
+        "overthinking",
+        "rest"
+      ]
+    },
+    {
+      "id": "ovt-030",
+      "topic": "overthinking",
+      "verseText": "I praise you because I am fearfully and wonderfully made; your works are wonderful, I know that full well.",
+      "verseReference": "Psalm 139:14",
+      "translation": "NIV",
+      "declaration": "I am fearfully and wonderfully made, and my mind is God's wonderful work.",
+      "keywords": [
+        "something wrong with me",
+        "why am i like this",
+        "broken brain",
+        "my mind",
+        "weird",
+        "abnormal"
+      ]
+    },
+    {
+      "id": "shm-001",
+      "topic": "shame",
+      "verseText": "Therefore, there is now no condemnation for those who are in Christ Jesus,",
+      "verseReference": "Romans 8:1",
+      "translation": "NIV",
+      "declaration": "I am in Christ Jesus, and no condemnation stands against me.",
+      "keywords": [
+        "condemned",
+        "guilty",
+        "shame",
+        "judged",
+        "failure",
+        "not good enough"
+      ]
+    },
+    {
+      "id": "shm-002",
+      "topic": "shame",
+      "verseText": "God made him who had no sin to be sin for us, so that in him we might become the righteousness of God.",
+      "verseReference": "2 Corinthians 5:21",
+      "translation": "NIV",
+      "declaration": "Jesus became sin for me, so I am the righteousness of God.",
+      "keywords": [
+        "sinner",
+        "dirty",
+        "not righteous",
+        "bad person",
+        "sin",
+        "unworthy"
+      ]
+    },
+    {
+      "id": "shm-003",
+      "topic": "shame",
+      "verseText": "Therefore, if anyone is in Christ, the new creation has come: The old has gone, the new is here!",
+      "verseReference": "2 Corinthians 5:17",
+      "translation": "NIV",
+      "declaration": "I am a new creation in Christ. The old is gone for good.",
+      "keywords": [
+        "past",
+        "who i used to be",
+        "old me",
+        "can't change",
+        "same old",
+        "history"
+      ]
+    },
+    {
+      "id": "shm-004",
+      "topic": "shame",
+      "verseText": "as far as the east is from the west, so far has he removed our transgressions from us.",
+      "verseReference": "Psalm 103:12",
+      "translation": "NIV",
+      "declaration": "As far as east is from west, God removed every wrong from me.",
+      "keywords": [
+        "what i did",
+        "mistakes",
+        "sin",
+        "regret",
+        "can't forget",
+        "past"
+      ]
+    },
+    {
+      "id": "shm-005",
+      "topic": "shame",
+      "verseText": "If we confess our sins, he is faithful and just and will forgive us our sins and purify us from all unrighteousness.",
+      "verseReference": "1 John 1:9",
+      "translation": "NIV",
+      "declaration": "Because of Jesus, God is faithful to forgive me and wash me clean.",
+      "keywords": [
+        "confess",
+        "forgive me",
+        "dirty",
+        "unclean",
+        "guilty",
+        "sin"
+      ]
+    },
+    {
+      "id": "shm-006",
+      "topic": "shame",
+      "verseText": "I, even I, am he who blots out your transgressions, for my own sake, and remembers your sins no more.",
+      "verseReference": "Isaiah 43:25",
+      "translation": "NIV",
+      "declaration": "God blots out my wrongs and remembers them no more.",
+      "keywords": [
+        "god remembers",
+        "can't let it go",
+        "record",
+        "mistakes",
+        "past sins",
+        "forgotten"
+      ]
+    },
+    {
+      "id": "shm-007",
+      "topic": "shame",
+      "verseText": "You will again have compassion on us; you will tread our sins underfoot and hurl all our iniquities into the depths of the sea.",
+      "verseReference": "Micah 7:19",
+      "translation": "NIV",
+      "declaration": "Jesus took every sin of mine and hurled it into the depths of the sea.",
+      "keywords": [
+        "sins",
+        "what i did",
+        "can't get over it",
+        "haunted",
+        "drowning in guilt",
+        "regret"
+      ]
+    },
+    {
+      "id": "shm-008",
+      "topic": "shame",
+      "verseText": "having canceled the charge of our legal indebtedness, which stood against us and condemned us; he has taken it away, nailing it to the cross.",
+      "verseReference": "Colossians 2:14",
+      "translation": "NIV",
+      "declaration": "Jesus nailed every charge against me to the cross.",
+      "keywords": [
+        "accused",
+        "charges",
+        "guilty",
+        "debt",
+        "owe god",
+        "accusation"
+      ]
+    },
+    {
+      "id": "shm-009",
+      "topic": "shame",
+      "verseText": "let us draw near to God with a sincere heart and with the full assurance that faith brings, having our hearts sprinkled to cleanse us from a guilty conscience and having our bodies washed with pure water.",
+      "verseReference": "Hebrews 10:22",
+      "translation": "NIV",
+      "declaration": "The blood of Jesus cleans my conscience, and I draw near to God with full confidence.",
+      "keywords": [
+        "guilty conscience",
+        "guilt",
+        "can't face god",
+        "distant from god",
+        "conscience",
+        "unworthy"
+      ]
+    },
+    {
+      "id": "shm-010",
+      "topic": "shame",
+      "verseText": "So he got up and went to his father. But while he was still a long way off, his father saw him and was filled with compassion for him; he ran to his son, threw his arms around him and kissed him.",
+      "verseReference": "Luke 15:20",
+      "translation": "NIV",
+      "declaration": "My Father runs to me and throws His arms around me.",
+      "keywords": [
+        "walked away",
+        "prodigal",
+        "too far gone",
+        "ran from god",
+        "backslid",
+        "come back"
+      ]
+    },
+    {
+      "id": "shm-011",
+      "topic": "shame",
+      "verseText": "But God demonstrates his own love for us in this: While we were still sinners, Christ died for us.",
+      "verseReference": "Romans 5:8",
+      "translation": "NIV",
+      "declaration": "Christ died for me while I was still a sinner. I am fully loved.",
+      "keywords": [
+        "unlovable",
+        "sinner",
+        "worst",
+        "god hates me",
+        "disgusting",
+        "unworthy"
+      ]
+    },
+    {
+      "id": "shm-012",
+      "topic": "shame",
+      "verseText": "\"Come now, let us settle the matter,\" says the Lord. \"Though your sins are like scarlet, they shall be as white as snow; though they are red as crimson, they shall be like wool.\"",
+      "verseReference": "Isaiah 1:18",
+      "translation": "NIV",
+      "declaration": "Jesus washed my sins white as snow.",
+      "keywords": [
+        "stained",
+        "dirty",
+        "filthy",
+        "ruined",
+        "impure",
+        "scarlet"
+      ]
+    },
+    {
+      "id": "shm-013",
+      "topic": "shame",
+      "verseText": "Both the one who makes people holy and those who are made holy are of the same family. So Jesus is not ashamed to call them brothers and sisters.",
+      "verseReference": "Hebrews 2:11",
+      "translation": "NIV",
+      "declaration": "Jesus makes me holy, and He is not ashamed to call me His family.",
+      "keywords": [
+        "ashamed",
+        "embarrassed",
+        "god is ashamed of me",
+        "humiliated",
+        "shame",
+        "exposed"
+      ]
+    },
+    {
+      "id": "shm-014",
+      "topic": "shame",
+      "verseText": "The law was brought in so that the trespass might increase. But where sin increased, grace increased all the more,",
+      "verseReference": "Romans 5:20",
+      "translation": "NIV",
+      "declaration": "God's grace over me is greater than any sin.",
+      "keywords": [
+        "too much",
+        "unforgivable",
+        "too far",
+        "too many sins",
+        "beyond saving",
+        "worst sin"
+      ]
+    },
+    {
+      "id": "shm-015",
+      "topic": "shame",
+      "verseText": "But he said to me, 'My grace is sufficient for you, for my power is made perfect in weakness.' Therefore I will boast all the more gladly about my weaknesses, so that Christ's power may rest on me.",
+      "verseReference": "2 Corinthians 12:9",
+      "translation": "NIV",
+      "declaration": "God's grace is enough for me, and Christ's power rests on me.",
+      "keywords": [
+        "weak",
+        "failure",
+        "failed",
+        "not strong enough",
+        "inadequate",
+        "weakness"
+      ]
+    },
+    {
+      "id": "shm-016",
+      "topic": "shame",
+      "verseText": "Instead of your shame you will receive a double portion, and instead of disgrace you will rejoice in your inheritance.",
+      "verseReference": "Isaiah 61:7",
+      "translation": "NIV",
+      "declaration": "Jesus carried my shame, so I receive a double share and rejoice in my inheritance.",
+      "keywords": [
+        "shame",
+        "humiliated",
+        "disgrace",
+        "lost everything",
+        "ashamed",
+        "embarrassed"
+      ]
+    },
+    {
+      "id": "shm-017",
+      "topic": "shame",
+      "verseText": "Let the redeemed of the LORD tell their story—those he redeemed from the hand of the foe.",
+      "verseReference": "Psalm 107:2",
+      "translation": "NIV",
+      "declaration": "By His blood Jesus redeemed me, and I tell my story with my head high.",
+      "keywords": [
+        "my story",
+        "my past",
+        "ashamed of my story",
+        "testimony",
+        "hide my past",
+        "head down"
+      ]
+    },
+    {
+      "id": "shm-018",
+      "topic": "shame",
+      "verseText": "But you, Lord, are a shield around me, my glory, the One who lifts my head high.",
+      "verseReference": "Psalm 3:3",
+      "translation": "NIV",
+      "declaration": "Jesus is my shield and my glory, and He lifts my head high.",
+      "keywords": [
+        "hang my head",
+        "embarrassed",
+        "can't look up",
+        "humiliated",
+        "low",
+        "defeated"
+      ]
+    },
+    {
+      "id": "shm-019",
+      "topic": "shame",
+      "verseText": "Those who look to him are radiant; their faces are never covered with shame.",
+      "verseReference": "Psalm 34:5",
+      "translation": "NIV",
+      "declaration": "I look to Jesus, and my face is radiant.",
+      "keywords": [
+        "shame",
+        "face",
+        "can't look at myself",
+        "hide",
+        "covered in shame",
+        "mirror"
+      ]
+    },
+    {
+      "id": "shm-020",
+      "topic": "shame",
+      "verseText": "But one thing I do: Forgetting what is behind and straining toward what is ahead, I press on toward the goal to win the prize for which God has called me heavenward in Christ Jesus.",
+      "verseReference": "Philippians 3:13",
+      "translation": "NIV",
+      "declaration": "I leave the past behind and press on toward my calling in Christ Jesus.",
+      "keywords": [
+        "regret",
+        "past",
+        "mistakes",
+        "what i did",
+        "looking back",
+        "can't move on"
+      ]
+    },
+    {
+      "id": "shm-021",
+      "topic": "shame",
+      "verseText": "that God was reconciling the world to himself in Christ, not counting people's sins against them. And he has committed to us the message of reconciliation.",
+      "verseReference": "2 Corinthians 5:19",
+      "translation": "NIV",
+      "declaration": "In Christ, God reconciled me to Himself and counts no sin against me.",
+      "keywords": [
+        "god is angry",
+        "god is mad at me",
+        "counted against me",
+        "punished",
+        "holding it against me",
+        "angry"
+      ]
+    },
+    {
+      "id": "shm-022",
+      "topic": "shame",
+      "verseText": "You, Lord, are forgiving and good, abounding in love to all who call to you.",
+      "verseReference": "Psalm 86:5",
+      "translation": "NIV",
+      "declaration": "I call on the Lord, and He meets me forgiving, good, and overflowing with love.",
+      "keywords": [
+        "will god forgive me",
+        "forgive me",
+        "god is done with me",
+        "call on god",
+        "undeserving",
+        "mercy"
+      ]
+    },
+    {
+      "id": "shm-023",
+      "topic": "shame",
+      "verseText": "Therefore, as God's chosen people, holy and dearly loved, clothe yourselves with compassion, kindness, humility, gentleness and patience.",
+      "verseReference": "Colossians 3:12",
+      "translation": "NIV",
+      "declaration": "I am chosen by God, holy in His sight, and dearly loved.",
+      "keywords": [
+        "unloved",
+        "not chosen",
+        "unwanted",
+        "dirty",
+        "not holy",
+        "nobody wants me"
+      ]
+    },
+    {
+      "id": "shm-024",
+      "topic": "shame",
+      "verseText": "and in Christ you have been brought to fullness. He is the head over every power and authority.",
+      "verseReference": "Colossians 2:10",
+      "translation": "NIV",
+      "declaration": "I am complete in Christ, and nothing in me is missing.",
+      "keywords": [
+        "not enough",
+        "incomplete",
+        "broken",
+        "missing something",
+        "lacking",
+        "empty"
+      ]
+    },
+    {
+      "id": "shm-025",
+      "topic": "shame",
+      "verseText": "For by one sacrifice he has made perfect forever those who are being made holy.",
+      "verseReference": "Hebrews 10:14",
+      "translation": "NIV",
+      "declaration": "By one sacrifice Jesus made me perfect forever, and He keeps making me holy.",
+      "keywords": [
+        "not perfect",
+        "imperfect",
+        "flawed",
+        "holy",
+        "never good enough",
+        "messed up"
+      ]
+    },
+    {
+      "id": "shm-026",
+      "topic": "shame",
+      "verseText": "For sin shall no longer be your master, because you are not under the law, but under grace.",
+      "verseReference": "Romans 6:14",
+      "translation": "NIV",
+      "declaration": "I am under grace, not law, and sin is no longer my master.",
+      "keywords": [
+        "keep sinning",
+        "addicted",
+        "can't stop",
+        "same sin",
+        "relapse",
+        "struggle"
+      ]
+    },
+    {
+      "id": "shm-027",
+      "topic": "shame",
+      "verseText": "When he had received the drink, Jesus said, \"It is finished.\" With that, he bowed his head and gave up his spirit.",
+      "verseReference": "John 19:30",
+      "translation": "NIV",
+      "declaration": "On the cross Jesus said it is finished. My wholeness is paid in full.",
+      "keywords": [
+        "broken",
+        "damaged",
+        "earn it",
+        "pay for it",
+        "finished",
+        "make up for it"
+      ]
+    },
+    {
+      "id": "shm-028",
+      "topic": "shame",
+      "verseText": "\"I will repay you for the years the locusts have eaten—the great locust and the young locust, the other locusts and the locust swarm—my great army that I sent among you.\"",
+      "verseReference": "Joel 2:25",
+      "translation": "NIV",
+      "declaration": "God repays every year that was stolen from me.",
+      "keywords": [
+        "wasted years",
+        "wasted my life",
+        "lost time",
+        "too late",
+        "stolen",
+        "regret"
+      ]
+    },
+    {
+      "id": "shm-029",
+      "topic": "shame",
+      "verseText": "Now to the one who works, wages are not credited as a gift but as an obligation. However, to the one who does not work but trusts God who justifies the ungodly, their faith is credited as righteousness.",
+      "verseReference": "Romans 4:4-5",
+      "translation": "NIV",
+      "declaration": "God counts me righteous because I trust Him, never because I earned it.",
+      "keywords": [
+        "earn",
+        "work for it",
+        "not good enough",
+        "deserve",
+        "worthy",
+        "perform"
+      ]
+    },
+    {
+      "id": "shm-030",
+      "topic": "shame",
+      "verseText": "But by the grace of God I am what I am, and his grace to me was not without effect. No, I worked harder than all of them—yet not I, but the grace of God that was with me.",
+      "verseReference": "1 Corinthians 15:10",
+      "translation": "NIV",
+      "declaration": "By God's grace I am what I am, and His grace is never wasted.",
+      "keywords": [
+        "god could never use me",
+        "useless",
+        "who am i",
+        "not qualified",
+        "someone like me",
+        "worthless"
+      ]
+    },
+    {
+      "id": "shm-031",
+      "topic": "shame",
+      "verseText": "Those who cleanse themselves from the latter will be instruments for special purposes, made holy, useful to the Master and prepared to do any good work.",
+      "verseReference": "2 Timothy 2:21",
+      "translation": "NIV",
+      "declaration": "Cleansed by Jesus, I am holy, useful to my Master, and ready for every good work.",
+      "keywords": [
+        "god could never use me",
+        "disqualified",
+        "too broken",
+        "unusable",
+        "ministry",
+        "calling"
+      ]
+    },
+    {
+      "id": "hlt-001",
+      "topic": "health_worries",
+      "verseText": "But he was pierced for our transgressions, he was crushed for our iniquities; the punishment that brought us peace was on him, and by his wounds we are healed.",
+      "verseReference": "Isaiah 53:5",
+      "translation": "NIV",
+      "declaration": "By His wounds I am healed, and my body is whole and strong.",
+      "keywords": [
+        "sick",
+        "illness",
+        "disease",
+        "diagnosis",
+        "healing",
+        "cancer",
+        "what if it's serious"
+      ]
+    },
+    {
+      "id": "hlt-002",
+      "topic": "health_worries",
+      "verseText": "This was to fulfill what was spoken through the prophet Isaiah: 'He took up our infirmities and bore our diseases.'",
+      "verseReference": "Matthew 8:17",
+      "translation": "NIV",
+      "declaration": "Jesus took my sickness and bore my disease. My body is free.",
+      "keywords": [
+        "sickness",
+        "disease",
+        "illness",
+        "chronic",
+        "ill",
+        "symptoms"
+      ]
+    },
+    {
+      "id": "hlt-003",
+      "topic": "health_worries",
+      "verseText": "Heal me, Lord, and I will be healed; save me and I will be saved, for you are the one I praise.",
+      "verseReference": "Jeremiah 17:14",
+      "translation": "NIV",
+      "declaration": "Jesus is my healer. He heals me, and I am healed.",
+      "keywords": [
+        "need healing",
+        "not healing",
+        "sick",
+        "recovery",
+        "heal",
+        "won't get better"
+      ]
+    },
+    {
+      "id": "hlt-004",
+      "topic": "health_worries",
+      "verseText": "Praise the Lord, my soul, and forget not all his benefits—who forgives all your sins and heals all your diseases.",
+      "verseReference": "Psalm 103:2-3",
+      "translation": "NIV",
+      "declaration": "Jesus forgives all my sins and heals all my diseases.",
+      "keywords": [
+        "disease",
+        "diagnosis",
+        "sick",
+        "all my diseases",
+        "health",
+        "condition"
+      ]
+    },
+    {
+      "id": "hlt-005",
+      "topic": "health_worries",
+      "verseText": "He sent out his word and healed them; he rescued them from the grave.",
+      "verseReference": "Psalm 107:20",
+      "translation": "NIV",
+      "declaration": "God sent His Word and healed me, and that Word keeps me strong.",
+      "keywords": [
+        "treatment",
+        "not working",
+        "medicine",
+        "healing",
+        "get better",
+        "recovery"
+      ]
+    },
+    {
+      "id": "hlt-006",
+      "topic": "health_worries",
+      "verseText": "But I will restore you to health and heal your wounds, declares the Lord.",
+      "verseReference": "Jeremiah 30:17",
+      "translation": "NIV",
+      "declaration": "The Lord restores my health, and my body grows stronger every day.",
+      "keywords": [
+        "recovery",
+        "getting worse",
+        "weaker",
+        "health declining",
+        "surgery",
+        "rehab"
+      ]
+    },
+    {
+      "id": "hlt-007",
+      "topic": "health_worries",
+      "verseText": "And if the Spirit of him who raised Jesus from the dead is living in you, he who raised Christ from the dead will also give life to your mortal bodies because of his Spirit who lives in you.",
+      "verseReference": "Romans 8:11",
+      "translation": "NIV",
+      "declaration": "The Spirit who raised Jesus from the dead fills my body with His life.",
+      "keywords": [
+        "body failing",
+        "weak body",
+        "dying",
+        "life",
+        "body",
+        "no strength"
+      ]
+    },
+    {
+      "id": "hlt-008",
+      "topic": "health_worries",
+      "verseText": "But for you who revere my name, the sun of righteousness will rise with healing in its rays. And you will go out and frolic like well-fed calves.",
+      "verseReference": "Malachi 4:2",
+      "translation": "NIV",
+      "declaration": "Jesus rises over me with healing in His wings, and I run free and strong.",
+      "keywords": [
+        "healing",
+        "sick",
+        "waiting to heal",
+        "recovery",
+        "illness",
+        "bedridden"
+      ]
+    },
+    {
+      "id": "hlt-009",
+      "topic": "health_worries",
+      "verseText": "Is anyone among you sick? Let them call the elders of the church to pray over them and anoint them with oil in the name of the Lord. And the prayer offered in faith will make the sick person well.",
+      "verseReference": "James 5:14-15",
+      "translation": "NIV",
+      "declaration": "The prayer of faith in Jesus' name makes me well, and the Lord raises me up.",
+      "keywords": [
+        "prayer",
+        "sick",
+        "hospital",
+        "need prayer",
+        "doctor",
+        "illness"
+      ]
+    },
+    {
+      "id": "hlt-010",
+      "topic": "health_worries",
+      "verseText": "Nevertheless, I will bring health and healing to it; I will heal my people and will let them enjoy abundant peace and security.",
+      "verseReference": "Jeremiah 33:6",
+      "translation": "NIV",
+      "declaration": "God brings health and healing to me, and I enjoy abundant peace and security.",
+      "keywords": [
+        "health",
+        "peace",
+        "scared",
+        "healing",
+        "security",
+        "worried about my health"
+      ]
+    },
+    {
+      "id": "hlt-011",
+      "topic": "health_worries",
+      "verseText": "No harm will overtake you, no disaster will come near your tent.",
+      "verseReference": "Psalm 91:10",
+      "translation": "NIV",
+      "declaration": "I live in Christ, and no harm or disaster comes near my body.",
+      "keywords": [
+        "what if something is wrong",
+        "disaster",
+        "harm",
+        "accident",
+        "illness",
+        "body"
+      ]
+    },
+    {
+      "id": "hlt-012",
+      "topic": "health_worries",
+      "verseText": "They will have no fear of bad news; their hearts are steadfast, trusting in the LORD.",
+      "verseReference": "Psalm 112:7",
+      "translation": "NIV",
+      "declaration": "My heart is anchored in Jesus, and no report moves me.",
+      "keywords": [
+        "test results",
+        "bad news",
+        "scan",
+        "biopsy",
+        "doctor called",
+        "waiting for results",
+        "diagnosis",
+        "report"
+      ]
+    },
+    {
+      "id": "hlt-013",
+      "topic": "health_worries",
+      "verseText": "A heart at peace gives life to the body, but envy rots the bones.",
+      "verseReference": "Proverbs 14:30",
+      "translation": "NIV",
+      "declaration": "Jesus is my peace, and that peace gives life to my body.",
+      "keywords": [
+        "health anxiety",
+        "stress",
+        "stress making me sick",
+        "worry",
+        "body",
+        "peace"
+      ]
+    },
+    {
+      "id": "hlt-014",
+      "topic": "health_worries",
+      "verseText": "Worship the Lord your God, and his blessing will be on your food and water. I will take away sickness from among you.",
+      "verseReference": "Exodus 23:25",
+      "translation": "NIV",
+      "declaration": "God blesses my food and water and takes sickness away from me.",
+      "keywords": [
+        "food",
+        "eating",
+        "diet",
+        "food poisoning",
+        "getting sick",
+        "what i eat"
+      ]
+    },
+    {
+      "id": "hlt-015",
+      "topic": "health_worries",
+      "verseText": "My son, pay attention to what I say; turn your ear to my words. Do not let them out of your sight, keep them within your heart; for they are life to those who find them and health to one's whole body.",
+      "verseReference": "Proverbs 4:20-22",
+      "translation": "NIV",
+      "declaration": "God's words are life and health to my whole body, and I feed on them daily.",
+      "keywords": [
+        "googling symptoms",
+        "symptoms",
+        "health",
+        "body",
+        "reading online",
+        "worst case"
+      ]
+    },
+    {
+      "id": "hlt-016",
+      "topic": "health_worries",
+      "verseText": "I praise you because I am fearfully and wonderfully made; your works are wonderful, I know that full well.",
+      "verseReference": "Psalm 139:14",
+      "translation": "NIV",
+      "declaration": "I am wonderfully made, and every organ in me works strong and healthy.",
+      "keywords": [
+        "organs",
+        "body",
+        "something wrong with my body",
+        "defect",
+        "test",
+        "abnormal"
+      ]
+    },
+    {
+      "id": "hlt-017",
+      "topic": "health_worries",
+      "verseText": "The Lord is my strength and my shield; my heart trusts in him, and he helps me. My heart leaps for joy, and with my song I praise him.",
+      "verseReference": "Psalm 28:7",
+      "translation": "NIV",
+      "declaration": "Jesus is my strength, and my heart is healthy and strong.",
+      "keywords": [
+        "heart",
+        "heart attack",
+        "palpitations",
+        "chest pain",
+        "heart racing",
+        "heart problem"
+      ]
+    },
+    {
+      "id": "hlt-018",
+      "topic": "health_worries",
+      "verseText": "Then the Lord God formed a man from the dust of the ground and breathed into his nostrils the breath of life, and the man became a living being.",
+      "verseReference": "Genesis 2:7",
+      "translation": "NIV",
+      "declaration": "God breathed life into me, and my lungs breathe deep and free.",
+      "keywords": [
+        "can't breathe",
+        "shortness of breath",
+        "lungs",
+        "breathing",
+        "asthma",
+        "chest tight"
+      ]
+    },
+    {
+      "id": "hlt-019",
+      "topic": "health_worries",
+      "verseText": "he protects all his bones, not one of them will be broken.",
+      "verseReference": "Psalm 34:20",
+      "translation": "NIV",
+      "declaration": "The Lord protects every bone in my body, and not one of them is broken.",
+      "keywords": [
+        "broken bone",
+        "injury",
+        "fall",
+        "bones",
+        "hurt",
+        "accident"
+      ]
+    },
+    {
+      "id": "hlt-020",
+      "topic": "health_worries",
+      "verseText": "He gives strength to the weary and increases the power of the weak.",
+      "verseReference": "Isaiah 40:29",
+      "translation": "NIV",
+      "declaration": "God increases my power, and my energy never runs dry.",
+      "keywords": [
+        "tired",
+        "fatigue",
+        "exhausted",
+        "no energy",
+        "weak",
+        "drained"
+      ]
+    },
+    {
+      "id": "hlt-021",
+      "topic": "health_worries",
+      "verseText": "With long life I will satisfy him and show him my salvation.",
+      "verseReference": "Psalm 91:16",
+      "translation": "NIV",
+      "declaration": "God satisfies me with long life, and I enjoy every year of it.",
+      "keywords": [
+        "die young",
+        "dying",
+        "death",
+        "short life",
+        "how long",
+        "lifespan"
+      ]
+    },
+    {
+      "id": "hlt-022",
+      "topic": "health_worries",
+      "verseText": "Who satisfies your desires with good things so that your youth is renewed like the eagle's.",
+      "verseReference": "Psalm 103:5",
+      "translation": "NIV",
+      "declaration": "My youth is renewed like the eagle's.",
+      "keywords": [
+        "getting old",
+        "aging",
+        "old",
+        "youth",
+        "body changing",
+        "older"
+      ]
+    },
+    {
+      "id": "hlt-023",
+      "topic": "health_worries",
+      "verseText": "Even to your old age and gray hairs I am he, I am he who will sustain you. I have made you and I will carry you; I will sustain you and I will rescue you.",
+      "verseReference": "Isaiah 46:4",
+      "translation": "NIV",
+      "declaration": "God made me, and He carries and sustains me into old age.",
+      "keywords": [
+        "old age",
+        "aging",
+        "getting older",
+        "elderly",
+        "who will care for me",
+        "frail"
+      ]
+    },
+    {
+      "id": "hlt-024",
+      "topic": "health_worries",
+      "verseText": "Surely he took up our pain and bore our suffering, yet we considered him punished by God, stricken by him, and afflicted.",
+      "verseReference": "Isaiah 53:4",
+      "translation": "NIV",
+      "declaration": "Jesus carried everything on the cross, so my body moves pain free as God designed.",
+      "keywords": [
+        "pain",
+        "chronic pain",
+        "hurts",
+        "aching",
+        "pain everywhere",
+        "suffering"
+      ]
+    },
+    {
+      "id": "hlt-025",
+      "topic": "health_worries",
+      "verseText": "The Lord will keep you free from every disease. He will not inflict on you the horrible diseases you knew in Egypt, but he will inflict them on all who hate you.",
+      "verseReference": "Deuteronomy 7:15",
+      "translation": "NIV",
+      "declaration": "The Lord keeps me free from every disease, and my immune system is strong.",
+      "keywords": [
+        "getting sick",
+        "virus",
+        "germs",
+        "infection",
+        "immune",
+        "catching something"
+      ]
+    },
+    {
+      "id": "hlt-026",
+      "topic": "health_worries",
+      "verseText": "Dear friend, I pray that you may enjoy good health and that all may go well with you, even as your soul is getting along well.",
+      "verseReference": "3 John 1:2",
+      "translation": "NIV",
+      "declaration": "I enjoy good health, all goes well with me, and my soul prospers.",
+      "keywords": [
+        "health",
+        "well",
+        "sick",
+        "healthy",
+        "body",
+        "doing ok"
+      ]
+    },
+    {
+      "id": "hlt-027",
+      "topic": "health_worries",
+      "verseText": "The Lord will guide you always; he will satisfy your needs in a sun-scorched land and will strengthen your frame. You will be like a well-watered garden, like a spring whose waters never fail.",
+      "verseReference": "Isaiah 58:11",
+      "translation": "NIV",
+      "declaration": "The Lord strengthens my frame, and my back stands tall and strong.",
+      "keywords": [
+        "back pain",
+        "back",
+        "posture",
+        "spine",
+        "frame",
+        "weak back"
+      ]
+    },
+    {
+      "id": "hlt-028",
+      "topic": "health_worries",
+      "verseText": "They go from strength to strength, till each appears before God in Zion.",
+      "verseReference": "Psalm 84:7",
+      "translation": "NIV",
+      "declaration": "My strength is in Jesus, and my body goes from strength to strength.",
+      "keywords": [
+        "weak",
+        "strength",
+        "getting weaker",
+        "body",
+        "stamina",
+        "tired"
+      ]
+    },
+    {
+      "id": "hlt-029",
+      "topic": "health_worries",
+      "verseText": "I will not die but live, and will proclaim what the Lord has done.",
+      "verseReference": "Psalm 118:17",
+      "translation": "NIV",
+      "declaration": "Jesus conquered death, so I live and tell what the Lord has done.",
+      "keywords": [
+        "going to die",
+        "terminal",
+        "scared of dying",
+        "death",
+        "fatal",
+        "won't survive"
+      ]
+    },
+    {
+      "id": "hlt-030",
+      "topic": "health_worries",
+      "verseText": "In peace I will lie down and sleep, for you alone, Lord, make me dwell in safety.",
+      "verseReference": "Psalm 4:8",
+      "translation": "NIV",
+      "declaration": "I sleep in peace, and I wake refreshed because the Lord keeps me.",
+      "keywords": [
+        "can't sleep",
+        "health worries at night",
+        "awake",
+        "sleep",
+        "rest",
+        "night"
+      ]
+    },
+    {
+      "id": "mny-001",
+      "topic": "money_worries",
+      "verseText": "And my God will meet all your needs according to the riches of his glory in Christ Jesus.",
+      "verseReference": "Philippians 4:19",
+      "translation": "NIV",
+      "declaration": "My God meets every need I have from His riches in Christ Jesus.",
+      "keywords": [
+        "money",
+        "bills",
+        "not enough",
+        "need",
+        "can't pay",
+        "short this month",
+        "broke"
+      ]
+    },
+    {
+      "id": "mny-002",
+      "topic": "money_worries",
+      "verseText": "Look at the birds of the air; they do not sow or reap or store away in barns, and yet your heavenly Father feeds them. Are you not much more valuable than they?",
+      "verseReference": "Matthew 6:26",
+      "translation": "NIV",
+      "declaration": "My Father feeds the birds, and I am worth far more, so He provides for me.",
+      "keywords": [
+        "provide",
+        "provision",
+        "how will we eat",
+        "worried about money",
+        "lack",
+        "needs"
+      ]
+    },
+    {
+      "id": "mny-003",
+      "topic": "money_worries",
+      "verseText": "The Lord is my shepherd, I lack nothing.",
+      "verseReference": "Psalm 23:1",
+      "translation": "NIV",
+      "declaration": "Jesus is my Good Shepherd, and I lack nothing.",
+      "keywords": [
+        "lack",
+        "not enough",
+        "broke",
+        "poor",
+        "short",
+        "without"
+      ]
+    },
+    {
+      "id": "mny-004",
+      "topic": "money_worries",
+      "verseText": "Give us today our daily bread.",
+      "verseReference": "Matthew 6:11",
+      "translation": "NIV",
+      "declaration": "My Father gives me my daily bread.",
+      "keywords": [
+        "groceries",
+        "food",
+        "daily",
+        "today",
+        "rent",
+        "bread"
+      ]
+    },
+    {
+      "id": "mny-005",
+      "topic": "money_worries",
+      "verseText": "I was young and now I am old, yet I have never seen the righteous forsaken or their children begging bread.",
+      "verseReference": "Psalm 37:25",
+      "translation": "NIV",
+      "declaration": "I am righteous in Christ, and my children are always fed.",
+      "keywords": [
+        "feed my kids",
+        "children",
+        "family",
+        "food",
+        "provide for my family",
+        "hungry"
+      ]
+    },
+    {
+      "id": "mny-006",
+      "topic": "money_worries",
+      "verseText": "Keep your lives free from the love of money and be content with what you have, because God has said, 'Never will I leave you; never will I forsake you.'",
+      "verseReference": "Hebrews 13:5",
+      "translation": "NIV",
+      "declaration": "Jesus never leaves me, and His presence is my greatest wealth.",
+      "keywords": [
+        "love of money",
+        "greedy",
+        "more money",
+        "never enough",
+        "envy",
+        "comparison"
+      ]
+    },
+    {
+      "id": "mny-007",
+      "topic": "money_worries",
+      "verseText": "I have learned to be content whatever the circumstances. I have learned the secret of being content in any and every situation, whether well fed or hungry, whether living in plenty or in want.",
+      "verseReference": "Philippians 4:11-12",
+      "translation": "NIV",
+      "declaration": "Through Christ who strengthens me, I am content and strong in every season.",
+      "keywords": [
+        "content",
+        "struggling",
+        "tight budget",
+        "hard season",
+        "lean times",
+        "less"
+      ]
+    },
+    {
+      "id": "mny-008",
+      "topic": "money_worries",
+      "verseText": "But godliness with contentment is great gain.",
+      "verseReference": "1 Timothy 6:6",
+      "translation": "NIV",
+      "declaration": "Godliness with contentment is my great gain.",
+      "keywords": [
+        "comparison",
+        "others have more",
+        "content",
+        "envy",
+        "want more",
+        "enough"
+      ]
+    },
+    {
+      "id": "mny-009",
+      "topic": "money_worries",
+      "verseText": "Command them not to be arrogant nor to put their hope in wealth, which is so uncertain, but to put their hope in God, who richly provides us with everything for our enjoyment.",
+      "verseReference": "1 Timothy 6:17",
+      "translation": "NIV",
+      "declaration": "My hope is in Christ, and God richly provides everything I enjoy.",
+      "keywords": [
+        "savings",
+        "security",
+        "stock market",
+        "investments",
+        "money hope",
+        "rich"
+      ]
+    },
+    {
+      "id": "mny-010",
+      "topic": "money_worries",
+      "verseText": "He who did not spare his own Son, but gave him up for us all—how will he not also, along with him, graciously give us all things?",
+      "verseReference": "Romans 8:32",
+      "translation": "NIV",
+      "declaration": "God did not spare Jesus, so He freely gives me all things.",
+      "keywords": [
+        "will god provide",
+        "does god care",
+        "need",
+        "all things",
+        "help",
+        "provision"
+      ]
+    },
+    {
+      "id": "mny-011",
+      "topic": "money_worries",
+      "verseText": "Dishonest money dwindles away, but whoever gathers money little by little makes it grow.",
+      "verseReference": "Proverbs 13:11",
+      "translation": "NIV",
+      "declaration": "I build honestly, little by little, and my money grows.",
+      "keywords": [
+        "saving",
+        "slow",
+        "little by little",
+        "building",
+        "get rich quick",
+        "patience"
+      ]
+    },
+    {
+      "id": "mny-012",
+      "topic": "money_worries",
+      "verseText": "The plans of the diligent lead to profit as surely as haste leads to poverty.",
+      "verseReference": "Proverbs 21:5",
+      "translation": "NIV",
+      "declaration": "My plans are diligent, and diligent plans lead to profit.",
+      "keywords": [
+        "plans",
+        "budget",
+        "financial plan",
+        "hasty",
+        "rushed",
+        "diligent"
+      ]
+    },
+    {
+      "id": "mny-013",
+      "topic": "money_worries",
+      "verseText": "Whoever can be trusted with very little can also be trusted with much, and whoever is dishonest with very little will also be dishonest with much.",
+      "verseReference": "Luke 16:10",
+      "translation": "NIV",
+      "declaration": "I am faithful with little, so I am trusted with much.",
+      "keywords": [
+        "small income",
+        "little",
+        "not much",
+        "faithful",
+        "raise",
+        "more"
+      ]
+    },
+    {
+      "id": "mny-014",
+      "topic": "money_worries",
+      "verseText": "Be sure you know the condition of your flocks, give careful attention to your herds;",
+      "verseReference": "Proverbs 27:23",
+      "translation": "NIV",
+      "declaration": "I know the condition of my finances and watch over them well.",
+      "keywords": [
+        "budget",
+        "scared to check my bank account",
+        "bank account",
+        "finances",
+        "bills",
+        "overdraft"
+      ]
+    },
+    {
+      "id": "mny-015",
+      "topic": "money_worries",
+      "verseText": "Suppose one of you wants to build a tower. Won't you first sit down and estimate the cost to see if you have enough money to complete it?",
+      "verseReference": "Luke 14:28",
+      "translation": "NIV",
+      "declaration": "I count the cost first, so I finish what I start.",
+      "keywords": [
+        "can't afford",
+        "cost",
+        "expensive",
+        "big purchase",
+        "overspent",
+        "price"
+      ]
+    },
+    {
+      "id": "mny-016",
+      "topic": "money_worries",
+      "verseText": "'The silver is mine and the gold is mine,' declares the LORD Almighty.",
+      "verseReference": "Haggai 2:8",
+      "translation": "NIV",
+      "declaration": "The silver and gold are the Lord's, and my Father supplies me.",
+      "keywords": [
+        "money",
+        "no money",
+        "supply",
+        "god's money",
+        "silver",
+        "gold"
+      ]
+    },
+    {
+      "id": "mny-017",
+      "topic": "money_worries",
+      "verseText": "He provides food for those who fear him; he remembers his covenant forever.",
+      "verseReference": "Psalm 111:5",
+      "translation": "NIV",
+      "declaration": "Jesus sealed my covenant in His blood, and God fills my table.",
+      "keywords": [
+        "food",
+        "table",
+        "hungry",
+        "groceries",
+        "meals",
+        "provide"
+      ]
+    },
+    {
+      "id": "mny-018",
+      "topic": "money_worries",
+      "verseText": "It is God who judges: He brings one down, he exalts another.",
+      "verseReference": "Psalm 75:7",
+      "translation": "NIV",
+      "declaration": "My promotion comes from God, and He lifts me up.",
+      "keywords": [
+        "raise",
+        "promotion",
+        "underpaid",
+        "passed over",
+        "career",
+        "boss"
+      ]
+    },
+    {
+      "id": "mny-019",
+      "topic": "money_worries",
+      "verseText": "Commit to the LORD whatever you do, and he will establish your plans.",
+      "verseReference": "Proverbs 16:3",
+      "translation": "NIV",
+      "declaration": "I commit my work to the Lord, and He establishes my plans.",
+      "keywords": [
+        "lost my job",
+        "job search",
+        "unemployed",
+        "laid off",
+        "work",
+        "job"
+      ]
+    },
+    {
+      "id": "mny-020",
+      "topic": "money_worries",
+      "verseText": "In vain you rise early and stay up late, toiling for food to eat—for he grants sleep to those he loves.",
+      "verseReference": "Psalm 127:2",
+      "translation": "NIV",
+      "declaration": "God gives sleep to those He loves, so I finish my workday and rest well.",
+      "keywords": [
+        "can't sleep over bills",
+        "stress",
+        "overworking",
+        "workday",
+        "sleep",
+        "rest"
+      ]
+    },
+    {
+      "id": "mny-021",
+      "topic": "money_worries",
+      "verseText": "Because of the Lord's great love we are not consumed, for his compassions never fail. They are new every morning; great is your faithfulness.",
+      "verseReference": "Lamentations 3:22-23",
+      "translation": "NIV",
+      "declaration": "Through Jesus, God's mercies are new every morning, and so is my provision.",
+      "keywords": [
+        "tomorrow",
+        "provision",
+        "next month",
+        "daily",
+        "new",
+        "each day"
+      ]
+    },
+    {
+      "id": "mny-022",
+      "topic": "money_worries",
+      "verseText": "I can do all this through him who gives me strength.",
+      "verseReference": "Philippians 4:13",
+      "translation": "NIV",
+      "declaration": "Christ strengthens me, and I finish every hard task.",
+      "keywords": [
+        "hard work",
+        "too hard",
+        "can't keep up",
+        "workload",
+        "job",
+        "task"
+      ]
+    },
+    {
+      "id": "mny-023",
+      "topic": "money_worries",
+      "verseText": "Therefore, my dear brothers and sisters, stand firm. Let nothing move you. Always give yourselves fully to the work of the Lord, because you know that your labor in the Lord is not in vain.",
+      "verseReference": "1 Corinthians 15:58",
+      "translation": "NIV",
+      "declaration": "Jesus rose from the dead, so my labor in Him is never in vain.",
+      "keywords": [
+        "wasted effort",
+        "working for nothing",
+        "pointless",
+        "labor",
+        "work hard",
+        "vain"
+      ]
+    },
+    {
+      "id": "mny-024",
+      "topic": "money_worries",
+      "verseText": "But who am I, and who are my people, that we should be able to give as generously as this? Everything comes from you, and we have given you only what comes from your hand.",
+      "verseReference": "1 Chronicles 29:14",
+      "translation": "NIV",
+      "declaration": "Everything I have comes from God's hand, and I give generously.",
+      "keywords": [
+        "give",
+        "generous",
+        "stingy",
+        "tight",
+        "everything i have",
+        "tithe"
+      ]
+    },
+    {
+      "id": "mny-025",
+      "topic": "money_worries",
+      "verseText": "But seek first his kingdom and his righteousness, and all these things will be given to you as well.",
+      "verseReference": "Matthew 6:33",
+      "translation": "NIV",
+      "declaration": "I seek God's kingdom first, and all I need is given to me.",
+      "keywords": [
+        "priorities",
+        "needs",
+        "food",
+        "clothes",
+        "worried about money",
+        "bills"
+      ]
+    },
+    {
+      "id": "mny-026",
+      "topic": "money_worries",
+      "verseText": "Put your outdoor work in order and get your fields ready; after that, build your house.",
+      "verseReference": "Proverbs 24:27",
+      "translation": "NIV",
+      "declaration": "I put my work and income in order first, and then I build my house.",
+      "keywords": [
+        "income",
+        "order",
+        "house",
+        "buy a house",
+        "finances",
+        "plan"
+      ]
+    },
+    {
+      "id": "mny-027",
+      "topic": "money_worries",
+      "verseText": "Unless the LORD builds the house, the builders labor in vain.",
+      "verseReference": "Psalm 127:1",
+      "translation": "NIV",
+      "declaration": "Jesus builds with me, so everything I build stands firm.",
+      "keywords": [
+        "business",
+        "building",
+        "failing business",
+        "work",
+        "project",
+        "build"
+      ]
+    },
+    {
+      "id": "mny-028",
+      "topic": "money_worries",
+      "verseText": "Whatever you do, work at it with all your heart, as working for the Lord, not for human masters, since you know that you will receive an inheritance from the Lord as a reward.",
+      "verseReference": "Colossians 3:23-24",
+      "translation": "NIV",
+      "declaration": "I work with all my heart for Jesus, and He rewards me.",
+      "keywords": [
+        "job",
+        "work",
+        "boss",
+        "unappreciated",
+        "rewarded",
+        "career"
+      ]
+    },
+    {
+      "id": "mny-029",
+      "topic": "money_worries",
+      "verseText": "The one who guards a fig tree will eat its fruit, and whoever protects their master will be honored.",
+      "verseReference": "Proverbs 27:18",
+      "translation": "NIV",
+      "declaration": "I serve my employer faithfully, and faithful service brings me honor.",
+      "keywords": [
+        "boss",
+        "employer",
+        "job security",
+        "fired",
+        "work",
+        "honor"
+      ]
+    },
+    {
+      "id": "mny-030",
+      "topic": "money_worries",
+      "verseText": "I, wisdom, dwell together with prudence; I possess knowledge and discretion.",
+      "verseReference": "Proverbs 8:12",
+      "translation": "NIV",
+      "declaration": "Christ is my wisdom, so my money choices are sound.",
+      "keywords": [
+        "money choices",
+        "bad with money",
+        "financial decisions",
+        "spending",
+        "debt",
+        "wisdom"
+      ]
+    },
+    {
+      "id": "rel-001",
+      "topic": "relationships",
+      "verseText": "The Lord himself goes before you and will be with you; he will never leave you nor forsake you. Do not be afraid; do not be discouraged.",
+      "verseReference": "Deuteronomy 31:8",
+      "translation": "NIV",
+      "declaration": "I never walk alone. Jesus goes before me and never leaves me.",
+      "keywords": [
+        "leave me",
+        "abandoned",
+        "alone",
+        "left",
+        "going to leave",
+        "lonely",
+        "walk out"
+      ]
+    },
+    {
+      "id": "rel-002",
+      "topic": "relationships",
+      "verseText": "One who has unreliable friends soon comes to ruin, but there is a friend who sticks closer than a brother.",
+      "verseReference": "Proverbs 18:24",
+      "translation": "NIV",
+      "declaration": "Jesus is my Friend who sticks closer than a brother.",
+      "keywords": [
+        "no friends",
+        "friend",
+        "betrayed",
+        "lonely",
+        "brother",
+        "family"
+      ]
+    },
+    {
+      "id": "rel-003",
+      "topic": "relationships",
+      "verseText": "Yet I am always with you; you hold me by my right hand.",
+      "verseReference": "Psalm 73:23",
+      "translation": "NIV",
+      "declaration": "Jesus holds my right hand and never lets go.",
+      "keywords": [
+        "let go",
+        "let me go",
+        "holding on",
+        "losing them",
+        "alone",
+        "hand"
+      ]
+    },
+    {
+      "id": "rel-004",
+      "topic": "relationships",
+      "verseText": "But blessed is the one who trusts in the LORD, whose confidence is in him.",
+      "verseReference": "Jeremiah 17:7",
+      "translation": "NIV",
+      "declaration": "My confidence is in Jesus, not in any person, and I am blessed.",
+      "keywords": [
+        "need them",
+        "depend on them",
+        "can't live without",
+        "codependent",
+        "person",
+        "trust"
+      ]
+    },
+    {
+      "id": "rel-005",
+      "topic": "relationships",
+      "verseText": "The Lord appeared to us in the past, saying: 'I have loved you with an everlasting love; I have drawn you with unfailing kindness.'",
+      "verseReference": "Jeremiah 31:3",
+      "translation": "NIV",
+      "declaration": "The Lord loves me with an everlasting love.",
+      "keywords": [
+        "unloved",
+        "nobody loves me",
+        "no one cares",
+        "love",
+        "not loved",
+        "forgotten"
+      ]
+    },
+    {
+      "id": "rel-006",
+      "topic": "relationships",
+      "verseText": "Since you are precious and honored in my sight, and because I love you, I will give people in exchange for you, nations in exchange for your life.",
+      "verseReference": "Isaiah 43:4",
+      "translation": "NIV",
+      "declaration": "I am precious and honored in God's sight, and He loves me.",
+      "keywords": [
+        "worthless",
+        "not worth it",
+        "not valued",
+        "disrespected",
+        "unimportant",
+        "dishonored"
+      ]
+    },
+    {
+      "id": "rel-007",
+      "topic": "relationships",
+      "verseText": "For I am convinced that neither death nor life, neither angels nor demons, neither the present nor the future, nor any powers, neither height nor depth, nor anything else in all creation, will be able to separate us from the love of God that is in Christ Jesus our Lord.",
+      "verseReference": "Romans 8:38-39",
+      "translation": "NIV",
+      "declaration": "Nothing separates me from the love of God in Christ Jesus.",
+      "keywords": [
+        "separation",
+        "divorce",
+        "breakup",
+        "lose them",
+        "lost love",
+        "separated"
+      ]
+    },
+    {
+      "id": "rel-008",
+      "topic": "relationships",
+      "verseText": "Though the mountains be shaken and the hills be removed, yet my unfailing love for you will not be shaken nor my covenant of peace be removed, says the Lord, who has compassion on you.",
+      "verseReference": "Isaiah 54:10",
+      "translation": "NIV",
+      "declaration": "The Lord's unfailing love for me is never shaken.",
+      "keywords": [
+        "shaken",
+        "unstable relationship",
+        "love",
+        "everything changing",
+        "unfailing",
+        "rocky"
+      ]
+    },
+    {
+      "id": "rel-009",
+      "topic": "relationships",
+      "verseText": "God sets the lonely in families, he leads out the prisoners with singing; but the rebellious live in a sun-scorched land.",
+      "verseReference": "Psalm 68:6",
+      "translation": "NIV",
+      "declaration": "Through Jesus, God sets me in His family, and I belong.",
+      "keywords": [
+        "lonely",
+        "no family",
+        "left out",
+        "don't belong",
+        "outsider",
+        "isolated"
+      ]
+    },
+    {
+      "id": "rel-010",
+      "topic": "relationships",
+      "verseText": "If it is possible, as far as it depends on you, live at peace with everyone.",
+      "verseReference": "Romans 12:18",
+      "translation": "NIV",
+      "declaration": "As far as it depends on me, I live at peace with everyone.",
+      "keywords": [
+        "fight",
+        "conflict",
+        "argument",
+        "enemies",
+        "tension",
+        "peace"
+      ]
+    },
+    {
+      "id": "rel-011",
+      "topic": "relationships",
+      "verseText": "Bear with each other and forgive one another if any of you has a grievance against someone. Forgive as the Lord forgave you.",
+      "verseReference": "Colossians 3:13",
+      "translation": "NIV",
+      "declaration": "Jesus forgave me everything, so I forgive as He forgave.",
+      "keywords": [
+        "hurt me",
+        "can't forgive",
+        "betrayed",
+        "grudge",
+        "forgive",
+        "they wronged me"
+      ]
+    },
+    {
+      "id": "rel-012",
+      "topic": "relationships",
+      "verseText": "In your anger do not sin: Do not let the sun go down while you are still angry.",
+      "verseReference": "Ephesians 4:26",
+      "translation": "NIV",
+      "declaration": "I make peace with my spouse before the sun goes down.",
+      "keywords": [
+        "argument",
+        "fight with my husband",
+        "fight with my wife",
+        "angry at my spouse",
+        "bitter",
+        "tension at home"
+      ]
+    },
+    {
+      "id": "rel-013",
+      "topic": "relationships",
+      "verseText": "A gentle answer turns away wrath, but a harsh word stirs up anger.",
+      "verseReference": "Proverbs 15:1",
+      "translation": "NIV",
+      "declaration": "I speak gentle answers, and my home stays full of peace.",
+      "keywords": [
+        "yelling",
+        "argue",
+        "angry words",
+        "harsh",
+        "fighting",
+        "home"
+      ]
+    },
+    {
+      "id": "rel-014",
+      "topic": "relationships",
+      "verseText": "My dear brothers and sisters, take note of this: Everyone should be quick to listen, slow to speak and slow to become angry.",
+      "verseReference": "James 1:19",
+      "translation": "NIV",
+      "declaration": "I am quick to listen to my spouse, slow to speak, and slow to anger.",
+      "keywords": [
+        "not listening",
+        "listen",
+        "temper",
+        "angry",
+        "marriage",
+        "communication"
+      ]
+    },
+    {
+      "id": "rel-015",
+      "topic": "relationships",
+      "verseText": "Love is patient, love is kind. It does not envy, it does not boast, it is not proud.",
+      "verseReference": "1 Corinthians 13:4",
+      "translation": "NIV",
+      "declaration": "My love is patient and kind, because the love of Christ lives in me.",
+      "keywords": [
+        "impatient",
+        "unkind",
+        "love",
+        "patience",
+        "frustrated",
+        "annoyed"
+      ]
+    },
+    {
+      "id": "rel-016",
+      "topic": "relationships",
+      "verseText": "Therefore confess your sins to each other and pray for each other so that you may be healed. The prayer of a righteous person is powerful and effective.",
+      "verseReference": "James 5:16",
+      "translation": "NIV",
+      "declaration": "Made righteous in Christ, my prayers for my spouse are powerful and effective.",
+      "keywords": [
+        "pray for my spouse",
+        "unsaved husband",
+        "unsaved wife",
+        "prayers",
+        "marriage",
+        "spouse"
+      ]
+    },
+    {
+      "id": "rel-017",
+      "topic": "relationships",
+      "verseText": "The Lord will fight for you; you need only to be still.",
+      "verseReference": "Exodus 14:14",
+      "translation": "NIV",
+      "declaration": "Christ fights for my marriage, and I am still.",
+      "keywords": [
+        "marriage falling apart",
+        "failing marriage",
+        "marriage problems",
+        "divorce",
+        "separated",
+        "fight"
+      ]
+    },
+    {
+      "id": "rel-018",
+      "topic": "relationships",
+      "verseText": "Daughters of Jerusalem, I charge you by the gazelles and by the does of the field: Do not arouse or awaken love until it so desires.",
+      "verseReference": "Song of Songs 2:7",
+      "translation": "NIV",
+      "declaration": "I rest in God's perfect timing for love.",
+      "keywords": [
+        "single",
+        "will i ever find someone",
+        "alone forever",
+        "dating",
+        "timing",
+        "marriage"
+      ]
+    },
+    {
+      "id": "rel-019",
+      "topic": "relationships",
+      "verseText": "Your eyes saw my unformed body; all the days ordained for me were written in your book before one of them came to be.",
+      "verseReference": "Psalm 139:16",
+      "translation": "NIV",
+      "declaration": "Every one of my days is written in God's book, so I trust Him with my love life.",
+      "keywords": [
+        "love life",
+        "dating",
+        "never married",
+        "future spouse",
+        "the one",
+        "single"
+      ]
+    },
+    {
+      "id": "rel-020",
+      "topic": "relationships",
+      "verseText": "LORD, you alone are my portion and my cup; you make my lot secure.",
+      "verseReference": "Psalm 16:5",
+      "translation": "NIV",
+      "declaration": "Jesus alone satisfies me, and He makes my future secure.",
+      "keywords": [
+        "empty",
+        "only person",
+        "satisfied",
+        "future",
+        "alone",
+        "need someone"
+      ]
+    },
+    {
+      "id": "rel-021",
+      "topic": "relationships",
+      "verseText": "Above all else, guard your heart, for everything you do flows from it.",
+      "verseReference": "Proverbs 4:23",
+      "translation": "NIV",
+      "declaration": "I guard my heart above all else, because everything I do flows from it.",
+      "keywords": [
+        "heartbreak",
+        "toxic",
+        "boundaries",
+        "guard my heart",
+        "red flags",
+        "hurt again"
+      ]
+    },
+    {
+      "id": "rel-022",
+      "topic": "relationships",
+      "verseText": "The Lord is close to the brokenhearted and saves those who are crushed in spirit.",
+      "verseReference": "Psalm 34:18",
+      "translation": "NIV",
+      "declaration": "Jesus is close to me, and His love makes my heart whole.",
+      "keywords": [
+        "heartbroken",
+        "breakup",
+        "brokenhearted",
+        "crushed",
+        "grief",
+        "they left"
+      ]
+    },
+    {
+      "id": "rel-023",
+      "topic": "relationships",
+      "verseText": "Do not repay evil with evil or insult with insult. On the contrary, repay evil with blessing, because to this you were called so that you may inherit a blessing.",
+      "verseReference": "1 Peter 3:9",
+      "translation": "NIV",
+      "declaration": "I answer every wrong with blessing, and I inherit the blessing God called me to.",
+      "keywords": [
+        "insulted",
+        "they hurt me",
+        "revenge",
+        "get back at them",
+        "mean",
+        "rude"
+      ]
+    },
+    {
+      "id": "rel-024",
+      "topic": "relationships",
+      "verseText": "But I tell you, love your enemies and pray for those who persecute you.",
+      "verseReference": "Matthew 5:44",
+      "translation": "NIV",
+      "declaration": "Jesus loved me as His enemy, so I love my enemies and pray for them.",
+      "keywords": [
+        "hate me",
+        "enemy",
+        "mistreated",
+        "bullied",
+        "persecuted",
+        "they're against me"
+      ]
+    },
+    {
+      "id": "rel-025",
+      "topic": "relationships",
+      "verseText": "There is no fear in love. But perfect love drives out fear, because fear has to do with punishment. The one who fears is not made perfect in love.",
+      "verseReference": "1 John 4:18",
+      "translation": "NIV",
+      "declaration": "The perfect love of Jesus fills me, so I stand bold and secure.",
+      "keywords": [
+        "fear of rejection",
+        "insecure",
+        "rejection",
+        "scared to lose them",
+        "secure",
+        "jealous"
+      ]
+    },
+    {
+      "id": "rel-026",
+      "topic": "relationships",
+      "verseText": "You have searched me, Lord, and you know me. You know when I sit and when I rise; you perceive my thoughts from afar.",
+      "verseReference": "Psalm 139:1-2",
+      "translation": "NIV",
+      "declaration": "God knows every part of me and loves every part.",
+      "keywords": [
+        "if they really knew me",
+        "known",
+        "hiding",
+        "fake",
+        "unseen",
+        "seen"
+      ]
+    },
+    {
+      "id": "rel-027",
+      "topic": "relationships",
+      "verseText": "In their hearts humans plan their course, but the Lord establishes their steps.",
+      "verseReference": "Proverbs 16:9",
+      "translation": "NIV",
+      "declaration": "The Lord Jesus orders my steps into the right friendships.",
+      "keywords": [
+        "no friends",
+        "wrong crowd",
+        "new friends",
+        "friendships",
+        "lonely",
+        "bad influence"
+      ]
+    },
+    {
+      "id": "rel-028",
+      "topic": "relationships",
+      "verseText": "And this is my prayer: that your love may abound more and more in knowledge and depth of insight,",
+      "verseReference": "Philippians 1:9",
+      "translation": "NIV",
+      "declaration": "Christ fills my love with knowledge and insight, so I choose well.",
+      "keywords": [
+        "is he the one",
+        "is she the one",
+        "dating",
+        "choose",
+        "partner",
+        "discernment"
+      ]
+    },
+    {
+      "id": "rel-029",
+      "topic": "relationships",
+      "verseText": "A friend loves at all times, and a brother is born for a time of adversity.",
+      "verseReference": "Proverbs 17:17",
+      "translation": "NIV",
+      "declaration": "Jesus loves me at all times, and I love my spouse through every trial.",
+      "keywords": [
+        "hard season",
+        "marriage trial",
+        "spouse",
+        "love fading",
+        "tough times",
+        "struggle"
+      ]
+    },
+    {
+      "id": "rel-030",
+      "topic": "relationships",
+      "verseText": "Consequently, you are no longer foreigners and strangers, but fellow citizens with God's people and also members of his household.",
+      "verseReference": "Ephesians 2:19",
+      "translation": "NIV",
+      "declaration": "In Christ I am a member of God's household. I am home.",
+      "keywords": [
+        "family rejected me",
+        "no family",
+        "no home",
+        "orphan",
+        "outcast",
+        "belong"
+      ]
+    },
+    {
+      "id": "rel-031",
+      "topic": "relationships",
+      "verseText": "It does not dishonor others, it is not self-seeking, it is not easily angered, it keeps no record of wrongs.",
+      "verseReference": "1 Corinthians 13:5",
+      "translation": "NIV",
+      "declaration": "Jesus erased my record of wrongs, so I keep none against my spouse.",
+      "keywords": [
+        "keeping score",
+        "record of wrongs",
+        "resentment",
+        "holding it against them",
+        "bitter",
+        "spouse"
+      ]
+    }
+  ]
+}

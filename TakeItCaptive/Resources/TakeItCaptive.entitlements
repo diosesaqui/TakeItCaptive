@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Push: CloudKit uses silent pushes to sync. Xcode switches this to
+	     production for App Store builds when the App ID has Push enabled.
+	     Local notifications (reminders, trial reminder) need no entitlement. -->
+	<key>aps-environment</key>
+	<string>development</string>
+	<!-- iCloud with CloudKit: NSPersistentCloudKitContainer, private database.
+	     Create this container in the Apple Developer portal and attach it to
+	     the App ID (see README, Before launch). -->
+	<key>com.apple.developer.icloud-container-identifiers</key>
+	<array>
+		<string>iCloud.com.franchiz.takeitcaptive</string>
+	</array>
+	<key>com.apple.developer.icloud-services</key>
+	<array>
+		<string>CloudKit</string>
+	</array>
+</dict>
+</plist>

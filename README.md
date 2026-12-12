@@ -1,3 +1,157 @@
 # Take It Captive
 
-iOS app: name an anxious thought, get one verse and one declaration to speak out loud.
+An iOS app for anxious thoughts. You name the thought, the app answers it with
+one verse and one declaration, and you speak the declaration out loud. The
+counter goes up and never resets. Name it. Answer it. Beat it.
+(2 Corinthians 10:5)
+
+It is a sibling of SpeakLife and a feeder into it: the bridge card after the
+3rd and 10th capture, and the top row of Settings, open SpeakLife or its App
+Store page.
+
+- App Store name: Take It Captive: Bible Verses
+- Subtitle: Answer Every Anxious Thought
+- iOS 17 and up, iPhone only, portrait, dark
+- No accounts, no Firebase, no RevenueCat. StoreKit 2, Core Data + CloudKit,
+  PostHog, and an optional Claude proxy.
+
+## Open and run
+
+1. Install XcodeGen: `brew install xcodegen`
+2. From the repo root: `xcodegen generate`
+   (`project.yml` is the source of truth; the `.xcodeproj` is not committed)
+3. Open `TakeItCaptive.xcodeproj`.
+4. Select the TakeItCaptive target > Signing & Capabilities and set your
+   team (or set `DEVELOPMENT_TEAM` in `project.yml`).
+5. Run on a simulator or device.
+
+The scheme uses the StoreKit configuration file
+`TakeItCaptive/Resources/Products.storekit`, so purchases, the 3-day trial and
+the $19.99 fallback offer work locally without App Store Connect. Use Debug >
+StoreKit > Manage Transactions in Xcode to expire, refund or renew.
+
+CloudKit sync needs a signed build with the iCloud capability and a signed-in
+iCloud account; without one the store still works locally.
+
+## Architecture
+
+SwiftUI + MVVM + Swift concurrency. Views hold no business logic; view models
+(`@MainActor final class ...: ObservableObject`) call services through narrow
+protocols. `CONTRACT.md` lists every shared name.
+
+```
+Packages/CaptiveKit/              Swift package, Foundation only, testable anywhere
+  Sources/CaptiveCore/
+    Models/                       Topic, AnswerPair, Answer, ThoughtRecord, placements
+    Protocols/                    SafetyChecking, AnswerProvider, AnswerProducing,
+                                  EntitlementChecking, StorageService, SettingsStoring,
+                                  ReminderScheduling, AnalyticsTracking, CaptureHandling,
+                                  AnalyticsEvent (typed, never thought text)
+    Safety/                       SafetyService (crisis screening, runs first)
+    Answers/                      AnswerLibrary, AnswerEngine (fallback chain, 3 s deadline),
+                                  CuratedAnswerProvider, KeywordTopicClassifier
+    ...                           CaptureService, FreeAllowance, BridgePolicy,
+                                  ReviewPromptPolicy, ReminderPlanner
+  Tests/CaptiveCoreTests/
+
+TakeItCaptive/                    The app target
+  App/                            AppEnvironment (builds the live services once),
+                                  AppRouter (NavigationStack path + full-screen covers)
+  Services/                       Live implementations of the protocols
+    Answers/                      FoundationModelsAnswerProvider (iOS 26),
+                                  ClaudeProxyAnswerProvider (Info.plist ClaudeProxyURL)
+    Analytics/                    AnalyticsService (Info.plist PostHogAPIKey)
+    Storage/                      CoreDataStorageService (NSPersistentCloudKitContainer),
+                                  UserDefaultsSettingsStore
+    Reminders/                    LocalReminderService, NotificationDelegate
+    Subscriptions/                SubscriptionService protocol, StoreKitSubscriptionService
+    Speech/                       OnDeviceSpeechTranscriber (audio never stored)
+  DesignSystem/                   Theme, Haptics, GoldButton, TypewriterText, RollingCounter
+  Features/                       Home, Answer, SpeakIt, Captured, History, Onboarding,
+                                  Paywall, Settings (+ How Jesus answered), Crisis, Bridge
+  Resources/                      Info.plist, entitlements, PrivacyInfo.xcprivacy,
+                                  Assets.xcassets, Products.storekit
+```
+
+How the pieces fit:
+
+- `AppEnvironment` is the only place concrete types are named. Swapping
+  StoreKit for RevenueCat, or adding an answer provider, touches that file and
+  the new type only.
+- `CaptureService.submit` runs `SafetyService` first. A crisis verdict routes
+  to `CrisisView` (no answer, no counter, no paywall), and no screen can skip
+  the check.
+- `AnswerEngine` tries Foundation Models, then the Claude proxy, then the
+  curated library, which never fails. Models only pick a pair by id and tailor
+  one phrase; Scripture text always comes from the bundled library.
+- Every settings change, capture, Overcome toggle, purchase and launch calls
+  `AppEnvironment.rescheduleReminders()` (rolling window under iOS's 64
+  pending notifications).
+- Analytics go through `AnalyticsTracking.track(_:)` with the typed
+  `AnalyticsEvent` enum only. No thought text ever reaches analytics or logs.
+
+## Tests
+
+- Package tests: `cd Packages/CaptiveKit && swift test`
+  (safety detection, the answer fallback chain, the free allowance, reminder
+  planning, bridge and review policies).
+- In Xcode: Cmd-U runs the same tests through the app scheme.
+- Purchases: run the app with the StoreKit configuration file.
+
+## Before launch
+
+Apple Developer portal
+- [ ] App ID `com.Franchiz.TakeItCaptive` (the bundle id in `project.yml`) with
+      the iCloud (CloudKit) and Push Notifications capabilities.
+- [ ] iCloud container `iCloud.com.franchiz.takeitcaptive`, attached to the App ID.
+- [ ] In the CloudKit Console, deploy the development schema to production
+      (after running a dev build that creates every record type).
+- [ ] Set the team in `project.yml` (`DEVELOPMENT_TEAM`).
+
+App Store Connect
+- [ ] App record "Take It Captive: Bible Verses", subtitle "Answer Every
+      Anxious Thought".
+- [ ] Subscription group "Take It Captive Premium" with two auto-renewable
+      yearly products:
+  - `com.franchiz.takeitcaptive.annual`: $29.99/year, introductory offer
+    3-day free trial.
+  - `com.franchiz.takeitcaptive.annual.fallback`: $29.99/year, introductory
+    offer pay up front $19.99 for the first year.
+- [ ] Keep `Products.storekit` in step with those products.
+- [ ] App Privacy label matching `PrivacyInfo.xcprivacy` (product interaction
+      for analytics; thought text sent to the Claude proxy for one answer, not
+      stored, not linked; no tracking).
+- [ ] Privacy policy URL and Terms (EULA) URL, and set the same links in
+      Settings (`SettingsLinks` in `SettingsView.swift`) and on the paywall.
+- [ ] Description states that the app is not a substitute for professional care.
+
+Services and keys (nothing secret goes in the app)
+- [ ] Deploy the Claude proxy (for example a Cloudflare Worker holding the
+      API key; sends only the thought and topic, stores nothing, 3 s timeout)
+      and set `ClaudeProxyURL` in `Info.plist`.
+- [ ] Create the PostHog project, set `PostHogAPIKey` in `Info.plist`, and add
+      the `posthog-ios` Swift package (session replay off, text masked).
+- [ ] Add the Meta SDK for install, trial-start and subscribe events
+      (Aggregated Event Measurement, no tracking prompt).
+
+Assets
+- [ ] Fonts: Playfair Display and Poppins (OFL) in `Resources/Fonts`, listed
+      under `UIAppFonts` in `Info.plist`.
+- [ ] App icon: 1024 x 1024 PNG, no transparency, in
+      `Assets.xcassets/AppIcon.appiconset` (plus dark and tinted variants).
+- [ ] SpeakLife's icon in `Assets.xcassets/SpeakLifeIcon.imageset` for the
+      bridge card.
+
+Open questions from the spec
+- [ ] Trademark search for "Take It Captive" in Classes 9 and 41.
+- [ ] Bible translation licensing: which of NKJV, NIV and ESV may ship in a
+      paid app, at what cost. Until then the library shows one text per verse
+      (see `TODO(licensing)`).
+- [ ] Minimum iOS: iOS 17 with the Claude proxy on older phones (current
+      setup), or iOS 26 only.
+- [ ] Keep the Take It Captive pillar inside SpeakLife too, or move it fully
+      to this app.
+- [ ] Ship under DiosEstaAqui LLC on the same developer account.
+
+Also open in code: search for `TODO(` (for example `TODO(intl)` for crisis
+lines outside the US, `TODO(legal)`, `TODO(assets)`, `TODO(attribution)`).
