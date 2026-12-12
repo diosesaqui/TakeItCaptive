@@ -14,9 +14,41 @@ public enum AnalyticsEvent: Equatable, Sendable {
     case answerDeclined(language: AppLanguage)
     case declarationSpoken(terrain: Terrain?, holdDurationMs: Int)
     case safetyScreenShown
-    case paywallViewed(placement: PaywallPlacement, priceShown: String)
+    case paywallViewed(placement: PaywallPlacement, priceShown: String, plan: SubscriptionPlan, trialEligible: Bool)
+    /// The App Store plans didn't load, so the paywall showed its retry state.
+    case paywallLoadFailed(placement: PaywallPlacement)
     case fallbackOfferViewed
-    case subscription(SubscriptionEventKind)
+    /// The X on the paywall or "No thanks" on the fallback offer, when it
+    /// closes the paywall (not the first onboarding close, which opens the
+    /// fallback offer and logs `fallback_offer_viewed`).
+    case paywallClosed(placement: PaywallPlacement, stage: PaywallStage)
+    /// The buy button was tapped and Apple's purchase sheet is opening.
+    case purchaseStarted(placement: PaywallPlacement, plan: SubscriptionPlan, trialEligible: Bool)
+    /// Closed Apple's purchase sheet without buying.
+    case purchaseCancelled(placement: PaywallPlacement, plan: SubscriptionPlan)
+    /// Waiting for approval (Ask to Buy, a payment check).
+    case purchasePending(placement: PaywallPlacement, plan: SubscriptionPlan)
+    /// The App Store returned an error or an unverified purchase.
+    case purchaseFailed(placement: PaywallPlacement, plan: SubscriptionPlan)
+    case restoreFinished(placement: PaywallPlacement, restored: Bool)
+    /// From StoreKit transactions. `details` says which plan and what was
+    /// charged; nil only when no transaction is at hand (an expiry found later).
+    case subscription(SubscriptionEventKind, details: SubscriptionDetails?)
+    // App lifecycle (PostHog's own lifecycle capture is off)
+    /// Once per install, the first time the app opens.
+    case appFirstOpened
+    /// Every launch and every return from the background.
+    case appOpened(fromBackground: Bool)
+    // Onboarding and allowance
+    /// Onboarding is done for good (after the paywall, bought or not).
+    case onboardingCompleted(subscribed: Bool)
+    /// The answer to the notifications question. `allowTapped` is false when
+    /// they chose "not now" and iOS was never asked.
+    case reminderPermissionAnswered(placement: PermissionPlacement, allowTapped: Bool, granted: Bool)
+    /// A free user asked for an answer past the free allowance; the paywall opens next.
+    case answerLimitReached(answersUsed: Int)
+    /// A free player's daily storm is used; the paywall opens next.
+    case stormLimitReached
     case speaklifeBridgeTapped(placement: BridgePlacement)
     case reminderOpened
     case reviewPromptRequested(placement: ReviewPlacement)
@@ -35,6 +67,8 @@ public enum AnalyticsEvent: Equatable, Sendable {
         case renewed
         case refunded
         case expired
+        /// Auto-renew was turned off (in a trial, this is a cancelled trial).
+        case autoRenewOff = "auto_renew_off"
     }
 
     public var name: String {
@@ -47,8 +81,21 @@ public enum AnalyticsEvent: Equatable, Sendable {
         case .declarationSpoken: return "declaration_spoken"
         case .safetyScreenShown: return "safety_screen_shown"
         case .paywallViewed: return "paywall_viewed"
+        case .paywallLoadFailed: return "paywall_load_failed"
         case .fallbackOfferViewed: return "fallback_offer_viewed"
-        case .subscription(let kind): return "sub_\(kind.rawValue)"
+        case .paywallClosed: return "paywall_closed"
+        case .purchaseStarted: return "purchase_started"
+        case .purchaseCancelled: return "purchase_cancelled"
+        case .purchasePending: return "purchase_pending"
+        case .purchaseFailed: return "purchase_failed"
+        case .restoreFinished: return "restore_finished"
+        case .subscription(let kind, _): return "sub_\(kind.rawValue)"
+        case .appFirstOpened: return "app_first_opened"
+        case .appOpened: return "app_opened"
+        case .onboardingCompleted: return "onboarding_completed"
+        case .reminderPermissionAnswered: return "reminder_permission_answered"
+        case .answerLimitReached: return "answer_limit_reached"
+        case .stormLimitReached: return "storm_limit_reached"
         case .speaklifeBridgeTapped: return "speaklife_bridge_tapped"
         case .reminderOpened: return "reminder_opened"
         case .reviewPromptRequested: return "review_prompt_requested"
@@ -83,10 +130,33 @@ public enum AnalyticsEvent: Equatable, Sendable {
             var p = ["hold_duration_ms": String(hold)]
             if let terrain { p["terrain"] = terrain.rawValue }
             return p
-        case .safetyScreenShown, .fallbackOfferViewed, .reminderOpened, .subscription:
+        case .safetyScreenShown, .fallbackOfferViewed, .reminderOpened, .appFirstOpened, .stormLimitReached:
             return [:]
-        case let .paywallViewed(placement, price):
-            return ["placement": placement.rawValue, "price_shown": price]
+        case let .paywallViewed(placement, price, plan, trialEligible):
+            return ["placement": placement.rawValue, "price_shown": price, "plan": plan.rawValue,
+                    "trial_eligible": String(trialEligible)]
+        case let .paywallLoadFailed(placement):
+            return ["placement": placement.rawValue]
+        case let .paywallClosed(placement, stage):
+            return ["placement": placement.rawValue, "stage": stage.rawValue]
+        case let .purchaseStarted(placement, plan, trialEligible):
+            return ["placement": placement.rawValue, "plan": plan.rawValue, "trial_eligible": String(trialEligible)]
+        case let .purchaseCancelled(placement, plan),
+             let .purchasePending(placement, plan),
+             let .purchaseFailed(placement, plan):
+            return ["placement": placement.rawValue, "plan": plan.rawValue]
+        case let .restoreFinished(placement, restored):
+            return ["placement": placement.rawValue, "restored": String(restored)]
+        case let .subscription(_, details):
+            return details?.properties ?? [:]
+        case let .appOpened(fromBackground):
+            return ["from_background": String(fromBackground)]
+        case let .onboardingCompleted(subscribed):
+            return ["subscribed": String(subscribed)]
+        case let .reminderPermissionAnswered(placement, allowTapped, granted):
+            return ["placement": placement.rawValue, "allow_tapped": String(allowTapped), "granted": String(granted)]
+        case let .answerLimitReached(answersUsed):
+            return ["answers_used": String(answersUsed)]
         case let .speaklifeBridgeTapped(placement):
             return ["placement": placement.rawValue]
         case let .reviewPromptRequested(placement):
@@ -106,5 +176,61 @@ public enum AnalyticsEvent: Equatable, Sendable {
         case let .stormNotificationOpened(kind):
             return ["kind": kind]
         }
+    }
+}
+
+/// Which yearly plan (analytics `plan`).
+public enum SubscriptionPlan: String, Equatable, Sendable {
+    /// $29.99/year with the 3-day free trial.
+    case annual
+    /// $29.99/year with the $19.99 first-year offer.
+    case fallback
+}
+
+/// Which part of the paywall was closed (analytics `stage`).
+public enum PaywallStage: String, Equatable, Sendable {
+    case paywall
+    case fallbackOffer = "fallback_offer"
+}
+
+/// Where the notifications question was asked (analytics `placement`).
+public enum PermissionPlacement: String, Equatable, Sendable {
+    case onboarding
+    case settings
+}
+
+/// The store facts on a `sub_*` event. Product ids, prices and currency
+/// codes only: never anything the person wrote.
+public struct SubscriptionDetails: Equatable, Sendable {
+    public enum Offer: String, Equatable, Sendable {
+        case freeTrial = "free_trial"
+        /// A paid introductory price, like the $19.99 first year.
+        case introPrice = "intro_price"
+        /// The regular price (a renewal, or a paid start with no offer).
+        case standard = "none"
+    }
+
+    public let plan: SubscriptionPlan
+    public let productID: String
+    /// What this transaction charged, as a plain number ("29.99", "0" for
+    /// a free trial). Nil when StoreKit doesn't say.
+    public let price: String?
+    /// ISO currency code, e.g. "USD".
+    public let currency: String?
+    public let offer: Offer
+
+    public init(plan: SubscriptionPlan, productID: String, price: String?, currency: String?, offer: Offer) {
+        self.plan = plan
+        self.productID = productID
+        self.price = price
+        self.currency = currency
+        self.offer = offer
+    }
+
+    var properties: [String: String] {
+        var p = ["plan": plan.rawValue, "product_id": productID, "offer": offer.rawValue]
+        if let price { p["price"] = price }
+        if let currency { p["currency"] = currency }
+        return p
     }
 }

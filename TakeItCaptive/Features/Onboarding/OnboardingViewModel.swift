@@ -621,6 +621,7 @@ final class OnboardingViewModel: ObservableObject {
             granted = await env.reminders.requestAuthorization()
         }
         env.settings.update { $0.remindersEnabled = granted }
+        env.analytics.track(.reminderPermissionAnswered(placement: .onboarding, allowTapped: allow, granted: granted))
         await env.rescheduleReminders()
         isRequestingReminders = false
         advance(from: .reminder)
@@ -633,5 +634,8 @@ final class OnboardingViewModel: ObservableObject {
         guard !finished else { return }
         finished = true
         env?.settings.update { $0.hasCompletedOnboarding = true }
+        if let env {
+            env.analytics.track(.onboardingCompleted(subscribed: env.subscriptions.isSubscribedNow))
+        }
     }
 }

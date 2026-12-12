@@ -6,6 +6,7 @@ struct TakeItCaptiveApp: App {
 
     @StateObject private var env: AppEnvironment
     @StateObject private var router: AppRouter
+    @Environment(\.scenePhase) private var scenePhase
 
     init() {
         let env = AppEnvironment()
@@ -38,6 +39,9 @@ struct TakeItCaptiveApp: App {
                 .environmentObject(router)
                 .preferredColorScheme(.dark)
                 .task { await env.launch() }
+                .onChange(of: scenePhase, initial: true) { _, phase in
+                    env.scenePhaseChanged(to: phase)
+                }
         }
     }
 }

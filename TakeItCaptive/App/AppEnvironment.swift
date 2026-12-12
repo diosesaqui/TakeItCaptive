@@ -82,6 +82,39 @@ final class AppEnvironment: ObservableObject {
         )
     }
 
+    // MARK: App opens (analytics)
+
+    /// True until the app is first active, and again after each trip to the
+    /// background, so `app_opened` counts real opens and not a pulled-down
+    /// Control Center.
+    private var openPending = true
+    private var hasBeenActive = false
+    static let firstOpenTrackedKey = "analytics.firstOpenTracked"
+
+    /// Call on every scene phase change. Tracks `app_first_opened` once per
+    /// install (not for someone updating who already finished onboarding)
+    /// and `app_opened` on every launch and return from the background.
+    func scenePhaseChanged(to phase: ScenePhase) {
+        switch phase {
+        case .active:
+            guard openPending else { return }
+            openPending = false
+            let defaults = UserDefaults.standard
+            if !defaults.bool(forKey: Self.firstOpenTrackedKey) {
+                defaults.set(true, forKey: Self.firstOpenTrackedKey)
+                if !settings.settings.hasCompletedOnboarding {
+                    analytics.track(.appFirstOpened)
+                }
+            }
+            analytics.track(.appOpened(fromBackground: hasBeenActive))
+            hasBeenActive = true
+        case .background:
+            openPending = true
+        default:
+            break
+        }
+    }
+
     /// Call from the app's first scene `.task`.
     func launch() async {
         // Parse the Bible for this phone's language before the first answer.

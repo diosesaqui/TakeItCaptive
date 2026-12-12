@@ -45,6 +45,8 @@ final class StoreKitSubscriptionService: ObservableObject, SubscriptionService {
         static let wasSubscribed = "storekit.wasSubscribed"
         /// Set when the last change was a refund, so it isn't also reported as expired.
         static let lastLossWasRefund = "storekit.lastLossWasRefund"
+        /// Product id of the last active subscription, so `expired` can say which plan.
+        static let lastProductID = "storekit.lastProductID"
     }
 
     init(analytics: AnalyticsTracking, defaults: UserDefaults = .standard) {
@@ -248,27 +250,29 @@ final class StoreKitSubscriptionService: ObservableObject, SubscriptionService {
             return
         }
         let original = String(transaction.originalID)
+        let isTrial = await isFreeTrial(transaction)
+        let details = Self.details(for: transaction, isFreeTrial: isTrial)
         if transaction.revocationDate != nil {
             if markReported("refund-\(transaction.id)") {
                 defaults.set(true, forKey: Keys.lastLossWasRefund)
                 removeTrial(original)
-                analytics.track(.subscription(.refunded))
+                analytics.track(.subscription(.refunded, details: details))
             }
         } else if markReported("txn-\(transaction.id)") {
-            if await isFreeTrial(transaction) {
+            if isTrial {
                 addTrial(original)
-                analytics.track(.subscription(.trialStarted))
+                analytics.track(.subscription(.trialStarted, details: details))
             } else if transaction.reason == .renewal {
                 // The first paid period after a free trial is the conversion.
                 if removeTrial(original) {
-                    analytics.track(.subscription(.converted))
+                    analytics.track(.subscription(.converted, details: details))
                 } else {
-                    analytics.track(.subscription(.renewed))
+                    analytics.track(.subscription(.renewed, details: details))
                 }
             } else {
                 // A paid start with no trial: not trial-eligible ("Continue"),
                 // or the $19.99 first year. Counted as a conversion to paid.
-                analytics.track(.subscription(.converted))
+                analytics.track(.subscription(.converted, details: details))
             }
         }
         await transaction.finish()
@@ -285,13 +289,19 @@ final class StoreKitSubscriptionService: ObservableObject, SubscriptionService {
                   transaction.revocationDate == nil else { continue }
             if let expiration = transaction.expirationDate, expiration < now { continue }
             active = true
+            defaults.set(transaction.productID, forKey: Keys.lastProductID)
+            await reportAutoRenewOffIfNeeded(transaction)
         }
         let wasSubscribed = defaults.bool(forKey: Keys.wasSubscribed)
         if wasSubscribed && !active {
             if defaults.bool(forKey: Keys.lastLossWasRefund) {
                 defaults.set(false, forKey: Keys.lastLossWasRefund)
             } else {
-                analytics.track(.subscription(.expired))
+                let lastProduct = defaults.string(forKey: Keys.lastProductID)
+                let details = lastProduct.map {
+                    SubscriptionDetails(plan: Self.plan(for: $0), productID: $0, price: nil, currency: nil, offer: .standard)
+                }
+                analytics.track(.subscription(.expired, details: details))
             }
             defaults.removeObject(forKey: Keys.inTrial)
         }
@@ -302,6 +312,45 @@ final class StoreKitSubscriptionService: ObservableObject, SubscriptionService {
         if isSubscribedNow != active {
             isSubscribedNow = active
         }
+    }
+
+    /// Reports `sub_auto_renew_off` once per subscription period when auto-renew
+    /// is off. During a free trial this is a cancelled trial: the person keeps
+    /// access until the trial ends, then it won't convert. Seen when the app
+    /// is opened, like every other StoreKit change here.
+    private func reportAutoRenewOffIfNeeded(_ transaction: Transaction) async {
+        guard let status = await transaction.subscriptionStatus,
+              case .verified(let renewal) = status.renewalInfo,
+              !renewal.willAutoRenew,
+              markReported("renew-off-\(transaction.id)") else { return }
+        let isTrial = await isFreeTrial(transaction)
+        analytics.track(.subscription(.autoRenewOff, details: Self.details(for: transaction, isFreeTrial: isTrial)))
+    }
+
+    // MARK: Analytics details
+
+    static func plan(for productID: String) -> SubscriptionPlan {
+        productID == ProductID.fallbackAnnual ? .fallback : .annual
+    }
+
+    /// Plan, product, what this transaction charged and which offer, for the
+    /// `sub_*` events. Store facts only.
+    private static func details(for transaction: Transaction, isFreeTrial: Bool) -> SubscriptionDetails {
+        let offer: SubscriptionDetails.Offer
+        if isFreeTrial {
+            offer = .freeTrial
+        } else if transaction.offerType == .introductory {
+            offer = .introPrice
+        } else {
+            offer = .standard
+        }
+        return SubscriptionDetails(
+            plan: plan(for: transaction.productID),
+            productID: transaction.productID,
+            price: transaction.price.map { NSDecimalNumber(decimal: $0).stringValue },
+            currency: transaction.currency?.identifier,
+            offer: offer
+        )
     }
 
     // MARK: Bookkeeping

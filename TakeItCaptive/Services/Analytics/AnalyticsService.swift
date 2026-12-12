@@ -18,8 +18,8 @@ import PostHog
 /// (POSTHOG_API_KEY, POSTHOG_HOST); with no key the app only logs.
 /// TODO(analytics): Meta SDK (facebook-ios-sdk, FacebookCore) for Meta ads
 /// attribution: log install (automatic app events), trial start
-/// (`.subscription(.trialStarted)` -> `StartTrial`) and subscribe
-/// (`.subscription(.converted)` -> `Subscribe`). Rely on Aggregated Event
+/// (`.subscription(.trialStarted, details:)` -> `StartTrial`) and subscribe
+/// (`.subscription(.converted, details:)` -> `Subscribe`). Rely on Aggregated Event
 /// Measurement; no tracking-permission prompt in v1. Add it here as a third
 /// `AnalyticsTracking` sink so no screen calls Meta directly.
 enum AnalyticsService {

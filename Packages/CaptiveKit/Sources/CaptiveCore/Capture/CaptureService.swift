@@ -79,6 +79,7 @@ public actor CaptureService: CaptureHandling {
             if !FreeAllowance.canCapture(isSubscribed: subscribed, postOnboardingCaptures: used) {
                 analytics.track(.captureSubmitted(terrain: nil, inputMethod: inputMethod,
                                                   isFirstCapture: isFirstCapture, language: language))
+                analytics.track(.answerLimitReached(answersUsed: used))
                 return .needsPaywall
             }
         }

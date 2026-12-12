@@ -139,7 +139,8 @@ final class StormEngineTests: XCTestCase {
     }
 
     func testRecentPairsAreAvoided() async throws {
-        let avoiding: Set<String> = ["health-01", "health-02"]
+        // The fixture has 6 health pairs and a storm takes 5, so only one can be skipped.
+        let avoiding: Set<String> = ["health-01"]
         for _ in 0..<10 {
             let storm = try script(await engine([StormNilProvider()]).storm(for: sonIsSick, avoiding: avoiding))
             XCTAssertTrue(Set(storm.pairs.compactMap(\.id)).isDisjoint(with: avoiding))

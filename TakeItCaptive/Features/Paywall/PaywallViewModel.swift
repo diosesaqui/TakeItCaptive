@@ -122,6 +122,7 @@ final class PaywallViewModel: ObservableObject {
         fallbackOffer = offers.first { $0.kind == .fallbackAnnual }
         guard let annual else {
             state = .failed
+            env.analytics.track(.paywallLoadFailed(placement: placement))
             return
         }
         offer = annual
@@ -154,7 +155,8 @@ final class PaywallViewModel: ObservableObject {
     private func logViewed() {
         guard !viewedLogged, let offer else { return }
         viewedLogged = true
-        env?.analytics.track(.paywallViewed(placement: placement, priceShown: offer.displayPrice))
+        env?.analytics.track(.paywallViewed(placement: placement, priceShown: offer.displayPrice,
+                                            plan: Self.analyticsPlan(offer), trialEligible: offer.isIntroEligible))
     }
 
     // MARK: Purchase
@@ -172,9 +174,23 @@ final class PaywallViewModel: ObservableObject {
     private func purchase(_ plan: PlanOffer) {
         guard let env, !isPurchasing else { return }
         isPurchasing = true
+        let analyticsPlan = Self.analyticsPlan(plan)
+        env.analytics.track(.purchaseStarted(placement: placement, plan: analyticsPlan,
+                                             trialEligible: plan.isIntroEligible))
         Task {
             let result = await env.subscriptions.purchase(plan)
             isPurchasing = false
+            switch result {
+            case .pending:
+                env.analytics.track(.purchasePending(placement: placement, plan: analyticsPlan))
+            case .cancelled:
+                env.analytics.track(.purchaseCancelled(placement: placement, plan: analyticsPlan))
+            case .failed:
+                env.analytics.track(.purchaseFailed(placement: placement, plan: analyticsPlan))
+            case .purchased:
+                // sub_trial_started / sub_converted come from the transaction.
+                break
+            }
             switch result {
             case .purchased:
                 Haptics.success()
@@ -203,6 +219,7 @@ final class PaywallViewModel: ObservableObject {
         Task {
             let restored = await env.subscriptions.restore()
             isPurchasing = false
+            env.analytics.track(.restoreFinished(placement: placement, restored: restored))
             if restored {
                 await env.rescheduleReminders()
                 finish()
@@ -225,11 +242,13 @@ final class PaywallViewModel: ObservableObject {
             showsFallback = true
             return
         }
+        env?.analytics.track(.paywallClosed(placement: placement, stage: showsFallback ? .fallbackOffer : .paywall))
         finish()
     }
 
     /// "No thanks" on the offer is the second close.
     func declineFallback() {
+        env?.analytics.track(.paywallClosed(placement: placement, stage: .fallbackOffer))
         showsFallback = false
         finish()
     }
@@ -240,6 +259,11 @@ final class PaywallViewModel: ObservableObject {
         // had the trial cannot get the $19.99 year either, so don't show it.
         guard let fallbackOffer, fallbackOffer.isIntroEligible else { return false }
         return true
+    }
+
+    /// The plan as analytics names it.
+    private static func analyticsPlan(_ offer: PlanOffer) -> SubscriptionPlan {
+        offer.kind == .fallbackAnnual ? .fallback : .annual
     }
 
     func finish() {

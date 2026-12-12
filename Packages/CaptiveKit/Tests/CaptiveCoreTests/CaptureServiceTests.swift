@@ -173,7 +173,8 @@ final class CaptureServiceTests: XCTestCase {
         let outcome = await h.service.submit(thought: "I'm so anxious", inputMethod: .voice, isOnboarding: false)
         XCTAssertEqual(outcome, .needsPaywall)
         XCTAssertEqual(h.analytics.events, [.captureSubmitted(terrain: nil, inputMethod: .voice,
-                                                              isFirstCapture: false, language: .en)])
+                                                              isFirstCapture: false, language: .en),
+                                            .answerLimitReached(answersUsed: 2)])
     }
 
     // MARK: - Answers

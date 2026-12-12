@@ -70,6 +70,7 @@ final class StormFlowViewModel: ObservableObject {
 
         if chargeable, !StormAllowance.canPlay(isSubscribed: isSubscribed,
                                                lastFreeStormDay: progress.lastFreeStormDay) {
+            env.analytics.track(.stormLimitReached)
             state = .needsPaywall
             return
         }
