@@ -101,6 +101,31 @@ How the pieces fit:
 - Analytics go through `AnalyticsTracking.track(_:)` with the typed
   `AnalyticsEvent` enum only. No thought text ever reaches analytics or logs.
 
+## Localization (English and Spanish)
+
+The app follows the phone's language; Settings > Language opens the iOS
+per-app language page, so the app can run in Spanish on an English phone.
+
+- Interface text: `TakeItCaptive/Resources/Localizable.xcstrings` (String
+  Catalog, English source, Spanish written natively with "tú"). Write every
+  user-facing string as a `Text` literal or `String(localized:)`; a component
+  that takes a plain `String` gets `String(localized: "...")` at the call
+  site. Counts use the catalog's plural variations ("%lld thoughts taken
+  captive"), never `count == 1 ? ... : ...`.
+- Display name and permission texts: `Resources/InfoPlist.xcstrings`
+  ("Cautivo" in Spanish).
+- Verses: always through `BundledVerse` / `BibleService` (BSB in English,
+  RV1909 in Spanish, book names in that language); never typed into code.
+- CaptiveCore holds no user-facing text (topic names, crisis copy and the
+  example thoughts live in the app's catalog). Terrain and topic raw values
+  stay English.
+- CI: `python3 scripts/check_strings.py` fails when a key has no Spanish
+  value, is not marked translated, is stale, or its format specifiers differ
+  from the English (`.github/workflows/strings.yml`).
+- Test with Xcode's double-length pseudolanguage and the largest Dynamic
+  Type size. A native Spanish-speaking believer reviews every Spanish string
+  before launch.
+
 ## Tests
 
 - Package tests: `cd Packages/CaptiveKit && swift test`

@@ -32,7 +32,7 @@ final class HistoryViewModel: ObservableObject {
             active = all.filter { !$0.isOvercome }
             overcome = all.filter { $0.isOvercome }
         } catch {
-            errorMessage = "We couldn't load your thoughts just now."
+            errorMessage = String(localized: "We couldn't load your thoughts just now.")
         }
         hasLoaded = true
     }
@@ -44,7 +44,7 @@ final class HistoryViewModel: ObservableObject {
             await rescheduleReminders()
             await load()
         } catch {
-            errorMessage = "That didn't save. Please try again."
+            errorMessage = String(localized: "That didn't save. Please try again.")
         }
     }
 }

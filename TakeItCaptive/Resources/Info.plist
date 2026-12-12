@@ -5,6 +5,15 @@
 	<!-- Bundle -->
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
+	<!-- English and Spanish at launch. Interface text lives in
+	     Resources/Localizable.xcstrings; the display name ("Cautivo" in
+	     Spanish) and the permission texts below in Resources/InfoPlist.xcstrings.
+	     The values here are the English fallbacks. -->
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>es</string>
+	</array>
 	<key>CFBundleDisplayName</key>
 	<string>Take It Captive</string>
 	<key>CFBundleExecutable</key>

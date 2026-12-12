@@ -280,15 +280,22 @@ struct SpeechBubbleShape: Shape {
     }
 }
 
-/// "Take It Captive" in Playfair Display semibold with "Captive" in gold.
+/// The app's name in Playfair Display semibold with its last word in gold:
+/// "Take It Captive" in English, "Cautivo" in Spanish (the String Catalog
+/// holds the name, so the mark follows the app's language).
 struct CaptiveWordmark: View {
     var size: CGFloat = 22
 
+    private var name: String { String(localized: "Take It Captive", comment: "The app's name") }
+
     var body: some View {
-        (Text("Take It ").foregroundColor(Theme.Colors.textPrimary)
-            + Text("Captive").foregroundColor(Theme.Colors.gold))
+        let words = name.split(separator: " ").map(String.init)
+        let lead = words.dropLast().joined(separator: " ")
+        let last = words.last ?? name
+        return (Text(verbatim: lead.isEmpty ? "" : lead + " ").foregroundColor(Theme.Colors.textPrimary)
+            + Text(verbatim: last).foregroundColor(Theme.Colors.gold))
             .font(Theme.Fonts.verseEmphasis(size))
             .tracking(-0.3)
-            .accessibilityLabel("Take It Captive")
+            .accessibilityLabel(name)
     }
 }

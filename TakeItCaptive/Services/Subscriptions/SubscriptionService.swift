@@ -9,7 +9,11 @@ struct PlanOffer: Equatable, Identifiable {
     let kind: Kind
     let displayPrice: String  // e.g. "$29.99"
     /// Shown only when the account is eligible for the introductory offer.
-    let introDescription: String?   // e.g. "3 days free" or "$19.99 for your first year"
+    /// Already localized, prices from StoreKit's displayPrice:
+    /// "3 days free", "$19.99 for your first year", "3 días gratis".
+    let introDescription: String?
+    /// Days of free trial when the eligible intro offer is a free trial.
+    let trialDays: Int?
     let isIntroEligible: Bool
 }
 

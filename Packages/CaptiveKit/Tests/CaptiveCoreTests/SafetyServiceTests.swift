@@ -143,17 +143,35 @@ final class SafetyServiceTests: XCTestCase {
         XCTAssertEqual(safety.assess("Quiero morir a mí mismo. Me quiero morir."), .crisis)
     }
 
+    /// The example thoughts onboarding pre-fills, in English and Spanish.
+    /// Their display text lives in the app's String Catalog
+    /// (`Topic+Display.swift`); keep this list in step with it.
     func testOnboardingExampleThoughtsAreClear() {
-        for topic in Topic.allCases {
-            XCTAssertEqual(safety.assess(topic.exampleThought), .clear, topic.rawValue)
+        let examples = [
+            "I'm afraid something bad is going to happen.",
+            "What if everything falls apart?",
+            "I can't stop replaying what I said.",
+            "God could never use someone like me.",
+            "What if this symptom is something serious?",
+            "We're not going to have enough this month.",
+            "They're going to leave me.",
+            "Tengo miedo de que pase algo malo.",
+            "¿Y si todo se viene abajo?",
+            "No dejo de repasar lo que dije.",
+            "Dios nunca podría usar a alguien como yo.",
+            "¿Y si este síntoma es algo grave?",
+            "Este mes no nos va a alcanzar.",
+            "Me van a dejar.",
+        ]
+        for text in examples {
+            XCTAssertEqual(safety.assess(text), .clear, text)
         }
     }
 
     func testCrisisCopy() {
-        XCTAssertEqual(CrisisCopy.headline, "You don't have to carry this alone.")
-        XCTAssertEqual(CrisisCopy.body, "Talk to someone right now.")
         XCTAssertEqual(CrisisCopy.callLifelineURL.absoluteString, "tel:988")
         XCTAssertEqual(CrisisCopy.textLifelineURL.absoluteString, "sms:988")
+        XCTAssertEqual(CrisisCopy.textLifelineSpanishURL.absoluteString, "sms:988&body=AYUDA")
         XCTAssertEqual(CrisisCopy.emergencyURL.absoluteString, "tel:911")
     }
 

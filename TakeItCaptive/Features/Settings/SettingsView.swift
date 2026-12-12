@@ -78,8 +78,8 @@ private struct SettingsScreen: View {
             Button("OK", role: .cancel) { model.restoreOutcome = nil }
         } message: { outcome in
             Text(outcome == .restored
-                 ? "Take It Captive Premium is active on this device."
-                 : "We couldn't find a Take It Captive Premium purchase for this Apple ID.")
+                 ? String(localized: "Take It Captive Premium is active on this device.")
+                 : String(localized: "We couldn't find a Take It Captive Premium purchase for this Apple ID."))
         }
         .alert("Notifications are off", isPresented: $model.showNotificationsDenied) {
             Button("Open Settings") {
@@ -101,12 +101,12 @@ private struct SettingsScreen: View {
     }
 
     private var methodSection: some View {
-        SettingsSection("The method") {
+        SettingsSection(String(localized: "The method")) {
             Button {
                 router.push(.howJesusAnswered)
             } label: {
-                SettingsRow(title: "How Jesus answered",
-                            subtitle: "Every thought, answered with the Word",
+                SettingsRow(title: String(localized: "How Jesus answered"),
+                            subtitle: String(localized: "Every thought, answered with the Word"),
                             systemImage: "book.closed",
                             accessory: .chevron)
             }
@@ -117,8 +117,8 @@ private struct SettingsScreen: View {
     }
 
     private var remindersSection: some View {
-        SettingsSection("Reminders",
-                        footer: "The more you speak it, the more you answer it. Mark a thought Overcome to stop its reminders.") {
+        SettingsSection(String(localized: "Reminders"),
+                        footer: String(localized: "The more you speak it, the more you beat it. Mark a thought Overcome to stop its reminders.")) {
             Toggle(isOn: Binding(
                 get: { model.remindersEnabled },
                 set: { newValue in
@@ -126,7 +126,7 @@ private struct SettingsScreen: View {
                     model.setRemindersEnabled(newValue)
                 }
             )) {
-                SettingsRow(title: "Speak it again reminders",
+                SettingsRow(title: String(localized: "Speak it again reminders"),
                             systemImage: "bell",
                             accessory: .hidden,
                             insets: false)
@@ -149,7 +149,7 @@ private struct SettingsScreen: View {
 
     private var hardestHourRow: some View {
         HStack(spacing: Theme.Space.s) {
-            SettingsRow(title: "When it hits hardest",
+            SettingsRow(title: String(localized: "When it hits hardest"),
                         systemImage: "clock",
                         accessory: .hidden,
                         insets: false)
@@ -180,7 +180,7 @@ private struct SettingsScreen: View {
     private var remindersPerDayRow: some View {
         let range = UserSettings.remindersPerDayRange
         return HStack(spacing: Theme.Space.s) {
-            SettingsRow(title: "\(model.remindersPerDay) times a day",
+            SettingsRow(title: String(localized: "\(model.remindersPerDay) times a day"),
                         systemImage: "repeat",
                         accessory: .hidden,
                         insets: false)
@@ -242,12 +242,12 @@ private struct SettingsScreen: View {
     }
 
     private var purchasesSection: some View {
-        SettingsSection("Premium") {
+        SettingsSection(String(localized: "Premium")) {
             if !model.isSubscribed {
                 Button {
                     router.showPaywall(.settings)
                 } label: {
-                    SettingsRow(title: "Get Take It Captive Premium",
+                    SettingsRow(title: String(localized: "Get Take It Captive Premium"),
                                 systemImage: "crown.fill",
                                 titleColor: Theme.Colors.goldText,
                                 accessory: .chevron)
@@ -262,24 +262,24 @@ private struct SettingsScreen: View {
             Button {
                 model.restorePurchases()
             } label: {
-                SettingsRow(title: "Restore purchases",
+                SettingsRow(title: String(localized: "Restore purchases"),
                             systemImage: "arrow.clockwise",
                             accessory: model.isRestoring ? .progress : .hidden)
             }
             .buttonStyle(SettingsRowPressStyle())
             .disabled(model.isRestoring)
-            .accessibilityLabel(model.isRestoring ? "Restoring purchases" : "Restore purchases")
+            .accessibilityLabel(model.isRestoring ? String(localized: "Restoring purchases") : String(localized: "Restore purchases"))
         }
     }
 
     /// Kept clearly visible: its own card, with a line that says what it is.
     private var crisisSection: some View {
-        SettingsSection("Support") {
+        SettingsSection(String(localized: "Support")) {
             Button {
                 showCrisis = true
             } label: {
-                SettingsRow(title: "Crisis resources",
-                            subtitle: "Talk to someone right now",
+                SettingsRow(title: String(localized: "Crisis resources"),
+                            subtitle: String(localized: "Talk to someone right now"),
                             systemImage: "heart.fill",
                             accessory: .chevron)
             }
@@ -292,7 +292,7 @@ private struct SettingsScreen: View {
     private var aboutSection: some View {
         VStack(alignment: .leading, spacing: Theme.Space.m) {
             if !SettingsLinks.legal.isEmpty {
-                SettingsSection("About") {
+                SettingsSection(String(localized: "About")) {
                     ForEach(Array(SettingsLinks.legal.enumerated()), id: \.element.title) { index, link in
                         if index > 0 {
                             SettingsDivider()
@@ -325,7 +325,9 @@ private struct SettingsScreen: View {
     // MARK: - Alerts
 
     private var restoreAlertTitle: String {
-        model.restoreOutcome == .nothingFound ? "No purchases found" : "Purchases restored"
+        model.restoreOutcome == .nothingFound
+            ? String(localized: "No purchases found")
+            : String(localized: "Purchases restored")
     }
 
     private var restoreAlertBinding: Binding<Bool> {
@@ -604,8 +606,12 @@ private enum SettingsLinks {
 
     static var legal: [LegalLink] {
         var links: [LegalLink] = []
-        if let terms { links.append(LegalLink(title: "Terms of Use", url: terms, systemImage: "doc.text")) }
-        if let privacy { links.append(LegalLink(title: "Privacy Policy", url: privacy, systemImage: "hand.raised")) }
+        if let terms {
+            links.append(LegalLink(title: String(localized: "Terms of Use"), url: terms, systemImage: "doc.text"))
+        }
+        if let privacy {
+            links.append(LegalLink(title: String(localized: "Privacy Policy"), url: privacy, systemImage: "hand.raised"))
+        }
         return links
     }
 }

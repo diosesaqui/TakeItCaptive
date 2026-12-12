@@ -48,7 +48,7 @@ struct ReviewingView: View {
                         .themeText(.bodyEmphasis)
                         .foregroundColor(Theme.Colors.textSecondary)
                 }
-                TypewriterText("Reviewing your responses\u{2026}", delay: 1.6)
+                TypewriterText(String(localized: "Reviewing your responses\u{2026}"), delay: 1.6)
                     .themeText(.bodyEmphasis)
                     .foregroundColor(Theme.Colors.textPrimary)
                     .padding(.top, 10)
@@ -89,7 +89,7 @@ struct ReviewingView: View {
         .frame(height: 6)
         .accessibilityElement()
         .accessibilityLabel("Reviewing your responses")
-        .accessibilityValue("\(Int(progress * 100)) percent")
+        .accessibilityValue(progress.formatted(.percent.precision(.fractionLength(0))))
     }
 
     @MainActor

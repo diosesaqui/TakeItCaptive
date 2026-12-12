@@ -15,31 +15,9 @@ public enum Topic: String, Codable, CaseIterable, Sendable, Hashable {
     case moneyWorries = "money_worries"
     case relationships
 
-    /// The chip label shown in onboarding and Settings.
-    public var displayName: String {
-        switch self {
-        case .anxiety: return "Anxiety"
-        case .fearOfFuture: return "Fear of the future"
-        case .overthinking: return "Overthinking"
-        case .shame: return "Shame"
-        case .healthWorries: return "Health worries"
-        case .moneyWorries: return "Money worries"
-        case .relationships: return "Relationships"
-        }
-    }
-
-    /// The example thought pre-filled on onboarding's "Name it" screen.
-    public var exampleThought: String {
-        switch self {
-        case .anxiety: return "I'm afraid something bad is going to happen."
-        case .fearOfFuture: return "What if everything falls apart?"
-        case .overthinking: return "I can't stop replaying what I said."
-        case .shame: return "God could never use someone like me."
-        case .healthWorries: return "What if this symptom is something serious?"
-        case .moneyWorries: return "We're not going to have enough this month."
-        case .relationships: return "They're going to leave me."
-        }
-    }
+    // Display text (the chip label and the example thought) lives in the
+    // app's String Catalog: see `Topic+Display.swift` in the app target.
+    // CaptiveCore holds no user-facing text.
 }
 
 // MARK: - Translation

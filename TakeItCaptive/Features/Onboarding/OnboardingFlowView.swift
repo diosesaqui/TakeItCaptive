@@ -62,7 +62,7 @@ struct OnboardingFlowView: View {
         case .topics:
             ChatQuestionView(
                 echo: ChatQuestionView.Echo(question: Questions.name, answer: model.displayName),
-                reaction: String(localized: "Hi, \(model.displayName). A few quick questions. No need to overthink it."),
+                reaction: model.nameReaction,
                 question: Questions.topics,
                 options: Topic.allCases.map { ChatQuestionView.Option(id: $0.rawValue, label: $0.displayName) },
                 allowsMultiple: true,
@@ -139,7 +139,7 @@ struct OnboardingFlowView: View {
                 echo: ChatQuestionView.Echo(question: Questions.costs, answer: model.costsEcho),
                 reaction: String(localized: "That's a lot of life to hand to one thought."),
                 summary: model.reviewSummary,
-                closingLine: String(localized: "I can help with that, \(model.displayName).")
+                closingLine: model.helpLine
             ) {
                 model.advance(from: .reviewing)
             }

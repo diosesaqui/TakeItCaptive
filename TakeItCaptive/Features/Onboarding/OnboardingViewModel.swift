@@ -319,9 +319,29 @@ final class OnboardingViewModel: ObservableObject {
 
     // MARK: Derived
 
+    private var trimmedName: String {
+        name.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    /// Their name as echoed under the name question, or a stand-in when they
+    /// left it empty ("friend" in English; Spanish has no warm word for it
+    /// that doesn't guess a gender, so the catalog says "no name").
     var displayName: String {
-        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        return trimmed.isEmpty ? String(localized: "friend") : trimmed
+        trimmedName.isEmpty ? String(localized: "friend", comment: "Echoed as the answer when no name was typed") : trimmedName
+    }
+
+    /// The reaction under the name: with their name, or without one.
+    var nameReaction: String {
+        trimmedName.isEmpty
+            ? String(localized: "Hi, friend. A few quick questions. No need to overthink it.")
+            : String(localized: "Hi, \(trimmedName). A few quick questions. No need to overthink it.")
+    }
+
+    /// The reviewing screen's last line: with their name, or without one.
+    var helpLine: String {
+        trimmedName.isEmpty
+            ? String(localized: "I can help with that, friend.")
+            : String(localized: "I can help with that, \(trimmedName).")
     }
 
     var resolvedHardestTime: HardestTime { hardestTime ?? .night }

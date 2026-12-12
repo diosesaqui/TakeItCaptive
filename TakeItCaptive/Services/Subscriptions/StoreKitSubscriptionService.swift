@@ -90,14 +90,14 @@ final class StoreKitSubscriptionService: ObservableObject, SubscriptionService {
     func purchase(_ offer: PlanOffer) async -> PurchaseResult {
         if products[offer.id] == nil { _ = await loadProducts() }
         guard let product = products[offer.id] else {
-            return .failed("This plan isn't available right now.")
+            return .failed(String(localized: "This plan isn't available right now."))
         }
         do {
             let result = try await product.purchase()
             switch result {
             case .success(let verification):
                 guard case .verified(let transaction) = verification else {
-                    return .failed("The App Store couldn't verify this purchase.")
+                    return .failed(String(localized: "The App Store couldn't verify this purchase."))
                 }
                 await process(transaction)
                 await refreshEntitlement()
@@ -163,23 +163,56 @@ final class StoreKitSubscriptionService: ObservableObject, SubscriptionService {
             kind: product.id == ProductID.fallbackAnnual ? .fallbackAnnual : .annual,
             displayPrice: product.displayPrice,
             introDescription: eligible ? intro.map { Self.describe($0) } : nil,
+            trialDays: eligible ? intro.flatMap { Self.freeTrialDays($0) } : nil,
             isIntroEligible: eligible
         )
     }
 
-    /// "3 days free" for a free trial (always counted in days, which the
-    /// paywall reads), "$19.99 for your first year" for pay up front.
+    /// The free trial's length in days, or nil when the offer is not a free
+    /// trial.
+    private static func freeTrialDays(_ offer: Product.SubscriptionOffer) -> Int? {
+        guard offer.paymentMode == .freeTrial else { return nil }
+        return Self.days(in: offer.period) * max(offer.periodCount, 1)
+    }
+
+    /// "3 days free" for a free trial (always counted in days),
+    /// "$19.99 for your first year" for pay up front. Localized, with plurals
+    /// from the String Catalog and the price from StoreKit's displayPrice.
     private static func describe(_ offer: Product.SubscriptionOffer) -> String {
         switch offer.paymentMode {
         case .freeTrial:
             let total = Self.days(in: offer.period) * max(offer.periodCount, 1)
-            return total == 1 ? "1 day free" : "\(total) days free"
+            return String(localized: "\(total) days free")
         case .payUpFront:
-            return "\(offer.displayPrice) for your first \(Self.periodName(offer.period))"
+            return payUpFrontDescription(price: offer.displayPrice, period: offer.period)
         case .payAsYouGo:
-            return "\(offer.displayPrice)/\(Self.periodName(offer.period)) to start"
+            return payAsYouGoDescription(price: offer.displayPrice, period: offer.period)
         default:
             return offer.displayPrice
+        }
+    }
+
+    /// "$19.99 for your first year", "$9.99 for your first 3 months".
+    private static func payUpFrontDescription(price: String, period: Product.SubscriptionPeriod) -> String {
+        let count = period.value
+        switch period.unit {
+        case .day: return String(localized: "\(price) for your first \(count) days")
+        case .week: return String(localized: "\(price) for your first \(count) weeks")
+        case .month: return String(localized: "\(price) for your first \(count) months")
+        case .year: return String(localized: "\(price) for your first \(count) years")
+        @unknown default: return price
+        }
+    }
+
+    /// "$0.99/month to start", "$2.99 every 3 months to start".
+    private static func payAsYouGoDescription(price: String, period: Product.SubscriptionPeriod) -> String {
+        let count = period.value
+        switch period.unit {
+        case .day: return String(localized: "\(price) every \(count) days to start")
+        case .week: return String(localized: "\(price) every \(count) weeks to start")
+        case .month: return String(localized: "\(price) every \(count) months to start")
+        case .year: return String(localized: "\(price) every \(count) years to start")
+        @unknown default: return price
         }
     }
 
@@ -191,18 +224,6 @@ final class StoreKitSubscriptionService: ObservableObject, SubscriptionService {
         case .year: return period.value * 365
         @unknown default: return period.value
         }
-    }
-
-    private static func periodName(_ period: Product.SubscriptionPeriod) -> String {
-        let unit: String
-        switch period.unit {
-        case .day: unit = "day"
-        case .week: unit = "week"
-        case .month: unit = "month"
-        case .year: unit = "year"
-        @unknown default: unit = "period"
-        }
-        return period.value == 1 ? unit : "\(period.value) \(unit)s"
     }
 
     private func isFreeTrial(_ transaction: Transaction) async -> Bool {

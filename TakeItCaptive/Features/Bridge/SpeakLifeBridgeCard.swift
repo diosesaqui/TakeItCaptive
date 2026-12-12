@@ -125,7 +125,7 @@ struct SpeakLifeBridgeCard: View {
 
     private var accessibilityText: String {
         placement == .settings
-            ? "\(BridgeCopy.settingsTitle). \(BridgeCopy.settingsLine)"
+            ? BridgeCopy.settingsTitle + ". " + BridgeCopy.settingsLine
             : BridgeCopy.cardLine
     }
 }
@@ -146,10 +146,11 @@ private extension View {
     }
 }
 
-/// Bridge copy, from the spec's "SpeakLife bridge" section.
+/// Bridge copy, from the spec's "SpeakLife bridge" section. "SpeakLife" is
+/// the app's name and stays as it is in every language.
 private enum BridgeCopy {
-    static let cardLine = "Want a full morning routine of declarations? Get SpeakLife."
-    static let cardAction = "Get SpeakLife"
-    static let settingsTitle = "Get SpeakLife"
-    static let settingsLine = "A full morning routine of declarations"
+    static var cardLine: String { String(localized: "Want a full morning routine of declarations? Get SpeakLife.") }
+    static var cardAction: String { String(localized: "Get SpeakLife") }
+    static var settingsTitle: String { String(localized: "Get SpeakLife") }
+    static var settingsLine: String { String(localized: "A full morning routine of declarations") }
 }

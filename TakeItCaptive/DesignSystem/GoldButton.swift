@@ -62,7 +62,7 @@ struct GoldButton: View {
             .opacity(isEnabled ? 1 : 0.6)
         }
         .buttonStyle(GoldPressStyle(scale: 0.97, haptic: isLoading ? .off : .confirm))
-        .accessibilityLabel(isLoading ? "\(title), loading" : title)
+        .accessibilityLabel(isLoading ? String(localized: "\(title), loading") : title)
     }
 }
 
@@ -162,6 +162,8 @@ struct QuietButton: View {
                 Text(title)
                     .themeText(.callout)
                     .foregroundColor(Theme.Colors.textSecondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity)
                     .frame(minHeight: Theme.Space.tapTarget)
                     .contentShape(Rectangle())

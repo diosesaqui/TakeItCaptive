@@ -169,10 +169,14 @@ struct HoldToSpeakMic: View {
     }
 
     private var hint: String {
-        if isFull { return "Let go when you're done." }
-        if isPressing { return reachedMinimum ? "Keep speaking. Take as long as you need." : "Speak it out loud…" }
-        if showShortHint { return "Hold the mic while you speak it." }
-        return "Hold the mic and speak it out loud"
+        if isFull { return String(localized: "Let go when you're done.") }
+        if isPressing {
+            return reachedMinimum
+                ? String(localized: "Keep speaking. Take as long as you need.")
+                : String(localized: "Speak it out loud\u{2026}")
+        }
+        if showShortHint { return String(localized: "Hold the mic while you speak it.") }
+        return String(localized: "Hold the mic and speak it out loud")
     }
 
     /// How long the ring takes to fill: paced off the line, about three words

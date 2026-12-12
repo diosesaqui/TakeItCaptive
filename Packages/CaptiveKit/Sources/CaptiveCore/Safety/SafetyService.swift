@@ -284,29 +284,17 @@ public enum CrisisScreen {
     }
 }
 
-/// The copy for the crisis screen, in one place so it never drifts.
-/// Nothing here argues, corrects or quotes Scripture in place of help; a verse
-/// of comfort may sit below the buttons, never instead of them.
+/// The crisis screen's numbers and links, in one place so they never drift.
+/// The screen's words live in the app's String Catalog (English and Spanish,
+/// `CrisisScreenText` in the app); CaptiveCore holds no user-facing text.
+/// Nothing on that screen argues, corrects or quotes Scripture in place of
+/// help; a verse of comfort may sit below the buttons, never instead of them.
 public enum CrisisCopy {
-    public static let headline = "You don't have to carry this alone."
-    public static let body = "Talk to someone right now."
-
-    public static let lifelineName = "988 Suicide and Crisis Lifeline"
-    public static let callLifelineTitle = "Call 988"
-    public static let textLifelineTitle = "Text 988"
-    public static let emergencyTitle = "Call 911"
-    public static let emergencyCaption = "If you or someone else is in danger right now."
-
     public static let lifelineNumber = "988"
     public static let emergencyNumber = "911"
     public static let callLifelineURL = URL(string: "tel:988")!
     public static let textLifelineURL = URL(string: "sms:988")!
+    /// 988 in Spanish: text AYUDA to 988 (or call and press 2).
+    public static let textLifelineSpanishURL = URL(string: "sms:988&body=AYUDA")!
     public static let emergencyURL = URL(string: "tel:911")!
-
-    /// Optional, below the buttons only.
-    public static let comfortVerseText = "The Lord is close to the brokenhearted and saves those who are crushed in spirit."
-    public static let comfortVerseReference = "Psalm 34:18"
-
-    /// For Settings' Crisis Resources row and the App Store description.
-    public static let notASubstitute = "Take It Captive is not a substitute for professional care."
 }

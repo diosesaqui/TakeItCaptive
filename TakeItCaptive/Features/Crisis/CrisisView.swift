@@ -158,16 +158,16 @@ struct CrisisView: View {
     private var isSpanish: Bool { AppLanguage.current() == .es }
 
     /// Psalm 34:18 from the bundled public-domain Bible in the user's
-    /// language (BSB or RV1909), with the BSB wording as a fallback so the
-    /// verse never goes blank.
+    /// language (BSB or RV1909), with the same verse copied from it as a
+    /// fallback so the verse never goes blank.
     private var comfortVerse: (text: String, reference: String) {
-        let language = AppLanguage.current()
-        let bible = BibleService.shared
-        if let text = bible.verseText(for: CrisisScreenText.verse, language: language) {
-            let reference = bible.displayReference(CrisisScreenText.verse, language: language)
-            return (text, "\(reference) \u{00B7} \(bible.translationCode(for: language))")
+        let verse = BundledVerse(CrisisScreenText.verse)
+        if !verse.text.isEmpty {
+            return (verse.text, verse.citation)
         }
-        return (CrisisScreenText.verseText, CrisisScreenText.verseReference)
+        return isSpanish
+            ? (CrisisScreenText.verseTextSpanish, CrisisScreenText.verseReferenceSpanish)
+            : (CrisisScreenText.verseText, CrisisScreenText.verseReference)
     }
 
     private func close() {
@@ -212,21 +212,23 @@ enum CrisisScreenText {
     static let close = String(localized: "Close")
 
     /// Psalm 34:18, looked up in the bundled Bible for the user's language.
-    static let verse = VerseReference(book: "PSA", chapter: 34, verse: 18)!
-    /// The Berean Standard Bible's wording, used only if the bundled Bible
-    /// cannot be read.
+    static let verse = ScriptureRef.psalm34v18
+    /// The bundled Bibles' own wording (BSB and RV1909), used only if the
+    /// bundled file cannot be read. Scripture, so not in the String Catalog.
     static let verseText = "The LORD is near to the brokenhearted; He saves the contrite in spirit."
     static let verseReference = "Psalm 34:18 \u{00B7} BSB"
+    static let verseTextSpanish = "Cercano está Jehová á los quebrantados de corazón; y salvará á los contritos de espíritu."
+    static let verseReferenceSpanish = "Salmos 34:18 \u{00B7} RV1909"
 }
 
 /// Crisis phone and text links.
 enum CrisisLinks {
-    static let call988 = URL(string: "tel:988")!
-    static let text988 = URL(string: "sms:988")!
+    static let call988 = CrisisCopy.callLifelineURL
+    static let text988 = CrisisCopy.textLifelineURL
     /// Opens Messages to 988 with AYUDA typed, which reaches a Spanish
     /// speaker.
-    static let text988Spanish = URL(string: "sms:988&body=AYUDA")!
-    static let call911 = URL(string: "tel:911")!
+    static let text988Spanish = CrisisCopy.textLifelineSpanishURL
+    static let call911 = CrisisCopy.emergencyURL
 }
 
 #Preview {

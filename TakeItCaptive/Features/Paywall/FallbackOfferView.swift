@@ -18,13 +18,13 @@ struct FallbackOfferView: View {
 
     /// "$19.99 for your first year"
     private var introLine: String {
-        offer?.introDescription ?? "A lower price for your first year"
+        offer?.introDescription ?? String(localized: "A lower price for your first year")
     }
 
     /// "Then $29.99/year. Cancel anytime."
     private var renewalLine: String {
-        guard let offer else { return "Cancel anytime." }
-        return "Then \(offer.displayPrice)/year. Cancel anytime."
+        guard let offer else { return String(localized: "Cancel anytime.") }
+        return String(localized: "Then \(offer.displayPrice)/year. Cancel anytime.")
     }
 
     var body: some View {
@@ -34,7 +34,7 @@ struct FallbackOfferView: View {
                     CaptiveMark(revealed: true, glow: true, haptic: false)
                         .frame(width: 76, height: 76)
                     VStack(spacing: Theme.Space.xs) {
-                        ThemeEyebrow("ONE TIME ONLY")
+                        ThemeEyebrow(String(localized: "ONE TIME ONLY"))
                         Text("Before you go")
                             .themeText(.title)
                             .foregroundColor(Theme.Colors.textPrimary)
@@ -47,11 +47,11 @@ struct FallbackOfferView: View {
                 offerCard
 
                 VStack(spacing: Theme.Space.xs) {
-                    GoldButton(title: "Claim my first year", isLoading: model.isPurchasing) {
+                    GoldButton(title: String(localized: "Claim my first year"), isLoading: model.isPurchasing) {
                         model.purchaseFallback()
                     }
                     .disabled(offer == nil)
-                    QuietButton(title: "No thanks", style: .plain) {
+                    QuietButton(title: String(localized: "No thanks"), style: .plain) {
                         model.declineFallback()
                     }
                     .disabled(model.isPurchasing)

@@ -57,7 +57,7 @@ struct ChatQuestionView: View {
          question: String,
          options: [Option],
          allowsMultiple: Bool = false,
-         continueTitle: String = "Continue",
+         continueTitle: String = String(localized: "Continue"),
          onSubmit: @escaping ([String]) -> Void) {
         self.echo = echo
         self.reaction = reaction
@@ -200,7 +200,7 @@ struct ChatQuestionView: View {
         }
         .buttonStyle(GoldPressStyle())
         .accessibilityAddTraits(isSelected ? .isSelected : [])
-        .accessibilityHint(isSelected ? "Double tap to remove" : "Double tap to add")
+        .accessibilityHint(isSelected ? String(localized: "Double tap to remove") : String(localized: "Double tap to add"))
     }
 
     // MARK: Flow

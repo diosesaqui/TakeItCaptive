@@ -62,7 +62,7 @@ final class HomeViewModel: ObservableObject {
 
         notice = nil
         guard await speech.requestAuthorization() else {
-            notice = "Microphone or speech access is off. You can type your thought instead, or turn access on in Settings."
+            notice = String(localized: "Microphone or speech access is off. You can type your thought instead, or turn access on in Settings.")
             Haptics.warning()
             return
         }
@@ -79,7 +79,7 @@ final class HomeViewModel: ObservableObject {
             isListening = true
         } catch {
             isListening = false
-            notice = "Dictation isn't available right now. You can type your thought instead."
+            notice = String(localized: "Dictation isn't available right now. You can type your thought instead.")
             Haptics.warning()
         }
     }

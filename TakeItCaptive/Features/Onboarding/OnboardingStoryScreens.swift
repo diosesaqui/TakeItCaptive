@@ -10,10 +10,9 @@
 //  Every user-facing string is a localization key: a Text literal, or
 //  String(localized:) where a component takes a plain String.
 //
-//  TODO(licensing): the verse wording below is the NIV text SpeakLife's
-//  declarationsv10.json carries. It must match the translation Take It
-//  Captive licenses (NKJV, NIV or ESV) before launch. Matthew 4:7 and 4:10
-//  are cited by reference only until the licensed text is in.
+//  Every verse comes from the bundled public-domain Bible in the app's
+//  language (Berean Standard Bible / Reina-Valera 1909) through
+//  `BundledVerse`, with the reference in that language.
 //
 
 import SwiftUI
@@ -88,14 +87,25 @@ struct OnboardingTitle: View {
     }
 }
 
-/// A verse in Playfair on a glass card, its reference in gold beneath.
+/// A verse in Playfair on a glass card, its reference in gold beneath. The
+/// text is the bundled Bible's own, so it carries its own quotation marks and
+/// is not wrapped in more.
 struct OnboardingVerseCard: View {
     let text: String
     let reference: String
 
+    init(text: String, reference: String) {
+        self.text = text
+        self.reference = reference
+    }
+
+    init(_ verse: BundledVerse) {
+        self.init(text: verse.text, reference: verse.citation)
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Space.m) {
-            Text("\u{201C}\(text)\u{201D}")
+            Text(text)
                 .themeText(.verse)
                 .foregroundStyle(Theme.Colors.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -105,7 +115,12 @@ struct OnboardingVerseCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .premiumGlass(cornerRadius: Theme.Radius.large)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(text). \(reference)")
+        .accessibilityLabel(accessibilityText)
+    }
+
+    /// Already localized: the verse, then its reference.
+    private var accessibilityText: String {
+        text + " " + reference
     }
 }
 
@@ -120,14 +135,6 @@ struct OnboardingReference: View {
             .themeText(.eyebrow)
             .foregroundStyle(Theme.Colors.goldText)
     }
-}
-
-/// Verse texts, from SpeakLife's declarationsv10.json (NIV).
-enum OnboardingScripture {
-    static let romans12v2 = "Do not conform to the pattern of this world, but be transformed by the renewing of your mind."
-    static let matthew4v4 = "Man shall not live on bread alone, but on every word that comes from the mouth of God."
-    static let mark4v39 = "He got up, rebuked the wind and said to the waves, \u{2018}Quiet! Be still!\u{2019} Then the wind died down and it was completely calm."
-    static let corinthians10v5 = "We demolish arguments and every pretension that sets itself up against the knowledge of God, and we take captive every thought to make it obedient to Christ."
 }
 
 // MARK: - Act 1: intro
@@ -572,7 +579,8 @@ struct OnboardingBadNewsScreen: View {
                     .themeText(.headline)
                     .foregroundStyle(Theme.Colors.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
-                Text("What it adds up to if it keeps going, at \(hours) hours a day for the next \(yearsAhead) years.")
+                Text("What it adds up to if it keeps going, at \(hours) hours a day for the next \(yearsAhead) years.",
+                     comment: "Plural on both numbers: hours a day, then years ahead")
                     .themeText(.caption)
                     .foregroundStyle(Theme.Colors.muted)
                     .fixedSize(horizontal: false, vertical: true)
@@ -609,7 +617,7 @@ struct OnboardingWhyScreen: View {
                 .foregroundStyle(Theme.Colors.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
                 .themeAppear(visible, delay: 1.0)
-            OnboardingVerseCard(text: OnboardingScripture.romans12v2, reference: String(localized: "Romans 12:2"))
+            OnboardingVerseCard(BundledVerse(ScriptureRef.romans12v2))
                 .padding(.top, Theme.Space.xs)
                 .themeAppear(visible, delay: 1.7)
         }
@@ -628,27 +636,28 @@ struct OnboardingWildernessScreen: View {
     /// One card per temptation and its answer.
     struct Temptation: Identifiable {
         let id: Int
+        /// The thought, retold in plain words (not a Scripture quote).
         let thought: String
-        let answer: String
-        let reference: String
+        /// Jesus' answer, from the bundled Bible in the app's language.
+        let answer: BundledVerse
     }
 
-    static let temptations: [Temptation] = [
-        Temptation(id: 1, thought: String(localized: "You're hungry. Make these stones bread."),
-                   answer: OnboardingScripture.matthew4v4, reference: String(localized: "Matthew 4:4")),
-        // TODO(licensing): show the licensed text of Matthew 4:7 here.
-        Temptation(id: 2, thought: String(localized: "Throw yourself down. Make God prove He'll catch you."),
-                   answer: String(localized: "He refused to put God to the test."),
-                   reference: String(localized: "Matthew 4:7")),
-        // TODO(licensing): show the licensed text of Matthew 4:10 here.
-        Temptation(id: 3, thought: String(localized: "Bow down to me and all of this is yours."),
-                   answer: String(localized: "He worshiped God alone, and sent Satan away."),
-                   reference: String(localized: "Matthew 4:10")),
-    ]
+    static var temptations: [Temptation] {
+        [
+            Temptation(id: 1, thought: String(localized: "You're hungry. Make these stones bread."),
+                       answer: BundledVerse(ScriptureRef.matthew4v4)),
+            Temptation(id: 2, thought: String(localized: "Throw yourself down. Make God prove He'll catch you."),
+                       answer: BundledVerse(ScriptureRef.matthew4v7)),
+            Temptation(id: 3, thought: String(localized: "Bow down to me and all of this is yours."),
+                       answer: BundledVerse(ScriptureRef.matthew4v10)),
+        ]
+    }
+
+    private let temptations = OnboardingWildernessScreen.temptations
 
     var body: some View {
         OnboardingPage(cta: String(localized: "Keep going"), onNext: onNext) {
-            ThemeEyebrow(String(localized: "MATTHEW 4:1-11"))
+            ThemeEyebrow(ScriptureRef.passageDisplay(book: "MAT", chapter: 4, from: 1, to: 11))
                 .themeAppear(visible)
             OnboardingTitle("In the wilderness, Satan came with thoughts.")
                 .themeAppear(visible, delay: 0.3)
@@ -658,7 +667,7 @@ struct OnboardingWildernessScreen: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .themeAppear(visible, delay: 0.9)
             VStack(spacing: Theme.Space.m) {
-                ForEach(Self.temptations) { temptation in
+                ForEach(temptations) { temptation in
                     card(temptation)
                         .themeAppear(visible, delay: 1.5 + Double(temptation.id - 1) * 0.6)
                 }
@@ -668,7 +677,7 @@ struct OnboardingWildernessScreen: View {
         .task {
             visible = true
             // A soft beat as each card lands.
-            for index in Self.temptations.indices {
+            for index in temptations.indices {
                 try? await Task.sleep(nanoseconds: index == 0 ? 1_500_000_000 : 600_000_000)
                 if Task.isCancelled { return }
                 Haptics.soft()
@@ -678,7 +687,7 @@ struct OnboardingWildernessScreen: View {
 
     private func card(_ temptation: Temptation) -> some View {
         VStack(alignment: .leading, spacing: Theme.Space.s) {
-            Text("\u{201C}\(temptation.thought)\u{201D}")
+            Text(Self.quoted(temptation.thought))
                 .themeText(.callout)
                 .strikethrough(true, color: Theme.Colors.muted)
                 .foregroundStyle(Theme.Colors.muted)
@@ -689,18 +698,27 @@ struct OnboardingWildernessScreen: View {
                 .padding(.vertical, Theme.Space.xxs)
                 .accessibilityHidden(true)
             ThemeEyebrow(String(localized: "IT IS WRITTEN"))
-            Text(temptation.answer)
+            Text(temptation.answer.text)
                 .themeText(.verse)
                 .foregroundStyle(Theme.Colors.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
-            OnboardingReference(temptation.reference)
+            OnboardingReference(temptation.answer.citation)
                 .padding(.top, Theme.Space.xxs)
         }
         .padding(Theme.Space.card)
         .frame(maxWidth: .infinity, alignment: .leading)
         .premiumGlass(cornerRadius: Theme.Radius.large)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("The thought: \(temptation.thought). Jesus answered, it is written. \(temptation.answer) \(temptation.reference).")
+        .accessibilityLabel(Self.accessibilityText(temptation))
+    }
+
+    /// A thought in the reader's quotation marks.
+    static func quoted(_ thought: String) -> String {
+        String(localized: "\u{201C}\(thought)\u{201D}", comment: "A thought in quotation marks")
+    }
+
+    private static func accessibilityText(_ temptation: Temptation) -> String {
+        String(localized: "The thought: \(temptation.thought). Jesus answered: \(temptation.answer.text) \(temptation.answer.referenceDisplay).")
     }
 }
 
@@ -709,12 +727,13 @@ struct OnboardingWildernessScreen: View {
 struct OnboardingStormScreen: View {
     let onNext: () -> Void
     @State private var visible = false
+    private let stormVerse = BundledVerse(ScriptureRef.mark4v39)
 
     init(onNext: @escaping () -> Void) { self.onNext = onNext }
 
     var body: some View {
         OnboardingPage(cta: String(localized: "So what do I do?"), onNext: onNext) {
-            ThemeEyebrow(String(localized: "MARK 4:39"))
+            ThemeEyebrow(stormVerse.referenceDisplay)
                 .themeAppear(visible)
             VStack(alignment: .leading, spacing: Theme.Space.xs) {
                 OnboardingTitle("He didn't worry about the storm.")
@@ -725,7 +744,7 @@ struct OnboardingStormScreen: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .themeAppear(visible, delay: 1.0)
             }
-            OnboardingVerseCard(text: OnboardingScripture.mark4v39, reference: String(localized: "Mark 4:39"))
+            OnboardingVerseCard(stormVerse)
                 .padding(.top, Theme.Space.xs)
                 .themeAppear(visible, delay: 1.7)
         }
@@ -753,7 +772,7 @@ struct OnboardingYourTurnScreen: View {
                 .themeAppear(visible)
             OnboardingTitle("Take every thought captive.")
                 .themeAppear(visible, delay: 0.3)
-            OnboardingVerseCard(text: OnboardingScripture.corinthians10v5, reference: String(localized: "2 Corinthians 10:5"))
+            OnboardingVerseCard(BundledVerse(ScriptureRef.corinthians2v10v5))
                 .themeAppear(visible, delay: 0.9)
             VStack(alignment: .leading, spacing: Theme.Space.l) {
                 ForEach(steps.indices, id: \.self) { index in
@@ -887,44 +906,6 @@ struct OnboardingGoodNewsScreen: View {
 
 // MARK: - Act 3: the promise (Joshua 21:45, Isaiah 26:3)
 
-/// The verses of the promise screen, from the bundled public-domain Bibles
-/// (Resources/Bible): the Berean Standard Bible in English, the Reina-Valera
-/// 1909 in Spanish, in the app's current language. The texts are copied
-/// exactly from bible_bsb.json and bible_rv1909.json.
-///
-/// TODO(bible): read "JOS 21:45" and "ISA 26:3" through BibleService once it
-/// lands, and delete the copies below.
-enum OnboardingPromiseVerses {
-    struct Verse {
-        let text: String
-        /// Reference and translation, in the verse's own language.
-        let citation: String
-    }
-
-    /// The language the app is showing (its preferred localization, which
-    /// follows the per-app language setting), so verse and UI always match.
-    static var isSpanish: Bool {
-        let language = Bundle.main.preferredLocalizations.first ?? Locale.current.identifier
-        return language.lowercased().hasPrefix("es")
-    }
-
-    static var joshua21v45: Verse {
-        isSpanish
-            ? Verse(text: "No faltó palabra de todas la buenas que habló Jehová á la casa de Israel; todo se cumplió.",
-                    citation: "Josué 21:45 \u{00B7} RV1909")
-            : Verse(text: "Not one of all the LORD’s good promises to the house of Israel had failed; everything was fulfilled.",
-                    citation: "Joshua 21:45 \u{00B7} BSB")
-    }
-
-    static var isaiah26v3: Verse {
-        isSpanish
-            ? Verse(text: "Tú le guardarás en completa paz, cuyo pensamiento en ti persevera; porque en ti se ha confiado.",
-                    citation: "Isaías 26:3 \u{00B7} RV1909")
-            : Verse(text: "You will keep in perfect peace the steadfast of mind, because he trusts in You.",
-                    citation: "Isaiah 26:3 \u{00B7} BSB")
-    }
-}
-
 /// Right after the good news: the storm may still come, but how it ends is
 /// already written. Not one of His promises has failed.
 struct OnboardingPromiseScreen: View {
@@ -933,7 +914,9 @@ struct OnboardingPromiseScreen: View {
 
     init(onNext: @escaping () -> Void) { self.onNext = onNext }
 
-    private let verses = [OnboardingPromiseVerses.joshua21v45, OnboardingPromiseVerses.isaiah26v3]
+    /// Joshua 21:45 and Isaiah 26:3 from the bundled Bible in the app's
+    /// language, so verse and interface always match.
+    private let verses = [BundledVerse(ScriptureRef.joshua21v45), BundledVerse(ScriptureRef.isaiah26v3)]
 
     var body: some View {
         OnboardingPage(cta: String(localized: "Let's answer one"), onNext: onNext) {
@@ -955,7 +938,7 @@ struct OnboardingPromiseScreen: View {
                 .themeAppear(visible, delay: 1.6)
             VStack(spacing: Theme.Space.m) {
                 ForEach(verses.indices, id: \.self) { index in
-                    OnboardingVerseCard(text: verses[index].text, reference: verses[index].citation)
+                    OnboardingVerseCard(verses[index])
                         .themeAppear(visible, delay: 2.2 + Double(index) * 0.6)
                 }
             }

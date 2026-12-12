@@ -8,6 +8,9 @@ import CaptiveCore
 ///
 /// Static content, no services, so it has no view model.
 struct HowJesusAnsweredView: View {
+    /// The verses, read once from the bundled Bible in the app's language.
+    private let content = HowJesusAnsweredContent()
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Space.xxxl) {
@@ -41,18 +44,20 @@ struct HowJesusAnsweredView: View {
 
     private var whyItHappens: some View {
         VStack(alignment: .leading, spacing: Theme.Space.l) {
-            sectionHeader(eyebrow: "Why it happens", title: "A mind that isn't renewed keeps agreeing")
-            verseBlock(HowJesusAnsweredContent.romans12_2)
+            sectionHeader(eyebrow: String(localized: "Why it happens"),
+                          title: String(localized: "A mind that isn't renewed keeps agreeing"))
+            verseBlock(content.romans12_2)
             bodyText(HowJesusAnsweredContent.whyItHappensLine)
         }
     }
 
     private var howJesusAnswered: some View {
         VStack(alignment: .leading, spacing: Theme.Space.l) {
-            sectionHeader(eyebrow: "Matthew 4:1-11", title: "How Jesus answered")
+            sectionHeader(eyebrow: ScriptureRef.passageDisplay(book: "MAT", chapter: 4, from: 1, to: 11),
+                          title: String(localized: "How Jesus answered"))
             bodyText(HowJesusAnsweredContent.wildernessIntro)
             VStack(spacing: Theme.Space.m) {
-                ForEach(HowJesusAnsweredContent.temptations) { card in
+                ForEach(content.temptations) { card in
                     temptationCard(card)
                 }
             }
@@ -62,16 +67,18 @@ struct HowJesusAnsweredView: View {
 
     private var spokeToTheStorm: some View {
         VStack(alignment: .leading, spacing: Theme.Space.l) {
-            sectionHeader(eyebrow: "Mark 4:39", title: "He spoke to the storm")
-            verseBlock(HowJesusAnsweredContent.mark4_39)
+            sectionHeader(eyebrow: content.mark4_39.referenceDisplay,
+                          title: String(localized: "He spoke to the storm"))
+            verseBlock(content.mark4_39)
             bodyText(HowJesusAnsweredContent.stormLine)
         }
     }
 
     private var yourTurn: some View {
         VStack(alignment: .leading, spacing: Theme.Space.l) {
-            sectionHeader(eyebrow: "Your turn", title: "Take every thought captive")
-            verseBlock(HowJesusAnsweredContent.corinthians10_5)
+            sectionHeader(eyebrow: String(localized: "Your turn"),
+                          title: String(localized: "Take every thought captive"))
+            verseBlock(content.corinthians10_5)
 
             VStack(alignment: .leading, spacing: Theme.Space.m) {
                 Text(HowJesusAnsweredContent.method)
@@ -133,7 +140,7 @@ struct HowJesusAnsweredView: View {
 
     /// A verse standing on its own: a gold rule, the verse in Playfair, the
     /// reference under it.
-    private func verseBlock(_ verse: HowJesusAnsweredContent.Verse) -> some View {
+    private func verseBlock(_ verse: BundledVerse) -> some View {
         HStack(alignment: .top, spacing: Theme.Space.m) {
             Capsule()
                 .fill(Theme.Gradients.goldText)
@@ -152,15 +159,15 @@ struct HowJesusAnsweredView: View {
         .accessibilityElement(children: .combine)
     }
 
-    private func referenceText(_ verse: HowJesusAnsweredContent.Verse) -> some View {
-        Text("\(verse.reference) \u{00B7} \(verse.translation)")
+    private func referenceText(_ verse: BundledVerse) -> some View {
+        Text(verse.citation)
             .themeText(.caption)
             .foregroundColor(Theme.Colors.goldText)
     }
 
     private func temptationCard(_ card: HowJesusAnsweredContent.Temptation) -> some View {
         VStack(alignment: .leading, spacing: Theme.Space.s) {
-            Text("\(card.number) of 3 \u{00B7} The thought")
+            Text("\(card.number) of \(HowJesusAnsweredContent.temptationCount) \u{00B7} The thought")
                 .themeText(.eyebrow)
                 .foregroundColor(Theme.Colors.thought)
             Text(card.thought)
@@ -176,7 +183,7 @@ struct HowJesusAnsweredView: View {
                 .padding(.vertical, Theme.Space.xs)
                 .accessibilityHidden(true)
 
-            ThemeEyebrow("It is written")
+            ThemeEyebrow(String(localized: "It is written"))
             Text(card.answer.text)
                 .themeText(.verse)
                 .foregroundColor(Theme.Colors.textPrimary)
@@ -187,12 +194,12 @@ struct HowJesusAnsweredView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .premiumGlass(cornerRadius: Theme.Radius.large)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Temptation \(card.number) of 3. The thought: \(card.thought). Jesus answered, it is written: \(card.answer.text) \(card.answer.reference).")
+        .accessibilityLabel(Text("Temptation \(card.number) of \(HowJesusAnsweredContent.temptationCount). The thought: \(card.thought). Jesus answered: \(card.answer.text) \(card.answer.referenceDisplay)."))
     }
 
     private func methodStepRow(number: Int, step: HowJesusAnsweredContent.MethodStep) -> some View {
         HStack(alignment: .top, spacing: Theme.Space.s) {
-            Text("\(number)")
+            Text(number.formatted())
                 .themeText(.callout)
                 .foregroundColor(Theme.Colors.ink)
                 .frame(width: 26, height: 26)
@@ -216,27 +223,18 @@ struct HowJesusAnsweredView: View {
 
 // MARK: - Content
 
-/// Copy for this page. Lines in quotes come from the spec's onboarding
-/// screens 9 to 12 so this page and onboarding say the same thing.
+/// Copy for this page, from the String Catalog. Lines come from the spec's
+/// onboarding screens 9 to 12 so this page and onboarding say the same thing.
 ///
-/// Verse wording: copied from SpeakLife's declarations library
-/// (declarationsv10.json, NIV wording) where the verse appears there. Matthew
-/// 4:7 and 4:10 are not in that file, so they use the NIV wording to match.
-/// TODO(licensing): once the translation license is settled, replace every
-/// verse here with the licensed translation's exact text (and follow the
-/// user's translation setting if more than one is licensed).
-enum HowJesusAnsweredContent {
-    struct Verse: Equatable {
-        let text: String
-        let reference: String
-        let translation: String
-    }
-
+/// Every verse is read from the bundled public-domain Bible in the app's
+/// language (Berean Standard Bible / Reina-Valera 1909) through
+/// `BundledVerse`, with the reference in that language.
+struct HowJesusAnsweredContent {
     struct Temptation: Identifiable, Equatable {
         let number: Int
         /// The thought, retold in plain words (not a Scripture quote).
         let thought: String
-        let answer: Verse
+        let answer: BundledVerse
         var id: Int { number }
     }
 
@@ -246,68 +244,61 @@ enum HowJesusAnsweredContent {
         var id: String { title }
     }
 
-    static let romans12_2 = Verse(
-        text: "Do not conform to the pattern of this world, but be transformed by the renewing of your mind.",
-        reference: "Romans 12:2",
-        translation: "NIV"
-    )
-    static let whyItHappensLine = "You can be saved, forgiven, and still stuck, because a mind that isn't renewed keeps agreeing with the lie."
+    static let temptationCount = 3
 
-    static let wildernessIntro = "In the wilderness, Satan came with thoughts. Jesus didn't argue with them or ignore them. He answered each one: \u{201C}It is written.\u{201D}"
+    let romans12_2 = BundledVerse(ScriptureRef.romans12v2)
+    let mark4_39 = BundledVerse(ScriptureRef.mark4v39)
+    let corinthians10_5 = BundledVerse(ScriptureRef.corinthians2v10v5)
 
-    static let temptations: [Temptation] = [
+    let temptations: [Temptation] = [
         Temptation(
             number: 1,
-            thought: "You're hungry and alone out here. If You really are the Son of God, take care of Yourself. Turn these stones into bread.",
-            answer: Verse(
-                text: "Man shall not live on bread alone, but on every word that comes from the mouth of God.",
-                reference: "Matthew 4:4",
-                translation: "NIV"
-            )
+            thought: String(localized: "You're hungry and alone out here. If You really are the Son of God, take care of Yourself. Turn these stones into bread."),
+            answer: BundledVerse(ScriptureRef.matthew4v4)
         ),
         Temptation(
             number: 2,
-            thought: "Prove that God is really with You. Throw Yourself down and make Him catch You.",
-            // Not in declarationsv10.json; NIV wording.
-            answer: Verse(
-                text: "It is also written: \u{2018}Do not put the Lord your God to the test.\u{2019}",
-                reference: "Matthew 4:7",
-                translation: "NIV"
-            )
+            thought: String(localized: "Prove that God is really with You. Throw Yourself down and make Him catch You."),
+            answer: BundledVerse(ScriptureRef.matthew4v7)
         ),
         Temptation(
             number: 3,
-            thought: "All of this can be Yours, right now, the easy way. Just bow down to me.",
-            // Not in declarationsv10.json; NIV wording.
-            answer: Verse(
-                text: "Away from me, Satan! For it is written: \u{2018}Worship the Lord your God, and serve him only.\u{2019}",
-                reference: "Matthew 4:10",
-                translation: "NIV"
-            )
+            thought: String(localized: "All of this can be Yours, right now, the easy way. Just bow down to me."),
+            answer: BundledVerse(ScriptureRef.matthew4v10)
         ),
     ]
 
-    static let wildernessOutro = "Three thoughts, three answers. Then the devil left Him."
+    static var whyItHappensLine: String {
+        String(localized: "You can be saved, forgiven, and still stuck, because a mind that isn't renewed keeps agreeing with the lie.")
+    }
 
-    static let mark4_39 = Verse(
-        text: "He got up, rebuked the wind and said to the waves, \u{2018}Quiet! Be still!\u{2019} Then the wind died down and it was completely calm.",
-        reference: "Mark 4:39",
-        translation: "NIV"
-    )
-    static let stormLine = "He didn't worry about the storm. He spoke to it."
+    static var wildernessIntro: String {
+        String(localized: "In the wilderness, Satan came with thoughts. Jesus didn't argue with them or ignore them. He answered each one: \u{201C}It is written.\u{201D}")
+    }
 
-    static let corinthians10_5 = Verse(
-        text: "We demolish arguments and every pretension that sets itself up against the knowledge of God, and we take captive every thought to make it obedient to Christ.",
-        reference: "2 Corinthians 10:5",
-        translation: "NIV"
-    )
-    static let method = "Name it. Answer it. Beat it."
-    static let methodSteps: [MethodStep] = [
-        MethodStep(title: "Name it.", detail: "Call the thought what it is."),
-        MethodStep(title: "Answer it.", detail: "Answer it with what God says."),
-        MethodStep(title: "Beat it.", detail: "Speak the answer out loud."),
-    ]
-    static let closingLine = "Every thought you don't answer, you agree with."
+    static var wildernessOutro: String {
+        String(localized: "Three thoughts, three answers. Then the devil left Him.")
+    }
+
+    static var stormLine: String {
+        String(localized: "He didn't worry about the storm. He spoke to it.")
+    }
+
+    static var method: String {
+        String(localized: "Name it. Answer it. Beat it.")
+    }
+
+    static var methodSteps: [MethodStep] {
+        [
+            MethodStep(title: String(localized: "Name it."), detail: String(localized: "Call the thought what it is.")),
+            MethodStep(title: String(localized: "Answer it."), detail: String(localized: "Answer it with what God says.")),
+            MethodStep(title: String(localized: "Beat it."), detail: String(localized: "Speak the answer out loud.")),
+        ]
+    }
+
+    static var closingLine: String {
+        String(localized: "Every thought you don't answer, you agree with.")
+    }
 }
 
 #Preview {

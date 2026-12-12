@@ -40,12 +40,14 @@ struct PaywallView: View {
     @State private var userPaged = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    static let slideTitles = [
-        "Answer every anxious thought",
-        "It is written",
-        "Speak it out loud",
-        "Watch the ground you take",
-    ]
+    static var slideTitles: [String] {
+        [
+            String(localized: "Answer every anxious thought"),
+            String(localized: "It is written"),
+            String(localized: "Speak it out loud"),
+            String(localized: "Watch the ground you take"),
+        ]
+    }
 
     init(placement: PaywallPlacement, onFinish: @escaping () -> Void) {
         self.placement = placement
@@ -173,7 +175,7 @@ struct PaywallView: View {
                         .themeText(.title)
                         .foregroundColor(Theme.Colors.textPrimary)
                         .multilineTextAlignment(.center)
-                        .lineLimit(2)
+                        .lineLimit(3)
                         .minimumScaleFactor(0.8)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.horizontal, Theme.Space.xl)
@@ -204,8 +206,8 @@ struct PaywallView: View {
         VStack(alignment: .leading, spacing: Theme.Space.s) {
             switch index {
             case 0:
-                ThemeEyebrow("THE THOUGHT")
-                Text("\u{201C}\(model.thought ?? "I'm afraid something bad is going to happen.")\u{201D}")
+                ThemeEyebrow(String(localized: "THE THOUGHT"))
+                Text(OnboardingWildernessScreen.quoted(model.thought ?? Topic.anxiety.exampleThought))
                     .strikethrough(true, color: Theme.Colors.muted)
                     .themeText(.bodyEmphasis)
                     .foregroundColor(Theme.Colors.muted)
@@ -221,7 +223,7 @@ struct PaywallView: View {
                     .themeText(.caption)
                     .foregroundColor(Theme.Colors.textSecondary)
             case 1:
-                ThemeEyebrow("IT IS WRITTEN")
+                ThemeEyebrow(String(localized: "IT IS WRITTEN"))
                 Text(model.verseText ?? "")
                     .themeText(.verse)
                     .foregroundColor(Theme.Colors.textPrimary)
@@ -239,7 +241,7 @@ struct PaywallView: View {
                         .lineLimit(3)
                 }
             case 2:
-                ThemeEyebrow("BEAT IT")
+                ThemeEyebrow(String(localized: "BEAT IT"))
                 HStack(spacing: Theme.Space.m) {
                     ZStack {
                         Circle()
@@ -263,9 +265,9 @@ struct PaywallView: View {
                     .foregroundColor(Theme.Colors.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             default:
-                ThemeEyebrow("THOUGHTS TAKEN CAPTIVE")
+                ThemeEyebrow(String(localized: "THOUGHTS TAKEN CAPTIVE"))
                 RollingCounter(value: max(model.totalSpoken, 1), font: ThemeTextStyle.counter.font, ticks: false,
-                               accessibilityUnit: "declarations spoken")
+                               accessibilityText: String(localized: "\(max(model.totalSpoken, 1)) declarations spoken"))
                     .foregroundStyle(Theme.Gradients.goldText)
                 Text("Every one you speak counts. The counter never resets.")
                     .themeText(.caption)
@@ -306,14 +308,14 @@ struct PaywallView: View {
         HStack(spacing: 0) {
             if let terms = PaywallLinks.terms {
                 Link(destination: terms) {
-                    legalLabel("Terms")
+                    legalLabel(String(localized: "Terms"))
                 }
                 .accessibilityHint("Opens in Safari.")
                 legalSeparator
             }
             if let privacy = PaywallLinks.privacy {
                 Link(destination: privacy) {
-                    legalLabel("Privacy")
+                    legalLabel(String(localized: "Privacy"))
                 }
                 .accessibilityHint("Opens in Safari.")
                 legalSeparator
@@ -321,7 +323,7 @@ struct PaywallView: View {
             Button {
                 model.restore()
             } label: {
-                legalLabel("Restore")
+                legalLabel(String(localized: "Restore"))
             }
             .buttonStyle(GoldPressStyle(scale: 0.96, haptic: .selection))
             .disabled(model.isPurchasing)

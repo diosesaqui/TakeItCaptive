@@ -18,19 +18,20 @@ struct RollingCounter: View {
     let value: Int
     let font: Font
     var ticks: Bool = true
-    /// Spoken by VoiceOver after the number, e.g. "days a year".
-    var accessibilityUnit: String? = nil
+    /// What VoiceOver reads in place of the bare number, already localized
+    /// with its plural from the String Catalog: "12 declarations spoken".
+    var accessibilityText: String? = nil
     var onLanded: (() -> Void)? = nil
 
     @State private var shown: Int?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     init(value: Int, font: Font, ticks: Bool = true,
-         accessibilityUnit: String? = nil, onLanded: (() -> Void)? = nil) {
+         accessibilityText: String? = nil, onLanded: (() -> Void)? = nil) {
         self.value = value
         self.font = font
         self.ticks = ticks
-        self.accessibilityUnit = accessibilityUnit
+        self.accessibilityText = accessibilityText
         self.onLanded = onLanded
     }
 
@@ -43,7 +44,7 @@ struct RollingCounter: View {
             .lineLimit(1)
             .minimumScaleFactor(0.5)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(accessibilityUnit.map { "\(value.formatted()) \($0)" } ?? value.formatted())
+            .accessibilityLabel(accessibilityText ?? value.formatted())
             .task(id: value) { await roll(to: value) }
     }
 

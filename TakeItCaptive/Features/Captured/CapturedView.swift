@@ -123,15 +123,16 @@ struct CapturedView: View {
                     .shadow(color: Theme.Colors.gold.opacity(bloom ? 0.5 : 0.2), radius: bloom ? 24 : 12)
                     .scaleEffect(counterPop ? 1.08 : 1)
 
-                Text(displayedTotal == 1 ? "declaration spoken" : "declarations spoken")
+                Text("counter.caption \(displayedTotal)",
+                     comment: "Under the big counter: 'declaration spoken' / 'declarations spoken'. The number is shown above, so the value leaves it out.")
                     .themeText(.caption)
                     .foregroundColor(Theme.Colors.textSecondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(model.result.totalSpoken == 1
-                            ? "1 declaration spoken"
-                            : "\(model.result.totalSpoken) declarations spoken")
+        .accessibilityLabel(Text("\(model.result.totalSpoken) declarations spoken"))
     }
 
     // MARK: - Footer
@@ -186,7 +187,7 @@ struct CapturedView: View {
         guard !Task.isCancelled else { return }
         showTitle = true
         UIAccessibility.post(notification: .announcement,
-                             argument: "Taken captive. \(model.result.totalSpoken) declarations spoken.")
+                             argument: String(localized: "Taken captive. \(model.result.totalSpoken) declarations spoken."))
 
         await pause(0.55)
         guard !Task.isCancelled else { return }

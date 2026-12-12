@@ -75,7 +75,7 @@ struct HomeView: View {
                 submit()
             }
             .disabled(!model.canSubmit && !model.isSubmitting)
-            .accessibilityHint("Writes a rebuke, a verse and a declaration that answer your thought.")
+            .accessibilityHint(Text("Writes a rebuke, a verse and a declaration that answer your thought."))
             .padding(.horizontal, Theme.Space.screen)
             .padding(.top, Theme.Space.s)
             .padding(.bottom, Theme.Space.screenBottom)
@@ -97,11 +97,11 @@ struct HomeView: View {
 
     private var topBar: some View {
         HStack {
-            HomeGlassIconButton(systemName: "clock.arrow.circlepath", label: "History") {
+            HomeGlassIconButton(systemName: "clock.arrow.circlepath", label: String(localized: "History")) {
                 router.push(.history)
             }
             Spacer()
-            HomeGlassIconButton(systemName: "gearshape", label: "Settings") {
+            HomeGlassIconButton(systemName: "gearshape", label: String(localized: "Settings")) {
                 router.push(.settings)
             }
         }
@@ -116,15 +116,18 @@ struct HomeView: View {
                 RollingCounter(value: model.totalSpoken, font: ThemeTextStyle.counter.font)
                     .foregroundStyle(Theme.Gradients.goldText)
                     .shadow(color: Theme.Colors.gold.opacity(0.35), radius: 18)
-                Text(model.totalSpoken == 1 ? "declaration spoken" : "declarations spoken")
+                // The caption's plural comes from the catalog; the number
+                // itself is the counter above it.
+                Text("counter.caption \(model.totalSpoken)",
+                     comment: "Under the big counter: 'declaration spoken' / 'declarations spoken'. The number is shown above, so the value leaves it out.")
                     .themeText(.caption)
                     .foregroundColor(Theme.Colors.textSecondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(model.totalSpoken == 1
-                                ? "1 declaration spoken"
-                                : "\(model.totalSpoken) declarations spoken")
+            .accessibilityLabel(Text("\(model.totalSpoken) declarations spoken"))
         } else {
             VStack(spacing: Theme.Space.s) {
                 CaptiveMark(revealed: true, glow: true, haptic: false)
@@ -227,10 +230,10 @@ struct HomeView: View {
         // The light selection tick on every toggle, on touch-down.
         .buttonStyle(GoldPressStyle(scale: 0.92, haptic: .selection))
         .disabled(model.isSubmitting)
-        .accessibilityLabel(listening ? "Stop dictation" : "Dictate your thought")
+        .accessibilityLabel(listening ? String(localized: "Stop dictation") : String(localized: "Dictate your thought"))
         .accessibilityHint(listening
-            ? "Stops listening and keeps what you said."
-            : "Speak your thought and it is typed into the field. Nothing is recorded.")
+            ? String(localized: "Stops listening and keeps what you said.")
+            : String(localized: "Speak your thought and it is typed into the field. Nothing is recorded."))
     }
 
     // MARK: - Actions

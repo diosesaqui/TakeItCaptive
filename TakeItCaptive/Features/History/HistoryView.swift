@@ -44,20 +44,20 @@ struct HistoryView: View {
     private var list: some View {
         List {
             if model.hasLoaded {
-                sectionHeader("Active", count: model.active.count, isFirst: true)
+                sectionHeader(String(localized: "Active"), count: model.active.count, isFirst: true)
                 if model.active.isEmpty {
                     emptyRow(systemImage: "text.bubble",
-                             message: "No thoughts yet. Name the first one on Home.")
+                             message: String(localized: "No thoughts yet. Name the first one on Home."))
                 } else {
                     ForEach(model.active) { record in
                         row(record)
                     }
                 }
 
-                sectionHeader("Overcome", count: model.overcome.count, isFirst: false)
+                sectionHeader(String(localized: "Overcome"), count: model.overcome.count, isFirst: false)
                 if model.overcome.isEmpty {
                     emptyRow(systemImage: "checkmark.seal",
-                             message: "When a thought is overcome, it moves here.")
+                             message: String(localized: "When a thought is overcome, it moves here."))
                 } else {
                     ForEach(model.overcome) { record in
                         row(record)
@@ -77,10 +77,10 @@ struct HistoryView: View {
                 .accessibilityAddTraits(.isHeader)
             Spacer()
             if count > 0 {
-                Text("\(count)")
+                Text(count.formatted())
                     .themeText(.caption)
                     .foregroundColor(Theme.Colors.muted)
-                    .accessibilityLabel(count == 1 ? "1 thought" : "\(count) thoughts")
+                    .accessibilityLabel(Text("\(count) thoughts"))
             }
         }
         .listRowInsets(EdgeInsets(top: isFirst ? Theme.Space.m : Theme.Space.xl,
@@ -205,10 +205,13 @@ private struct HistoryCard: View {
                         .foregroundColor(Theme.Colors.textSecondary)
                         .lineLimit(3)
                         .fixedSize(horizontal: false, vertical: true)
+                    // Two lines: Spanish book names run longer
+                    // ("1 Tesalonicenses 5:16–18 · RV1909").
                     Text(AnswerParts.referenceLine(record.verseReference, translation: record.translation))
                         .themeText(.eyebrow)
                         .foregroundColor(Theme.Colors.muted)
-                        .lineLimit(1)
+                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
 
@@ -224,7 +227,7 @@ private struct HistoryCard: View {
                     Text(record.verseReference)
                         .themeText(.eyebrow)
                         .foregroundColor(Theme.Colors.muted)
-                        .lineLimit(1)
+                        .lineLimit(2)
                 }
 
                 Spacer(minLength: Theme.Space.xs)
@@ -233,10 +236,10 @@ private struct HistoryCard: View {
                     Image(systemName: "checkmark.seal.fill")
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundColor(Theme.Colors.goldDim)
-                        .accessibilityLabel("Overcome")
+                        .accessibilityLabel("Marked overcome")
                 }
 
-                Text(record.timesSpoken == 1 ? "Spoken 1 time" : "Spoken \(record.timesSpoken) times")
+                Text("Spoken \(record.timesSpoken) times")
                     .themeText(.caption)
                     .foregroundColor(Theme.Colors.goldText)
                     .padding(.horizontal, Theme.Space.s)

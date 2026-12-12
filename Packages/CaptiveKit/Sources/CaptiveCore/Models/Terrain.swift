@@ -83,10 +83,11 @@ public enum AppLanguage: String, Codable, CaseIterable, Sendable, Hashable {
 
     /// The language for this launch.
     ///
-    /// When the bundle ships a Spanish localization, `preferredLocalizations`
-    /// already honours both the phone's language and the iOS per-app language
-    /// setting, so it wins. Until the String Catalog has a Spanish column it
-    /// only ever says "en", so the device's own preferred languages decide.
+    /// The app bundle ships a Spanish localization (the String Catalog's
+    /// Spanish column), so `preferredLocalizations` honours both the phone's
+    /// language and the iOS per-app language setting, and it wins. A bundle
+    /// without Spanish (a test host, for example) falls back to the device's
+    /// own preferred languages.
     public static func current(bundle: Bundle = .main,
                                preferredLanguages: [String] = Locale.preferredLanguages) -> AppLanguage {
         if bundle.localizations.contains(where: { $0.lowercased().hasPrefix("es") }),

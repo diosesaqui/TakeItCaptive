@@ -35,7 +35,7 @@ final class LocalReminderService: ReminderScheduling {
     /// any future category must be added here, not registered elsewhere.
     static func registerCategories() {
         let speakNow = UNNotificationAction(identifier: speakNowActionIdentifier,
-                                            title: "Speak it now",
+                                            title: String(localized: "Speak it now"),
                                             options: [.foreground])
         let category = UNNotificationCategory(identifier: speakCategoryIdentifier,
                                               actions: [speakNow],

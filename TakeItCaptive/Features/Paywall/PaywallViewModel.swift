@@ -56,33 +56,35 @@ final class PaywallViewModel: ObservableObject {
 
     var isIntroEligible: Bool { offer?.isIntroEligible == true }
 
-    /// Days of free trial this account gets, read from the offer's
-    /// introDescription ("3 days free"). 0 when not eligible.
+    /// Days of free trial this account gets. 0 when not eligible or when the
+    /// intro offer is not a free trial.
     var trialDays: Int {
-        guard let offer, offer.isIntroEligible, let intro = offer.introDescription else { return 0 }
-        return Self.leadingNumber(in: intro) ?? 0
+        guard let offer, offer.isIntroEligible else { return 0 }
+        return offer.trialDays ?? 0
     }
 
     var priceText: String { offer?.displayPrice ?? "" }
 
-    var ctaTitle: String { isIntroEligible ? "Start my free trial" : "Continue" }
+    var ctaTitle: String {
+        isIntroEligible ? String(localized: "Start my free trial") : String(localized: "Continue")
+    }
 
     /// "Free for 3 days, no payment due today"
     var trialLine: String? {
         guard isIntroEligible else { return nil }
         if trialDays > 0 {
-            return "Free for \(trialDays) \(trialDays == 1 ? "day" : "days"), no payment due today"
+            return String(localized: "Free for \(trialDays) days, no payment due today")
         }
-        return offer?.introDescription.map { "\($0), no payment due today" }
+        return offer?.introDescription.map { String(localized: "\($0), no payment due today") }
     }
 
     /// "3 days free, then $29.99/year. Cancel anytime."
     var finePrint: String {
-        guard let offer else { return "Cancel anytime." }
+        guard let offer else { return String(localized: "Cancel anytime.") }
         if offer.isIntroEligible, let intro = offer.introDescription {
-            return "\(intro), then \(offer.displayPrice)/year. Cancel anytime."
+            return String(localized: "\(intro), then \(offer.displayPrice)/year. Cancel anytime.")
         }
-        return "\(offer.displayPrice)/year. Cancel anytime."
+        return String(localized: "\(offer.displayPrice)/year. Cancel anytime.")
     }
 
     // MARK: Setup
@@ -186,11 +188,11 @@ final class PaywallViewModel: ObservableObject {
                 showsFallback = false
                 finish()
             case .pending:
-                alertMessage = "Your purchase is waiting for approval. You'll have full access as soon as it's approved."
+                alertMessage = String(localized: "Your purchase is waiting for approval. You'll have full access as soon as it's approved.")
             case .cancelled:
                 break
             case .failed:
-                alertMessage = "Something went wrong with the App Store. Please try again."
+                alertMessage = String(localized: "Something went wrong with the App Store. Please try again.")
             }
         }
     }
@@ -205,7 +207,7 @@ final class PaywallViewModel: ObservableObject {
                 await env.rescheduleReminders()
                 finish()
             } else {
-                alertMessage = "We couldn't find a subscription on this Apple ID to restore."
+                alertMessage = String(localized: "We couldn't find a subscription on this Apple ID to restore.")
             }
         }
     }
@@ -244,12 +246,5 @@ final class PaywallViewModel: ObservableObject {
         guard !finished else { return }
         finished = true
         onFinish?()
-    }
-
-    // MARK: Helpers
-
-    static func leadingNumber(in text: String) -> Int? {
-        let digits = text.drop { !$0.isNumber }.prefix { $0.isNumber }
-        return Int(String(digits))
     }
 }

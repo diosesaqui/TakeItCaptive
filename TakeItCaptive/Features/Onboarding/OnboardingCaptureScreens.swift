@@ -199,7 +199,7 @@ struct OnboardingBeatItScreen: View {
                         .frame(width: 120, height: 120)
                         .themeAppear(visible)
                     VStack(spacing: Theme.Space.s) {
-                        Text(isSpoken ? "Taken captive." : "Speak it out loud.")
+                        Text(isSpoken ? String(localized: "Taken captive.") : String(localized: "Speak it out loud."))
                             .themeText(.title)
                             .foregroundStyle(Theme.Colors.textPrimary)
                             .multilineTextAlignment(.center)
@@ -288,7 +288,7 @@ struct OnboardingBeatItScreen: View {
     private var spokenMoment: some View {
         VStack(spacing: Theme.Space.s) {
             RollingCounter(value: counter, font: ThemeTextStyle.counter.font,
-                           accessibilityUnit: counter == 1 ? "thought taken captive" : "declarations spoken") {
+                           accessibilityText: String(localized: "\(counter) thoughts taken captive")) {
                 withAnimation(Theme.Motion.land) { landed = true }
                 requestReviewSoon()
             }
@@ -342,7 +342,7 @@ struct OnboardingReminderScreen: View {
                     VStack(alignment: .leading, spacing: Theme.Space.s) {
                         // The owner is choosing new wording for this headline;
                         // keep the text as it is until then.
-                        OnboardingTitle("The more you speak it, the more you answer it.")
+                        OnboardingTitle("The more you speak it, the more you beat it.")
                             .themeAppear(visible, delay: 0.2)
                         Text("Want us to send this verse back to you through the day?")
                             .themeText(.body)
