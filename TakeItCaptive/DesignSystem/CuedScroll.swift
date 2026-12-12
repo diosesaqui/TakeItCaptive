@@ -54,11 +54,11 @@ struct CuedScroll<Content: View>: View {
         if centered { return bottomPadding }
         guard viewportHeight > 0, contentHeight > 0 else { return top }
         return min(top,
-                   max(Theme.Space.l, viewportHeight - contentHeight - bottomPadding))
+                   max(Theme.Space.m, viewportHeight - contentHeight - bottomPadding))
     }
 
     private var hasMoreBelow: Bool {
-        viewportHeight > 0 && contentBottom > viewportHeight + 8
+        viewportHeight > 0 && contentBottom > viewportHeight + 1
     }
 
     var body: some View {

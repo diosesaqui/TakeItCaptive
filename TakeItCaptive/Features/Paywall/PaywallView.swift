@@ -38,6 +38,7 @@ struct PaywallView: View {
     @StateObject private var model: PaywallViewModel
     @State private var slide = 0
     @State private var userPaged = false
+    @State private var compact = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     static var slideTitles: [String] {
@@ -62,10 +63,15 @@ struct PaywallView: View {
             Spacer(minLength: Theme.Space.xs)
             footer
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        // `minHeight: 0` keeps this the screen's height even if the content
+        // runs over, so the small-iPhone check below reads the real size.
+        .frame(maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
+        .readsCompactHeight($compact)
         .premiumBackground(glow: 1)
         .environment(\.colorScheme, .dark)
-        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        // The page can't scroll. The smallest iPhones have no room for larger
+        // text without cutting the verse or the links under the button.
+        .dynamicTypeSize(...(compact ? DynamicTypeSize.large : .accessibility1))
         .sheet(isPresented: $model.showsFallback) {
             FallbackOfferView(model: model)
                 .presentationDragIndicator(.visible)
@@ -198,6 +204,8 @@ struct PaywallView: View {
         }
         .tabViewStyle(.page(indexDisplayMode: .never))
         .frame(minHeight: 300, maxHeight: 380)
+        // The slides can't scroll, and a verse is never cut short.
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
     }
 
     @ViewBuilder
@@ -226,8 +234,7 @@ struct PaywallView: View {
                 Text(model.verseText ?? "")
                     .themeText(.verse)
                     .foregroundColor(Theme.Colors.textPrimary)
-                    .lineLimit(5)
-                    .minimumScaleFactor(0.85)
+                    .minimumScaleFactor(0.7)
                 if let reference = model.verseReference {
                     Text(reference)
                         .themeText(.caption)
@@ -237,7 +244,7 @@ struct PaywallView: View {
                     Text(declaration)
                         .themeText(.bodyEmphasis)
                         .foregroundStyle(Theme.Gradients.goldText)
-                        .lineLimit(3)
+                        .minimumScaleFactor(0.7)
                 }
             case 2:
                 ThemeEyebrow(String(localized: "BEAT IT"))
