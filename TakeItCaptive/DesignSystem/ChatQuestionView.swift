@@ -78,13 +78,13 @@ struct ChatQuestionView: View {
                     }
                     if let reaction {
                         TypewriterText(reaction, delay: 0.35) { reactionDone = true }
-                            .font(Theme.Fonts.ui(16, weight: .medium))
+                            .themeText(.bodyEmphasis)
                             .foregroundColor(Theme.Colors.textSecondary)
                             .padding(.bottom, 10)
                     }
                     if reactionDone || reaction == nil {
                         TypewriterText(question, delay: 0.25) { questionDone = true }
-                            .font(Theme.Fonts.ui(20, weight: .semibold))
+                            .themeText(.headline)
                             .foregroundColor(Theme.Colors.textPrimary)
                             .padding(.bottom, 6)
                             .accessibilityAddTraits(.isHeader)
@@ -109,16 +109,16 @@ struct ChatQuestionView: View {
                         }
                     }
                 }
-                .padding(.horizontal, 24)
-                .padding(.bottom, 40)
+                .padding(.horizontal, Theme.Space.screen)
+                .padding(.bottom, Theme.Space.xxl)
             }
             .scrollBounceBehavior(.basedOnSize)
 
             if allowsMultiple {
                 GoldButton(title: continueTitle) { submit() }
                     .disabled(picked.isEmpty)
-                    .padding(.horizontal, 24)
-                    .padding(.bottom, 30)
+                    .padding(.horizontal, Theme.Space.screen)
+                    .padding(.bottom, Theme.Space.screenBottom)
                     .opacity(revealed >= options.count ? 1 : 0)
             }
         }
@@ -134,7 +134,7 @@ struct ChatQuestionView: View {
         let isSelected = picked.contains(option.id)
         return Button {
             guard picked.isEmpty else { return }
-            Haptics.firm()
+            Haptics.confirm()
             picked = [option.id]
             // Let the glow land before the screen moves on.
             Task { @MainActor in
@@ -151,19 +151,19 @@ struct ChatQuestionView: View {
                         .accessibilityHidden(true)
                 }
                 Text(option.label)
-                    .font(Theme.Fonts.ui(16, weight: .medium))
+                    .themeText(.bodyEmphasis)
                     .foregroundColor(Theme.Colors.textPrimary)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal, Theme.Space.card)
             .padding(.vertical, 14)
-            .frame(maxWidth: .infinity, minHeight: 52)
-            .background(optionBackground(isSelected, cornerRadius: 26))
+            .frame(maxWidth: .infinity, minHeight: Theme.Space.control)
+            .contentShape(RoundedRectangle(cornerRadius: Theme.Radius.medium, style: .continuous))
+            .selectableGlass(isSelected: isSelected, cornerRadius: Theme.Radius.medium)
             .scaleEffect(isSelected ? 1.02 : 1)
-            .animation(.spring(response: 0.3, dampingFraction: 0.65), value: isSelected)
-            .contentShape(Rectangle())
+            .animation(Theme.Motion.select, value: isSelected)
         }
         .buttonStyle(GoldPressStyle())
         .accessibilityAddTraits(isSelected ? .isSelected : [])
@@ -172,7 +172,7 @@ struct ChatQuestionView: View {
     private func chip(_ option: Option) -> some View {
         let isSelected = picked.contains(option.id)
         return Button {
-            Haptics.soft()
+            Haptics.selection()
             if let index = picked.firstIndex(of: option.id) {
                 picked.remove(at: index)
             } else {
@@ -187,33 +187,20 @@ struct ChatQuestionView: View {
                         .accessibilityHidden(true)
                 }
                 Text(option.label)
-                    .font(Theme.Fonts.ui(15, weight: .medium))
+                    .themeText(.callout)
                     .foregroundColor(Theme.Colors.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
-            .frame(minHeight: 44)
-            .background(optionBackground(isSelected, cornerRadius: 22))
-            .animation(.spring(response: 0.3, dampingFraction: 0.7), value: isSelected)
+            .padding(.horizontal, Theme.Space.m)
+            .padding(.vertical, Theme.Space.s)
+            .frame(minHeight: Theme.Space.tapTarget)
+            .contentShape(Capsule())
+            .selectableGlass(isSelected: isSelected, cornerRadius: 22)
+            .animation(Theme.Motion.select, value: isSelected)
         }
         .buttonStyle(GoldPressStyle())
         .accessibilityAddTraits(isSelected ? .isSelected : [])
         .accessibilityHint(isSelected ? "Double tap to remove" : "Double tap to add")
-    }
-
-    private func optionBackground(_ isSelected: Bool, cornerRadius: CGFloat) -> some View {
-        RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-            .fill(isSelected
-                  ? AnyShapeStyle(LinearGradient(colors: [Theme.rgb(0x3A2C10), Theme.rgb(0x221A0B)],
-                                                 startPoint: .top, endPoint: .bottom))
-                  : AnyShapeStyle(Theme.Gradients.card))
-            .overlay(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                .strokeBorder(Theme.Gradients.cardEdge, lineWidth: 1))
-            .overlay(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                .strokeBorder(Theme.Colors.gold.opacity(isSelected ? 0.9 : 0), lineWidth: 1.5))
-            .shadow(color: isSelected ? Theme.Colors.gold.opacity(0.35) : .black.opacity(0.4),
-                    radius: isSelected ? 14 : 8, y: isSelected ? 0 : 4)
     }
 
     // MARK: Flow
@@ -259,13 +246,13 @@ struct ChatEchoView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(echo.question)
-                .font(Theme.Fonts.ui(16, weight: .medium))
+                .themeText(.bodyEmphasis)
                 .foregroundColor(Theme.Colors.textPrimary)
                 .blur(radius: 1.6)
                 .opacity(0.32)
                 .accessibilityHidden(true)
             Text(echo.answer)
-                .font(Theme.Fonts.ui(16, weight: .medium))
+                .themeText(.bodyEmphasis)
                 .foregroundColor(Theme.Colors.goldText)
                 .shadow(color: Theme.Colors.gold.opacity(0.45), radius: 9)
                 .accessibilityLabel("You answered: \(echo.answer)")

@@ -2,126 +2,281 @@
 //  CaptiveLinkMark.swift
 //  TakeItCaptive
 //
-//  The Captive Link mark built from SwiftUI shapes: a gold speech bubble
-//  interlocked with a dim violet-grey chain link. Onboarding's opening beat
-//  swings the bubble through the link and locks it, the way the inheritance
-//  arm's gem catches fire.
+//  The mark, drawn as vectors to match the app icon: a soft blue thought
+//  cloud behind and to the left (puffs of overlapping circles, two small
+//  thought dots trailing off lower left), and a gold speech bubble in front
+//  and to the right with its tail at the bottom right. The thought, then
+//  the word that answers it.
 //
-//  TODO(design): replace with the designer's Lottie or Rive lock animation
-//  and the final mark (see the Logo brief in the spec). The geometry here is
-//  the direction sketch: two rounded shapes of equal stroke weight at about
-//  45 degrees, bubble over the link at the top crossing and under it at the
-//  bottom crossing.
+//    CaptiveMark(revealed:glow:haptic:)   the mark
+//    CaptiveLinkMark(locked:glow:)        the old name, kept for its call
+//                                         sites; it draws CaptiveMark
+//
+//  The reveal ("lock"): the cloud drifts in on appear; when `revealed`
+//  flips to true the gold bubble rises and scales up in front of it on a
+//  spring, a soft gold bloom swells behind it, and (with `haptic`) a heavy
+//  haptic lands as it settles. Shown already revealed, it simply sits there
+//  breathing. Reduce Motion skips the drift and the bob.
+//
+//  CaptiveLinkMark defaults `haptic` to false because the onboarding intro
+//  fires its own `Haptics.heavy()` on the lock; when that screen moves to
+//  CaptiveMark, drop its own call and let the mark do it.
 //
 
 import SwiftUI
 
-struct CaptiveLinkMark: View {
-    /// false: the bubble hangs apart from the link. true: swung through and locked.
-    var locked: Bool = true
+struct CaptiveMark: View {
+    /// false: only the thought cloud. true: the gold bubble has risen in front.
+    var revealed: Bool = true
+    /// The soft glows around the cloud and the gold bloom behind the bubble.
     var glow: Bool = true
+    /// A heavy haptic as the bubble lands, when `revealed` flips to true.
+    var haptic: Bool = true
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var cloudIn = false
+    @State private var bloom: Double = 0
     @State private var floating = false
 
-    init(locked: Bool = true, glow: Bool = true) {
-        self.locked = locked
+    init(revealed: Bool = true, glow: Bool = true, haptic: Bool = true) {
+        self.revealed = revealed
         self.glow = glow
+        self.haptic = haptic
     }
 
     var body: some View {
         GeometryReader { geo in
             let side = min(geo.size.width, geo.size.height)
-            let stroke = max(side * 0.075, 2)
             ZStack {
                 if glow {
-                    Circle()
-                        .fill(RadialGradient(colors: [Theme.Colors.gold.opacity(locked ? 0.30 : 0.06), .clear],
-                                             center: .center, startRadius: 0, endRadius: side * 0.75))
-                        .frame(width: side * 1.6, height: side * 1.6)
+                    glows(side: side)
                 }
-
-                link(side: side, stroke: stroke)
-
-                bubble(side: side, stroke: stroke)
-
-                // The bottom crossing: the link passes back over the bubble,
-                // so the two read as truly interlocked once locked.
-                link(side: side, stroke: stroke)
-                    .mask(
-                        VStack(spacing: 0) {
-                            Color.clear
-                            Color.black
-                        }
-                        .frame(width: side, height: side)
-                    )
-                    .opacity(locked ? 1 : 0)
+                cloud(side: side)
+                bubble(side: side)
             }
             .frame(width: side, height: side)
-            .offset(y: floating && locked ? -3 : 0)
             .frame(width: geo.size.width, height: geo.size.height)
         }
-        .animation(reduceMotion ? .easeOut(duration: 0.2) : .spring(response: 0.7, dampingFraction: 0.55), value: locked)
-        .onAppear {
-            guard !reduceMotion else { return }
-            withAnimation(.easeInOut(duration: 2.6).repeatForever(autoreverses: true)) { floating = true }
+        .onAppear { appear() }
+        .onChange(of: revealed) { _, isRevealed in
+            if isRevealed {
+                reveal()
+            } else {
+                bloom = 0
+            }
         }
         .accessibilityHidden(true)
     }
 
-    private func link(side: CGFloat, stroke: CGFloat) -> some View {
-        Capsule()
-            .stroke(Theme.Colors.chainGrey.opacity(0.45), lineWidth: stroke)
-            .frame(width: side * 0.62, height: side * 0.30)
-            .rotationEffect(.degrees(-45))
-            .offset(x: -side * 0.13, y: side * 0.13)
+    // MARK: Layers
+
+    private func glows(side: CGFloat) -> some View {
+        ZStack {
+            // A cool aura behind the cloud.
+            Circle()
+                .fill(RadialGradient(colors: [Theme.Colors.cloud.opacity(cloudIn ? 0.32 : 0), .clear],
+                                     center: .center, startRadius: 0, endRadius: side * 0.48))
+                .frame(width: side * 0.96, height: side * 0.96)
+                .offset(x: -side * 0.10, y: -side * 0.10)
+
+            // The gold bloom behind the bubble: resting warmth, swelling on reveal.
+            Circle()
+                .fill(RadialGradient(colors: [Theme.Colors.bubbleGold.opacity(revealed ? 0.30 + 0.40 * bloom : 0),
+                                              Theme.Colors.goldDeep.opacity(revealed ? 0.10 + 0.15 * bloom : 0),
+                                              .clear],
+                                     center: .center, startRadius: 0, endRadius: side * 0.5))
+                .frame(width: side, height: side)
+                .scaleEffect(0.85 + 0.25 * bloom)
+                .offset(x: side * 0.14, y: side * 0.12)
+                .animation(reduceMotion ? .easeOut(duration: 0.25) : Theme.Motion.land, value: revealed)
+        }
+        .allowsHitTesting(false)
     }
 
-    private func bubble(side: CGFloat, stroke: CGFloat) -> some View {
-        SpeechBubbleShape()
-            .stroke(
-                LinearGradient(colors: [Theme.Colors.goldLight, Theme.Colors.gold, Theme.Colors.goldDeep],
-                               startPoint: .top, endPoint: .bottom),
-                style: StrokeStyle(lineWidth: stroke, lineCap: .round, lineJoin: .round)
+    private func cloud(side: CGFloat) -> some View {
+        ThoughtCloudShape()
+            .fill(LinearGradient(colors: [Theme.Colors.cloudLight, Theme.rgb(0x6F92D2), Theme.Colors.cloud],
+                                 startPoint: .top, endPoint: .bottom))
+            // A sheen on the upper puffs.
+            .overlay(
+                ThoughtCloudShape()
+                    .fill(LinearGradient(colors: [Color.white.opacity(0.22), Color.white.opacity(0)],
+                                         startPoint: .top, endPoint: .center))
             )
-            .frame(width: side * 0.54, height: side * 0.46)
-            .shadow(color: Theme.Colors.gold.opacity(locked && glow ? 0.55 : 0), radius: side * 0.06)
-            // Apart: up and to the right, tipped back. Locked: seated over the link.
-            .rotationEffect(.degrees(locked ? 0 : 38))
-            .offset(x: locked ? side * 0.12 : side * 0.30,
-                    y: locked ? -side * 0.10 : -side * 0.30)
-            .opacity(locked ? 1 : 0.85)
+            .shadow(color: Theme.Colors.cloud.opacity(glow ? 0.45 : 0), radius: side * 0.05)
+            .frame(width: side, height: side)
+            .opacity(cloudIn ? 1 : 0)
+            .scaleEffect(cloudIn ? 1 : 0.94)
+            .offset(x: cloudIn ? 0 : -side * 0.10)
+            // Idle drift, the opposite way to the bubble's bob.
+            .offset(x: floating ? side * 0.008 : 0, y: floating ? side * 0.004 : 0)
+    }
+
+    private func bubble(side: CGFloat) -> some View {
+        SpeechBubbleShape()
+            .fill(LinearGradient(colors: [Theme.Colors.bubbleGold, Theme.Colors.gold,
+                                          Theme.Colors.goldDeep, Theme.Colors.bubbleOrange],
+                                 startPoint: .topLeading, endPoint: .bottomTrailing))
+            // Inner edge light along the top.
+            .overlay(
+                SpeechBubbleShape()
+                    .stroke(LinearGradient(colors: [Color.white.opacity(0.6), Color.white.opacity(0)],
+                                           startPoint: .top, endPoint: .center),
+                            lineWidth: max(side * 0.016, 1))
+                    .clipShape(SpeechBubbleShape())
+            )
+            .frame(width: side * 0.52, height: side * 0.48)
+            // Lift off the cloud, then the warm glow.
+            .shadow(color: Theme.Colors.nightDeep.opacity(0.45), radius: side * 0.035, x: 0, y: side * 0.02)
+            .shadow(color: Theme.Colors.bubbleGold.opacity(glow && revealed ? 0.30 + 0.30 * bloom : 0),
+                    radius: side * 0.07)
+            // The reveal: rise and grow from the tail's corner.
+            .scaleEffect(revealed ? 1 : 0.55, anchor: .bottomTrailing)
+            .opacity(revealed ? 1 : 0)
+            .offset(y: revealed ? 0 : side * 0.10)
+            .animation(reduceMotion ? .easeOut(duration: 0.25) : Theme.Motion.land, value: revealed)
+            // Seated in front of the cloud, lower right.
+            .offset(x: side * 0.14, y: side * 0.16)
+            // Idle bob.
+            .offset(y: floating ? -side * 0.012 : 0)
+    }
+
+    // MARK: Motion
+
+    private func appear() {
+        if revealed || reduceMotion {
+            cloudIn = true
+        } else {
+            withAnimation(.easeOut(duration: 1.2)) { cloudIn = true }
+        }
+        guard !reduceMotion else { return }
+        withAnimation(.easeInOut(duration: 3.2).repeatForever(autoreverses: true)) { floating = true }
+    }
+
+    private func reveal() {
+        cloudIn = true
+        if reduceMotion {
+            if haptic { Haptics.heavy() }
+            return
+        }
+        Task { @MainActor in
+            // The bubble is most of the way up: bloom and land together.
+            try? await Task.sleep(nanoseconds: 220_000_000)
+            withAnimation(.easeOut(duration: 0.35)) { bloom = 1 }
+            if haptic { Haptics.heavy() }
+            try? await Task.sleep(nanoseconds: 450_000_000)
+            withAnimation(.easeInOut(duration: 1.4)) { bloom = 0 }
+        }
     }
 }
 
-/// A rounded speech bubble with a short tail at the bottom left, drawn as
-/// one outline so the stroke has no seam where the tail meets the body.
-struct SpeechBubbleShape: Shape {
+/// The old name for the mark, kept so its call sites keep working.
+/// `locked` is CaptiveMark's `revealed`.
+struct CaptiveLinkMark: View {
+    var locked: Bool = true
+    var glow: Bool = true
+    var haptic: Bool = false
+
+    init(locked: Bool = true, glow: Bool = true, haptic: Bool = false) {
+        self.locked = locked
+        self.glow = glow
+        self.haptic = haptic
+    }
+
+    var body: some View {
+        CaptiveMark(revealed: locked, glow: glow, haptic: haptic)
+    }
+}
+
+// MARK: - Shapes
+
+/// The icon's thought cloud: overlapping round puffs, filled as one shape,
+/// plus two small thought dots trailing off lower left. Drawn in the
+/// largest centered square of its rect, in the mark's layout (the cloud
+/// sits upper left of center).
+struct ThoughtCloudShape: Shape {
+    var includesThoughtDots: Bool = true
+
+    init(includesThoughtDots: Bool = true) {
+        self.includesThoughtDots = includesThoughtDots
+    }
+
     func path(in rect: CGRect) -> Path {
-        let tailHeight = rect.height * 0.20
+        let side = min(rect.width, rect.height)
+        let originX = rect.midX - side / 2
+        let originY = rect.midY - side / 2
+
+        func circle(_ x: CGFloat, _ y: CGFloat, _ r: CGFloat) -> CGRect {
+            CGRect(x: originX + (x - r) * side,
+                   y: originY + (y - r) * side,
+                   width: 2 * r * side,
+                   height: 2 * r * side)
+        }
+
+        // Centers and radii as fractions of the side. Every ellipse winds the
+        // same way, so the default nonzero fill reads them as one cloud.
+        var path = Path()
+        path.addEllipse(in: circle(0.24, 0.41, 0.135))
+        path.addEllipse(in: circle(0.37, 0.29, 0.165))
+        path.addEllipse(in: circle(0.53, 0.31, 0.150))
+        path.addEllipse(in: circle(0.40, 0.45, 0.150))
+        path.addEllipse(in: circle(0.60, 0.43, 0.110))
+        path.addEllipse(in: circle(0.27, 0.49, 0.100))
+        if includesThoughtDots {
+            path.addEllipse(in: circle(0.17, 0.665, 0.048))
+            path.addEllipse(in: circle(0.09, 0.775, 0.030))
+        }
+        return path
+    }
+}
+
+/// A rounded speech bubble with a short, softly curved tail at the bottom
+/// right (the icon's), or at the bottom left. Drawn as one outline so a
+/// stroke has no seam where the tail meets the body.
+struct SpeechBubbleShape: Shape {
+    var tailTrailing: Bool = true
+    /// The tail's share of the shape's height.
+    var tailFraction: CGFloat = 0.25
+
+    init(tailTrailing: Bool = true, tailFraction: CGFloat = 0.25) {
+        self.tailTrailing = tailTrailing
+        self.tailFraction = tailFraction
+    }
+
+    func path(in rect: CGRect) -> Path {
+        let tailHeight = rect.height * tailFraction
         let x0 = rect.minX
         let x1 = rect.maxX
         let y0 = rect.minY
         let y1 = rect.maxY - tailHeight
-        let corner = min(rect.width, y1 - y0) * 0.32
-        let tailLeft = x0 + corner
-        let tailRight = tailLeft + rect.width * 0.20
-        let tailTip = CGPoint(x: x0 + corner * 0.35, y: rect.maxY)
+        let corner = min(rect.width, y1 - y0) * 0.30
+        // The tail, drawn on the right; mirrored below for the left.
+        let tailRight = x1 - corner
+        let tailLeft = tailRight - rect.width * 0.20
+        let tip = CGPoint(x: x1 - corner * 0.30, y: rect.maxY)
 
         var path = Path()
         path.move(to: CGPoint(x: x0 + corner, y: y0))
         path.addLine(to: CGPoint(x: x1 - corner, y: y0))
         path.addArc(tangent1End: CGPoint(x: x1, y: y0), tangent2End: CGPoint(x: x1, y: y0 + corner), radius: corner)
         path.addLine(to: CGPoint(x: x1, y: y1 - corner))
-        path.addArc(tangent1End: CGPoint(x: x1, y: y1), tangent2End: CGPoint(x: x1 - corner, y: y1), radius: corner)
-        path.addLine(to: CGPoint(x: tailRight, y: y1))
-        path.addLine(to: tailTip)
-        path.addLine(to: CGPoint(x: tailLeft, y: y1))
+        path.addArc(tangent1End: CGPoint(x: x1, y: y1), tangent2End: CGPoint(x: tailRight, y: y1), radius: corner)
+        path.addQuadCurve(to: tip,
+                          control: CGPoint(x: tailRight + (tip.x - tailRight) * 0.15,
+                                           y: y1 + tailHeight * 0.65))
+        path.addQuadCurve(to: CGPoint(x: tailLeft, y: y1),
+                          control: CGPoint(x: tailLeft + (tip.x - tailLeft) * 0.55,
+                                           y: y1 + tailHeight * 0.30))
+        path.addLine(to: CGPoint(x: x0 + corner, y: y1))
         path.addArc(tangent1End: CGPoint(x: x0, y: y1), tangent2End: CGPoint(x: x0, y: y1 - corner), radius: corner)
         path.addLine(to: CGPoint(x: x0, y: y0 + corner))
         path.addArc(tangent1End: CGPoint(x: x0, y: y0), tangent2End: CGPoint(x: x0 + corner, y: y0), radius: corner)
         path.closeSubpath()
-        return path
+
+        guard !tailTrailing else { return path }
+        // Mirror across the vertical center line.
+        let mirror = CGAffineTransform(a: -1, b: 0, c: 0, d: 1, tx: 2 * rect.midX, ty: 0)
+        return path.applying(mirror)
     }
 }
 
@@ -133,6 +288,7 @@ struct CaptiveWordmark: View {
         (Text("Take It ").foregroundColor(Theme.Colors.textPrimary)
             + Text("Captive").foregroundColor(Theme.Colors.gold))
             .font(Theme.Fonts.verseEmphasis(size))
+            .tracking(-0.3)
             .accessibilityLabel("Take It Captive")
     }
 }

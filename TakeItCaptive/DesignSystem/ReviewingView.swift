@@ -45,30 +45,30 @@ struct ReviewingView: View {
                 }
                 if let reaction {
                     TypewriterText(reaction, delay: 0.3)
-                        .font(Theme.Fonts.ui(16, weight: .medium))
+                        .themeText(.bodyEmphasis)
                         .foregroundColor(Theme.Colors.textSecondary)
                 }
                 TypewriterText("Reviewing your responses\u{2026}", delay: 1.6)
-                    .font(Theme.Fonts.ui(16, weight: .medium))
+                    .themeText(.bodyEmphasis)
                     .foregroundColor(Theme.Colors.textPrimary)
                     .padding(.top, 10)
                 progressBar
                 if showsSummary, let summary {
                     TypewriterText(summary, delay: 0.1) { summaryDone = true }
-                        .font(Theme.Fonts.ui(16, weight: .medium))
+                        .themeText(.bodyEmphasis)
                         .foregroundColor(Theme.Colors.textSecondary)
                         .padding(.top, 10)
                 }
                 if summaryDone {
                     TypewriterText(closingLine, delay: 0.3) { finishSoon() }
-                        .font(Theme.Fonts.ui(20, weight: .semibold))
+                        .themeText(.headline)
                         .foregroundColor(Theme.Colors.textPrimary)
                         .padding(.top, 6)
                 }
                 Spacer(minLength: 0)
             }
-            .padding(.horizontal, 24)
-            .padding(.bottom, 40)
+            .padding(.horizontal, Theme.Space.screen)
+            .padding(.bottom, Theme.Space.xxl)
         }
         .scrollBounceBehavior(.basedOnSize)
         .task { await run() }
@@ -78,8 +78,9 @@ struct ReviewingView: View {
         GeometryReader { geo in
             ZStack(alignment: .leading) {
                 Capsule().fill(Theme.Colors.nightRaised)
+                    .overlay(Capsule().strokeBorder(Theme.Colors.hairline, lineWidth: 1))
                 Capsule()
-                    .fill(LinearGradient(colors: [Theme.Colors.goldLight, Theme.Colors.gold],
+                    .fill(LinearGradient(colors: [Theme.Colors.goldLight, Theme.Colors.bubbleGold, Theme.Colors.goldDeep],
                                          startPoint: .leading, endPoint: .trailing))
                     .frame(width: geo.size.width * progress)
                     .shadow(color: Theme.Colors.gold.opacity(0.6), radius: 6)
