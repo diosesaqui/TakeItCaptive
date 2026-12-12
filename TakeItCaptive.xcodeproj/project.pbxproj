@@ -405,7 +405,7 @@
 				CODE_SIGN_ENTITLEMENTS = TakeItCaptive/Resources/TakeItCaptive.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = G7398P2856;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = TakeItCaptive/Resources/Info.plist;
@@ -435,7 +435,7 @@
 				CODE_SIGN_ENTITLEMENTS = TakeItCaptive/Resources/TakeItCaptive.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = G7398P2856;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = TakeItCaptive/Resources/Info.plist;
@@ -466,7 +466,7 @@
 				CODE_SIGN_ENTITLEMENTS = TakeItCaptiveWidget/TakeItCaptiveWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = G7398P2856;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = TakeItCaptiveWidget/Info.plist;
@@ -500,7 +500,7 @@
 				CODE_SIGN_ENTITLEMENTS = TakeItCaptiveWidget/TakeItCaptiveWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = G7398P2856;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = TakeItCaptiveWidget/Info.plist;
