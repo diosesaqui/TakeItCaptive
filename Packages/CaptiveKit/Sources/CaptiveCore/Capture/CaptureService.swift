@@ -70,10 +70,13 @@ public actor CaptureService: CaptureHandling {
         let postOnboardingCaptures = thoughts.filter { !$0.isOnboardingCapture }.count
         let isFirstCapture = isOnboarding || thoughts.isEmpty
 
-        // 2. Allowance. Onboarding's capture is free and never counts.
+        // 2. Allowance. Onboarding's capture is free and never counts. Every
+        // answer handed out counts, spoken or not: counting only spoken
+        // captures let someone read answer after answer without holding.
         if !isOnboarding {
             let subscribed = await entitlements.isSubscribed
-            if !FreeAllowance.canCapture(isSubscribed: subscribed, postOnboardingCaptures: postOnboardingCaptures) {
+            let used = max(postOnboardingCaptures, settings.settings.answersGivenAfterOnboarding)
+            if !FreeAllowance.canCapture(isSubscribed: subscribed, postOnboardingCaptures: used) {
                 analytics.track(.captureSubmitted(terrain: nil, inputMethod: inputMethod,
                                                   isFirstCapture: isFirstCapture, language: language))
                 return .needsPaywall
@@ -94,6 +97,9 @@ public actor CaptureService: CaptureHandling {
             analytics.track(.answerDeclined(language: language))
             return .declined(message: message)
         case .answered(let answer):
+            if !isOnboarding {
+                settings.update { $0.answersGivenAfterOnboarding += 1 }
+            }
             analytics.track(.captureSubmitted(terrain: answer.terrain, inputMethod: inputMethod,
                                               isFirstCapture: isFirstCapture, language: answer.language))
             analytics.track(.answerShown(terrain: answer.terrain, source: answer.source,

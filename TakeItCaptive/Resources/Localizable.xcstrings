@@ -1929,12 +1929,12 @@
         }
       }
     },
-    "Fear tells you how it will end. God already told you." : {
+    "Fear tries to deceive you into accepting a lie about how this ends. But God has already spoken, and His word is the final word." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El miedo te dice cómo va a terminar. Dios ya te lo dijo."
+            "value" : "El miedo intenta engañarte para que aceptes una mentira sobre cómo termina esto. Pero Dios ya habló, y Su palabra es la última palabra."
           }
         }
       }
