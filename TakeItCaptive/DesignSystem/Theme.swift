@@ -9,13 +9,11 @@
 //
 //  Type: Playfair Display for verses, Poppins for UI and declarations, both
 //  scaled with Dynamic Type through `Font.custom(_:size:relativeTo:)`.
-//  TODO(fonts): add the OFL font files to Resources/Fonts
-//  (PlayfairDisplay-Regular.ttf, PlayfairDisplay-SemiBold.ttf,
-//  Poppins-Regular.ttf, Poppins-Medium.ttf, Poppins-SemiBold.ttf,
-//  Poppins-Bold.ttf) and list them under UIAppFonts in Info.plist. Until
-//  then verses fall back to Georgia (a serif that ships with iOS) and UI text
-//  to the system font, which `Font.custom` does on its own when a name is
-//  missing.
+//  The fonts ship in Resources/Fonts (from Google Fonts, SIL Open Font
+//  License; license texts beside them) and are listed under UIAppFonts
+//  in Info.plist: Poppins Regular, Medium, SemiBold and Bold, and Playfair
+//  Display as one variable font (weights 400 to 900). If a font ever fails to
+//  load, verses fall back to Georgia and UI text to the system font.
 //
 
 import SwiftUI
@@ -74,7 +72,6 @@ enum Theme {
 
     enum Fonts {
         private static let playfairRegular = "PlayfairDisplay-Regular"
-        private static let playfairSemiBold = "PlayfairDisplay-SemiBold"
         private static let hasPlayfair = UIFont(name: "PlayfairDisplay-Regular", size: 12) != nil
         private static let hasPoppins = UIFont(name: "Poppins-Regular", size: 12) != nil
 
@@ -86,7 +83,10 @@ enum Theme {
         /// Verse headlines and the wordmark: Playfair Display semibold.
         static func verseEmphasis(_ size: CGFloat) -> Font {
             if hasPlayfair {
-                return .custom(playfairSemiBold, size: size, relativeTo: textStyle(for: size))
+                // Playfair Display ships as a variable font, so the weight
+                // axis gives the semibold.
+                return .custom(playfairRegular, size: size, relativeTo: textStyle(for: size))
+                    .weight(.semibold)
             }
             return .custom("Georgia-Bold", size: size, relativeTo: textStyle(for: size))
         }

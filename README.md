@@ -146,10 +146,10 @@ Services and keys (nothing secret goes in the app)
       (Aggregated Event Measurement, no tracking prompt).
 
 Assets
-- [ ] Fonts: Playfair Display and Poppins (OFL) in `Resources/Fonts`, listed
-      under `UIAppFonts` in `Info.plist`.
-- [ ] App icon: 1024 x 1024 PNG, no transparency, in
-      `Assets.xcassets/AppIcon.appiconset` (plus dark and tinted variants).
+- [x] Fonts: Playfair Display and Poppins (OFL, from Google Fonts) in
+      `Resources/Fonts`, listed under `UIAppFonts` in `Info.plist`.
+- [x] App icon: 1024 x 1024 PNG, no transparency, in
+      `Assets.xcassets/AppIcon.appiconset` (dark and tinted variants optional).
 - [ ] SpeakLife's icon in `Assets.xcassets/SpeakLifeIcon.imageset` for the
       bridge card.
 
