@@ -75,7 +75,10 @@ struct OnboardingTitle: View {
     /// A literal is a localization key, as with `Text`.
     init(_ key: LocalizedStringKey) { text = Text(key) }
 
-    /// A string that is already localized, shown as is.
+    /// A string that is already localized, shown as is. Disfavored, as
+    /// `Text`'s is, so a literal picks the `LocalizedStringKey` init above
+    /// (without it a literal resolves here and is never localized).
+    @_disfavoredOverload
     init<S: StringProtocol>(_ string: S) { text = Text(string) }
 
     var body: some View {

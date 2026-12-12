@@ -33,15 +33,21 @@ struct RootView: View {
         // screens. Each screen still draws its own `.premiumBackground()`.
         .premiumBackground(glow: 0.4)
         .fullScreenCover(item: $router.cover) { cover in
-            switch cover {
-            case .crisis:
-                CrisisView()
-            case .paywall(let placement):
-                PaywallView(placement: placement, onFinish: {
-                    router.cover = nil
-                    Task { @MainActor in await env.rescheduleReminders() }
-                })
+            Group {
+                switch cover {
+                case .crisis:
+                    CrisisView()
+                case .paywall(let placement):
+                    PaywallView(placement: placement, onFinish: {
+                        router.cover = nil
+                        Task { @MainActor in await env.rescheduleReminders() }
+                    })
+                }
             }
+            // Both screens read these; hand them to the cover explicitly so
+            // a presentation never starts without them.
+            .environmentObject(env)
+            .environmentObject(router)
         }
     }
 
