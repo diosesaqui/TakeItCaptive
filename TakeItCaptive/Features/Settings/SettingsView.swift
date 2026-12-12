@@ -3,7 +3,7 @@ import UIKit
 import CaptiveCore
 
 /// Settings (spec, "MVP scope and screens"): SpeakLife row on top, then How
-/// Jesus answered, reminders, translation, purchases, crisis resources, and
+/// Jesus answered, reminders, language, purchases, crisis resources, and
 /// the care disclaimer, legal links and version at the bottom.
 ///
 /// Pushed as `AppRouter.Route.settings` inside Home's NavigationStack, so it
@@ -34,7 +34,7 @@ private struct SettingsScreen: View {
                 bridgeSection
                 methodSection
                 remindersSection
-                translationSection
+                languageSection
                 purchasesSection
                 crisisSection
                 aboutSection
@@ -211,39 +211,34 @@ private struct SettingsScreen: View {
         model.setRemindersPerDay(next)
     }
 
-    private var translationSection: some View {
-        // TODO(licensing): the bundled library carries one text per verse
-        // for now. Once NKJV/NIV/ESV licensing is settled, show verses in
-        // the chosen translation and update this note.
-        SettingsSection("Bible",
-                        footer: "For now, each verse shows in the translation it was written in. We'll use your choice as more translations become available.") {
-            HStack(spacing: Theme.Space.s) {
-                SettingsRow(title: "Translation",
-                            systemImage: "text.book.closed",
-                            accessory: .hidden,
-                            insets: false)
-                    .accessibilityHidden(true)
-                Menu {
-                    Picker("Translation", selection: Binding(
-                        get: { model.translation },
-                        set: { newValue in
-                            if newValue != model.translation { Haptics.selection() }
-                            model.setTranslation(newValue)
-                        }
-                    )) {
-                        ForEach(BibleTranslation.allCases, id: \.self) { translation in
-                            Text(translation.rawValue).tag(translation)
-                        }
-                    }
-                } label: {
-                    SettingsValueChip(text: model.translation.rawValue)
+    /// Spec ("Localization"): the app follows the phone's language; this row
+    /// opens the iOS settings page where a per-app language can be chosen.
+    /// Verses come from the bundled public-domain Bible for that language.
+    private var languageSection: some View {
+        SettingsSection(String(localized: "Language"),
+                        footer: String(localized: "Verses are from the Berean Standard Bible in English and the Reina-Valera 1909 in Spanish.")) {
+            Button {
+                if let url = URL(string: UIApplication.openSettingsURLString) {
+                    openURL(url)
                 }
-                .accessibilityLabel("Translation")
-                .accessibilityValue(model.translation.rawValue)
+            } label: {
+                SettingsRow(title: String(localized: "Language"),
+                            subtitle: currentLanguageName,
+                            systemImage: "globe",
+                            accessory: .external)
             }
-            .padding(.horizontal, Theme.Space.m)
-            .frame(minHeight: Theme.Space.control)
+            .buttonStyle(SettingsRowPressStyle())
+            .accessibilityLabel(Text("Language"))
+            .accessibilityValue(Text(currentLanguageName))
+            .accessibilityHint(Text("Opens iOS Settings, where you can choose the app's language."))
         }
+    }
+
+    /// "English" or "Español", in that language.
+    private var currentLanguageName: String {
+        let code = AppLanguage.current().rawValue
+        let name = Locale(identifier: code).localizedString(forLanguageCode: code) ?? code
+        return name.prefix(1).uppercased() + name.dropFirst()
     }
 
     private var purchasesSection: some View {

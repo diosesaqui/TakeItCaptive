@@ -4,8 +4,11 @@
 //
 //  Acts 1 and 3: the opening beats and the name, then the teaching screens
 //  (bad news, Romans 12:2, Matthew 4:1-11, Mark 4:39, 2 Corinthians 10:5,
-//  good news). Lifted from the inheritance arm's intro, name, counter and
-//  why screens.
+//  good news, the promise). Lifted from the inheritance arm's intro, name,
+//  counter and why screens.
+//
+//  Every user-facing string is a localization key: a Text literal, or
+//  String(localized:) where a component takes a plain String.
 //
 //  TODO(licensing): the verse wording below is the NIV text SpeakLife's
 //  declarationsv10.json carries. It must match the translation Take It
@@ -68,12 +71,16 @@ struct OnboardingPage<Content: View>: View {
 
 /// An editorial screen title: Playfair, primary text, a header for VoiceOver.
 struct OnboardingTitle: View {
-    let text: String
+    private let text: Text
 
-    init(_ text: String) { self.text = text }
+    /// A literal is a localization key, as with `Text`.
+    init(_ key: LocalizedStringKey) { text = Text(key) }
+
+    /// A string that is already localized, shown as is.
+    init<S: StringProtocol>(_ string: S) { text = Text(string) }
 
     var body: some View {
-        Text(text)
+        text
             .themeText(.title)
             .foregroundStyle(Theme.Colors.textPrimary)
             .fixedSize(horizontal: false, vertical: true)
@@ -227,10 +234,10 @@ struct OnboardingNameScreen: View {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: Theme.Space.m) {
                     ChatHeaderMark()
-                    TypewriterText("I'll help you answer the thoughts that keep coming back.", delay: 0.3)
+                    TypewriterText(String(localized: "I'll help you answer the thoughts that keep coming back."), delay: 0.3)
                         .themeText(.bodyEmphasis)
                         .foregroundColor(Theme.Colors.textSecondary)
-                    TypewriterText("First, what's your name?", delay: 1.6)
+                    TypewriterText(String(localized: "First, what's your name?"), delay: 1.6)
                         .themeText(.headline)
                         .foregroundColor(Theme.Colors.textPrimary)
                         .accessibilityAddTraits(.isHeader)
@@ -253,7 +260,7 @@ struct OnboardingNameScreen: View {
             .scrollBounceBehavior(.basedOnSize)
             .scrollDismissesKeyboard(.interactively)
 
-            GoldButton(title: "Continue", action: onContinue)
+            GoldButton(title: String(localized: "Continue"), action: onContinue)
                 .padding(.horizontal, Theme.Space.screen)
                 .padding(.bottom, Theme.Space.screenBottom)
                 .themeAppear(visible, delay: 2.5)
@@ -267,121 +274,318 @@ struct OnboardingNameScreen: View {
     }
 }
 
-// MARK: - Act 3: the counter pair
+// MARK: - Act 3: the counters
 
-/// The glass card both counter screens share, so bad news and good news
-/// read as a pair: a lead-in line, the big gold number with its unit on the
-/// same baseline, and the line that finishes the sentence.
-struct OnboardingCounterCard: View {
-    let leadIn: String
-    let value: Int
-    /// The final number, for "day" or "days".
-    let days: Int
-    let tail: String
-    let accessibilityUnit: String
-    let landed: Bool
-    let visible: Bool
-    let delay: Double
+/// A rolling number like `RollingCounter`, with two things the pain and
+/// good-news ledgers need: one decimal place ("5.8"), and a landing haptic
+/// of the screen's choosing (heavy for the bad news, firm for the good).
+/// The first value shows as is; every later change rolls there with a soft
+/// tick per step, then lands once. Reduce Motion jumps straight there.
+struct OnboardingRollingNumber: View {
+    enum Landing { case firm, heavy }
+
+    let value: Double
+    /// 0 or 1. The number rolls in steps of 1 or 0.1 to match.
+    let fractionDigits: Int
+    let font: Font
+    let landing: Landing
+    /// What VoiceOver reads, already localized: "3 hours a day".
+    let accessibilityText: String
     let onLanded: () -> Void
 
-    init(leadIn: String, value: Int, days: Int, tail: String, accessibilityUnit: String,
-         landed: Bool, visible: Bool, delay: Double, onLanded: @escaping () -> Void) {
-        self.leadIn = leadIn
+    @State private var shown: Int?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    init(value: Double, fractionDigits: Int, font: Font, landing: Landing,
+         accessibilityText: String, onLanded: @escaping () -> Void) {
         self.value = value
-        self.days = days
-        self.tail = tail
-        self.accessibilityUnit = accessibilityUnit
-        self.landed = landed
-        self.visible = visible
-        self.delay = delay
+        self.fractionDigits = max(0, min(fractionDigits, 1))
+        self.font = font
+        self.landing = landing
+        self.accessibilityText = accessibilityText
         self.onLanded = onLanded
     }
 
+    private var scale: Double { fractionDigits > 0 ? 10 : 1 }
+    private var target: Int { Int((value * scale).rounded()) }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: Theme.Space.xs) {
-            Text(leadIn)
-                .themeText(.headline)
-                .foregroundStyle(Theme.Colors.textPrimary)
-                .fixedSize(horizontal: false, vertical: true)
-            HStack(alignment: .firstTextBaseline, spacing: Theme.Space.s) {
-                RollingCounter(value: value, font: ThemeTextStyle.counter.font,
-                               accessibilityUnit: accessibilityUnit, onLanded: onLanded)
-                    .tracking(ThemeTextStyle.counter.tracking)
-                    .foregroundStyle(Theme.Gradients.goldText)
-                    .shadow(color: Theme.Colors.gold.opacity(landed ? 0.5 : 0.15), radius: landed ? 20 : 8)
-                    .scaleEffect(landed ? 1.06 : 1, anchor: .leading)
-                Text(days == 1 ? "day a year" : "days a year")
-                    .themeText(.headline)
-                    .foregroundStyle(Theme.Gradients.goldText)
-                    .accessibilityHidden(true)
-                Spacer(minLength: 0)
+        let current = shown ?? target
+        let display = Double(current) / scale
+        Text(display.formatted(.number.precision(.fractionLength(0...fractionDigits))))
+            .font(font)
+            .monospacedDigit()
+            .contentTransition(.numericText(value: display))
+            .lineLimit(1)
+            .minimumScaleFactor(0.5)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(accessibilityText)
+            .task(id: target) { await roll(to: target) }
+    }
+
+    @MainActor
+    private func roll(to target: Int) async {
+        guard let start = shown else {
+            shown = target
+            return
+        }
+        guard start != target else { return }
+        if reduceMotion {
+            shown = target
+            land()
+            return
+        }
+        let distance = abs(target - start)
+        let direction = target > start ? 1 : -1
+        let step = max(1, distance / 40)
+        let steps = max(1, distance / step)
+        // About 1.6 seconds in all, 40 to 400 ms a step, so "3 hours"
+        // ticks up rather than waiting and jumping.
+        let stepNanos = UInt64(min(400, max(40, 1600 / steps))) * 1_000_000
+        Haptics.prepare()
+        var current = start
+        while current != target {
+            try? await Task.sleep(nanoseconds: stepNanos)
+            if Task.isCancelled { return }
+            let next = current + direction * step
+            current = direction > 0 ? min(next, target) : max(next, target)
+            withAnimation(.spring(response: 0.25, dampingFraction: 0.7)) { shown = current }
+            Haptics.tick()
+        }
+        land()
+    }
+
+    /// One landing haptic, never stacked with another.
+    @MainActor
+    private func land() {
+        switch landing {
+        case .firm: Haptics.firm()
+        case .heavy: Haptics.heavy()
+        }
+        onLanded()
+    }
+}
+
+/// The glass card both counter screens share, so bad news and good news
+/// read as a pair: a header, then rows that come in one at a time, each
+/// number rolling up from zero and landing before the next row comes in.
+/// The last row is the big one.
+struct OnboardingLedger: View {
+    struct Row {
+        /// Tracked caps, already localized: "HOURS A DAY".
+        let label: String
+        let value: Double
+        let fractionDigits: Int
+        /// Already localized: "3 hours a day".
+        let accessibilityText: String
+    }
+
+    let header: String
+    let rows: [Row]
+    let landing: OnboardingRollingNumber.Landing
+    /// Flip to true to start the first row.
+    let start: Bool
+    let onFinished: () -> Void
+
+    @State private var revealed = 0
+    @State private var values: [Double]
+    @State private var finished = false
+
+    init(header: String, rows: [Row], landing: OnboardingRollingNumber.Landing,
+         start: Bool, onFinished: @escaping () -> Void) {
+        self.header = header
+        self.rows = rows
+        self.landing = landing
+        self.start = start
+        self.onFinished = onFinished
+        _values = State(initialValue: Array(repeating: 0, count: rows.count))
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Theme.Space.m) {
+            ThemeEyebrow(header)
+            ForEach(rows.indices, id: \.self) { index in
+                VStack(alignment: .leading, spacing: Theme.Space.m) {
+                    if index > 0 {
+                        Rectangle()
+                            .fill(Theme.Colors.hairline)
+                            .frame(height: 1)
+                            .accessibilityHidden(true)
+                    }
+                    if index == rows.count - 1 {
+                        heroRow(index)
+                    } else {
+                        smallRow(index)
+                    }
+                }
+                // Laid out from the start so nothing reflows as rows come in.
+                .opacity(index < revealed ? 1 : 0)
+                .offset(y: index < revealed ? 0 : 12)
+                .accessibilityHidden(index >= revealed)
             }
-            Text(tail)
-                .themeText(.headline)
-                .foregroundStyle(Theme.Colors.textPrimary)
-                .fixedSize(horizontal: false, vertical: true)
-                .themeAppear(visible, delay: delay + 0.4)
         }
         .padding(Theme.Space.l)
         .frame(maxWidth: .infinity, alignment: .leading)
         .premiumGlass(cornerRadius: Theme.Radius.xLarge)
-        .themeAppear(visible, delay: delay)
+        .task(id: start) {
+            guard start, revealed == 0 else { return }
+            await reveal(0)
+        }
+    }
+
+    private func smallRow(_ index: Int) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: Theme.Space.s) {
+            Text(rows[index].label)
+                .themeText(.eyebrow)
+                .foregroundStyle(Theme.Colors.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityHidden(true)
+            Spacer(minLength: Theme.Space.s)
+            number(index, font: Theme.Fonts.ui(34, weight: .semibold))
+        }
+    }
+
+    private func heroRow(_ index: Int) -> some View {
+        VStack(alignment: .leading, spacing: Theme.Space.xxs) {
+            Text(rows[index].label)
+                .themeText(.eyebrow)
+                .foregroundStyle(Theme.Colors.goldText)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityHidden(true)
+            number(index, font: ThemeTextStyle.counter.font)
+                .tracking(ThemeTextStyle.counter.tracking)
+                .shadow(color: Theme.Colors.gold.opacity(finished ? 0.5 : 0.15), radius: finished ? 20 : 8)
+                .scaleEffect(finished ? 1.06 : 1, anchor: .leading)
+        }
+    }
+
+    private func number(_ index: Int, font: Font) -> some View {
+        OnboardingRollingNumber(value: values[index],
+                                fractionDigits: rows[index].fractionDigits,
+                                font: font,
+                                landing: landing,
+                                accessibilityText: rows[index].accessibilityText) {
+            landed(index)
+        }
+        .foregroundStyle(Theme.Gradients.goldText)
+    }
+
+    /// Shows row `index`, then rolls its number up from zero.
+    @MainActor
+    private func reveal(_ index: Int) async {
+        guard index < rows.count else { return }
+        withAnimation(Theme.Motion.appear) { revealed = index + 1 }
+        try? await Task.sleep(nanoseconds: 450_000_000)
+        if Task.isCancelled { return }
+        let row = rows[index]
+        let scale: Double = row.fractionDigits > 0 ? 10 : 1
+        if Int((row.value * scale).rounded()) == 0 {
+            // Nothing to roll, so no landing would come.
+            landed(index)
+        } else {
+            values[index] = row.value
+        }
+    }
+
+    @MainActor
+    private func landed(_ index: Int) {
+        if index >= rows.count - 1 {
+            guard !finished else { return }
+            withAnimation(Theme.Motion.land) { finished = true }
+            onFinished()
+        } else {
+            Task { @MainActor in
+                // A breath on each number before the next row.
+                try? await Task.sleep(nanoseconds: 600_000_000)
+                await reveal(index + 1)
+            }
+        }
     }
 }
 
-/// When the counter starts rolling on both counter screens, once the card is in.
-private let counterStartNanos: UInt64 = 1_300_000_000
+/// When the ledger starts on both counter screens, once the card is in.
+private let ledgerStartNanos: UInt64 = 2_000_000_000
 
 // MARK: - Act 3: bad news
 
+/// Their own answers, multiplied out in three steps: hours a day, days a
+/// year, then years of life if it keeps going. Each lands heavy.
 struct OnboardingBadNewsScreen: View {
-    let replayPhrase: String
+    let hours: Int
     let days: Int
+    let years: Double
+    let yearsFractionDigits: Int
+    /// `years`, written for the reader's locale: "5.8".
+    let yearsText: String
+    let yearsAhead: Int
+    /// "It's taking your sleep, your peace, and your joy."
+    let costsLine: String
     let onNext: () -> Void
 
     @State private var visible = false
-    @State private var value = 0
+    @State private var start = false
     @State private var landed = false
 
-    init(replayPhrase: String, days: Int, onNext: @escaping () -> Void) {
-        self.replayPhrase = replayPhrase
+    init(hours: Int, days: Int, years: Double, yearsFractionDigits: Int, yearsText: String,
+         yearsAhead: Int, costsLine: String, onNext: @escaping () -> Void) {
+        self.hours = hours
         self.days = days
+        self.years = years
+        self.yearsFractionDigits = yearsFractionDigits
+        self.yearsText = yearsText
+        self.yearsAhead = yearsAhead
+        self.costsLine = costsLine
         self.onNext = onNext
     }
 
+    private var rows: [OnboardingLedger.Row] {
+        [
+            .init(label: String(localized: "HOURS A DAY"), value: Double(hours), fractionDigits: 0,
+                  accessibilityText: String(localized: "\(hours) hours a day")),
+            .init(label: String(localized: "DAYS A YEAR"), value: Double(days), fractionDigits: 0,
+                  accessibilityText: String(localized: "\(days) days a year")),
+            .init(label: String(localized: "YEARS OF YOUR LIFE"), value: years, fractionDigits: yearsFractionDigits,
+                  accessibilityText: String(localized: "\(yearsText) years of your life")),
+        ]
+    }
+
     var body: some View {
-        OnboardingPage(cta: "Why does this happen?", ctaVisible: landed, onNext: onNext) {
-            ThemeEyebrow("THE BAD NEWS")
+        OnboardingPage(cta: String(localized: "Why does this happen?"), ctaVisible: landed, onNext: onNext) {
+            ThemeEyebrow(String(localized: "THE BAD NEWS"))
                 .themeAppear(visible)
-            Text("Your mind replays it about \(Text(replayPhrase).foregroundColor(Theme.Colors.goldText)) a day.")
-                .themeText(.title)
-                .foregroundStyle(Theme.Colors.textPrimary)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
+            OnboardingTitle("Fear is taking more than you think.")
                 .themeAppear(visible, delay: 0.3)
-            OnboardingCounterCard(leadIn: "That's about",
-                                  value: value,
-                                  days: days,
-                                  tail: "in agreement with the thought.",
-                                  accessibilityUnit: "days a year",
-                                  landed: landed,
-                                  visible: visible,
-                                  delay: 0.8) {
-                withAnimation(Theme.Motion.land) { landed = true }
-            }
-            Text("Your answer, every day for a year, counted in full 24-hour days.")
-                .themeText(.caption)
-                .foregroundStyle(Theme.Colors.muted)
+            Text(costsLine)
+                .themeText(.bodyEmphasis)
+                .foregroundStyle(Theme.Colors.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
-                .opacity(landed ? 1 : 0)
-                .animation(.easeOut(duration: 0.5), value: landed)
+                .themeAppear(visible, delay: 0.9)
+            OnboardingLedger(header: String(localized: "WHAT FEAR IS TAKING"),
+                             rows: rows,
+                             landing: .heavy,
+                             start: start) {
+                landed = true
+            }
+            .themeAppear(visible, delay: 1.4)
+            VStack(alignment: .leading, spacing: Theme.Space.s) {
+                Text("That's \(Text(yearsText).foregroundColor(Theme.Colors.goldText)) years of your life handed to fear.")
+                    .themeText(.headline)
+                    .foregroundStyle(Theme.Colors.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("What it adds up to if it keeps going, at \(hours) hours a day for the next \(yearsAhead) years.")
+                    .themeText(.caption)
+                    .foregroundStyle(Theme.Colors.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .opacity(landed ? 1 : 0)
+            .accessibilityHidden(!landed)
+            .animation(.easeOut(duration: 0.5), value: landed)
         }
         .task {
             visible = true
-            try? await Task.sleep(nanoseconds: counterStartNanos)
+            try? await Task.sleep(nanoseconds: ledgerStartNanos)
             if Task.isCancelled { return }
-            value = days
-            if days == 0 { landed = true }
+            start = true
         }
     }
 }
@@ -395,8 +599,8 @@ struct OnboardingWhyScreen: View {
     init(onNext: @escaping () -> Void) { self.onNext = onNext }
 
     var body: some View {
-        OnboardingPage(cta: "How did Jesus answer?", onNext: onNext) {
-            ThemeEyebrow("WHY IT HAPPENS")
+        OnboardingPage(cta: String(localized: "How did Jesus answer?"), onNext: onNext) {
+            ThemeEyebrow(String(localized: "WHY IT HAPPENS"))
                 .themeAppear(visible)
             OnboardingTitle("You can be saved, forgiven, and still stuck.")
                 .themeAppear(visible, delay: 0.3)
@@ -405,7 +609,7 @@ struct OnboardingWhyScreen: View {
                 .foregroundStyle(Theme.Colors.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
                 .themeAppear(visible, delay: 1.0)
-            OnboardingVerseCard(text: OnboardingScripture.romans12v2, reference: "Romans 12:2")
+            OnboardingVerseCard(text: OnboardingScripture.romans12v2, reference: String(localized: "Romans 12:2"))
                 .padding(.top, Theme.Space.xs)
                 .themeAppear(visible, delay: 1.7)
         }
@@ -430,19 +634,21 @@ struct OnboardingWildernessScreen: View {
     }
 
     static let temptations: [Temptation] = [
-        Temptation(id: 1, thought: "You're hungry. Make these stones bread.",
-                   answer: OnboardingScripture.matthew4v4, reference: "Matthew 4:4"),
+        Temptation(id: 1, thought: String(localized: "You're hungry. Make these stones bread."),
+                   answer: OnboardingScripture.matthew4v4, reference: String(localized: "Matthew 4:4")),
         // TODO(licensing): show the licensed text of Matthew 4:7 here.
-        Temptation(id: 2, thought: "Throw yourself down. Make God prove He'll catch you.",
-                   answer: "He refused to put God to the test.", reference: "Matthew 4:7"),
+        Temptation(id: 2, thought: String(localized: "Throw yourself down. Make God prove He'll catch you."),
+                   answer: String(localized: "He refused to put God to the test."),
+                   reference: String(localized: "Matthew 4:7")),
         // TODO(licensing): show the licensed text of Matthew 4:10 here.
-        Temptation(id: 3, thought: "Bow down to me and all of this is yours.",
-                   answer: "He worshiped God alone, and sent Satan away.", reference: "Matthew 4:10"),
+        Temptation(id: 3, thought: String(localized: "Bow down to me and all of this is yours."),
+                   answer: String(localized: "He worshiped God alone, and sent Satan away."),
+                   reference: String(localized: "Matthew 4:10")),
     ]
 
     var body: some View {
-        OnboardingPage(cta: "Keep going", onNext: onNext) {
-            ThemeEyebrow("MATTHEW 4:1-11")
+        OnboardingPage(cta: String(localized: "Keep going"), onNext: onNext) {
+            ThemeEyebrow(String(localized: "MATTHEW 4:1-11"))
                 .themeAppear(visible)
             OnboardingTitle("In the wilderness, Satan came with thoughts.")
                 .themeAppear(visible, delay: 0.3)
@@ -482,7 +688,7 @@ struct OnboardingWildernessScreen: View {
                 .frame(height: 1)
                 .padding(.vertical, Theme.Space.xxs)
                 .accessibilityHidden(true)
-            ThemeEyebrow("IT IS WRITTEN")
+            ThemeEyebrow(String(localized: "IT IS WRITTEN"))
             Text(temptation.answer)
                 .themeText(.verse)
                 .foregroundStyle(Theme.Colors.textPrimary)
@@ -507,8 +713,8 @@ struct OnboardingStormScreen: View {
     init(onNext: @escaping () -> Void) { self.onNext = onNext }
 
     var body: some View {
-        OnboardingPage(cta: "So what do I do?", onNext: onNext) {
-            ThemeEyebrow("MARK 4:39")
+        OnboardingPage(cta: String(localized: "So what do I do?"), onNext: onNext) {
+            ThemeEyebrow(String(localized: "MARK 4:39"))
                 .themeAppear(visible)
             VStack(alignment: .leading, spacing: Theme.Space.xs) {
                 OnboardingTitle("He didn't worry about the storm.")
@@ -519,7 +725,7 @@ struct OnboardingStormScreen: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .themeAppear(visible, delay: 1.0)
             }
-            OnboardingVerseCard(text: OnboardingScripture.mark4v39, reference: "Mark 4:39")
+            OnboardingVerseCard(text: OnboardingScripture.mark4v39, reference: String(localized: "Mark 4:39"))
                 .padding(.top, Theme.Space.xs)
                 .themeAppear(visible, delay: 1.7)
         }
@@ -536,18 +742,18 @@ struct OnboardingYourTurnScreen: View {
     init(onNext: @escaping () -> Void) { self.onNext = onNext }
 
     private let steps: [(String, String, String)] = [
-        ("text.cursor", "Name it.", "Call the thought what it is."),
-        ("book.fill", "Answer it.", "Answer it with what God says."),
-        ("mic.fill", "Beat it.", "Speak the answer out loud."),
+        ("text.cursor", String(localized: "Name it."), String(localized: "Call the thought what it is.")),
+        ("book.fill", String(localized: "Answer it."), String(localized: "Answer it with what God says.")),
+        ("mic.fill", String(localized: "Beat it."), String(localized: "Speak the answer out loud.")),
     ]
 
     var body: some View {
-        OnboardingPage(cta: "Show me", onNext: onNext) {
-            ThemeEyebrow("YOUR TURN")
+        OnboardingPage(cta: String(localized: "Show me"), onNext: onNext) {
+            ThemeEyebrow(String(localized: "YOUR TURN"))
                 .themeAppear(visible)
             OnboardingTitle("Take every thought captive.")
                 .themeAppear(visible, delay: 0.3)
-            OnboardingVerseCard(text: OnboardingScripture.corinthians10v5, reference: "2 Corinthians 10:5")
+            OnboardingVerseCard(text: OnboardingScripture.corinthians10v5, reference: String(localized: "2 Corinthians 10:5"))
                 .themeAppear(visible, delay: 0.9)
             VStack(alignment: .leading, spacing: Theme.Space.l) {
                 ForEach(steps.indices, id: \.self) { index in
@@ -599,53 +805,176 @@ struct OnboardingYourTurnScreen: View {
 
 // MARK: - Act 3: good news
 
-/// The pair to the bad-news screen, laid out the same way: the same number,
-/// counted up from zero, as time given back to live in peace once the
-/// thought is taken captive.
+/// The pair to the bad-news screen, laid out the same way: the same three
+/// numbers, counted up from zero in gold, as time handed back once the
+/// thought is taken captive. Each lands firm, not heavy.
 struct OnboardingGoodNewsScreen: View {
+    let hours: Int
     let days: Int
+    let years: Double
+    let yearsFractionDigits: Int
+    let yearsText: String
+    /// "your sleep, your peace, and your joy"
+    let costsList: String
     let onNext: () -> Void
 
     @State private var visible = false
-    @State private var value = 0
+    @State private var start = false
     @State private var landed = false
 
-    init(days: Int, onNext: @escaping () -> Void) {
+    init(hours: Int, days: Int, years: Double, yearsFractionDigits: Int, yearsText: String,
+         costsList: String, onNext: @escaping () -> Void) {
+        self.hours = hours
         self.days = days
+        self.years = years
+        self.yearsFractionDigits = yearsFractionDigits
+        self.yearsText = yearsText
+        self.costsList = costsList
         self.onNext = onNext
     }
 
+    private var rows: [OnboardingLedger.Row] {
+        [
+            .init(label: String(localized: "HOURS A DAY"), value: Double(hours), fractionDigits: 0,
+                  accessibilityText: String(localized: "\(hours) hours a day back")),
+            .init(label: String(localized: "DAYS A YEAR"), value: Double(days), fractionDigits: 0,
+                  accessibilityText: String(localized: "\(days) days a year back")),
+            .init(label: String(localized: "YEARS OF YOUR LIFE"), value: years, fractionDigits: yearsFractionDigits,
+                  accessibilityText: String(localized: "\(yearsText) years of your life back")),
+        ]
+    }
+
     var body: some View {
-        OnboardingPage(cta: "Let's answer one", ctaVisible: landed, onNext: onNext) {
-            ThemeEyebrow("THE GOOD NEWS")
+        OnboardingPage(cta: String(localized: "What if the storm comes?"), ctaVisible: landed, onNext: onNext) {
+            ThemeEyebrow(String(localized: "THE GOOD NEWS"))
                 .themeAppear(visible)
             OnboardingTitle("Answering a thought takes under a minute.")
                 .themeAppear(visible, delay: 0.3)
-            OnboardingCounterCard(leadIn: "Take it captive, and you get back",
-                                  value: value,
-                                  days: days,
-                                  tail: "to live in peace.",
-                                  accessibilityUnit: "days a year in peace",
-                                  landed: landed,
-                                  visible: visible,
-                                  delay: 0.8) {
-                withAnimation(Theme.Motion.land) { landed = true }
-            }
-            Text("Time the thought was taking, handed back to you.")
-                .themeText(.body)
+            Text("Fear never had a right to \(costsList).")
+                .themeText(.bodyEmphasis)
                 .foregroundStyle(Theme.Colors.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
-                .opacity(landed ? 1 : 0)
-                .animation(.easeOut(duration: 0.5), value: landed)
+                .themeAppear(visible, delay: 0.9)
+            OnboardingLedger(header: String(localized: "WHAT YOU TAKE BACK"),
+                             rows: rows,
+                             landing: .firm,
+                             start: start) {
+                landed = true
+            }
+            .themeAppear(visible, delay: 1.4)
+            VStack(alignment: .leading, spacing: Theme.Space.s) {
+                Text("Take it captive, and you take those years back.")
+                    .themeText(.headline)
+                    .foregroundStyle(Theme.Colors.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("Time the thought was taking, handed back to you to live in peace.")
+                    .themeText(.body)
+                    .foregroundStyle(Theme.Colors.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .opacity(landed ? 1 : 0)
+            .accessibilityHidden(!landed)
+            .animation(.easeOut(duration: 0.5), value: landed)
         }
         .task {
             visible = true
-            // Count up from zero once the card is on screen, the same way the
-            // bad-news number does.
-            try? await Task.sleep(nanoseconds: counterStartNanos)
+            try? await Task.sleep(nanoseconds: ledgerStartNanos)
             if Task.isCancelled { return }
-            value = days
-            if days == 0 { landed = true }
+            start = true
+        }
+    }
+}
+
+// MARK: - Act 3: the promise (Joshua 21:45, Isaiah 26:3)
+
+/// The verses of the promise screen, from the bundled public-domain Bibles
+/// (Resources/Bible): the Berean Standard Bible in English, the Reina-Valera
+/// 1909 in Spanish, in the app's current language. The texts are copied
+/// exactly from bible_bsb.json and bible_rv1909.json.
+///
+/// TODO(bible): read "JOS 21:45" and "ISA 26:3" through BibleService once it
+/// lands, and delete the copies below.
+enum OnboardingPromiseVerses {
+    struct Verse {
+        let text: String
+        /// Reference and translation, in the verse's own language.
+        let citation: String
+    }
+
+    /// The language the app is showing (its preferred localization, which
+    /// follows the per-app language setting), so verse and UI always match.
+    static var isSpanish: Bool {
+        let language = Bundle.main.preferredLocalizations.first ?? Locale.current.identifier
+        return language.lowercased().hasPrefix("es")
+    }
+
+    static var joshua21v45: Verse {
+        isSpanish
+            ? Verse(text: "No faltó palabra de todas la buenas que habló Jehová á la casa de Israel; todo se cumplió.",
+                    citation: "Josué 21:45 \u{00B7} RV1909")
+            : Verse(text: "Not one of all the LORD’s good promises to the house of Israel had failed; everything was fulfilled.",
+                    citation: "Joshua 21:45 \u{00B7} BSB")
+    }
+
+    static var isaiah26v3: Verse {
+        isSpanish
+            ? Verse(text: "Tú le guardarás en completa paz, cuyo pensamiento en ti persevera; porque en ti se ha confiado.",
+                    citation: "Isaías 26:3 \u{00B7} RV1909")
+            : Verse(text: "You will keep in perfect peace the steadfast of mind, because he trusts in You.",
+                    citation: "Isaiah 26:3 \u{00B7} BSB")
+    }
+}
+
+/// Right after the good news: the storm may still come, but how it ends is
+/// already written. Not one of His promises has failed.
+struct OnboardingPromiseScreen: View {
+    let onNext: () -> Void
+    @State private var visible = false
+
+    init(onNext: @escaping () -> Void) { self.onNext = onNext }
+
+    private let verses = [OnboardingPromiseVerses.joshua21v45, OnboardingPromiseVerses.isaiah26v3]
+
+    var body: some View {
+        OnboardingPage(cta: String(localized: "Let's answer one"), onNext: onNext) {
+            ThemeEyebrow(String(localized: "HIS PROMISES"))
+                .themeAppear(visible)
+            VStack(alignment: .leading, spacing: Theme.Space.xs) {
+                OnboardingTitle("The storm may still come.")
+                    .themeAppear(visible, delay: 0.3)
+                Text("The outcome is already settled.")
+                    .themeText(.title)
+                    .foregroundStyle(Theme.Gradients.goldText)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .themeAppear(visible, delay: 1.0)
+            }
+            Text("Fear tells you how it will end. God already told you.")
+                .themeText(.bodyEmphasis)
+                .foregroundStyle(Theme.Colors.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .themeAppear(visible, delay: 1.6)
+            VStack(spacing: Theme.Space.m) {
+                ForEach(verses.indices, id: \.self) { index in
+                    OnboardingVerseCard(text: verses[index].text, reference: verses[index].citation)
+                        .themeAppear(visible, delay: 2.2 + Double(index) * 0.6)
+                }
+            }
+            .padding(.top, Theme.Space.xs)
+            Text("Not one has failed. Not one will fail you.")
+                .themeText(.headline)
+                .foregroundStyle(Theme.Colors.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, Theme.Space.xs)
+                .themeAppear(visible, delay: 3.6)
+        }
+        .task {
+            visible = true
+            // A soft beat as each verse lands.
+            for index in verses.indices {
+                try? await Task.sleep(nanoseconds: index == 0 ? 2_200_000_000 : 600_000_000)
+                if Task.isCancelled { return }
+                Haptics.soft()
+            }
         }
     }
 }

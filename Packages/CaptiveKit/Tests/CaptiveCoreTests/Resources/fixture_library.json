@@ -1,268 +1,412 @@
 {
-  "version": 1,
+  "version": 2,
   "pairs": [
     {
-      "id": "anxiety_01",
-      "topic": "anxiety",
-      "verseText": "Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God.",
-      "verseReference": "Philippians 4:6",
-      "translation": "NIV",
-      "declaration": "I give every request to God with thanks, and I am at peace.",
-      "keywords": [
-        "anxious",
-        "worry",
-        "worried"
-      ]
+      "id": "fear-001",
+      "terrain": "fear",
+      "reference": "ISA 26:3",
+      "en": {
+        "rebuke": "Fear, you have no hold on my future.",
+        "declaration": "God keeps my mind in perfect peace, because I trust in Him today."
+      },
+      "es": {
+        "rebuke": "Miedo, no tienes poder sobre mi futuro.",
+        "declaration": "Dios guarda mi mente en completa paz, porque confío en Él hoy."
+      },
+      "keywords": {
+        "en": [
+          "afraid",
+          "something bad"
+        ],
+        "es": [
+          "algo malo"
+        ]
+      }
     },
     {
-      "id": "anxiety_02",
-      "topic": "anxiety",
-      "verseText": "Cast all your anxiety on him because he cares for you.",
-      "verseReference": "1 Peter 5:7",
-      "translation": "NIV",
-      "declaration": "I cast every care on Jesus, because He cares for me.",
-      "keywords": [
-        "anxiety",
-        "cares",
-        "carry"
-      ]
+      "id": "fear-002",
+      "terrain": "fear",
+      "reference": "PHP 4:6-7",
+      "en": {
+        "rebuke": "Panic, you have no place in my chest. Go.",
+        "declaration": "I give every request to God with thanks, and His peace guards my heart."
+      },
+      "es": {
+        "rebuke": "Pánico, no tienes lugar en mi pecho. Vete.",
+        "declaration": "Le entrego cada petición a Dios con gratitud, y su paz guarda mi corazón."
+      },
+      "keywords": {
+        "en": [
+          "anxious",
+          "worry",
+          "worried",
+          "panic"
+        ],
+        "es": [
+          "ansiedad",
+          "preocupado",
+          "preocupada",
+          "pánico"
+        ]
+      }
     },
     {
-      "id": "anxiety_03",
-      "topic": "anxiety",
-      "verseText": "Peace I leave with you; my peace I give you. I do not give to you as the world gives. Do not let your hearts be troubled and do not be afraid.",
-      "verseReference": "John 14:27",
-      "translation": "NIV",
-      "declaration": "Jesus gives me His peace, and my heart is steady.",
-      "keywords": [
-        "afraid",
-        "troubled",
-        "peace"
-      ]
+      "id": "fear-003",
+      "terrain": "fear",
+      "reference": "1PE 5:7",
+      "en": {
+        "rebuke": "Worry, you do not get to carry me. Go.",
+        "declaration": "I cast every care on Jesus, because He truly cares for me."
+      },
+      "es": {
+        "rebuke": "Afán, no vas a cargarme. Vete ya.",
+        "declaration": "Echo toda mi carga sobre Jesús, porque Él cuida de mí siempre."
+      },
+      "keywords": {
+        "en": [
+          "cares",
+          "carry"
+        ],
+        "es": [
+          "cargar",
+          "carga"
+        ]
+      }
     },
     {
-      "id": "fear_of_future_01",
-      "topic": "fear_of_future",
-      "verseText": "'For I know the plans I have for you,' declares the Lord, 'plans to prosper you and not to harm you, plans to give you hope and a future.'",
-      "verseReference": "Jeremiah 29:11",
-      "translation": "NIV",
-      "declaration": "God has plans to prosper me and give me hope and a future.",
-      "keywords": [
-        "future",
-        "plans",
-        "hope"
-      ]
+      "id": "condemnation-001",
+      "terrain": "condemnation",
+      "reference": "ROM 8:1",
+      "en": {
+        "rebuke": "Shame, you have no claim on me. Go.",
+        "declaration": "I am free from every charge, because I belong to Christ Jesus."
+      },
+      "es": {
+        "rebuke": "Vergüenza, no tienes derecho sobre mí. Vete.",
+        "declaration": "Estoy libre de toda acusación, porque pertenezco a Cristo Jesús."
+      },
+      "keywords": {
+        "en": [
+          "guilt",
+          "ashamed"
+        ],
+        "es": [
+          "culpa"
+        ]
+      }
     },
     {
-      "id": "fear_of_future_02",
-      "topic": "fear_of_future",
-      "verseText": "Therefore do not worry about tomorrow, for tomorrow will worry about itself. Each day has enough trouble of its own.",
-      "verseReference": "Matthew 6:34",
-      "translation": "NIV",
-      "declaration": "Jesus holds my tomorrow, so I live at rest today.",
-      "keywords": [
-        "tomorrow",
-        "what if"
-      ]
+      "id": "condemnation-002",
+      "terrain": "condemnation",
+      "reference": "1JN 1:9",
+      "en": {
+        "rebuke": "Guilt, you are paid for. Leave now.",
+        "declaration": "I am forgiven and washed clean, and I walk in the light today."
+      },
+      "es": {
+        "rebuke": "Culpa, ya fuiste pagada. Vete ya.",
+        "declaration": "Estoy perdonado y limpio, y hoy camino en la luz de Dios."
+      },
+      "keywords": {
+        "en": [
+          "forgive",
+          "my past"
+        ],
+        "es": [
+          "perdon",
+          "mi pasado"
+        ]
+      }
     },
     {
-      "id": "fear_of_future_03",
-      "topic": "fear_of_future",
-      "verseText": "And we know that in all things God works for the good of those who love him, who have been called according to his purpose.",
-      "verseReference": "Romans 8:28",
-      "translation": "NIV",
-      "declaration": "God works every part of my life for good, because I love Him.",
-      "keywords": [
-        "falls apart",
-        "work out"
-      ]
+      "id": "lack-001",
+      "terrain": "lack",
+      "reference": "PHP 4:19",
+      "en": {
+        "rebuke": "Lack, you have no claim on my house. Leave now.",
+        "declaration": "My God supplies every need I have from His riches in Christ Jesus."
+      },
+      "es": {
+        "rebuke": "Escasez, no tienes derecho sobre mi casa. Vete ya.",
+        "declaration": "Mi Dios suple cada necesidad que tengo conforme a sus riquezas en Cristo."
+      },
+      "keywords": {
+        "en": [
+          "money",
+          "bills"
+        ],
+        "es": [
+          "dinero",
+          "cuentas"
+        ]
+      }
     },
     {
-      "id": "overthinking_01",
-      "topic": "overthinking",
-      "verseText": "We demolish arguments and every pretension that sets itself up against the knowledge of God, and we take captive every thought to make it obedient to Christ.",
-      "verseReference": "2 Corinthians 10:5",
-      "translation": "NIV",
-      "declaration": "I take every thought captive to obey Christ.",
-      "keywords": [
-        "thoughts",
-        "replaying",
-        "my mind"
-      ]
+      "id": "lack-002",
+      "terrain": "lack",
+      "reference": "MAT 6:33",
+      "en": {
+        "rebuke": "Debt, you do not rule my future.",
+        "declaration": "I seek His kingdom first, and everything I need is added to me."
+      },
+      "es": {
+        "rebuke": "Deuda, tú no gobiernas mi futuro.",
+        "declaration": "Busco primero su reino, y todo lo que necesito me es añadido."
+      },
+      "keywords": {
+        "en": [
+          "rent",
+          "job"
+        ],
+        "es": [
+          "renta",
+          "trabajo"
+        ]
+      }
     },
     {
-      "id": "overthinking_02",
-      "topic": "overthinking",
-      "verseText": "You will keep in perfect peace those whose minds are steadfast, because they trust in you.",
-      "verseReference": "Isaiah 26:3",
-      "translation": "NIV",
-      "declaration": "My mind stays fixed on Jesus, and He keeps me in perfect peace.",
-      "keywords": [
-        "mind",
-        "racing"
-      ]
+      "id": "rejection-001",
+      "terrain": "rejection",
+      "reference": "EPH 1:6",
+      "en": {
+        "rebuke": "Rejection, you have no hold on me. Go.",
+        "declaration": "I am accepted and loved in Christ, and I belong in my Father's house."
+      },
+      "es": {
+        "rebuke": "Rechazo, no tienes poder sobre mí. Vete.",
+        "declaration": "Soy aceptado y amado en Cristo, y pertenezco a la casa de mi Padre."
+      },
+      "keywords": {
+        "en": [
+          "leave me",
+          "rejected"
+        ],
+        "es": [
+          "rechazo",
+          "me dejó"
+        ]
+      }
     },
     {
-      "id": "overthinking_03",
-      "topic": "overthinking",
-      "verseText": "Finally, brothers and sisters, whatever is true, whatever is noble, whatever is right, whatever is pure, whatever is lovely, whatever is admirable, if anything is excellent or praiseworthy, think about such things.",
-      "verseReference": "Philippians 4:8",
-      "translation": "NIV",
-      "declaration": "I think on what is true and lovely, and my mind is at rest.",
-      "keywords": [
-        "dwell",
-        "keep thinking"
-      ]
+      "id": "rejection-002",
+      "terrain": "rejection",
+      "reference": "PSA 27:10",
+      "en": {
+        "rebuke": "Rejection, you do not get the last word.",
+        "declaration": "The Lord takes me in and holds me close, and I am wanted."
+      },
+      "es": {
+        "rebuke": "Rechazo, no tienes la última palabra.",
+        "declaration": "El Señor me recoge y me abraza, y soy amado por Él."
+      },
+      "keywords": {
+        "en": [
+          "unwanted"
+        ],
+        "es": [
+          "no me quieren"
+        ]
+      }
     },
     {
-      "id": "shame_01",
-      "topic": "shame",
-      "verseText": "Therefore, there is now no condemnation for those who are in Christ Jesus.",
-      "verseReference": "Romans 8:1",
-      "translation": "NIV",
-      "declaration": "There is no condemnation for me in Christ Jesus.",
-      "keywords": [
-        "condemned",
-        "ashamed",
-        "guilty"
-      ]
+      "id": "sickness-001",
+      "terrain": "sickness",
+      "reference": "ISA 53:5",
+      "en": {
+        "rebuke": "Sickness, you have no claim on this body. Go.",
+        "declaration": "By His wounds I am healed, and my body carries His life today."
+      },
+      "es": {
+        "rebuke": "Enfermedad, no tienes derecho sobre este cuerpo. Vete.",
+        "declaration": "Por sus llagas soy sanado, y mi cuerpo lleva hoy su vida."
+      },
+      "keywords": {
+        "en": [
+          "symptom",
+          "test results"
+        ],
+        "es": [
+          "síntoma",
+          "resultados"
+        ]
+      }
     },
     {
-      "id": "shame_02",
-      "topic": "shame",
-      "verseText": "Therefore, if anyone is in Christ, the new creation has come: The old has gone, the new is here!",
-      "verseReference": "2 Corinthians 5:17",
-      "translation": "NIV",
-      "declaration": "I am a new creation in Christ. The old is gone for good.",
-      "keywords": [
-        "my past",
-        "who I was"
-      ]
+      "id": "sickness-002",
+      "terrain": "sickness",
+      "reference": "3JN 1:2",
+      "en": {
+        "rebuke": "Pain, you have no place in my body.",
+        "declaration": "My body is strong and whole, and my soul prospers in Him."
+      },
+      "es": {
+        "rebuke": "Dolor, no tienes lugar en mi cuerpo.",
+        "declaration": "Mi cuerpo está fuerte y completo, y mi alma prospera en Él."
+      },
+      "keywords": {
+        "en": [
+          "hospital",
+          "doctor"
+        ],
+        "es": [
+          "hospital",
+          "médico"
+        ]
+      }
     },
     {
-      "id": "shame_03",
-      "topic": "shame",
-      "verseText": "If we confess our sins, he is faithful and just and will forgive us our sins and purify us from all unrighteousness.",
-      "verseReference": "1 John 1:9",
-      "translation": "NIV",
-      "declaration": "God is faithful to forgive me and clean me from all wrong.",
-      "keywords": [
-        "sin",
-        "forgive",
-        "what I did"
-      ]
+      "id": "inadequacy-001",
+      "terrain": "inadequacy",
+      "reference": "2CO 5:17",
+      "en": {
+        "rebuke": "Every lie about who I am is broken. Go.",
+        "declaration": "I am a new creation in Christ. The old is gone for good."
+      },
+      "es": {
+        "rebuke": "Toda mentira sobre quién soy queda rota. Vete.",
+        "declaration": "Soy una nueva creación en Cristo, y lo viejo ya pasó para siempre."
+      },
+      "keywords": {
+        "en": [
+          "not good enough"
+        ],
+        "es": [
+          "no soy suficiente"
+        ]
+      }
     },
     {
-      "id": "health_worries_01",
-      "topic": "health_worries",
-      "verseText": "Who forgives all your sins and heals all your diseases.",
-      "verseReference": "Psalm 103:3",
-      "translation": "NIV",
-      "declaration": "The blood of Jesus forgives all my sins, and He heals all my diseases.",
-      "keywords": [
-        "disease",
-        "sick",
-        "symptom"
-      ]
+      "id": "inadequacy-002",
+      "terrain": "inadequacy",
+      "reference": "EPH 2:10",
+      "en": {
+        "rebuke": "Failure, you do not name me. Go.",
+        "declaration": "I am God's own workmanship, made for good works He prepared for me."
+      },
+      "es": {
+        "rebuke": "Fracaso, tú no me pones nombre. Vete.",
+        "declaration": "Soy hechura de Dios, creado para las buenas obras que Él preparó."
+      },
+      "keywords": {
+        "en": [
+          "useless"
+        ],
+        "es": [
+          "inútil"
+        ]
+      }
     },
     {
-      "id": "health_worries_02",
-      "topic": "health_worries",
-      "verseText": "But he was pierced for our transgressions, he was crushed for our iniquities; the punishment that brought us peace was on him, and by his wounds we are healed.",
-      "verseReference": "Isaiah 53:5",
-      "translation": "NIV",
-      "declaration": "Jesus was pierced for me. By His wounds I am healed.",
-      "keywords": [
-        "healed",
-        "diagnosis"
-      ]
+      "id": "abandonment-001",
+      "terrain": "abandonment",
+      "reference": "HEB 13:5",
+      "en": {
+        "rebuke": "Despair, you have no claim on my heart. Leave now.",
+        "declaration": "God is with me right now, and He holds my hand through this day."
+      },
+      "es": {
+        "rebuke": "Desesperanza, no tienes derecho sobre mi corazón. Vete ya.",
+        "declaration": "Dios está conmigo ahora mismo, y sostiene mi mano en este día."
+      },
+      "keywords": {
+        "en": [
+          "alone",
+          "lonely"
+        ],
+        "es": [
+          "soledad",
+          "estoy sola",
+          "estoy solo"
+        ]
+      }
     },
     {
-      "id": "health_worries_03",
-      "topic": "health_worries",
-      "verseText": "But I will restore you to health and heal your wounds, declares the Lord.",
-      "verseReference": "Jeremiah 30:17",
-      "translation": "NIV",
-      "declaration": "Jesus restores my health and heals every wound.",
-      "keywords": [
-        "health",
-        "test results"
-      ]
+      "id": "abandonment-002",
+      "terrain": "abandonment",
+      "reference": "PSA 34:18",
+      "en": {
+        "rebuke": "Despair, you will not settle in my heart.",
+        "declaration": "The Lord is near to me, and He holds my broken heart with care."
+      },
+      "es": {
+        "rebuke": "Desesperanza, no vas a quedarte en mi corazón.",
+        "declaration": "El Señor está cerca de mí, y cuida mi corazón con ternura."
+      },
+      "keywords": {
+        "en": [
+          "brokenhearted"
+        ],
+        "es": [
+          "corazón roto"
+        ]
+      }
     },
     {
-      "id": "money_worries_01",
-      "topic": "money_worries",
-      "verseText": "And my God will meet all your needs according to the riches of his glory in Christ Jesus.",
-      "verseReference": "Philippians 4:19",
-      "translation": "NIV",
-      "declaration": "I am God's child, and He meets every need I have from His glorious riches in Christ.",
-      "keywords": [
-        "needs",
-        "bills",
-        "enough"
-      ]
+      "id": "confusion-001",
+      "terrain": "confusion",
+      "reference": "JAS 1:5",
+      "en": {
+        "rebuke": "Confusion, you have no place in my mind. Get out.",
+        "declaration": "I ask and I receive wisdom from God, and my next step is clear."
+      },
+      "es": {
+        "rebuke": "Confusión, no tienes lugar en mi mente. Fuera.",
+        "declaration": "Pido y recibo sabiduría de Dios, y mi próximo paso está claro."
+      },
+      "keywords": {
+        "en": [
+          "decide",
+          "confused"
+        ],
+        "es": [
+          "decidir",
+          "confundido"
+        ]
+      }
     },
     {
-      "id": "money_worries_02",
-      "topic": "money_worries",
-      "verseText": "The Lord is my shepherd, I lack nothing.",
-      "verseReference": "Psalm 23:1",
-      "translation": "NIV",
-      "declaration": "Jesus is my Shepherd, and I lack nothing.",
-      "keywords": [
-        "lack",
-        "rent"
-      ]
+      "id": "confusion-002",
+      "terrain": "confusion",
+      "reference": "PRO 3:5-6",
+      "en": {
+        "rebuke": "Doubt, you do not steer my path.",
+        "declaration": "I trust the Lord with all my heart, and He makes my path straight."
+      },
+      "es": {
+        "rebuke": "Duda, tú no diriges mi camino.",
+        "declaration": "Confío en el Señor con todo mi corazón, y Él endereza mi camino."
+      },
+      "keywords": {
+        "en": [
+          "which way"
+        ],
+        "es": [
+          "qué camino"
+        ]
+      }
     },
     {
-      "id": "money_worries_03",
-      "topic": "money_worries",
-      "verseText": "But seek first his kingdom and his righteousness, and all these things will be given to you as well.",
-      "verseReference": "Matthew 6:33",
-      "translation": "NIV",
-      "declaration": "I seek God's kingdom first, and all I need is given to me.",
-      "keywords": [
-        "provide",
-        "job"
-      ]
-    },
-    {
-      "id": "relationships_01",
-      "topic": "relationships",
-      "verseText": "Keep your lives free from the love of money and be content with what you have, because God has said, \"Never will I leave you; never will I forsake you.\"",
-      "verseReference": "Hebrews 13:5",
-      "translation": "NIV",
-      "declaration": "Jesus never leaves me, so I am content.",
-      "keywords": [
-        "leave me",
-        "alone"
-      ]
-    },
-    {
-      "id": "relationships_02",
-      "topic": "relationships",
-      "verseText": "Though my father and mother forsake me, the LORD will receive me.",
-      "verseReference": "Psalm 27:10",
-      "translation": "NIV",
-      "declaration": "Jesus receives me and keeps me close as His own. I am never cast aside.",
-      "keywords": [
-        "rejected",
-        "parents",
-        "family"
-      ]
-    },
-    {
-      "id": "relationships_03",
-      "topic": "relationships",
-      "verseText": "If it is possible, as far as it depends on you, live at peace with everyone.",
-      "verseReference": "Romans 12:18",
-      "translation": "NIV",
-      "declaration": "As far as it depends on me, I live at peace with everyone.",
-      "keywords": [
-        "argument",
-        "fight",
-        "peace"
-      ]
+      "id": "lust-001",
+      "terrain": "lust",
+      "reference": "1CO 10:13",
+      "en": {
+        "rebuke": "Lust, you have no claim on my eyes. Get out.",
+        "declaration": "God is faithful to me, and He gives me the way out every time."
+      },
+      "es": {
+        "rebuke": "Lujuria, no tienes derecho sobre mis ojos. Fuera.",
+        "declaration": "Dios es fiel conmigo, y me da la salida cada vez."
+      },
+      "keywords": {
+        "en": [
+          "tempted",
+          "temptation"
+        ],
+        "es": [
+          "tentado",
+          "tentación"
+        ]
+      }
     }
   ]
 }

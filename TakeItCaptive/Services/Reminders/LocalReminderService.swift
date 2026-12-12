@@ -7,8 +7,12 @@ import CaptiveCore
 /// notifications. The timing is decided by `ReminderPlanner` (pure, tested in
 /// CaptiveCore); this type only turns the plan into notification requests.
 ///
-/// Lock screen privacy: a reminder shows the verse reference, the declaration
-/// and the verse. It never shows the user's own thought text.
+/// A reminder carries Answer it (a short excerpt of the verse, with the
+/// reference in the language the answer was written in, "Isaías 26:3", as the
+/// title) and Beat it (the declaration). Lock screen privacy: it never shows
+/// the user's own thought text, and it leaves the rebuke out because the
+/// rebuke names the struggle ("Lust, ...") and could show on a lock screen.
+/// The Speak it screen the notification opens shows all three parts.
 final class LocalReminderService: ReminderScheduling {
     static let speakCategoryIdentifier = "SPEAK_IT_AGAIN"
     static let speakNowActionIdentifier = "SPEAK_IT_NOW"
@@ -101,8 +105,8 @@ final class LocalReminderService: ReminderScheduling {
             guard fireDate > Date() else { return }
 
             let content = UNMutableNotificationContent()
-            content.title = "Take It Captive"
-            content.body = "Your free trial ends tomorrow. Keep answering every thought, or cancel anytime in Settings."
+            content.title = String(localized: "Take It Captive")
+            content.body = String(localized: "Your free trial ends tomorrow. Keep answering every thought, or cancel anytime in Settings.")
             content.sound = .default
 
             let components = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: fireDate)
@@ -136,7 +140,8 @@ final class LocalReminderService: ReminderScheduling {
                         calendar: Calendar) -> UNNotificationRequest {
         let content = UNMutableNotificationContent()
         content.title = thought.verseReference
-        content.body = body(declaration: thought.declaration, verse: thought.verseText)
+        // The rebuke stays off the lock screen (see the type's note).
+        content.body = body(rebuke: "", verse: thought.verseText, declaration: thought.declaration)
         content.sound = .default
         content.categoryIdentifier = speakCategoryIdentifier
         content.threadIdentifier = "speak-\(thought.id.uuidString)"
@@ -147,12 +152,15 @@ final class LocalReminderService: ReminderScheduling {
         return UNNotificationRequest(identifier: reminder.identifier, content: content, trigger: trigger)
     }
 
-    /// The declaration first (it is what the user speaks), then a short verse.
-    static func body(declaration: String, verse: String) -> String {
-        let excerpt = shortened(verse, limit: verseCharacterLimit)
-        if excerpt.isEmpty { return declaration }
-        if declaration.isEmpty { return excerpt }
-        return "\(declaration)\n\n\(excerpt)"
+    /// Name it, Answer it, Beat it: the rebuke, a short verse, then the
+    /// declaration, each on its own line. Empty parts are left out.
+    static func body(rebuke: String, verse: String, declaration: String) -> String {
+        let parts = [
+            rebuke.trimmingCharacters(in: .whitespacesAndNewlines),
+            shortened(verse, limit: verseCharacterLimit),
+            declaration.trimmingCharacters(in: .whitespacesAndNewlines),
+        ]
+        return parts.filter { !$0.isEmpty }.joined(separator: "\n\n")
     }
 
     static func shortened(_ text: String, limit: Int) -> String {

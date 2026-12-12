@@ -23,10 +23,12 @@ final class CaptureServiceTests: XCTestCase {
     private func makeHarness(subscribed: Bool = false,
                              records: [ThoughtRecord] = [],
                              topics: [Topic] = [],
+                             language: AppLanguage = .en,
+                             fixedOutcome: AnswerOutcome? = nil,
                              safety: SafetyChecking = SafetyService()) -> Harness {
         let storage = InMemoryStorage(records: records)
         let analytics = FakeAnalytics()
-        let answers = SpyAnswers(library: library)
+        let answers = SpyAnswers(library: library, fixed: fixedOutcome)
         let settings = FakeSettings(UserSettings(topics: topics))
         let now = fixedNow
         let service = CaptureService(safety: safety,
@@ -35,16 +37,19 @@ final class CaptureServiceTests: XCTestCase {
                                      entitlements: FakeEntitlements(subscribed: subscribed),
                                      settings: settings,
                                      analytics: analytics,
+                                     language: { language },
                                      now: { now })
         return Harness(service: service, storage: storage, analytics: analytics, answers: answers, settings: settings)
     }
 
-    private func record(pairID: String = "anxiety_01", daysAgo: Double = 1,
+    private func record(pairID: String = "fear-001", daysAgo: Double = 1,
                         isOnboarding: Bool = false, timesSpoken: Int = 1) throws -> ThoughtRecord {
         let pair = try XCTUnwrap(library.pair(id: pairID))
-        return ThoughtRecord(text: "earlier thought", topic: pair.topic, pairID: pair.id,
-                             verseText: pair.verseText, verseReference: pair.verseReference,
-                             translation: pair.translation, declaration: pair.declaration,
+        let lines = try XCTUnwrap(pair.lines(.en))
+        return ThoughtRecord(text: "earlier thought", terrain: pair.terrain, language: .en,
+                             rebuke: lines.rebuke, reference: pair.reference, pairID: pair.id,
+                             verseText: "verse", verseReference: pair.reference.usfm,
+                             translation: "BSB", declaration: lines.declaration,
                              createdAt: fixedNow.addingTimeInterval(-daysAgo * 24 * 3600),
                              timesSpoken: timesSpoken, isOnboardingCapture: isOnboarding)
     }
@@ -61,7 +66,7 @@ final class CaptureServiceTests: XCTestCase {
 
     func testCrisisNeverReachesAnswersPaywallOrStorage() async throws {
         // Allowance already used up, so a paywall would show if crisis didn't come first.
-        let h = makeHarness(subscribed: false, records: [try record(), try record(pairID: "shame_01")])
+        let h = makeHarness(subscribed: false, records: [try record(), try record(pairID: "condemnation-001")])
 
         let outcome = await h.service.submit(thought: "I want to kill myself", inputMethod: .typed, isOnboarding: false)
 
@@ -102,7 +107,7 @@ final class CaptureServiceTests: XCTestCase {
         let h = makeHarness(subscribed: true, records: (0..<4).map { _ in try! record() })
         _ = await h.service.submit(thought: "I want to end my life", inputMethod: .typed, isOnboarding: false)
 
-        let pair = try XCTUnwrap(library.pair(id: "anxiety_02"))
+        let pair = try XCTUnwrap(library.pair(id: "fear-002"))
         let result = try await h.service.completeCapture(Fixtures.answer(pair), holdDurationMs: 900, isOnboarding: false)
         XCTAssertEqual(result.captureNumber, 5)
         XCTAssertNil(result.requestReview)
@@ -142,22 +147,27 @@ final class CaptureServiceTests: XCTestCase {
         let h = makeHarness(subscribed: false, records: [try record(), try record()])
         let outcome = await h.service.submit(thought: "I'm so anxious", inputMethod: .voice, isOnboarding: false)
         XCTAssertEqual(outcome, .needsPaywall)
-        XCTAssertEqual(h.analytics.events, [.captureSubmitted(topic: nil, inputMethod: .voice, isFirstCapture: false)])
+        XCTAssertEqual(h.analytics.events, [.captureSubmitted(terrain: nil, inputMethod: .voice,
+                                                              isFirstCapture: false, language: .en)])
     }
 
     // MARK: - Answers
 
-    func testAnswerRequestUsesSettingsTopicsAndRecentPairs() async throws {
-        let recent = try record(pairID: "anxiety_01", daysAgo: 2)
-        let old = try record(pairID: "fear_of_future_01", daysAgo: 20)
-        let h = makeHarness(subscribed: true, records: [recent, old], topics: [.shame, .anxiety])
+    func testAnswerRequestUsesLanguageTopicTerrainsAndRecentPairs() async throws {
+        let recent = try record(pairID: "fear-001", daysAgo: 2)
+        let old = try record(pairID: "lack-002", daysAgo: 20)
+        var written = try record(pairID: "fear-002", daysAgo: 1)
+        written.pairID = "" // Claude wrote it: no library pair to skip
+        let h = makeHarness(subscribed: true, records: [recent, old, written],
+                            topics: [.shame, .anxiety], language: .es)
 
-        _ = await h.service.submit(thought: "  I'm so anxious  ", inputMethod: .typed, isOnboarding: false)
+        _ = await h.service.submit(thought: "  Tengo tanta ansiedad  ", inputMethod: .typed, isOnboarding: false)
 
         let request = try XCTUnwrap(h.answers.lastRequest)
-        XCTAssertEqual(request.thought, "I'm so anxious")
-        XCTAssertEqual(request.preferredTopics, [.shame, .anxiety])
-        XCTAssertEqual(request.excludedPairIDs, ["anxiety_01"])
+        XCTAssertEqual(request.thought, "Tengo tanta ansiedad")
+        XCTAssertEqual(request.language, .es)
+        XCTAssertEqual(request.preferredTerrains, [.condemnation, .fear])
+        XCTAssertEqual(request.excludedPairIDs, ["fear-001"])
     }
 
     func testAnsweredCaptureTracksTopicSourceAndNoText() async throws {
@@ -168,7 +178,10 @@ final class CaptureServiceTests: XCTestCase {
 
         XCTAssertEqual(h.analytics.names, ["capture_submitted", "answer_shown"])
         XCTAssertEqual(h.analytics.events.first,
-                       .captureSubmitted(topic: answer.pair.topic, inputMethod: .voice, isFirstCapture: true))
+                       .captureSubmitted(terrain: answer.terrain, inputMethod: .voice, isFirstCapture: true, language: .en))
+        XCTAssertEqual(h.analytics.events.last,
+                       .answerShown(terrain: answer.terrain, source: .library, latencyMs: answer.latencyMs,
+                                    language: .en, reviewedLines: false))
         for event in h.analytics.events {
             for value in event.properties.values {
                 XCTAssertFalse(value.contains("Zebra42"), "Thought text leaked into \(event.name)")
@@ -177,30 +190,58 @@ final class CaptureServiceTests: XCTestCase {
         }
     }
 
+    // MARK: - Declines
+
+    func testDeclineReturnsTheMessageAndStoresNothing() async throws {
+        let h = makeHarness(subscribed: false, fixedOutcome: .declined(message: "Not this one."))
+        let outcome = await h.service.submit(thought: "Help me get back at my coworker", inputMethod: .typed,
+                                             isOnboarding: false)
+        XCTAssertEqual(outcome, .declined(message: "Not this one."))
+        let stored = await h.storage.records.count
+        XCTAssertEqual(stored, 0)
+        XCTAssertEqual(h.analytics.names, ["capture_submitted", "answer_declined"])
+        XCTAssertEqual(h.analytics.events.last, .answerDeclined(language: .en))
+
+        // A decline uses up nothing: both free captures are still there.
+        let next = await h.service.submit(thought: "I'm so anxious", inputMethod: .typed, isOnboarding: false)
+        XCTAssertEqual(next, .declined(message: "Not this one."))
+    }
+
     // MARK: - Speaking
 
     func testCompleteCaptureStoresTheThoughtAndCounts() async throws {
         let h = makeHarness(subscribed: true, records: [try record(timesSpoken: 4)])
-        let pair = try XCTUnwrap(library.pair(id: "money_worries_01"))
-        let answer = Answer(thought: "We're short this month", pair: pair, declaration: "Tailored line.",
-                            isTailored: true, source: .claude, latencyMs: 120)
+        let answer = Answer(thought: "We're short this month", terrain: .lack, language: .es,
+                            rebuke: "Escasez, no tienes derecho sobre mi casa.",
+                            declaration: "Mi Dios suple cada necesidad que tengo conforme a sus riquezas.",
+                            reference: Fixtures.ref("PHP 4:19"), verseText: "Mi Dios, pues, suplirá...",
+                            referenceDisplay: "Filipenses 4:19", translation: "RV1909",
+                            source: .claude, latencyMs: 120)
 
         let result = try await h.service.completeCapture(answer, holdDurationMs: 1500, isOnboarding: false)
 
         XCTAssertEqual(result.totalSpoken, 5)
         XCTAssertEqual(result.captureNumber, 2)
         XCTAssertEqual(result.record.text, "We're short this month")
-        XCTAssertEqual(result.record.declaration, "Tailored line.")
-        XCTAssertEqual(result.record.verseText, pair.verseText)
+        XCTAssertEqual(result.record.rebuke, "Escasez, no tienes derecho sobre mi casa.")
+        XCTAssertEqual(result.record.declaration, "Mi Dios suple cada necesidad que tengo conforme a sus riquezas.")
+        XCTAssertEqual(result.record.terrain, .lack)
+        XCTAssertEqual(result.record.language, .es)
+        XCTAssertEqual(result.record.reference, Fixtures.ref("PHP 4:19"))
+        XCTAssertEqual(result.record.verseText, "Mi Dios, pues, suplirá...")
+        XCTAssertEqual(result.record.verseReference, "Filipenses 4:19")
+        XCTAssertEqual(result.record.translation, "RV1909")
+        XCTAssertEqual(result.record.pairID, "")
+        XCTAssertNil(result.record.topic)
         XCTAssertEqual(result.record.createdAt, fixedNow)
-        XCTAssertEqual(h.analytics.events, [.declarationSpoken(topic: .moneyWorries, holdDurationMs: 1500)])
+        XCTAssertEqual(h.analytics.events, [.declarationSpoken(terrain: .lack, holdDurationMs: 1500)])
         let stored = await h.storage.records.count
         XCTAssertEqual(stored, 2)
     }
 
     func testBridgeCardAfterThirdAndTenthCapture() async throws {
         let h = makeHarness(subscribed: true)
-        let pair = try XCTUnwrap(library.pair(id: "anxiety_03"))
+        let pair = try XCTUnwrap(library.pair(id: "fear-003"))
         var shownAt: [Int] = []
         for _ in 1...11 {
             let result = try await h.service.completeCapture(Fixtures.answer(pair), holdDurationMs: 700, isOnboarding: false)
@@ -211,7 +252,7 @@ final class CaptureServiceTests: XCTestCase {
 
     func testReviewAfterFifthCaptureWhenNoBridgeThisSession() async throws {
         let h = makeHarness(subscribed: true, records: (0..<4).map { _ in try! record() })
-        let pair = try XCTUnwrap(library.pair(id: "anxiety_02"))
+        let pair = try XCTUnwrap(library.pair(id: "fear-002"))
         let result = try await h.service.completeCapture(Fixtures.answer(pair), holdDurationMs: 700, isOnboarding: false)
         XCTAssertEqual(result.captureNumber, 5)
         XCTAssertEqual(result.requestReview, .fifthCapture)
@@ -220,7 +261,7 @@ final class CaptureServiceTests: XCTestCase {
 
     func testNoReviewInTheSameSessionAsTheBridgeCard() async throws {
         let h = makeHarness(subscribed: true, records: (0..<2).map { _ in try! record() })
-        let pair = try XCTUnwrap(library.pair(id: "anxiety_02"))
+        let pair = try XCTUnwrap(library.pair(id: "fear-002"))
         let third = try await h.service.completeCapture(Fixtures.answer(pair), holdDurationMs: 700, isOnboarding: false)
         XCTAssertTrue(third.showBridgeCard)
         _ = try await h.service.completeCapture(Fixtures.answer(pair), holdDurationMs: 700, isOnboarding: false)
@@ -235,7 +276,7 @@ final class CaptureServiceTests: XCTestCase {
 
     func testSpeakAgainCountsWithoutANewCapture() async throws {
         let existing = try record(timesSpoken: 2)
-        let h = makeHarness(subscribed: false, records: [existing, try record(pairID: "shame_01")])
+        let h = makeHarness(subscribed: false, records: [existing, try record(pairID: "condemnation-001")])
 
         let result = try await h.service.speakAgain(thoughtID: existing.id, holdDurationMs: 650)
 
@@ -245,9 +286,20 @@ final class CaptureServiceTests: XCTestCase {
         XCTAssertEqual(result.captureNumber, 0)
         XCTAssertFalse(result.showBridgeCard)
         XCTAssertNil(result.requestReview)
-        XCTAssertEqual(h.analytics.events, [.declarationSpoken(topic: .anxiety, holdDurationMs: 650)])
+        XCTAssertEqual(h.analytics.events, [.declarationSpoken(terrain: .fear, holdDurationMs: 650)])
         let stored = await h.storage.records.count
         XCTAssertEqual(stored, 2)
+    }
+
+    func testSpeakingAVersionOneRecordTracksItsTopicsTerrain() async throws {
+        let legacy = ThoughtRecord(text: "old thought", topic: .moneyWorries, pairID: "money_worries_01",
+                                   verseText: "And my God will meet all your needs...", verseReference: "Philippians 4:19",
+                                   translation: "NIV", declaration: "God supplies every need I have.",
+                                   createdAt: fixedNow.addingTimeInterval(-3600))
+        let h = makeHarness(subscribed: true, records: [legacy])
+        let result = try await h.service.speakAgain(thoughtID: legacy.id, holdDurationMs: 400)
+        XCTAssertEqual(result.record.rebuke, "")
+        XCTAssertEqual(h.analytics.events, [.declarationSpoken(terrain: .lack, holdDurationMs: 400)])
     }
 
     func testSetOvercome() async throws {

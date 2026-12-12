@@ -44,6 +44,13 @@ struct HomeView: View {
                         VStack(alignment: .leading, spacing: Theme.Space.s) {
                             inputRow
 
+                            privacyLine
+
+                            if let message = model.declinedMessage {
+                                declinedCard(message)
+                                    .transition(.opacity)
+                            }
+
                             if let notice = model.notice {
                                 Text(notice)
                                     .themeText(.caption)
@@ -60,14 +67,15 @@ struct HomeView: View {
                 .padding(.horizontal, Theme.Space.screen)
                 .padding(.bottom, Theme.Space.l)
                 .animation(.easeOut(duration: 0.25), value: model.notice)
+                .animation(.easeOut(duration: 0.25), value: model.declinedMessage)
             }
             .scrollDismissesKeyboard(.interactively)
 
-            GoldButton(title: "Answer it", isLoading: model.isSubmitting) {
+            GoldButton(title: String(localized: "Answer it"), isLoading: model.isSubmitting) {
                 submit()
             }
             .disabled(!model.canSubmit && !model.isSubmitting)
-            .accessibilityHint("Finds a verse and a declaration that answer your thought.")
+            .accessibilityHint("Writes a rebuke, a verse and a declaration that answer your thought.")
             .padding(.horizontal, Theme.Space.screen)
             .padding(.top, Theme.Space.s)
             .padding(.bottom, Theme.Space.screenBottom)
@@ -82,6 +90,7 @@ struct HomeView: View {
             Task { @MainActor in await model.refreshCounter() }
         }
         .onDisappear { model.stopDictation() }
+        .onChange(of: model.text) { _, _ in model.textDidChange() }
     }
 
     // MARK: - Top
@@ -155,6 +164,43 @@ struct HomeView: View {
         }
     }
 
+    /// The honesty line (spec, "Privacy"): the thought leaves the phone for
+    /// this one answer and is not kept on the server.
+    private var privacyLine: some View {
+        HStack(alignment: .firstTextBaseline, spacing: Theme.Space.xs) {
+            Image(systemName: "lock.fill")
+                .font(Theme.Fonts.ui(11, weight: .semibold))
+                .foregroundColor(Theme.Colors.muted)
+                .accessibilityHidden(true)
+            Text("Your thought is sent to write your answer, then forgotten. It's never stored on our server.")
+                .themeText(.caption)
+                .foregroundColor(Theme.Colors.muted)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.horizontal, Theme.Space.xxs)
+        .accessibilityElement(children: .combine)
+    }
+
+    /// Claude would not write for this thought. A calm word instead of an
+    /// answer; their words stay in the field so they can say it another way.
+    private func declinedCard(_ message: String) -> some View {
+        HStack(alignment: .top, spacing: Theme.Space.s) {
+            Image(systemName: "hand.raised.fill")
+                .font(.system(size: 16, weight: .regular))
+                .foregroundColor(Theme.Colors.cloudLight)
+                .accessibilityHidden(true)
+            Text(message)
+                .themeText(.body)
+                .foregroundColor(Theme.Colors.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+        }
+        .padding(Theme.Space.card)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .themeCard()
+        .accessibilityElement(children: .combine)
+    }
+
     private var micButton: some View {
         let listening = model.isListening
         return Button {
@@ -200,6 +246,10 @@ struct HomeView: View {
                 router.showPaywall(.allowance)
             case .answered(let answer):
                 router.push(.answer(AnswerBox(answer: answer)))
+            case .declined:
+                // The view model shows the calm message under the field. No
+                // answer, nothing stored, nothing counted.
+                Haptics.soft()
             }
         }
     }

@@ -7,6 +7,7 @@ import CaptiveCore
 @MainActor
 final class AppEnvironment: ObservableObject {
     let library: AnswerLibrary
+    let bible: BibleService
     let settings: SettingsStoring
     let storage: StorageService
     let safety: SafetyChecking
@@ -19,22 +20,29 @@ final class AppEnvironment: ObservableObject {
 
     /// Live wiring.
     init() {
+        // TODO(content): answer_library_v2.json must ship in the bundle; an
+        // empty library still answers (built-in pair) but is a packaging error.
         let library = (try? AnswerLibrary.bundled()) ?? AnswerLibrary(pairs: [])
+        let bible = BibleService.shared
         let analytics = AnalyticsService.live()
         let settings = UserDefaultsSettingsStore()
         let storage = CoreDataStorageService.shared
         let subscriptions = StoreKitSubscriptionService(analytics: analytics)
         let safety = SafetyService()
+        // Claude through the proxy, then the reviewed library. A new provider
+        // is a new type added here.
         let answers = AnswerEngine(
             library: library,
             providers: [
-                FoundationModelsAnswerProvider(),
-                ClaudeProxyAnswerProvider(endpoint: ClaudeProxyAnswerProvider.configuredEndpoint),
-                CuratedAnswerProvider(),
+                ClaudeProxyAnswerProvider(endpoint: ClaudeProxyAnswerProvider.configuredEndpoint,
+                                          deviceID: AnonymousDeviceID.current()),
+                LibraryAnswerProvider(library: library),
             ],
-            deadline: 3.0
+            verses: bible,
+            deadline: AnswerEngine.defaultDeadline
         )
         self.library = library
+        self.bible = bible
         self.settings = settings
         self.storage = storage
         self.safety = safety
@@ -55,6 +63,8 @@ final class AppEnvironment: ObservableObject {
 
     /// Call from the app's first scene `.task`.
     func launch() async {
+        // Parse the Bible for this phone's language before the first answer.
+        bible.preload(AppLanguage.current())
         subscriptions.start()
         await rescheduleReminders()
     }

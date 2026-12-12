@@ -52,6 +52,19 @@ enum AnalyticsService {
     /// Tags every event so one PostHog project can hold both apps' funnels.
     static let appPropertyKey = "app"
     static let appPropertyValue = "take_it_captive"
+    /// "en" or "es" on every event.
+    static let languagePropertyKey = "language"
+
+    /// Spec ("Localization", "Analytics"): every event carries the language,
+    /// so the funnel reads per language. An event's own value (the language
+    /// the answer was written in) wins over the phone's.
+    static func withLanguage(_ properties: [String: String]) -> [String: String] {
+        var tagged = properties
+        if tagged[languagePropertyKey] == nil {
+            tagged[languagePropertyKey] = AppLanguage.current().rawValue
+        }
+        return tagged
+    }
 }
 
 /// Writes the event name and its properties to the unified log. Never the
@@ -60,7 +73,7 @@ struct LoggingAnalytics: AnalyticsTracking {
     private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "TakeItCaptive", category: "analytics")
 
     func track(_ event: AnalyticsEvent) {
-        let properties = event.properties
+        let properties = AnalyticsService.withLanguage(event.properties)
             .sorted { $0.key < $1.key }
             .map { "\($0.key)=\($0.value)" }
             .joined(separator: " ")
@@ -96,7 +109,7 @@ final class PostHogAnalytics: AnalyticsTracking, @unchecked Sendable {
 
     func track(_ event: AnalyticsEvent) {
         var properties: [String: Any] = [:]
-        for (key, value) in event.properties { properties[key] = value }
+        for (key, value) in AnalyticsService.withLanguage(event.properties) { properties[key] = value }
         properties[AnalyticsService.appPropertyKey] = AnalyticsService.appPropertyValue
         PostHogSDK.shared.capture(event.name, properties: properties)
     }

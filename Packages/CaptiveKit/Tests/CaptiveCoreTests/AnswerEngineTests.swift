@@ -1,8 +1,9 @@
 import XCTest
 @testable import CaptiveCore
 
-/// The answer fallback chain: providers in order, one overall deadline, every
-/// pick checked against the library, and the curated pick when all else fails.
+/// The answer chain: Claude first, the reviewed library behind it, one overall
+/// deadline, house rules on every written line, verse text only from the
+/// bundled Bible, and a decline that stays a decline.
 final class AnswerEngineTests: XCTestCase {
 
     private var library: AnswerLibrary!
@@ -11,208 +12,274 @@ final class AnswerEngineTests: XCTestCase {
         library = try Fixtures.library()
     }
 
-    private func engine(_ providers: [AnswerProvider], deadline: TimeInterval = 3) -> AnswerEngine {
-        AnswerEngine(library: library, providers: providers, deadline: deadline)
+    /// The given providers, then the library provider, as the app wires them.
+    private func engine(_ providers: [AnswerProvider], verses: FakeVerses = FakeVerses(),
+                        library: AnswerLibrary? = nil, deadline: TimeInterval = 3) -> AnswerEngine {
+        let lib = library ?? self.library!
+        return AnswerEngine(library: lib, providers: providers + [LibraryAnswerProvider(library: lib)],
+                            verses: verses, deadline: deadline)
     }
 
-    private let fallsApart = AnswerRequest(thought: "What if everything falls apart?")
+    private let interview = AnswerRequest(thought: "I have a job interview tomorrow and I'm scared")
+
+    /// A written answer that passes every house rule.
+    private func written(rebuke: String = "Interview, you have no hold on my tomorrow.",
+                         declaration: String = "I walk into that room with the calm of Christ, and I am ready.",
+                         reference: String? = "PSA 34:18",
+                         terrain: Terrain = .fear,
+                         language: AppLanguage = .en) -> ProviderReply {
+        .written(WrittenAnswer(terrain: terrain, rebuke: rebuke, declaration: declaration,
+                               reference: reference.flatMap { VerseReference($0) }, language: language))
+    }
+
+    private func fetchAnswer(from engine: AnswerEngine, for request: AnswerRequest,
+                        file: StaticString = #filePath, line: UInt = #line) async throws -> Answer {
+        let outcome = await engine.answer(for: request)
+        guard case .answered(let answer) = outcome else {
+            XCTFail("Expected an answer, got \(outcome)", file: file, line: line)
+            throw FakeError.boom
+        }
+        return answer
+    }
 
     // MARK: - Fixture
 
-    func testFixtureHasPairsForEveryTopic() {
-        XCTAssertEqual(library.version, 1)
-        for topic in Topic.allCases {
-            XCTAssertFalse(library.pairs(for: topic).isEmpty, "No fixture pairs for \(topic.rawValue)")
+    func testFixtureHasPairsForEveryTerrainInBothLanguages() {
+        XCTAssertEqual(library.version, 2)
+        XCTAssertEqual(library.droppedPairCount, 0)
+        for terrain in Terrain.allCases {
+            XCTAssertFalse(library.pairs(in: terrain, language: .en).isEmpty, "No English pairs for \(terrain)")
+            XCTAssertFalse(library.pairs(in: terrain, language: .es).isEmpty, "No Spanish pairs for \(terrain)")
         }
+    }
+
+    // MARK: - Claude's answer
+
+    func testWrittenAnswerIsUsedWithTheVerseFromTheBible() async throws {
+        let answer = try await fetchAnswer(from: engine([FixedProvider(reply: written())]), for: interview)
+        XCTAssertEqual(answer.source, .claude)
+        XCTAssertEqual(answer.terrain, .fear)
+        XCTAssertEqual(answer.language, .en)
+        XCTAssertEqual(answer.rebuke, "Interview, you have no hold on my tomorrow.")
+        XCTAssertEqual(answer.declaration, "I walk into that room with the calm of Christ, and I am ready.")
+        XCTAssertEqual(answer.reference, Fixtures.ref("PSA 34:18"))
+        XCTAssertEqual(answer.verseText, "[en] text of PSA 34:18")
+        XCTAssertEqual(answer.referenceDisplay, "en:PSA 34:18")
+        XCTAssertEqual(answer.translation, "BSB")
+        XCTAssertNil(answer.pairID)
+        XCTAssertFalse(answer.usedReviewedLines)
+        XCTAssertEqual(answer.thought, interview.thought)
+    }
+
+    func testSpanishWrittenAnswerUsesTheSpanishBible() async throws {
+        let request = AnswerRequest(thought: "Tengo una entrevista mañana y tengo miedo", language: .es)
+        let reply = written(rebuke: "Entrevista, no tienes poder sobre mi mañana.",
+                            declaration: "Entro a esa sala con la calma de Cristo, y estoy listo.",
+                            language: .es)
+        let answer = try await fetchAnswer(from: engine([FixedProvider(reply: reply)]), for: request)
+        XCTAssertEqual(answer.source, .claude)
+        XCTAssertEqual(answer.language, .es)
+        XCTAssertEqual(answer.verseText, "[es] text of PSA 34:18")
+        XCTAssertEqual(answer.translation, "RV1909")
+        XCTAssertFalse(answer.usedReviewedLines)
+    }
+
+    // MARK: - Declines
+
+    func testDeclineStaysADeclineWithNoFallbackAnswer() async {
+        let outcome = await engine([FixedProvider(reply: .declined(message: "Not this one."))]).answer(for: interview)
+        XCTAssertEqual(outcome, .declined(message: "Not this one."))
+    }
+
+    // MARK: - House rules
+
+    func testRebukeThatAsksInsteadOfCommandingIsReplacedByTheReviewedRebuke() async throws {
+        let reply = written(rebuke: "God, please take this fear away from me.")
+        let answer = try await fetchAnswer(from: engine([FixedProvider(reply: reply)]), for: interview)
+        XCTAssertEqual(answer.rebuke, "Fear, you have no hold on my future.") // fear-001, first by id
+        XCTAssertEqual(answer.declaration, "I walk into that room with the calm of Christ, and I am ready.")
+        XCTAssertEqual(answer.reference, Fixtures.ref("PSA 34:18"))
+        XCTAssertEqual(answer.source, .claude)
+        XCTAssertTrue(answer.usedReviewedLines)
+    }
+
+    func testRebukeAimedAtAPersonIsReplaced() async throws {
+        let reply = written(rebuke: "Husband, you stop drinking right now.")
+        let answer = try await fetchAnswer(from: engine([FixedProvider(reply: reply)]), for: interview)
+        XCTAssertEqual(answer.rebuke, "Fear, you have no hold on my future.")
+    }
+
+    func testFutureTenseDeclarationIsReplacedWithTheReviewedPairAndItsVerse() async throws {
+        let reply = written(declaration: "I will walk into that room tomorrow with the calm of Christ inside me.")
+        let answer = try await fetchAnswer(from: engine([FixedProvider(reply: reply)]), for: interview)
+        XCTAssertEqual(answer.rebuke, "Interview, you have no hold on my tomorrow.")
+        XCTAssertEqual(answer.declaration, "God keeps my mind in perfect peace, because I trust in Him today.")
+        XCTAssertEqual(answer.reference, Fixtures.ref("ISA 26:3"))
+        XCTAssertEqual(answer.verseText, "[en] text of ISA 26:3")
+        XCTAssertEqual(answer.pairID, "fear-001")
+        XCTAssertEqual(answer.source, .claude)
+        XCTAssertTrue(answer.usedReviewedLines)
+    }
+
+    func testDeclarationThatNamesTheRebukedThingIsReplaced() async throws {
+        let reply = written(declaration: "I walk into this interview with the calm of Christ, and I am ready.")
+        let answer = try await fetchAnswer(from: engine([FixedProvider(reply: reply)]), for: interview)
+        XCTAssertEqual(answer.pairID, "fear-001")
+        XCTAssertEqual(answer.reference, Fixtures.ref("ISA 26:3"))
+    }
+
+    func testDeclarationThatNamesALowThingIsReplaced() async throws {
+        let reply = written(declaration: "I am not afraid of this room, because Christ is with me today.")
+        let answer = try await fetchAnswer(from: engine([FixedProvider(reply: reply)]), for: interview)
+        XCTAssertEqual(answer.pairID, "fear-001")
+    }
+
+    // MARK: - Verse lookup
+
+    func testReferenceNotInTheBibleFallsBackToTheLibraryPair() async throws {
+        let verses = FakeVerses(missing: ["PSA 34:18"])
+        let answer = try await fetchAnswer(from: engine([FixedProvider(reply: written())], verses: verses), for: interview)
+        XCTAssertEqual(answer.reference, Fixtures.ref("ISA 26:3"))
+        XCTAssertEqual(answer.declaration, "God keeps my mind in perfect peace, because I trust in Him today.")
+        XCTAssertEqual(answer.rebuke, "Interview, you have no hold on my tomorrow.")
+        XCTAssertTrue(answer.usedReviewedLines)
+    }
+
+    func testUnparseableReferenceFallsBackToTheLibraryPair() async throws {
+        let answer = try await fetchAnswer(from: engine([FixedProvider(reply: written(reference: nil))]), for: interview)
+        XCTAssertEqual(answer.reference, Fixtures.ref("ISA 26:3"))
+    }
+
+    func testLibraryPairWhoseVerseIsMissingIsSkipped() async throws {
+        let verses = FakeVerses(missing: ["PSA 34:18", "ISA 26:3"])
+        let answer = try await fetchAnswer(from: engine([FixedProvider(reply: written())], verses: verses), for: interview)
+        XCTAssertEqual(answer.pairID, "fear-002")
+        XCTAssertEqual(answer.reference, Fixtures.ref("PHP 4:6-7"))
+    }
+
+    func testVerseTextNeverComesFromTheProvider() async throws {
+        let answer = try await fetchAnswer(from: engine([FixedProvider(reply: written())]), for: interview)
+        XCTAssertTrue(answer.verseText.hasPrefix("[en] text of"))
     }
 
     // MARK: - Fallback chain
 
-    func testThrowingProviderFallsThroughToCurated() async {
-        let answer = await engine([ThrowingProvider(), CuratedAnswerProvider()]).answer(for: fallsApart)
-        XCTAssertEqual(answer.source, .curated)
-        XCTAssertEqual(answer.pair.topic, .fearOfFuture)
-        XCTAssertFalse(answer.isTailored)
+    func testThrowingProviderFallsThroughToTheLibrary() async throws {
+        let answer = try await fetchAnswer(from: engine([ThrowingProvider()]), for: interview)
+        XCTAssertEqual(answer.source, .library)
+        XCTAssertNotNil(answer.pairID)
+        XCTAssertFalse(answer.usedReviewedLines)
     }
 
-    func testNilProviderMovesToTheNextProvider() async {
-        let pick = AnswerSelection(topic: .shame, pairID: "shame_01")
-        let answer = await engine([NilProvider(), FixedProvider(source: .claude, selection: pick), CuratedAnswerProvider()])
-            .answer(for: AnswerRequest(thought: "I feel so guilty"))
+    func testNilProviderMovesToTheNextProvider() async throws {
+        let answer = try await fetchAnswer(from: engine([NilProvider(), FixedProvider(reply: written())]), for: interview)
         XCTAssertEqual(answer.source, .claude)
-        XCTAssertEqual(answer.pair.id, "shame_01")
     }
 
-    func testEveryProviderNilFallsBackToCurated() async {
-        let answer = await engine([NilProvider(), NilProvider()]).answer(for: fallsApart)
-        XCTAssertEqual(answer.source, .curated)
-        XCTAssertEqual(answer.pair.topic, .fearOfFuture)
+    func testEmptyWrittenAnswerMovesOn() async throws {
+        let answer = try await fetchAnswer(from: engine([FixedProvider(reply: written(rebuke: "", declaration: ""))]), for: interview)
+        XCTAssertEqual(answer.source, .library)
     }
 
-    func testSlowProviderPastDeadlineFallsBackToCuratedWithoutTailoring() async {
-        let pick = AnswerSelection(topic: .shame, pairID: "shame_01",
-                                   tailoredDeclaration: "There is no condemnation for me in Christ Jesus today.")
+    func testSpanishFallbackChoosesBySentenceAndSpeaksSpanish() async throws {
+        let request = AnswerRequest(thought: "No tengo dinero para pagar la renta", language: .es)
+        let answer = try await fetchAnswer(from: engine([ThrowingProvider()]), for: request)
+        XCTAssertEqual(answer.terrain, .lack)
+        XCTAssertEqual(answer.pairID, "lack-001")
+        XCTAssertEqual(answer.language, .es)
+        XCTAssertEqual(answer.rebuke, "Escasez, no tienes derecho sobre mi casa. Vete ya.")
+        XCTAssertEqual(answer.verseText, "[es] text of PHP 4:19")
+    }
+
+    func testLibraryWithoutSpanishLinesAnswersInEnglish() async throws {
+        let englishOnly = AnswerLibrary(pairs: library.pairs.map {
+            LibraryPair(id: $0.id, terrain: $0.terrain, reference: $0.reference, en: $0.en, es: nil, keywords: $0.keywords)
+        })
+        let request = AnswerRequest(thought: "No tengo dinero", language: .es)
+        let answer = try await fetchAnswer(from: engine([ThrowingProvider()], library: englishOnly), for: request)
+        XCTAssertEqual(answer.language, .en)
+        XCTAssertEqual(answer.terrain, .lack)
+    }
+
+    func testEmptyLibraryStillAnswersWithTheBuiltInPair() async throws {
+        let empty = AnswerLibrary(pairs: [])
+        let answer = try await fetchAnswer(from: engine([ThrowingProvider()], library: empty), for: interview)
+        XCTAssertEqual(answer.reference, AnswerEngine.builtInReference)
+        XCTAssertEqual(answer.declaration, AnswerEngine.builtInDeclaration(.en))
+        XCTAssertEqual(answer.verseText, "[en] text of 2CO 5:17")
+        XCTAssertEqual(answer.rebuke, answer.terrain.builtInRebuke(.en))
+        XCTAssertEqual(answer.source, .library)
+    }
+
+    func testEmptyLibraryRepairsABadLineWithBuiltInLines() async throws {
+        let empty = AnswerLibrary(pairs: [])
+        let reply = written(rebuke: "Please help me.", declaration: "Maybe it works out.")
+        let answer = try await fetchAnswer(from: engine([FixedProvider(reply: reply)], library: empty), for: interview)
+        XCTAssertEqual(answer.rebuke, Terrain.fear.builtInRebuke(.en))
+        XCTAssertEqual(answer.declaration, AnswerEngine.builtInDeclaration(.en))
+        XCTAssertEqual(answer.source, .claude)
+    }
+
+    // MARK: - Deadline
+
+    func testSlowProviderPastTheDeadlineFallsBackToTheLibrary() async throws {
+        let slow = SlowProvider(delay: 2, reply: written())
         let start = Date()
-        let answer = await engine([SlowProvider(delay: 5, selection: pick), CuratedAnswerProvider()], deadline: 0.3)
-            .answer(for: fallsApart)
-        let elapsed = Date().timeIntervalSince(start)
-
-        XCTAssertLessThan(elapsed, 2, "The deadline must bound the wait")
-        XCTAssertEqual(answer.source, .curated)
-        XCTAssertEqual(answer.pair.topic, .fearOfFuture)
-        XCTAssertFalse(answer.isTailored)
-        XCTAssertGreaterThanOrEqual(answer.latencyMs, 250)
-    }
-
-    func testDeadlineHoldsEvenWhenAProviderIgnoresCancellation() async {
-        let pick = AnswerSelection(topic: .shame, pairID: "shame_01")
-        let start = Date()
-        let answer = await engine([UncooperativeProvider(delay: 2, selection: pick)], deadline: 0.3)
-            .answer(for: fallsApart)
+        let answer = try await fetchAnswer(from: engine([slow], deadline: 0.2), for: interview)
+        XCTAssertEqual(answer.source, .library)
         XCTAssertLessThan(Date().timeIntervalSince(start), 1.5)
-        XCTAssertEqual(answer.source, .curated)
     }
 
-    func testFastProviderBeatsTheDeadline() async {
-        let pick = AnswerSelection(topic: .shame, pairID: "shame_02")
-        let answer = await engine([SlowProvider(source: .foundationModels, delay: 0.05, selection: pick)], deadline: 2)
-            .answer(for: AnswerRequest(thought: "my past haunts me"))
-        XCTAssertEqual(answer.source, .foundationModels)
-        XCTAssertEqual(answer.pair.id, "shame_02")
+    func testDeadlineHoldsEvenWhenAProviderIgnoresCancellation() async throws {
+        let stubborn = UncooperativeProvider(delay: 2, reply: written())
+        let start = Date()
+        let answer = try await fetchAnswer(from: engine([stubborn], deadline: 0.2), for: interview)
+        XCTAssertEqual(answer.source, .library)
+        XCTAssertLessThan(Date().timeIntervalSince(start), 1.5)
     }
 
-    func testUnknownPairIDIsRejected() async {
-        let pick = AnswerSelection(topic: .anxiety, pairID: "made_up_pair",
-                                   tailoredDeclaration: "Do not be anxious about anything.")
-        let answer = await engine([FixedProvider(selection: pick), CuratedAnswerProvider()]).answer(for: fallsApart)
-        XCTAssertEqual(answer.source, .curated)
-        XCTAssertNotEqual(answer.pair.id, "made_up_pair")
-        XCTAssertNotNil(library.pair(id: answer.pair.id))
-    }
-
-    func testTopicThatDoesNotMatchThePairIsRejected() async {
-        let pick = AnswerSelection(topic: .moneyWorries, pairID: "anxiety_01")
-        let answer = await engine([FixedProvider(selection: pick), CuratedAnswerProvider()]).answer(for: fallsApart)
-        XCTAssertEqual(answer.source, .curated)
-        XCTAssertEqual(answer.pair.topic, .fearOfFuture)
-    }
-
-    func testVerseTextAlwaysComesFromTheLibrary() async throws {
-        let pick = AnswerSelection(topic: .overthinking, pairID: "overthinking_01")
-        let answer = await engine([FixedProvider(selection: pick)]).answer(for: AnswerRequest(thought: "my mind won't stop"))
-        let libraryPair = try XCTUnwrap(library.pair(id: "overthinking_01"))
-        XCTAssertEqual(answer.pair, libraryPair)
-        XCTAssertEqual(answer.pair.verseText, libraryPair.verseText)
-    }
-
-    func testEmptyLibraryStillAnswers() async {
-        let empty = AnswerEngine(library: AnswerLibrary(pairs: []), providers: [CuratedAnswerProvider()], deadline: 1)
-        let answer = await empty.answer(for: fallsApart)
-        XCTAssertEqual(answer.pair, AnswerEngine.builtInPair)
-        XCTAssertEqual(answer.source, .curated)
-    }
-
-    // MARK: - Tailoring
-
-    func testLightTailoringIsAccepted() async {
-        let tailored = "I take every thought about this job interview captive to obey Christ."
-        let pick = AnswerSelection(topic: .overthinking, pairID: "overthinking_01", tailoredDeclaration: tailored)
-        let answer = await engine([FixedProvider(selection: pick)])
-            .answer(for: AnswerRequest(thought: "I keep replaying my job interview"))
-        XCTAssertTrue(answer.isTailored)
-        XCTAssertEqual(answer.declaration, tailored)
-        XCTAssertEqual(answer.pair.declaration, "I take every thought captive to obey Christ.")
-    }
-
-    func testRewrittenDeclarationIsRejected() async {
-        let pick = AnswerSelection(topic: .overthinking, pairID: "overthinking_01",
-                                   tailoredDeclaration: "You are amazing and everything will be fine forever.")
-        let answer = await engine([FixedProvider(selection: pick)]).answer(for: AnswerRequest(thought: "racing thoughts"))
-        XCTAssertFalse(answer.isTailored)
-        XCTAssertEqual(answer.declaration, answer.pair.declaration)
-        XCTAssertEqual(answer.source, .claude, "The pick stands; only the tailoring is dropped")
-    }
-
-    func testAcceptedTailoringBounds() {
-        let original = "I take every thought captive to obey Christ."
-        XCTAssertNil(AnswerEngine.acceptedTailoring(nil, of: original))
-        XCTAssertNil(AnswerEngine.acceptedTailoring("   ", of: original))
-        XCTAssertNil(AnswerEngine.acceptedTailoring(original, of: original))
-        XCTAssertNil(AnswerEngine.acceptedTailoring("I take every thought captive.\nAnd more.", of: original))
-        XCTAssertNil(AnswerEngine.acceptedTailoring(original + String(repeating: " and again", count: 10), of: original))
-        XCTAssertNil(AnswerEngine.acceptedTailoring("Peace.", of: original))
-        XCTAssertEqual(AnswerEngine.acceptedTailoring("  I take every thought about money captive to obey Christ. ", of: original),
-                       "I take every thought about money captive to obey Christ.")
-    }
-
-    // MARK: - Recent pairs
-
-    func testRecentlyShownPairIsSwappedWithinItsTopic() async {
-        let pick = AnswerSelection(topic: .anxiety, pairID: "anxiety_01",
-                                   tailoredDeclaration: "I give every worry about tomorrow to God with thanks, and I am at peace.")
-        let request = AnswerRequest(thought: "I'm so anxious", excludedPairIDs: ["anxiety_01"])
-        let answer = await engine([FixedProvider(selection: pick)]).answer(for: request)
-        XCTAssertEqual(answer.pair.topic, .anxiety)
-        XCTAssertNotEqual(answer.pair.id, "anxiety_01")
-        XCTAssertFalse(answer.isTailored, "Tailoring written for another declaration is dropped")
+    func testFastProviderBeatsTheDeadline() async throws {
+        let quick = SlowProvider(delay: 0.01, reply: written())
+        let answer = try await fetchAnswer(from: engine([quick], deadline: 2), for: interview)
         XCTAssertEqual(answer.source, .claude)
+        XCTAssertGreaterThanOrEqual(answer.latencyMs, 0)
     }
 
-    func testRecentPairIsKeptWhenTheTopicHasNoOthers() async {
-        let pick = AnswerSelection(topic: .anxiety, pairID: "anxiety_01")
-        let allAnxiety = Set(library.pairs(for: .anxiety).map(\.id))
-        let answer = await engine([FixedProvider(selection: pick)])
-            .answer(for: AnswerRequest(thought: "I'm so anxious", excludedPairIDs: allAnxiety))
-        XCTAssertEqual(answer.pair.id, "anxiety_01")
+    // MARK: - Library picks
+
+    func testRecentlyShownPairIsSkippedWithinItsTerrain() async throws {
+        let request = AnswerRequest(thought: "I'm afraid something bad will happen", excludedPairIDs: ["fear-001"])
+        let answer = try await fetchAnswer(from: engine([ThrowingProvider()]), for: request)
+        XCTAssertEqual(answer.terrain, .fear)
+        XCTAssertEqual(answer.pairID, "fear-002")
     }
 
-    // MARK: - Curated provider and classifier
-
-    func testOnboardingExamplesClassifyToTheirTopic() {
-        let classifier = KeywordTopicClassifier(library: library)
-        for topic in Topic.allCases {
-            XCTAssertEqual(classifier.classify(topic.exampleThought, preferred: []), topic,
-                           "\"\(topic.exampleThought)\" should be \(topic.rawValue)")
-        }
+    func testRecentPairIsKeptWhenTheTerrainHasNoOthers() async throws {
+        let request = AnswerRequest(thought: "I'm afraid something bad will happen",
+                                    excludedPairIDs: ["fear-001", "fear-002", "fear-003"])
+        let answer = try await fetchAnswer(from: engine([ThrowingProvider()]), for: request)
+        XCTAssertEqual(answer.pairID, "fear-001")
     }
 
-    func testClassifierUsesPreferredTopicsForNoMatchAndTies() {
-        let classifier = KeywordTopicClassifier()
-        XCTAssertEqual(classifier.classify("xyzzy plugh", preferred: [.shame, .anxiety]), .shame)
-        XCTAssertEqual(classifier.classify("xyzzy plugh", preferred: []), .anxiety)
-        // "panic" (anxiety) and "money" (money worries) tie on length 5.
-        let tied = classifier.scores(for: "panic money")
-        XCTAssertEqual(tied[.anxiety], 5)
-        XCTAssertEqual(tied[.moneyWorries], 5)
-        XCTAssertEqual(classifier.classify("panic money", preferred: [.moneyWorries]), .moneyWorries)
-        XCTAssertEqual(classifier.classify("panic money", preferred: []), .anxiety)
+    func testLibraryPickIsDeterministicAndRelevant() async throws {
+        let request = AnswerRequest(thought: "I'm afraid of the test results from my biopsy")
+        let first = try await fetchAnswer(from: engine([]), for: request)
+        let second = try await fetchAnswer(from: engine([]), for: request)
+        XCTAssertEqual(first.terrain, .sickness)
+        XCTAssertEqual(first.pairID, "sickness-001") // "test results" is its keyword
+        XCTAssertEqual(first.pairID, second.pairID)
     }
 
-    func testClassifierMatchesWordStartsNotSubstrings() {
-        let classifier = KeywordTopicClassifier()
-        // "bill" must not fire inside "skills"; "pay" does start "payment".
-        XCTAssertEqual(classifier.scores(for: "my skills")[.moneyWorries], 0)
-        XCTAssertGreaterThan(classifier.scores(for: "the payment is late")[.moneyWorries] ?? 0, 0)
+    func testUnplaceableThoughtUsesThePreferredTerrain() async throws {
+        let request = AnswerRequest(thought: "hmm", preferredTerrains: [.lack])
+        let answer = try await fetchAnswer(from: engine([]), for: request)
+        XCTAssertEqual(answer.terrain, .lack)
     }
 
-    func testCuratedPickIsDeterministicAndRelevant() async throws {
-        let provider = CuratedAnswerProvider()
-        let first = try await provider.select(for: fallsApart, from: library)
-        let second = try await provider.select(for: fallsApart, from: library)
-        XCTAssertEqual(first, second)
-        XCTAssertEqual(first?.pairID, "fear_of_future_03")
-        XCTAssertNil(first?.tailoredDeclaration)
-    }
-
-    func testCuratedPickSkipsRecentPairs() {
-        let request = AnswerRequest(thought: "What if everything falls apart?", excludedPairIDs: ["fear_of_future_03"])
-        XCTAssertEqual(CuratedAnswerProvider.pick(for: request, in: library)?.id, "fear_of_future_02")
-    }
-
-    func testCuratedReturnsNilOnlyForAnEmptyLibrary() async throws {
-        let none = try await CuratedAnswerProvider().select(for: fallsApart, from: AnswerLibrary(pairs: []))
+    func testLibraryProviderReturnsNilOnlyForAnEmptyLibrary() async throws {
+        let none = try await LibraryAnswerProvider(library: AnswerLibrary(pairs: [])).write(for: interview)
         XCTAssertNil(none)
-        let some = try await CuratedAnswerProvider().select(for: AnswerRequest(thought: ""), from: library)
+        let some = try await LibraryAnswerProvider(library: library).write(for: AnswerRequest(thought: ""))
         XCTAssertNotNil(some)
     }
 

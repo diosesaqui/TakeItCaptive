@@ -61,20 +61,21 @@ struct OnboardingFlowView: View {
 
         case .topics:
             ChatQuestionView(
-                echo: ChatQuestionView.Echo(question: "First, what's your name?", answer: model.displayName),
-                reaction: "Hi, \(model.displayName). A few quick questions. No need to overthink it.",
-                question: "What thought keeps coming back?",
+                echo: ChatQuestionView.Echo(question: Questions.name, answer: model.displayName),
+                reaction: String(localized: "Hi, \(model.displayName). A few quick questions. No need to overthink it."),
+                question: Questions.topics,
                 options: Topic.allCases.map { ChatQuestionView.Option(id: $0.rawValue, label: $0.displayName) },
-                allowsMultiple: true
+                allowsMultiple: true,
+                continueTitle: String(localized: "Continue")
             ) { ids in
                 model.selectTopics(ids: ids)
             }
 
         case .hardestTime:
             ChatQuestionView(
-                echo: ChatQuestionView.Echo(question: "What thought keeps coming back?", answer: model.topicsSummary),
+                echo: ChatQuestionView.Echo(question: Questions.topics, answer: model.topicsSummary),
                 reaction: model.topicsReaction,
-                question: "When does it hit hardest?",
+                question: Questions.hardestTime,
                 options: OnboardingViewModel.HardestTime.allCases.map {
                     ChatQuestionView.Option(id: $0.rawValue, label: $0.label, symbol: $0.symbol)
                 }
@@ -84,9 +85,9 @@ struct OnboardingFlowView: View {
 
         case .response:
             ChatQuestionView(
-                echo: ChatQuestionView.Echo(question: "When does it hit hardest?", answer: model.resolvedHardestTime.label),
+                echo: ChatQuestionView.Echo(question: Questions.hardestTime, answer: model.resolvedHardestTime.label),
                 reaction: model.resolvedHardestTime.reaction,
-                question: "What do you usually do with it?",
+                question: Questions.response,
                 options: OnboardingViewModel.Response.allCases.map {
                     ChatQuestionView.Option(id: $0.rawValue, label: $0.label, symbol: $0.symbol)
                 }
@@ -96,29 +97,61 @@ struct OnboardingFlowView: View {
 
         case .replay:
             ChatQuestionView(
-                echo: ChatQuestionView.Echo(question: "What do you usually do with it?",
+                echo: ChatQuestionView.Echo(question: Questions.response,
                             answer: (model.response ?? .argue).label),
                 reaction: (model.response ?? .argue).reaction,
-                question: "About how long does it replay each day?",
+                question: Questions.replay,
                 options: OnboardingViewModel.Replay.allCases.map {
-                    ChatQuestionView.Option(id: String($0.rawValue), label: $0.label, symbol: "clock.fill")
+                    ChatQuestionView.Option(id: String($0.rawValue), label: $0.label, symbol: $0.symbol)
                 }
             ) { ids in
                 if let id = ids.first { model.selectReplay(id: id) }
             }
 
+        case .age:
+            ChatQuestionView(
+                echo: ChatQuestionView.Echo(question: Questions.replay, answer: model.resolvedReplay.label),
+                reaction: model.resolvedReplay.reaction,
+                question: Questions.age,
+                options: OnboardingViewModel.AgeRange.allCases.map {
+                    ChatQuestionView.Option(id: $0.rawValue, label: $0.label)
+                }
+            ) { ids in
+                if let id = ids.first { model.selectAge(id: id) }
+            }
+
+        case .costs:
+            ChatQuestionView(
+                echo: ChatQuestionView.Echo(question: Questions.age, answer: model.resolvedAgeRange.label),
+                reaction: String(localized: "Thank you. Fear rarely takes just one thing."),
+                question: Questions.costs,
+                options: OnboardingViewModel.Cost.allCases.map {
+                    ChatQuestionView.Option(id: $0.rawValue, label: $0.label)
+                },
+                allowsMultiple: true,
+                continueTitle: String(localized: "Continue")
+            ) { ids in
+                model.selectCosts(ids: ids)
+            }
+
         case .reviewing:
             ReviewingView(
-                echo: ChatQuestionView.Echo(question: "About how long does it replay each day?", answer: model.resolvedReplay.label),
-                reaction: "That's a lot of time spent with one thought.",
+                echo: ChatQuestionView.Echo(question: Questions.costs, answer: model.costsEcho),
+                reaction: String(localized: "That's a lot of life to hand to one thought."),
                 summary: model.reviewSummary,
-                closingLine: "I can help with that, \(model.displayName)."
+                closingLine: String(localized: "I can help with that, \(model.displayName).")
             ) {
                 model.advance(from: .reviewing)
             }
 
         case .badNews:
-            OnboardingBadNewsScreen(replayPhrase: model.resolvedReplay.phrase, days: model.daysPerYear) {
+            OnboardingBadNewsScreen(hours: model.hoursPerDay,
+                                    days: model.daysPerYear,
+                                    years: model.yearsOfLife,
+                                    yearsFractionDigits: model.yearsFractionDigits,
+                                    yearsText: model.yearsOfLifeText,
+                                    yearsAhead: model.yearsAhead,
+                                    costsLine: model.costsLine) {
                 model.advance(from: .badNews)
             }
 
@@ -143,8 +176,18 @@ struct OnboardingFlowView: View {
             }
 
         case .goodNews:
-            OnboardingGoodNewsScreen(days: model.daysPerYear) {
+            OnboardingGoodNewsScreen(hours: model.hoursPerDay,
+                                     days: model.daysPerYear,
+                                     years: model.yearsOfLife,
+                                     yearsFractionDigits: model.yearsFractionDigits,
+                                     yearsText: model.yearsOfLifeText,
+                                     costsList: model.costsList) {
                 model.advance(from: .goodNews)
+            }
+
+        case .promise:
+            OnboardingPromiseScreen {
+                model.advance(from: .promise)
             }
 
         case .nameIt:
@@ -163,4 +206,16 @@ struct OnboardingFlowView: View {
             }
         }
     }
+}
+
+/// The chat questions, each asked once and echoed on the next screen, so
+/// the two always read the same.
+private enum Questions {
+    static var name: String { String(localized: "First, what's your name?") }
+    static var topics: String { String(localized: "What thought keeps coming back?") }
+    static var hardestTime: String { String(localized: "When does it hit hardest?") }
+    static var response: String { String(localized: "What do you usually do with it?") }
+    static var replay: String { String(localized: "About how long does it replay each day?") }
+    static var age: String { String(localized: "How old are you?") }
+    static var costs: String { String(localized: "What is it costing you?") }
 }

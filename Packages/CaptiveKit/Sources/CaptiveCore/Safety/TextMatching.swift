@@ -4,20 +4,24 @@ import Foundation
 ///
 /// Both match phrases on word boundaries, never as bare substrings, because a
 /// bare `contains` makes "ill" match "still" and "kms" match the middle of a
-/// word. The normalised form is lowercased, has apostrophes removed (so
+/// word. The normalised form is lowercased, has accents folded (so Spanish
+/// "preocupación" and a hurried "preocupacion" are one spelling, and "ñ" reads
+/// as "n"), has apostrophes removed (so
 /// "don't", "don’t" and "dont" are one spelling), turns every other
 /// non-letter, non-digit character into a single space, and is padded with one
 /// space at each end. A phrase then matches a whole run of words with
 /// `normalized.contains(" " + phrase + " ")`.
 enum TextMatching {
 
-    /// Lowercased, apostrophes removed, punctuation collapsed to single spaces,
+    /// Lowercased, accents folded, apostrophes removed, punctuation collapsed to single spaces,
     /// padded with a leading and trailing space. Empty input gives `" "`.
     static func normalize(_ input: String) -> String {
         var out = " "
         out.reserveCapacity(input.count + 2)
         var lastWasSpace = true
-        for ch in input.lowercased() {
+        let folded = input.folding(options: [.caseInsensitive, .diacriticInsensitive],
+                                   locale: Locale(identifier: "en_US_POSIX"))
+        for ch in folded.lowercased() {
             if ch == "'" || ch == "\u{2019}" || ch == "\u{2018}" || ch == "`" || ch == "\u{02BC}" {
                 continue
             }

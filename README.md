@@ -22,7 +22,7 @@ Store page.
 3. Optional: `cp Config/Secrets.example.xcconfig Config/Secrets.xcconfig`
    and fill in the PostHog project key and the proxy address. That file is
    gitignored; without it the app still builds, analytics only log, and
-   answers come from the on-device model and the curated library.
+   answers come from the reviewed library on the device.
 4. Build and run on a simulator or device. Cmd-U runs the CaptiveKit tests.
 
 The project uses a folder-synced group, so any file added under
@@ -54,8 +54,9 @@ Packages/CaptiveKit/              Swift package, Foundation only, testable anywh
                                   ReminderScheduling, AnalyticsTracking, CaptureHandling,
                                   AnalyticsEvent (typed, never thought text)
     Safety/                       SafetyService (crisis screening, runs first)
-    Answers/                      AnswerLibrary, AnswerEngine (fallback chain, 3 s deadline),
-                                  CuratedAnswerProvider, KeywordTopicClassifier
+    Answers/                      AnswerEngine (Claude, then the reviewed library; house
+                                  rules; 8 s deadline), AnswerLibrary (answer_library_v2.json),
+                                  LibraryAnswerProvider, TerrainClassifier, HouseRules
     ...                           CaptureService, FreeAllowance, BridgePolicy,
                                   ReviewPromptPolicy, ReminderPlanner
   Tests/CaptiveCoreTests/
@@ -64,8 +65,9 @@ TakeItCaptive/                    The app target
   App/                            AppEnvironment (builds the live services once),
                                   AppRouter (NavigationStack path + full-screen covers)
   Services/                       Live implementations of the protocols
-    Answers/                      FoundationModelsAnswerProvider (iOS 26),
-                                  ClaudeProxyAnswerProvider (CLAUDE_PROXY_URL in Config/Secrets.xcconfig)
+    Answers/                      ClaudeProxyAnswerProvider (CLAUDE_PROXY_URL in Config/Secrets.xcconfig),
+                                  AnonymousDeviceID (rate limit only)
+    Bible/                        BibleService (bundled BSB and RV1909, localized book names)
     Analytics/                    AnalyticsService (POSTHOG_API_KEY in Config/Secrets.xcconfig)
     Storage/                      CoreDataStorageService (NSPersistentCloudKitContainer),
                                   UserDefaultsSettingsStore
@@ -87,9 +89,12 @@ How the pieces fit:
 - `CaptureService.submit` runs `SafetyService` first. A crisis verdict routes
   to `CrisisView` (no answer, no counter, no paywall), and no screen can skip
   the check.
-- `AnswerEngine` tries Foundation Models, then the Claude proxy, then the
-  curated library, which never fails. Models only pick a pair by id and tailor
-  one phrase; Scripture text always comes from the bundled library.
+- `AnswerEngine` asks Claude through the proxy (8 s), then falls back to the
+  reviewed library (`answer_library_v2.json`), chosen on device by terrain and
+  relevance. Written lines that break the house rules (per language) are
+  replaced by the reviewed line for their terrain; a decline stays a decline.
+  Claude returns only a USFM reference: verse text always comes from the
+  bundled public-domain Bible (BSB / RV1909).
 - Every settings change, capture, Overcome toggle, purchase and launch calls
   `AppEnvironment.rescheduleReminders()` (rolling window under iOS's 64
   pending notifications).

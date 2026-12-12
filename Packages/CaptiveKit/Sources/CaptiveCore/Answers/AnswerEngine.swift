@@ -1,136 +1,241 @@
 import Foundation
 
-/// Turns a thought into an answer by trying each provider in order inside one
-/// overall deadline.
+/// Turns a thought into an answer: Claude through the proxy first, then the
+/// reviewed library, inside one overall deadline.
 ///
-/// Rules:
-/// - Providers only choose; the engine resolves the choice against the
-///   library and rejects any pair id it does not know or whose topic does not
-///   match the provider's topic. Verse text always comes from the library.
-/// - A tailored declaration is kept only when it is a light edit of the
-///   library declaration (see `acceptedTailoring`); otherwise the library text
-///   is used unchanged.
-/// - A pair shown in the last 14 days is swapped for the best fresh pair in
-///   the same topic, unless the topic has no other.
-/// - If every provider fails, returns nil or invalid picks, or the deadline
-///   passes, the curated keyword pick is used with no tailoring.
+/// Rules, in order:
+/// - A decline stays a decline. When a provider declines (Claude will not
+///   write for a request to harm someone), the engine returns `.declined` and
+///   no fallback answer is written.
+/// - House rules. A written rebuke that fails `HouseRules.followsRebukeRules`
+///   is replaced by the reviewed rebuke for its terrain. A written declaration
+///   that fails `HouseRules.followsHouseRules` is replaced by the reviewed
+///   pair for its terrain: its declaration and the verse it stands on, so a
+///   declaration never ends up under someone else's verse. Library lines were
+///   reviewed by a person and are not re-checked.
+/// - Verse text comes from the bundled Bible (`VerseLookup`), never from a
+///   model. A reference that is missing, malformed or not in the bundled Bible
+///   falls back to the library pair, the same way.
+/// - Offline, timeout, a bad response or a passed deadline: the library pick.
+/// - Only an empty library (a packaging error) reaches the built-in pair.
 public struct AnswerEngine: AnswerProducing {
 
     public let library: AnswerLibrary
     public let providers: [AnswerProvider]
+    public let verses: VerseLookup
     public let deadline: TimeInterval
 
-    public init(library: AnswerLibrary, providers: [AnswerProvider], deadline: TimeInterval = 3.0) {
+    /// Claude's own request times out at 8 seconds; the engine allows a
+    /// little more so that timeout, not this one, usually ends the wait.
+    public static let defaultDeadline: TimeInterval = 8.5
+
+    public init(library: AnswerLibrary, providers: [AnswerProvider], verses: VerseLookup,
+                deadline: TimeInterval = AnswerEngine.defaultDeadline) {
         self.library = library
         self.providers = providers
+        self.verses = verses
         self.deadline = deadline
     }
 
-    public func answer(for request: AnswerRequest) async -> Answer {
+    public func answer(for request: AnswerRequest) async -> AnswerOutcome {
         let start = Date()
         let engine = self
-        let resolved: Resolved? = await Self.withDeadline(deadline) {
+        let chained: Chained? = await Self.withDeadline(deadline) {
             await engine.runChain(request)
         }
-        let chosen = resolved ?? fallback(for: request)
+        let resolved: Resolved
+        switch chained {
+        case .declined(let message)?:
+            return .declined(message: message)
+        case .written(let written, let source)?:
+            resolved = resolve(written, source: source, request: request)
+        case nil:
+            resolved = libraryFallback(for: request)
+        }
         let latencyMs = max(0, Int((Date().timeIntervalSince(start) * 1000).rounded()))
-        return Answer(thought: request.thought, pair: chosen.pair, declaration: chosen.declaration,
-                      isTailored: chosen.isTailored, source: chosen.source, latencyMs: latencyMs)
+        return .answered(Answer(
+            thought: request.thought,
+            terrain: resolved.terrain,
+            language: resolved.language,
+            rebuke: resolved.rebuke,
+            declaration: resolved.declaration,
+            reference: resolved.reference,
+            verseText: resolved.verseText,
+            referenceDisplay: verses.displayReference(resolved.reference, language: resolved.language),
+            translation: verses.translationCode(for: resolved.language),
+            source: resolved.source,
+            latencyMs: latencyMs,
+            pairID: resolved.pairID,
+            usedReviewedLines: resolved.usedReviewedLines
+        ))
     }
 
     // MARK: - Chain
 
-    struct Resolved: Sendable {
-        let pair: AnswerPair
-        let declaration: String
-        let isTailored: Bool
-        let source: AnswerSource
+    enum Chained: Sendable {
+        case written(WrittenAnswer, AnswerSource)
+        case declined(String)
     }
 
-    func runChain(_ request: AnswerRequest) async -> Resolved? {
+    struct Resolved: Sendable {
+        let terrain: Terrain
+        let language: AppLanguage
+        let rebuke: String
+        let declaration: String
+        let reference: VerseReference
+        let verseText: String
+        let source: AnswerSource
+        let pairID: String?
+        let usedReviewedLines: Bool
+    }
+
+    /// Each provider in order. A throw or nil moves on; a decline ends the
+    /// chain; the first usable written answer wins.
+    func runChain(_ request: AnswerRequest) async -> Chained? {
         for provider in providers {
             if Task.isCancelled { return nil }
-            let selection: AnswerSelection?
+            let reply: ProviderReply?
             do {
-                selection = try await provider.select(for: request, from: library)
+                reply = try await provider.write(for: request)
             } catch {
                 continue
             }
             if Task.isCancelled { return nil }
-            guard let selection, let resolved = resolve(selection, request: request, source: provider.source) else {
+            switch reply {
+            case .declined(let message)?:
+                return .declined(message)
+            case .written(let written)?:
+                let rebuke = written.rebuke.trimmingCharacters(in: .whitespacesAndNewlines)
+                let declaration = written.declaration.trimmingCharacters(in: .whitespacesAndNewlines)
+                // Two empty lines are not an answer; one empty line is
+                // repaired in `resolve`.
+                guard !(rebuke.isEmpty && declaration.isEmpty) else { continue }
+                return .written(written, provider.source)
+            case nil:
                 continue
             }
-            return resolved
         }
         return nil
     }
 
-    /// Checks a provider's choice against the library. Nil means "reject and
-    /// try the next provider".
-    func resolve(_ selection: AnswerSelection, request: AnswerRequest, source: AnswerSource) -> Resolved? {
-        guard let chosen = library.pair(id: selection.pairID), chosen.topic == selection.topic else {
-            return nil
+    // MARK: - Resolve
+
+    /// Checks a written answer and repairs it from the library where it
+    /// breaks a rule. Never fails.
+    func resolve(_ written: WrittenAnswer, source: AnswerSource, request: AnswerRequest) -> Resolved {
+        let language = written.language
+        let terrain = written.terrain
+        let isReviewed = written.pairID != nil
+        let scoped = AnswerRequest(thought: request.thought, language: language,
+                                   preferredTerrains: request.preferredTerrains,
+                                   excludedPairIDs: request.excludedPairIDs)
+        // Reviewed pairs in this terrain and language, best first. Only read
+        // when something needs replacing.
+        var reviewedCache: [LibraryMatcher.Pick]?
+        func reviewed() -> [LibraryMatcher.Pick] {
+            if let reviewedCache { return reviewedCache }
+            let picks = LibraryMatcher.ranked(in: terrain, for: scoped, in: library)
+                .filter { $0.language == language }
+            reviewedCache = picks
+            return picks
         }
-        if request.excludedPairIDs.contains(chosen.id) {
-            let fresh = library.pairs(for: chosen.topic).filter { !request.excludedPairIDs.contains($0.id) }
-            if !fresh.isEmpty,
-               let swapped = CuratedAnswerProvider.bestPair(among: fresh, thought: request.thought, excluding: []) {
-                // The tailoring was written for the other declaration, so drop it.
-                return Resolved(pair: swapped, declaration: swapped.declaration, isTailored: false, source: source)
+
+        var usedReviewed = false
+        var pairID = written.pairID
+
+        // Name it.
+        var rebuke = written.rebuke.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !isReviewed && !HouseRules.followsRebukeRules(rebuke, language: language) {
+            rebuke = reviewed().first?.lines.rebuke ?? terrain.builtInRebuke(language)
+            usedReviewed = true
+        } else if rebuke.isEmpty {
+            rebuke = terrain.builtInRebuke(language)
+            usedReviewed = true
+        }
+
+        // Beat it, and the verse it stands on.
+        var declaration = written.declaration.trimmingCharacters(in: .whitespacesAndNewlines)
+        var reference = written.reference
+        var verseText = reference.flatMap { verses.verseText(for: $0, language: language) }
+        let declarationOK = isReviewed
+            ? !declaration.isEmpty
+            : HouseRules.followsHouseRules(declaration, rebuke: rebuke, language: language)
+
+        if !declarationOK || verseText == nil || reference == nil {
+            usedReviewed = true
+            let others = reviewed().filter { $0.pair.id != written.pairID }
+            if let found = firstFound(in: others, language: language) {
+                declaration = found.pick.lines.declaration
+                reference = found.pick.pair.reference
+                verseText = found.text
+                pairID = found.pick.pair.id
+            } else {
+                declaration = Self.builtInDeclaration(language)
+                reference = Self.builtInReference
+                verseText = builtInVerseText(language)
+                pairID = nil
             }
         }
-        if let tailored = Self.acceptedTailoring(selection.tailoredDeclaration, of: chosen.declaration) {
-            return Resolved(pair: chosen, declaration: tailored, isTailored: true, source: source)
-        }
-        return Resolved(pair: chosen, declaration: chosen.declaration, isTailored: false, source: source)
+
+        return Resolved(terrain: terrain, language: language, rebuke: rebuke, declaration: declaration,
+                        reference: reference ?? Self.builtInReference,
+                        verseText: verseText ?? builtInVerseText(language),
+                        source: source, pairID: pairID, usedReviewedLines: usedReviewed)
     }
 
-    /// The curated pick with no tailoring. Only an empty library reaches the
-    /// built-in pair, which is a packaging error, not a content choice.
-    func fallback(for request: AnswerRequest) -> Resolved {
-        if let pair = CuratedAnswerProvider.pick(for: request, in: library) {
-            return Resolved(pair: pair, declaration: pair.declaration, isTailored: false, source: .curated)
+    /// The first pick whose verse is in the bundled Bible.
+    func firstFound(in picks: [LibraryMatcher.Pick], language: AppLanguage) -> (pick: LibraryMatcher.Pick, text: String)? {
+        for pick in picks {
+            if let text = verses.verseText(for: pick.pair.reference, language: language) {
+                return (pick: pick, text: text)
+            }
         }
-        let pair = Self.builtInPair
-        return Resolved(pair: pair, declaration: pair.declaration, isTailored: false, source: .curated)
+        return nil
     }
 
-    /// Used only if the bundled library failed to load (TODO(content): ship
-    /// with a non-empty `answer_library_v1.json`; this keeps the app from ever
-    /// showing a blank Answer screen).
-    public static let builtInPair = AnswerPair(
-        id: "builtin_take_captive",
-        topic: .overthinking,
-        verseText: "We demolish arguments and every pretension that sets itself up against the knowledge of God, and we take captive every thought to make it obedient to Christ.",
-        verseReference: "2 Corinthians 10:5",
-        translation: "NIV",
-        declaration: "I take every thought captive to obey Christ.",
-        keywords: []
-    )
-
-    // MARK: - Tailoring
-
-    /// A tailored declaration may grow by at most this many characters.
-    public static let maxTailoringGrowth = 60
-    /// ...and must keep at least this share of the original's words.
-    public static let minSharedWordRatio = 0.6
-
-    /// The tailored text, or nil when it is missing, unchanged, or more than a
-    /// light edit: one phrase may change; the declaration may not be rewritten.
-    public static func acceptedTailoring(_ tailored: String?, of original: String) -> String? {
-        guard let raw = tailored?.trimmingCharacters(in: .whitespacesAndNewlines), !raw.isEmpty else {
-            return nil
+    /// What the user gets when Claude cannot answer: the library pick, or
+    /// with an empty library the built-in pair in the classified terrain.
+    func libraryFallback(for request: AnswerRequest) -> Resolved {
+        if let pick = LibraryMatcher.pick(for: request, in: library) {
+            let written = WrittenAnswer(terrain: pick.pair.terrain, rebuke: pick.lines.rebuke,
+                                        declaration: pick.lines.declaration, reference: pick.pair.reference,
+                                        language: pick.language, pairID: pick.pair.id)
+            return resolve(written, source: .library, request: request)
         }
-        guard raw != original, !raw.contains("\n") else { return nil }
-        guard raw.count <= original.count + maxTailoringGrowth,
-              raw.count >= original.count / 2 else { return nil }
+        let terrain = TerrainClassifier(library: library)
+            .terrain(for: request.thought, preferred: request.preferredTerrains)
+        let language = request.language
+        return Resolved(terrain: terrain, language: language, rebuke: terrain.builtInRebuke(language),
+                        declaration: Self.builtInDeclaration(language), reference: Self.builtInReference,
+                        verseText: builtInVerseText(language), source: .library, pairID: nil,
+                        usedReviewedLines: true)
+    }
 
-        let originalWords = TextMatching.words(ofNormalized: TextMatching.normalize(original))
-        let tailoredWords = Set(TextMatching.words(ofNormalized: TextMatching.normalize(raw)))
-        guard !originalWords.isEmpty else { return nil }
-        let kept = originalWords.filter { tailoredWords.contains($0) }.count
-        guard Double(kept) / Double(originalWords.count) >= minSharedWordRatio else { return nil }
-        return raw
+    // MARK: - Built-in pair
+
+    /// Used only when the library has nothing to offer (TODO(content): ship a
+    /// non-empty `answer_library_v2.json`). 2 Corinthians 5:17, SpeakLife's
+    /// own last-resort line, so even the degenerate path speaks a reviewed
+    /// declaration. TODO(content-es): native review of the Spanish line.
+    public static let builtInReference = VerseReference(book: "2CO", chapter: 5, verse: 17)!
+
+    public static func builtInDeclaration(_ language: AppLanguage) -> String {
+        switch language {
+        case .en: return "I am a new creation in Christ. The old is gone for good."
+        case .es: return "Soy una nueva creación en Cristo, y lo viejo ya pasó para siempre."
+        }
+    }
+
+    /// The bundled Bible's text when it can be read; otherwise the same verse
+    /// copied from it (BSB / RV1909), so the screen is never blank.
+    func builtInVerseText(_ language: AppLanguage) -> String {
+        if let text = verses.verseText(for: Self.builtInReference, language: language) { return text }
+        switch language {
+        case .en:
+            return "Therefore if anyone is in Christ, he is a new creation. The old has passed away. Behold, the new has come!"
+        case .es:
+            return "De modo que si alguno está en Cristo, nueva criatura es: las cosas viejas pasaron; he aquí todas son hechas nuevas."
+        }
     }
 
     // MARK: - Deadline

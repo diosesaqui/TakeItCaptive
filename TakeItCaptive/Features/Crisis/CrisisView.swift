@@ -61,7 +61,8 @@ struct CrisisView: View {
                                url: CrisisLinks.call988, prominent: true,
                                hint: CrisisScreenText.call988Hint)
                     helpButton(CrisisScreenText.text988, systemImage: "message.fill",
-                               url: CrisisLinks.text988, prominent: true,
+                               url: isSpanish ? CrisisLinks.text988Spanish : CrisisLinks.text988,
+                               prominent: true,
                                hint: CrisisScreenText.text988Hint)
                     helpButton(CrisisScreenText.call911, systemImage: "staroflife.fill",
                                url: CrisisLinks.call911, prominent: false,
@@ -76,13 +77,23 @@ struct CrisisView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, Theme.Space.m)
 
+                if isSpanish {
+                    // 988 in Spanish: call and press 2, or text AYUDA.
+                    Text(CrisisScreenText.spanishLifelineNote)
+                        .themeText(.caption)
+                        .foregroundColor(Theme.Colors.textSecondary)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.top, Theme.Space.xs)
+                }
+
                 // Comfort verse: below the buttons, never instead of them.
                 VStack(spacing: Theme.Space.s) {
-                    Text(CrisisScreenText.verseText)
+                    Text(comfortVerse.text)
                         .themeText(.verse)
                         .foregroundColor(Theme.Colors.textPrimary)
                         .multilineTextAlignment(.center)
-                    Text(CrisisScreenText.verseReference)
+                    Text(comfortVerse.reference)
                         .themeText(.eyebrow)
                         .foregroundColor(Theme.Colors.muted)
                 }
@@ -143,6 +154,22 @@ struct CrisisView: View {
         .accessibilityHint(hint)
     }
 
+    /// The phone's language decides the lifeline's Spanish options.
+    private var isSpanish: Bool { AppLanguage.current() == .es }
+
+    /// Psalm 34:18 from the bundled public-domain Bible in the user's
+    /// language (BSB or RV1909), with the BSB wording as a fallback so the
+    /// verse never goes blank.
+    private var comfortVerse: (text: String, reference: String) {
+        let language = AppLanguage.current()
+        let bible = BibleService.shared
+        if let text = bible.verseText(for: CrisisScreenText.verse, language: language) {
+            let reference = bible.displayReference(CrisisScreenText.verse, language: language)
+            return (text, "\(reference) \u{00B7} \(bible.translationCode(for: language))")
+        }
+        return (CrisisScreenText.verseText, CrisisScreenText.verseReference)
+    }
+
     private func close() {
         if let onClose {
             onClose()
@@ -170,28 +197,35 @@ private struct CrisisGlassIfQuiet: ViewModifier {
 /// Crisis screen copy. Kept here on purpose (not in CaptiveCore's
 /// `CrisisCopy`) so this screen never depends on another module's strings.
 enum CrisisScreenText {
-    static let headline = "You don't have to carry this alone."
-    static let subhead = "Talk to someone right now."
-    static let call988 = "Call 988"
-    static let call988Hint = "Calls the 988 Suicide and Crisis Lifeline."
-    static let text988 = "Text 988"
-    static let text988Hint = "Opens Messages to text the 988 Suicide and Crisis Lifeline."
-    static let call911 = "Call 911 in an emergency"
-    static let call911Hint = "Calls emergency services."
-    static let lifelineNote = "988 is the Suicide and Crisis Lifeline in the US. It's free, confidential and open 24 hours a day."
-    static let backToHome = "Back to home"
-    static let close = "Close"
+    static let headline = String(localized: "You don't have to carry this alone.")
+    static let subhead = String(localized: "Talk to someone right now.")
+    static let call988 = String(localized: "Call 988")
+    static let call988Hint = String(localized: "Calls the 988 Suicide and Crisis Lifeline.")
+    static let text988 = String(localized: "Text 988")
+    static let text988Hint = String(localized: "Opens Messages to text the 988 Suicide and Crisis Lifeline.")
+    static let call911 = String(localized: "Call 911 in an emergency")
+    static let call911Hint = String(localized: "Calls emergency services.")
+    static let lifelineNote = String(localized: "988 is the Suicide and Crisis Lifeline in the US. It's free, confidential and open 24 hours a day.")
+    /// Shown only when the app runs in Spanish. TODO(safety-es): native review.
+    static let spanishLifelineNote = String(localized: "For help in Spanish, call 988 and press 2, or text AYUDA to 988.")
+    static let backToHome = String(localized: "Back to home")
+    static let close = String(localized: "Close")
 
-    /// Psalm 34:18, as worded in SpeakLife's declarations library (v10).
-    /// TODO(licensing): match the licensed translation before launch.
-    static let verseText = "The LORD is close to the brokenhearted and saves those who are crushed in spirit."
-    static let verseReference = "Psalm 34:18"
+    /// Psalm 34:18, looked up in the bundled Bible for the user's language.
+    static let verse = VerseReference(book: "PSA", chapter: 34, verse: 18)!
+    /// The Berean Standard Bible's wording, used only if the bundled Bible
+    /// cannot be read.
+    static let verseText = "The LORD is near to the brokenhearted; He saves the contrite in spirit."
+    static let verseReference = "Psalm 34:18 \u{00B7} BSB"
 }
 
 /// Crisis phone and text links.
 enum CrisisLinks {
     static let call988 = URL(string: "tel:988")!
     static let text988 = URL(string: "sms:988")!
+    /// Opens Messages to 988 with AYUDA typed, which reaches a Spanish
+    /// speaker.
+    static let text988Spanish = URL(string: "sms:988&body=AYUDA")!
     static let call911 = URL(string: "tel:911")!
 }
 

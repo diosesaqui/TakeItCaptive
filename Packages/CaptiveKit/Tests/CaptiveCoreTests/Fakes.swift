@@ -5,9 +5,10 @@ import XCTest
 // MARK: - Fixture library
 
 enum Fixtures {
-    /// A few real pairs per topic (verse text copied from SpeakLife's
-    /// declarations v10). Lives in Tests/CaptiveCoreTests/Resources, copied
-    /// into the test bundle by `resources: [.copy("Resources")]`.
+    /// Two or three reviewed pairs per terrain, English and Spanish, in the
+    /// exact `answer_library_v2.json` schema. Lives in
+    /// Tests/CaptiveCoreTests/Resources, copied into the test bundle by
+    /// `resources: [.copy("Resources")]`.
     static func library() throws -> AnswerLibrary {
         let url = try XCTUnwrap(
             Bundle.module.url(forResource: "fixture_library", withExtension: "json", subdirectory: "Resources")
@@ -17,9 +18,39 @@ enum Fixtures {
         return try AnswerLibrary(data: Data(contentsOf: url))
     }
 
-    static func answer(_ pair: AnswerPair, thought: String = "A thought", source: AnswerSource = .curated) -> Answer {
-        Answer(thought: thought, pair: pair, declaration: pair.declaration,
-               isTailored: false, source: source, latencyMs: 5)
+    /// An answer built from a library pair, as the engine would build it.
+    static func answer(_ pair: LibraryPair, thought: String = "A thought", language: AppLanguage = .en,
+                       source: AnswerSource = .library) -> Answer {
+        let lines = pair.lines(language)!
+        let verses = FakeVerses()
+        return Answer(thought: thought, terrain: pair.terrain, language: language,
+                      rebuke: lines.rebuke, declaration: lines.declaration, reference: pair.reference,
+                      verseText: verses.verseText(for: pair.reference, language: language) ?? "",
+                      referenceDisplay: verses.displayReference(pair.reference, language: language),
+                      translation: verses.translationCode(for: language),
+                      source: source, latencyMs: 5, pairID: pair.id)
+    }
+
+    static func ref(_ usfm: String) -> VerseReference {
+        VerseReference(usfm)!
+    }
+}
+
+/// A Bible that knows every reference except those listed as missing. The
+/// text names the language and reference, so tests can see where it came from.
+struct FakeVerses: VerseLookup {
+    var missing: Set<String> = []
+
+    func verseText(for reference: VerseReference, language: AppLanguage) -> String? {
+        missing.contains(reference.usfm) ? nil : "[\(language.rawValue)] text of \(reference.usfm)"
+    }
+
+    func displayReference(_ reference: VerseReference, language: AppLanguage) -> String {
+        "\(language.rawValue):\(reference.book) \(reference.chapterAndVerseDisplay)"
+    }
+
+    func translationCode(for language: AppLanguage) -> String {
+        language == .es ? "RV1909" : "BSB"
     }
 }
 
@@ -114,15 +145,19 @@ struct FakeEntitlements: EntitlementChecking {
 
 // MARK: - Answers
 
-/// Counts calls and delegates to a real engine (or the curated pick).
+/// Counts calls and delegates to a real engine (library only), or returns a
+/// fixed outcome.
 final class SpyAnswers: AnswerProducing, @unchecked Sendable {
     private let lock = NSLock()
     private var count = 0
     private var lastRequestStored: AnswerRequest?
     private let engine: AnswerEngine
+    private let fixed: AnswerOutcome?
 
-    init(library: AnswerLibrary) {
-        self.engine = AnswerEngine(library: library, providers: [CuratedAnswerProvider()], deadline: 3)
+    init(library: AnswerLibrary, fixed: AnswerOutcome? = nil) {
+        self.engine = AnswerEngine(library: library, providers: [LibraryAnswerProvider(library: library)],
+                                   verses: FakeVerses(), deadline: 3)
+        self.fixed = fixed
     }
 
     var calls: Int {
@@ -135,8 +170,9 @@ final class SpyAnswers: AnswerProducing, @unchecked Sendable {
         return lastRequestStored
     }
 
-    func answer(for request: AnswerRequest) async -> Answer {
+    func answer(for request: AnswerRequest) async -> AnswerOutcome {
         record(request)
+        if let fixed { return fixed }
         return await engine.answer(for: request)
     }
 
@@ -156,43 +192,43 @@ struct FixedSafety: SafetyChecking {
 // MARK: - Providers
 
 struct ThrowingProvider: AnswerProvider {
-    var source: AnswerSource = .foundationModels
-    func select(for request: AnswerRequest, from library: AnswerLibrary) async throws -> AnswerSelection? {
+    var source: AnswerSource = .claude
+    func write(for request: AnswerRequest) async throws -> ProviderReply? {
         throw FakeError.boom
     }
 }
 
 struct NilProvider: AnswerProvider {
-    var source: AnswerSource = .foundationModels
-    func select(for request: AnswerRequest, from library: AnswerLibrary) async throws -> AnswerSelection? {
+    var source: AnswerSource = .claude
+    func write(for request: AnswerRequest) async throws -> ProviderReply? {
         nil
     }
 }
 
 struct FixedProvider: AnswerProvider {
     var source: AnswerSource = .claude
-    let selection: AnswerSelection?
-    func select(for request: AnswerRequest, from library: AnswerLibrary) async throws -> AnswerSelection? {
-        selection
+    let reply: ProviderReply?
+    func write(for request: AnswerRequest) async throws -> ProviderReply? {
+        reply
     }
 }
 
 struct SlowProvider: AnswerProvider {
     var source: AnswerSource = .claude
     let delay: TimeInterval
-    let selection: AnswerSelection
-    func select(for request: AnswerRequest, from library: AnswerLibrary) async throws -> AnswerSelection? {
+    let reply: ProviderReply
+    func write(for request: AnswerRequest) async throws -> ProviderReply? {
         try await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
-        return selection
+        return reply
     }
 }
 
 /// Ignores cancellation entirely: the engine must still return at its deadline.
 struct UncooperativeProvider: AnswerProvider {
-    var source: AnswerSource = .foundationModels
+    var source: AnswerSource = .claude
     let delay: TimeInterval
-    let selection: AnswerSelection
-    func select(for request: AnswerRequest, from library: AnswerLibrary) async throws -> AnswerSelection? {
+    let reply: ProviderReply
+    func write(for request: AnswerRequest) async throws -> ProviderReply? {
         let end = Date().addingTimeInterval(delay)
         while Date() < end {
             if Task.isCancelled {
@@ -201,7 +237,7 @@ struct UncooperativeProvider: AnswerProvider {
                 try? await Task.sleep(nanoseconds: 20_000_000)
             }
         }
-        return selection
+        return reply
     }
 }
 

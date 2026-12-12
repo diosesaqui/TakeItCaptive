@@ -1,6 +1,7 @@
 import Foundation
 import Speech
 import AVFoundation
+import CaptiveCore
 
 /// Dictation for the Home text field. Apple Speech, on device whenever the
 /// device supports it, fed live from `AVAudioEngine`.
@@ -33,9 +34,22 @@ final class OnDeviceSpeechTranscriber: SpeechTranscribing {
     /// Results from a recognition that was already stopped are ignored.
     private var sessionID = UUID()
 
-    init(locale: Locale = .current) {
-        self.recognizer = SFSpeechRecognizer(locale: locale)
-            ?? SFSpeechRecognizer(locale: Locale(identifier: "en-US"))
+    /// - Parameter locale: nil follows the app's language (spec,
+    ///   "Localization"): English listens in the phone's English locale,
+    ///   then en-US; Spanish in es-US, then es-MX.
+    init(locale: Locale? = nil) {
+        let candidates: [Locale]
+        if let locale {
+            candidates = [locale, Locale(identifier: "en-US")]
+        } else {
+            switch AppLanguage.current() {
+            case .es:
+                candidates = [Locale(identifier: "es-US"), Locale(identifier: "es-MX"), Locale(identifier: "en-US")]
+            case .en:
+                candidates = [.current, Locale(identifier: "en-US")]
+            }
+        }
+        self.recognizer = candidates.lazy.compactMap { SFSpeechRecognizer(locale: $0) }.first
     }
 
     var isAvailable: Bool {

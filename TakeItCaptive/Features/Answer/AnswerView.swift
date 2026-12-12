@@ -1,10 +1,11 @@
 import SwiftUI
 import CaptiveCore
 
-/// The answer: the thought small and dim, then "It is written" over the verse
-/// in large serif with plenty of air, its reference and translation in a
-/// small tracked caption, then the declaration in gold, and "Speak it" pinned
-/// to the bottom. Each part rises in after the one before it.
+/// The answer: the thought small and dim, then its three parts in order.
+/// Name it (the rebuke), Answer it (the verse in large serif with its
+/// reference and translation in a small tracked caption), Beat it (the
+/// declaration in gold). "Speak it" is pinned to the bottom. Each part rises
+/// in after the one before it.
 ///
 /// Display only, so it needs no view model.
 struct AnswerView: View {
@@ -21,13 +22,8 @@ struct AnswerView: View {
                 thought
                     .themeAppear(appeared)
 
-                verse
+                AnswerParts(answer: answer, size: .large, appeared: appeared)
                     .padding(.top, Theme.Space.xxl)
-                    .themeAppear(appeared, delay: 0.2)
-
-                declaration
-                    .padding(.top, Theme.Space.xxl)
-                    .themeAppear(appeared, delay: 0.5)
             }
             .padding(.horizontal, Theme.Space.screen)
             .padding(.top, Theme.Space.l)
@@ -35,10 +31,10 @@ struct AnswerView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .safeAreaInset(edge: .bottom) {
-            GoldButton(title: "Speak it") {
+            GoldButton(title: String(localized: "Speak it")) {
                 router.push(.speakNew(AnswerBox(answer: answer)))
             }
-            .accessibilityHint("Opens the mic so you can speak the declaration out loud.")
+            .accessibilityHint(Text("Opens the mic so you can speak the rebuke, then the declaration, out loud."))
             .padding(.horizontal, Theme.Space.screen)
             .padding(.top, Theme.Space.l)
             .padding(.bottom, Theme.Space.xs)
@@ -66,39 +62,5 @@ struct AnswerView: View {
             .foregroundColor(Theme.Colors.thought)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityLabel("Your thought: \(answer.thought)")
-    }
-
-    private var verse: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            ThemeEyebrow("It is written")
-                .accessibilityAddTraits(.isHeader)
-
-            Text(answer.pair.verseText)
-                .themeText(.verseLarge)
-                .foregroundColor(Theme.Colors.textPrimary)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, Theme.Space.m)
-
-            Text("\(answer.pair.verseReference)  ·  \(answer.pair.translation)")
-                .themeText(.eyebrow)
-                .foregroundColor(Theme.Colors.muted)
-                .padding(.top, Theme.Space.m)
-                .accessibilityLabel("\(answer.pair.verseReference), \(answer.pair.translation)")
-        }
-        .accessibilityElement(children: .combine)
-    }
-
-    private var declaration: some View {
-        VStack(alignment: .leading, spacing: Theme.Space.s) {
-            ThemeEyebrow("Declare it")
-                .accessibilityAddTraits(.isHeader)
-
-            Text(answer.declaration)
-                .themeText(.declaration)
-                .foregroundStyle(Theme.Gradients.goldText)
-                .shadow(color: Theme.Colors.gold.opacity(0.22), radius: 14)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .accessibilityElement(children: .combine)
     }
 }

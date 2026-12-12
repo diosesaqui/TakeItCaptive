@@ -21,7 +21,14 @@ final class SpeakItViewModel: ObservableObject {
     }
 
     @Published private(set) var state: State = .loading
+    /// Name it: spoken first, to the thing. Empty for a v1 thought.
+    @Published private(set) var rebuke: String = ""
+    /// Beat it: spoken second.
     @Published private(set) var declaration: String = ""
+    /// Answer it: read, not counted. From the bundled Bible when the answer
+    /// was written; as stored for a thought spoken again.
+    @Published private(set) var verseText: String = ""
+    /// "Isaías 26:3 · RV1909" (the reference alone on old thoughts).
     @Published private(set) var verseReference: String = ""
     @Published var errorMessage: String?
 
@@ -42,8 +49,10 @@ final class SpeakItViewModel: ObservableObject {
         self.rescheduleReminders = rescheduleReminders
 
         if case .new(let answer) = mode {
+            rebuke = answer.rebuke
             declaration = answer.declaration
-            verseReference = answer.pair.verseReference
+            verseText = answer.verseText
+            verseReference = AnswerParts.referenceLine(answer.referenceDisplay, translation: answer.translation)
             state = .ready
         }
     }
@@ -52,8 +61,10 @@ final class SpeakItViewModel: ObservableObject {
         guard case .again(let id) = mode, state == .loading else { return }
         do {
             if let record = try await storage.thought(id: id) {
+                rebuke = record.rebuke
                 declaration = record.declaration
-                verseReference = record.verseReference
+                verseText = record.verseText
+                verseReference = AnswerParts.referenceLine(record.verseReference, translation: record.translation)
                 state = .ready
             } else {
                 state = .missing
@@ -61,6 +72,11 @@ final class SpeakItViewModel: ObservableObject {
         } catch {
             state = .missing
         }
+    }
+
+    /// Both lines in the order they are spoken, for the mic's pacing.
+    var spokenLines: String {
+        SpokenAnswerParts.spokenLines(rebuke: rebuke, declaration: declaration)
     }
 
     /// Records the speaking. Returns the result to show on Captured, or nil
@@ -83,7 +99,7 @@ final class SpeakItViewModel: ObservableObject {
         } catch {
             hasSpoken = false
             state = .ready
-            errorMessage = "We couldn't save that just now. Please try again."
+            errorMessage = String(localized: "We couldn't save that just now. Please try again.")
             return nil
         }
     }

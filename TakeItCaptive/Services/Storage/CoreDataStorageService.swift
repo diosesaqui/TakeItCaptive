@@ -24,6 +24,11 @@ enum CoreDataStorageError: Error, Equatable {
 /// no code generation) so the Swift types are fixed here. Nothing above the
 /// storage layer sees this class.
 ///
+/// Model versions: `TakeItCaptive` (v1) and `TakeItCaptive 2` (current; adds
+/// rebuke, terrain, language and reference, all optional), migrated
+/// lightweight by inference. Add new attributes as a new version, never by
+/// editing a shipped one.
+///
 /// The model (`TakeItCaptive.xcdatamodeld`) follows CloudKit's rules (every
 /// attribute optional or defaulted, no unique constraints, no relationships)
 /// so iCloud sync can be switched on later without a migration.
@@ -31,7 +36,7 @@ enum CoreDataStorageError: Error, Equatable {
 final class CDThought: NSManagedObject {
     @NSManaged var id: UUID?
     @NSManaged var text: String?
-    /// `Topic.rawValue`.
+    /// `Topic.rawValue` on v1 rows; nil on rows the new engine wrote.
     @NSManaged var topic: String?
     @NSManaged var pairID: String?
     @NSManaged var verseText: String?
@@ -44,6 +49,16 @@ final class CDThought: NSManagedObject {
     @NSManaged var isOvercome: Bool
     @NSManaged var overcomeAt: Date?
     @NSManaged var isOnboardingCapture: Bool
+    // Model version 2 (the Claude answer engine). Optional, so the v1 store
+    // migrates lightweight; v1 rows read them as nil.
+    /// Name it.
+    @NSManaged var rebuke: String?
+    /// `Terrain.rawValue`.
+    @NSManaged var terrain: String?
+    /// `AppLanguage.rawValue`.
+    @NSManaged var language: String?
+    /// USFM reference, `VerseReference.usfm`.
+    @NSManaged var reference: String?
 }
 
 /// Thoughts in a local Core Data store on the device. v1 has no iCloud sync.
@@ -260,7 +275,7 @@ final class CoreDataStorageService: StorageService, @unchecked Sendable {
     private static func apply(_ record: ThoughtRecord, to object: CDThought) {
         object.id = record.id
         object.text = record.text
-        object.topic = record.topic.rawValue
+        object.topic = record.topic?.rawValue
         object.pairID = record.pairID
         object.verseText = record.verseText
         object.verseReference = record.verseReference
@@ -272,6 +287,10 @@ final class CoreDataStorageService: StorageService, @unchecked Sendable {
         object.isOvercome = record.isOvercome
         object.overcomeAt = record.overcomeAt
         object.isOnboardingCapture = record.isOnboardingCapture
+        object.rebuke = record.rebuke
+        object.terrain = record.terrain?.rawValue
+        object.language = record.language?.rawValue
+        object.reference = record.reference?.usfm
     }
 
     /// Nil for a row with no id (only possible from a damaged sync).
@@ -280,10 +299,13 @@ final class CoreDataStorageService: StorageService, @unchecked Sendable {
         return ThoughtRecord(
             id: id,
             text: object.text ?? "",
-            // A topic this version does not know (written by a newer version
-            // on another device) falls back to anxiety rather than hiding the
-            // thought.
-            topic: Topic(rawValue: object.topic ?? "") ?? .anxiety,
+            // Values this version does not know (written by a newer version)
+            // read as nil rather than hiding the thought.
+            topic: object.topic.flatMap { Topic(rawValue: $0) },
+            terrain: object.terrain.flatMap { Terrain(rawValue: $0) },
+            language: object.language.flatMap { AppLanguage(rawValue: $0) },
+            rebuke: object.rebuke ?? "",
+            reference: object.reference.flatMap { VerseReference($0) },
             pairID: object.pairID ?? "",
             verseText: object.verseText ?? "",
             verseReference: object.verseReference ?? "",

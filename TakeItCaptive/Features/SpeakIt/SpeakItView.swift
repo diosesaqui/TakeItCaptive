@@ -1,7 +1,9 @@
 import SwiftUI
 import CaptiveCore
 
-/// Speak it: hold the mic and say the declaration out loud. Handles both
+/// Speak it: the three parts in order (Name it, Answer it, Beat it), then
+/// hold the mic and say both spoken lines out loud, the rebuke first, then
+/// the declaration. Handles both
 /// `.speakNew(AnswerBox)` and `.speakAgain(UUID)`.
 struct SpeakItView: View {
 
@@ -51,26 +53,22 @@ struct SpeakItView: View {
     private var content: some View {
         VStack(spacing: 0) {
             ScrollView {
-                VStack(spacing: Theme.Space.m) {
-                    ThemeEyebrow("Speak it out loud")
+                VStack(spacing: Theme.Space.l) {
+                    Text("Speak it out loud")
+                        .themeText(.title)
+                        .foregroundColor(Theme.Colors.textPrimary)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
                         .accessibilityAddTraits(.isHeader)
                         .themeAppear(appeared)
 
-                    Text(model.declaration)
-                        .themeText(.declaration)
-                        .foregroundStyle(Theme.Gradients.goldText)
-                        .shadow(color: Theme.Colors.gold.opacity(0.22), radius: 14)
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .themeAppear(appeared, delay: 0.15)
-
-                    if !model.verseReference.isEmpty {
-                        Text(model.verseReference)
-                            .themeText(.eyebrow)
-                            .foregroundColor(Theme.Colors.muted)
-                            .padding(.top, Theme.Space.xs)
-                            .themeAppear(appeared, delay: 0.3)
-                    }
+                    // Name it, Answer it, Beat it, in order. They say the
+                    // rebuke, then the declaration; the verse is read.
+                    SpokenAnswerParts(rebuke: model.rebuke,
+                                      verseText: model.verseText,
+                                      reference: model.verseReference,
+                                      declaration: model.declaration,
+                                      appeared: appeared)
                 }
                 .padding(.horizontal, Theme.Space.screen)
                 .padding(.top, Theme.Space.xl)
@@ -79,18 +77,19 @@ struct SpeakItView: View {
             }
 
             VStack(spacing: Theme.Space.xs) {
-                HoldToSpeakMic(declaration: model.declaration) { holdMs in
+                // Paced for both lines: the rebuke, then the declaration.
+                HoldToSpeakMic(declaration: model.spokenLines) { holdMs in
                     speak(holdMs)
                 }
                 .disabled(model.state == .saving)
 
                 // The typed alternative to holding the mic. While saving, a
                 // small spinner stands in its place.
-                QuietButton(title: "I spoke it", style: .plain) {
+                QuietButton(title: String(localized: "I spoke it"), style: .plain) {
                     speak(0)
                 }
                 .disabled(model.state == .saving)
-                .accessibilityHint("Counts the declaration as spoken without holding the mic.")
+                .accessibilityHint("Counts the rebuke and the declaration as spoken without holding the mic.")
                 .opacity(model.state == .saving ? 0 : 1)
                 .overlay {
                     if model.state == .saving {
@@ -112,7 +111,7 @@ struct SpeakItView: View {
                 .themeText(.headline)
                 .foregroundColor(Theme.Colors.textPrimary)
                 .multilineTextAlignment(.center)
-            GoldButton(title: "Back home") {
+            GoldButton(title: String(localized: "Back home")) {
                 router.popToRoot()
             }
         }

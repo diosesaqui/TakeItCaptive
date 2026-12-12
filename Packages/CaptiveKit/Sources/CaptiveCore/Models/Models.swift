@@ -2,9 +2,10 @@ import Foundation
 
 // MARK: - Topic
 
-/// The seven onboarding topics. Every verse-and-declaration pair in the
-/// library belongs to exactly one of them. Raw values are the keys used in the
-/// library JSON and in analytics, so never rename a raw value.
+/// The seven onboarding topics, kept for onboarding personalization and as
+/// the answer engine's tie-breaker (`Topic.terrain`). Answers themselves are
+/// filed under SpeakLife's nine terrains (`Terrain`). Raw values are stored in
+/// settings and analytics, so never rename a raw value.
 public enum Topic: String, Codable, CaseIterable, Sendable, Hashable {
     case anxiety
     case fearOfFuture = "fear_of_future"
@@ -43,127 +44,165 @@ public enum Topic: String, Codable, CaseIterable, Sendable, Hashable {
 
 // MARK: - Translation
 
-/// Bible translations offered in Settings.
-/// TODO(licensing): confirm which of these may ship in a paid app before
-/// launch. The bundled library currently carries one text per pair (see
-/// `AnswerPair.translation`); per-translation texts come after licensing.
+/// Bible translations offered in Settings in v1 of the spec.
+/// No longer used by the answer engine: verse text now comes from the bundled
+/// public-domain Bibles (BSB in English, RV1909 in Spanish). The spec replaces
+/// this Settings row with Language; kept so stored settings still decode.
 public enum BibleTranslation: String, Codable, CaseIterable, Sendable {
     case nkjv = "NKJV"
     case niv = "NIV"
     case esv = "ESV"
 }
 
-// MARK: - Library content
-
-/// One curated verse-and-declaration pair. Scripture text is never generated
-/// or edited by a model: providers may only choose a pair by id and tailor one
-/// phrase of the declaration.
-public struct AnswerPair: Codable, Equatable, Hashable, Sendable, Identifiable {
-    public let id: String
-    public let topic: Topic
-    public let verseText: String
-    public let verseReference: String
-    public let translation: String
-    public let declaration: String
-    /// Words and short phrases that suggest this pair fits a thought. Used by
-    /// the on-device keyword classifier and the relevance score.
-    public let keywords: [String]
-
-    public init(id: String, topic: Topic, verseText: String, verseReference: String,
-                translation: String, declaration: String, keywords: [String] = []) {
-        self.id = id
-        self.topic = topic
-        self.verseText = verseText
-        self.verseReference = verseReference
-        self.translation = translation
-        self.declaration = declaration
-        self.keywords = keywords
-    }
-}
-
-/// The versioned library file bundled with the app (`answer_library_v1.json`).
-public struct AnswerLibraryFile: Codable, Sendable {
-    public let version: Int
-    public let pairs: [AnswerPair]
-    public init(version: Int, pairs: [AnswerPair]) {
-        self.version = version
-        self.pairs = pairs
-    }
-}
-
 // MARK: - Answers
 
-/// Which provider produced an answer.
+/// Which provider wrote an answer.
 public enum AnswerSource: String, Codable, Sendable {
-    case foundationModels = "foundation_models"
+    /// Claude, through the server proxy, for this exact thought.
     case claude
-    case curated
-}
-
-/// What a provider returns: a choice, never Scripture. The engine resolves it
-/// against the library and rejects any id it does not know.
-public struct AnswerSelection: Equatable, Sendable {
-    public let topic: Topic
-    public let pairID: String
-    /// The declaration with at most one phrase tailored to the user's words,
-    /// or nil to use the library declaration unchanged.
-    public let tailoredDeclaration: String?
-
-    public init(topic: Topic, pairID: String, tailoredDeclaration: String? = nil) {
-        self.topic = topic
-        self.pairID = pairID
-        self.tailoredDeclaration = tailoredDeclaration
-    }
+    /// The reviewed library, chosen on device.
+    case library
 }
 
 /// What a provider is asked.
 public struct AnswerRequest: Equatable, Sendable {
     public let thought: String
-    /// Topics the user picked in onboarding, used as a tie-breaker.
-    public let preferredTopics: [Topic]
-    /// Pairs shown in the last 14 days, skipped when the topic has others.
+    /// The language the answer is written in (the phone's language).
+    public let language: AppLanguage
+    /// The terrains of the topics the user picked in onboarding, used as the
+    /// tie-breaker when the on-device classifier cannot place a sentence.
+    public let preferredTerrains: [Terrain]
+    /// Library pairs shown in the last 14 days, skipped when the terrain has
+    /// others.
     public let excludedPairIDs: Set<String>
 
-    public init(thought: String, preferredTopics: [Topic] = [], excludedPairIDs: Set<String> = []) {
+    public init(thought: String, language: AppLanguage = .en,
+                preferredTerrains: [Terrain] = [], excludedPairIDs: Set<String> = []) {
         self.thought = thought
-        self.preferredTopics = preferredTopics
+        self.language = language
+        self.preferredTerrains = preferredTerrains
         self.excludedPairIDs = excludedPairIDs
     }
 }
 
-/// A resolved answer ready for the Answer screen.
+/// What a provider wrote, before the engine checks it. Never Scripture: only
+/// a reference, which the engine looks up in the bundled Bible.
+public struct WrittenAnswer: Equatable, Sendable {
+    public let terrain: Terrain
+    /// Name it: spoken to the thing.
+    public let rebuke: String
+    /// Beat it: first person, present tense.
+    public let declaration: String
+    /// Nil when the provider returned something that is not a USFM reference;
+    /// the engine then uses the library pair's verse and declaration.
+    public let reference: VerseReference?
+    public let language: AppLanguage
+    /// The library pair these lines came from, when they did.
+    public let pairID: String?
+
+    public init(terrain: Terrain, rebuke: String, declaration: String,
+                reference: VerseReference?, language: AppLanguage, pairID: String? = nil) {
+        self.terrain = terrain
+        self.rebuke = rebuke
+        self.declaration = declaration
+        self.reference = reference
+        self.language = language
+        self.pairID = pairID
+    }
+}
+
+/// A provider's reply.
+public enum ProviderReply: Equatable, Sendable {
+    case written(WrittenAnswer)
+    /// The writer read the thought and will not write for it (for example a
+    /// request to harm someone). Final: no fallback answer follows.
+    case declined(message: String)
+}
+
+/// A checked answer, ready for the Answer screen: three parts spoken and read
+/// in order. Name it (the rebuke), Answer it (the verse), Beat it (the
+/// declaration).
 public struct Answer: Equatable, Sendable {
     public let thought: String
-    public let pair: AnswerPair
-    /// The declaration to show and speak (tailored or the library text).
+    public let terrain: Terrain
+    public let language: AppLanguage
+    /// Name it: spoken to the thing, naming it.
+    public let rebuke: String
+    /// Beat it: the finished fact about who they are.
     public let declaration: String
-    public let isTailored: Bool
+    /// Answer it: the verse the declaration stands on.
+    public let reference: VerseReference
+    /// Looked up in the bundled Bible for `language`, never generated.
+    public let verseText: String
+    /// The reference in the user's language: "Isaías 26:3".
+    public let referenceDisplay: String
+    /// "BSB" or "RV1909".
+    public let translation: String
     public let source: AnswerSource
     public let latencyMs: Int
+    /// The library pair that supplied any part of this answer, if one did.
+    public let pairID: String?
+    /// True when a written line failed the house rules or its verse was not
+    /// found, and a reviewed line took its place.
+    public let usedReviewedLines: Bool
 
-    public init(thought: String, pair: AnswerPair, declaration: String,
-                isTailored: Bool, source: AnswerSource, latencyMs: Int) {
+    public init(thought: String, terrain: Terrain, language: AppLanguage,
+                rebuke: String, declaration: String, reference: VerseReference,
+                verseText: String, referenceDisplay: String, translation: String,
+                source: AnswerSource, latencyMs: Int, pairID: String? = nil,
+                usedReviewedLines: Bool = false) {
         self.thought = thought
-        self.pair = pair
+        self.terrain = terrain
+        self.language = language
+        self.rebuke = rebuke
         self.declaration = declaration
-        self.isTailored = isTailored
+        self.reference = reference
+        self.verseText = verseText
+        self.referenceDisplay = referenceDisplay
+        self.translation = translation
         self.source = source
         self.latencyMs = latencyMs
+        self.pairID = pairID
+        self.usedReviewedLines = usedReviewedLines
     }
+}
+
+/// What the engine hands back for a thought.
+public enum AnswerOutcome: Equatable, Sendable {
+    case answered(Answer)
+    /// Claude declined. Show the calm declined screen; nothing else is written.
+    case declined(message: String)
 }
 
 // MARK: - Stored thoughts
 
 /// A captured thought as the app stores it. Value type; the Core Data store
 /// maps to and from it so nothing above the storage layer sees managed objects.
+///
+/// Records written by v1 (curated topics, NIV text) stay readable: they have a
+/// `topic` and no `terrain`, `rebuke`, `reference` or `language`. New records
+/// fill the new fields and leave `topic` nil.
 public struct ThoughtRecord: Equatable, Hashable, Sendable, Identifiable {
     public let id: UUID
     public var text: String
-    public var topic: Topic
+    /// v1 only. Nil on records written by the new engine.
+    public var topic: Topic?
+    public var terrain: Terrain?
+    public var language: AppLanguage?
+    /// Name it. Empty on v1 records.
+    public var rebuke: String
+    /// USFM reference. Nil on v1 records.
+    public var reference: VerseReference?
+    /// The library pair that supplied the answer, or "" when Claude wrote it.
     public var pairID: String
+    /// The verse text as shown when the thought was captured.
     public var verseText: String
+    /// The reference as displayed when captured ("Isaías 26:3"); on v1
+    /// records the English reference ("Philippians 4:6").
     public var verseReference: String
+    /// "BSB", "RV1909"; "NIV" on v1 records.
     public var translation: String
+    /// Beat it.
     public var declaration: String
     public var createdAt: Date
     /// Times the declaration was spoken for this thought. The Home counter is
@@ -176,14 +215,19 @@ public struct ThoughtRecord: Equatable, Hashable, Sendable, Identifiable {
     /// count against the free allowance.
     public var isOnboardingCapture: Bool
 
-    public init(id: UUID = UUID(), text: String, topic: Topic, pairID: String,
-                verseText: String, verseReference: String, translation: String,
+    public init(id: UUID = UUID(), text: String, topic: Topic? = nil, terrain: Terrain? = nil,
+                language: AppLanguage? = nil, rebuke: String = "", reference: VerseReference? = nil,
+                pairID: String = "", verseText: String, verseReference: String, translation: String,
                 declaration: String, createdAt: Date = Date(), timesSpoken: Int = 1,
                 lastSpokenAt: Date? = Date(), isOvercome: Bool = false,
                 overcomeAt: Date? = nil, isOnboardingCapture: Bool = false) {
         self.id = id
         self.text = text
         self.topic = topic
+        self.terrain = terrain
+        self.language = language
+        self.rebuke = rebuke
+        self.reference = reference
         self.pairID = pairID
         self.verseText = verseText
         self.verseReference = verseReference
@@ -198,11 +242,17 @@ public struct ThoughtRecord: Equatable, Hashable, Sendable, Identifiable {
     }
 
     public init(answer: Answer, createdAt: Date = Date(), isOnboardingCapture: Bool = false) {
-        self.init(text: answer.thought, topic: answer.pair.topic, pairID: answer.pair.id,
-                  verseText: answer.pair.verseText, verseReference: answer.pair.verseReference,
-                  translation: answer.pair.translation, declaration: answer.declaration,
+        self.init(text: answer.thought, topic: nil, terrain: answer.terrain, language: answer.language,
+                  rebuke: answer.rebuke, reference: answer.reference, pairID: answer.pairID ?? "",
+                  verseText: answer.verseText, verseReference: answer.referenceDisplay,
+                  translation: answer.translation, declaration: answer.declaration,
                   createdAt: createdAt, timesSpoken: 1, lastSpokenAt: createdAt,
                   isOnboardingCapture: isOnboardingCapture)
+    }
+
+    /// The terrain for analytics: the stored one, or a v1 topic's terrain.
+    public var effectiveTerrain: Terrain? {
+        terrain ?? topic?.terrain
     }
 }
 

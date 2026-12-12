@@ -17,7 +17,6 @@ final class SettingsViewModel: ObservableObject {
     @Published private(set) var remindersEnabled: Bool
     @Published private(set) var hardestHour: Int
     @Published private(set) var remindersPerDay: Int
-    @Published private(set) var translation: BibleTranslation
     @Published private(set) var isSubscribed: Bool
     @Published private(set) var isRestoring = false
     @Published var restoreOutcome: RestoreOutcome?
@@ -35,7 +34,6 @@ final class SettingsViewModel: ObservableObject {
         self.remindersEnabled = current.remindersEnabled
         self.hardestHour = current.hardestHour
         self.remindersPerDay = current.remindersPerDay
-        self.translation = current.translation
         self.isSubscribed = environment.subscriptions.isSubscribedNow
     }
 
@@ -46,7 +44,6 @@ final class SettingsViewModel: ObservableObject {
         remindersEnabled = current.remindersEnabled
         hardestHour = current.hardestHour
         remindersPerDay = current.remindersPerDay
-        translation = current.translation
         isSubscribed = environment.subscriptions.isSubscribedNow
     }
 
@@ -83,16 +80,6 @@ final class SettingsViewModel: ObservableObject {
         guard clamped != remindersPerDay else { return }
         remindersPerDay = clamped
         environment.settings.update { $0.remindersPerDay = clamped }
-        reschedule()
-    }
-
-    // MARK: - Translation
-
-    func setTranslation(_ newValue: BibleTranslation) {
-        guard newValue != translation else { return }
-        translation = newValue
-        environment.settings.update { $0.translation = newValue }
-        // Reminder bodies may carry verse text, so keep them in step.
         reschedule()
     }
 

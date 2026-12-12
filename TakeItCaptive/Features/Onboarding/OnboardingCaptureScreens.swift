@@ -6,10 +6,14 @@
 //
 //    Name it and answer it: the Home prompt with their topic's example
 //    thought pre-filled. It goes through the real capture service, so safety
-//    runs first; a crisis entry shows the crisis screen and stops here.
-//    Beat it: they speak the declaration out loud on the shared mic
-//    (HoldToSpeakMic). The mark's gold bubble rises, the counter lands on 1,
-//    and 1.5 seconds later the App Store rating prompt is requested.
+//    runs first; a crisis entry shows the crisis screen and stops here, and a
+//    decline from Claude shows its calm message with no answer. The answer
+//    shows its three parts in order: Name it (the rebuke), Answer it (the
+//    verse from the bundled Bible), Beat it (the declaration, in gold).
+//    Beat it: they say the rebuke, then the declaration, out loud on the
+//    shared mic (HoldToSpeakMic). The mark's gold bubble rises, the counter
+//    lands on 1, and 1.5 seconds later the App Store rating prompt is
+//    requested.
 //    Reminder: 5 times a day weighted to their hardest time, then the iOS
 //    permission prompt.
 //
@@ -32,12 +36,18 @@ struct OnboardingNameItScreen: View {
         VStack(spacing: 0) {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: OnboardingMetrics.section) {
-                    ThemeEyebrow(model.answer == nil ? "NAME IT" : "ANSWER IT")
+                    ThemeEyebrow(model.answer == nil
+                                 ? String(localized: "Name it")
+                                 : String(localized: "It is written"))
                         .themeAppear(visible)
                     if let answer = model.answer {
                         answerCard(answer)
                     } else {
                         prompt
+                        if let declined = model.declinedMessage {
+                            declinedCard(declined)
+                                .transition(.opacity)
+                        }
                     }
                     if let message = model.errorMessage {
                         Text(message)
@@ -56,16 +66,16 @@ struct OnboardingNameItScreen: View {
 
             VStack(spacing: Theme.Space.xs) {
                 if model.answer == nil {
-                    GoldButton(title: "Answer it", isLoading: model.isAnswering) {
+                    GoldButton(title: String(localized: "Answer it"), isLoading: model.isAnswering) {
                         focused = false
                         Task { await model.submitThought() }
                     }
                     .disabled(model.thoughtText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 } else {
-                    GoldButton(title: "Now beat it") {
+                    GoldButton(title: String(localized: "Now beat it")) {
                         model.advance(from: .nameIt)
                     }
-                    QuietButton(title: "Change the thought") {
+                    QuietButton(title: String(localized: "Change the thought")) {
                         model.editThoughtAgain()
                     }
                 }
@@ -74,10 +84,31 @@ struct OnboardingNameItScreen: View {
             .padding(.bottom, Theme.Space.screenBottom)
         }
         .animation(.easeInOut(duration: 0.35), value: model.answer)
+        .animation(.easeOut(duration: 0.25), value: model.declinedMessage)
+        .onChange(of: model.thoughtText) { _, _ in model.thoughtTextDidChange() }
         .onAppear {
             model.prepareThought()
             visible = true
         }
+    }
+
+    /// Claude would not write for this thought: a calm word, no answer.
+    private func declinedCard(_ message: String) -> some View {
+        HStack(alignment: .top, spacing: Theme.Space.s) {
+            Image(systemName: "hand.raised.fill")
+                .font(.system(size: 16, weight: .regular))
+                .foregroundStyle(Theme.Colors.cloudLight)
+                .accessibilityHidden(true)
+            Text(message)
+                .themeText(.body)
+                .foregroundStyle(Theme.Colors.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+        }
+        .padding(Theme.Space.card)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .premiumGlass(cornerRadius: Theme.Radius.large)
+        .accessibilityElement(children: .combine)
     }
 
     /// The Home prompt, pre-filled with the example thought for their first topic.
@@ -102,10 +133,17 @@ struct OnboardingNameItScreen: View {
                 .accessibilityLabel("The thought")
                 .accessibilityHint("Edit it to say it your way, then tap Answer it.")
                 .themeAppear(visible, delay: 0.8)
+            // The same honesty line as Home: it is sent for this one answer.
+            Text("Your thought is sent to write your answer, then forgotten. It's never stored on our server.")
+                .themeText(.caption)
+                .foregroundStyle(Theme.Colors.muted)
+                .fixedSize(horizontal: false, vertical: true)
+                .themeAppear(visible, delay: 1.0)
         }
     }
 
-    /// The real verse and declaration, labeled "It is written".
+    /// The real answer, labeled "It is written": the thought, then its three
+    /// parts in order (Name it, Answer it, Beat it).
     private func answerCard(_ answer: Answer) -> some View {
         VStack(alignment: .leading, spacing: Theme.Space.l) {
             Text("\u{201C}\(answer.thought)\u{201D}")
@@ -113,30 +151,11 @@ struct OnboardingNameItScreen: View {
                 .foregroundStyle(Theme.Colors.muted)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityLabel("Your thought: \(answer.thought)")
-            VStack(alignment: .leading, spacing: Theme.Space.s) {
-                ThemeEyebrow("IT IS WRITTEN")
-                Text(answer.pair.verseText)
-                    .themeText(.verse)
-                    .foregroundStyle(Theme.Colors.textPrimary)
-                    .fixedSize(horizontal: false, vertical: true)
-                OnboardingReference("\(answer.pair.verseReference) \u{00B7} \(answer.pair.translation)")
-                    .padding(.top, Theme.Space.xxs)
-            }
-            .accessibilityElement(children: .combine)
             Rectangle()
                 .fill(Theme.Colors.hairline)
                 .frame(height: 1)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: Theme.Space.xs) {
-                Text("Speak this")
-                    .themeText(.eyebrow)
-                    .foregroundStyle(Theme.Colors.textSecondary)
-                Text(answer.declaration)
-                    .themeText(.declaration)
-                    .foregroundStyle(Theme.Gradients.goldText)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .accessibilityElement(children: .combine)
+            AnswerParts(answer: answer, size: .compact)
         }
         .padding(Theme.Space.l)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -180,8 +199,6 @@ struct OnboardingBeatItScreen: View {
                         .frame(width: 120, height: 120)
                         .themeAppear(visible)
                     VStack(spacing: Theme.Space.s) {
-                        ThemeEyebrow("BEAT IT")
-                            .themeAppear(visible)
                         Text(isSpoken ? "Taken captive." : "Speak it out loud.")
                             .themeText(.title)
                             .foregroundStyle(Theme.Colors.textPrimary)
@@ -193,12 +210,9 @@ struct OnboardingBeatItScreen: View {
                             .themeAppear(visible, delay: 0.2)
                     }
                     if let answer = model.answer {
-                        Text(answer.declaration)
-                            .themeText(.declaration)
-                            .foregroundStyle(Theme.Gradients.goldText)
-                            .multilineTextAlignment(.center)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .themeAppear(visible, delay: 0.5)
+                        // Name it, Answer it, Beat it. They say the rebuke,
+                        // then the declaration.
+                        SpokenAnswerParts(answer: answer, appeared: visible)
                     }
                     if isSpoken {
                         spokenMoment
@@ -240,7 +254,7 @@ struct OnboardingBeatItScreen: View {
     @ViewBuilder
     private var bottom: some View {
         if isSpoken || model.errorMessage != nil {
-            GoldButton(title: "Continue") {
+            GoldButton(title: String(localized: "Continue")) {
                 model.advance(from: .beatIt)
             }
             .opacity(landed || model.errorMessage != nil ? 1 : 0)
@@ -248,14 +262,16 @@ struct OnboardingBeatItScreen: View {
             .animation(.easeOut(duration: 0.4), value: landed)
         } else if let answer = model.answer {
             VStack(spacing: Theme.Space.xs) {
-                HoldToSpeakMic(declaration: answer.declaration) { holdDurationMs in
+                // Paced for both spoken lines: the rebuke, then the declaration.
+                HoldToSpeakMic(declaration: SpokenAnswerParts.spokenLines(rebuke: answer.rebuke,
+                                                                           declaration: answer.declaration)) { holdDurationMs in
                     spokeByTap = false
                     Task { await model.completeSpoken(holdDurationMs: holdDurationMs) }
                 }
                 .disabled(model.isSavingSpoken)
                 // The tap alternative for anyone who can't hold the mic. The
                 // speaking is still out loud; nothing is recorded either way.
-                QuietButton(title: "I said it out loud") {
+                QuietButton(title: String(localized: "I said it out loud")) {
                     spokeByTap = true
                     Task { await model.completeSpoken(holdDurationMs: 0) }
                 }
@@ -263,7 +279,7 @@ struct OnboardingBeatItScreen: View {
             }
         } else {
             // No answer to speak (should not happen): don't strand them.
-            GoldButton(title: "Continue") {
+            GoldButton(title: String(localized: "Continue")) {
                 model.advance(from: .beatIt)
             }
         }
@@ -321,7 +337,7 @@ struct OnboardingReminderScreen: View {
         VStack(spacing: 0) {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: OnboardingMetrics.section) {
-                    ThemeEyebrow("SPEAK IT AGAIN")
+                    ThemeEyebrow(String(localized: "Speak it again"))
                         .themeAppear(visible)
                     VStack(alignment: .leading, spacing: Theme.Space.s) {
                         // The owner is choosing new wording for this headline;
@@ -345,10 +361,10 @@ struct OnboardingReminderScreen: View {
             .scrollBounceBehavior(.basedOnSize)
 
             VStack(spacing: Theme.Space.xs) {
-                GoldButton(title: "Yes, send it to me", isLoading: model.isRequestingReminders) {
+                GoldButton(title: String(localized: "Yes, send it to me"), isLoading: model.isRequestingReminders) {
                     Task { await model.decideReminders(allow: true) }
                 }
-                QuietButton(title: "Not now", style: .plain) {
+                QuietButton(title: String(localized: "Not now"), style: .plain) {
                     Task { await model.decideReminders(allow: false) }
                 }
                 .disabled(model.isRequestingReminders)

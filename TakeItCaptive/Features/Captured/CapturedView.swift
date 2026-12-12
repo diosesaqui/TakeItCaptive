@@ -11,7 +11,8 @@ import CaptiveCore
 ///   0.95 s  the counter rolls up to the new total; the capture haptic lands
 ///           with it and the number gives a small pop
 ///   1.35 s  "Taken captive" in Playfair takes the thought's place
-///   1.90 s  the SpeakLife bridge card (when due) and Done
+///   1.90 s  the answer's three parts (Name it, Answer it, Beat it), the
+///           SpeakLife bridge card (when due) and Done
 ///
 /// About 2.3 s in all. Under Reduce Motion the same beats play as plain
 /// fades, with no drift, rise, roll or pop.
@@ -37,28 +38,53 @@ struct CapturedView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Spacer(minLength: Theme.Space.l)
+            GeometryReader { proxy in
+                ScrollView(showsIndicators: false) {
+                    VStack(spacing: 0) {
+                        Spacer(minLength: Theme.Space.l)
 
-            ZStack {
-                DissolvingThoughtText(text: model.result.record.text,
-                                      dissolving: dissolving,
-                                      reduceMotion: reduceMotion)
-                    .accessibilityHidden(true)
+                        ZStack {
+                            DissolvingThoughtText(text: model.result.record.text,
+                                                  dissolving: dissolving,
+                                                  reduceMotion: reduceMotion)
+                                .accessibilityHidden(true)
 
-                Text("Taken captive")
-                    .themeText(.display)
-                    .foregroundColor(Theme.Colors.textPrimary)
-                    .multilineTextAlignment(.center)
-                    .themeAppear(showTitle)
-                    .accessibilityAddTraits(.isHeader)
-                    .accessibilityHidden(!showTitle)
+                            Text("Taken captive")
+                                .themeText(.display)
+                                .foregroundColor(Theme.Colors.textPrimary)
+                                .multilineTextAlignment(.center)
+                                .themeAppear(showTitle)
+                                .accessibilityAddTraits(.isHeader)
+                                .accessibilityHidden(!showTitle)
+                        }
+                        .padding(.horizontal, Theme.Space.screen)
+
+                        counter
+                            .padding(.top, Theme.Space.xxl)
+
+                        // What they spoke, in order: Name it, Answer it, Beat it.
+                        answerCard
+                            .padding(.top, Theme.Space.xl)
+                            .padding(.horizontal, Theme.Space.screen)
+                            .themeAppear(showFooter)
+                            .accessibilityHidden(!showFooter)
+
+                        if let placement = model.bridgePlacement {
+                            SpeakLifeBridgeCard(placement: placement)
+                                .padding(.top, Theme.Space.m)
+                                .padding(.horizontal, Theme.Space.screen)
+                                .themeAppear(showFooter)
+                                .allowsHitTesting(showFooter)
+                                .onAppear { model.bridgeCardShown() }
+                        }
+
+                        Spacer(minLength: Theme.Space.l)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .frame(minHeight: proxy.size.height)
+                }
+                .scrollBounceBehavior(.basedOnSize)
             }
-            .padding(.horizontal, Theme.Space.screen)
-
-            counter
-                .padding(.top, Theme.Space.xxl)
-
-            Spacer(minLength: Theme.Space.l)
 
             footer
                 .themeAppear(showFooter)
@@ -70,6 +96,15 @@ struct CapturedView: View {
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .navigationBar)
         .task { await play() }
+    }
+
+    /// The thought's answer on glass, compact. A v1 thought shows its verse
+    /// and declaration only.
+    private var answerCard: some View {
+        AnswerParts(record: model.result.record, size: .compact, appeared: true)
+            .padding(Theme.Space.card)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .themeCard()
     }
 
     // MARK: - Counter
@@ -103,13 +138,7 @@ struct CapturedView: View {
 
     private var footer: some View {
         VStack(spacing: Theme.Space.m) {
-            if let placement = model.bridgePlacement {
-                SpeakLifeBridgeCard(placement: placement)
-                    .padding(.horizontal, Theme.Space.screen)
-                    .onAppear { model.bridgeCardShown() }
-            }
-
-            GoldButton(title: "Done") {
+            GoldButton(title: String(localized: "Done")) {
                 router.popToRoot()
             }
             .accessibilityHint("Returns to the home screen.")

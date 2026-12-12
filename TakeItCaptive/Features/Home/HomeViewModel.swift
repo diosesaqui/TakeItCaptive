@@ -15,6 +15,10 @@ final class HomeViewModel: ObservableObject {
     @Published private(set) var isListening = false
     /// A short, plain line shown under the field (dictation problems).
     @Published var notice: String?
+    /// Claude's calm message when it will not write for a thought (for
+    /// example words against another person). Shown under the field in place
+    /// of an answer; there is no fallback answer for a decline.
+    @Published private(set) var declinedMessage: String?
 
     private let capture: CaptureHandling
     private let storage: StorageService
@@ -103,6 +107,7 @@ final class HomeViewModel: ObservableObject {
 
         isSubmitting = true
         notice = nil
+        declinedMessage = nil
         let method: InputMethod = usedVoice ? .voice : .typed
         let outcome = await capture.submit(thought: thought, inputMethod: method, isOnboarding: false)
         isSubmitting = false
@@ -115,7 +120,15 @@ final class HomeViewModel: ObservableObject {
         case .needsPaywall:
             // Keep their words so they can answer it after subscribing.
             break
+        case .declined(let message):
+            // Keep their words so they can say what is underneath it.
+            declinedMessage = message
         }
         return outcome
+    }
+
+    /// Clears the declined message once they start rewording the thought.
+    func textDidChange() {
+        if declinedMessage != nil { declinedMessage = nil }
     }
 }

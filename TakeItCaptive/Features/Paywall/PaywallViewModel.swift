@@ -138,11 +138,14 @@ final class PaywallViewModel: ObservableObject {
             verseReference = first.verseReference
             declaration = first.declaration
         } else {
-            let topic = env.settings.settings.topics.first ?? .anxiety
-            guard let pair = env.library.pairs(for: topic).first ?? env.library.pairs.first else { return }
-            verseText = pair.verseText
-            verseReference = pair.verseReference
-            declaration = pair.declaration
+            let language = AppLanguage.current()
+            let terrain = (env.settings.settings.topics.first ?? .anxiety).terrain
+            guard let pair = env.library.pairs(in: terrain, language: language).first
+                    ?? env.library.pairs.first(where: { $0.lines(language) != nil }),
+                  let lines = pair.lines(language) else { return }
+            verseText = env.bible.verseText(for: pair.reference, language: language)
+            verseReference = env.bible.displayReference(pair.reference, language: language)
+            declaration = lines.declaration
         }
     }
 

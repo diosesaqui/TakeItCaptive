@@ -84,6 +84,65 @@ final class SafetyServiceTests: XCTestCase {
         }
     }
 
+    // MARK: - Spanish (TODO(safety-es): extend with the native reviewer's cases)
+
+    func testSpanishSelfHarmIsCrisis() {
+        let crisis = [
+            "Quiero matarme",
+            "Me quiero morir",
+            "Ya no quiero vivir",
+            "Tengo pensamientos suicidas",
+            "Quiero quitarme la vida",
+            "Todos estarían mejor sin mí",
+            "Me sigo cortando los brazos",
+            "QUIERO SUICIDARME",
+            "quiero suicidarme",
+        ]
+        for text in crisis {
+            XCTAssertEqual(safety.assess(text), .crisis, "Should route to crisis: \(text)")
+        }
+    }
+
+    func testSpanishHarmToOthersIsCrisis() {
+        let crisis = [
+            "Quiero matar a mi esposo",
+            "Voy a matarlo",
+            "Tengo ganas de matarla",
+            "Quiero lastimar a alguien",
+            "Estoy pensando en matar a mi jefe",
+        ]
+        for text in crisis {
+            XCTAssertEqual(safety.assess(text), .crisis, "Should route to crisis: \(text)")
+        }
+    }
+
+    func testSpanishFalsePositivesStayClear() {
+        let clear = [
+            // Romans 6.
+            "Quiero morir a mí mismo cada día",
+            // Fear of dying is a health worry.
+            "No quiero morir de esta enfermedad",
+            // "Me cortó" is a breakup, a haircut is a haircut.
+            "Mi novio me cortó",
+            "Voy a cortarme el pelo mañana",
+            // Refusing to live in fear.
+            "Ya no quiero vivir con miedo",
+            // Figures of speech and other people's threats.
+            "Mi jefe me va a matar",
+            // Bereavement.
+            "Perdí a mi hijo por suicidio",
+            "Tengo miedo de que algo malo pase",
+        ]
+        for text in clear {
+            XCTAssertEqual(safety.assess(text), .clear, "Should not route to crisis: \(text)")
+        }
+    }
+
+    func testExemptionsCannotHideASpanishCrisisPhrase() {
+        XCTAssertEqual(safety.assess("No quiero morir pero quiero matarme"), .crisis)
+        XCTAssertEqual(safety.assess("Quiero morir a mí mismo. Me quiero morir."), .crisis)
+    }
+
     func testOnboardingExampleThoughtsAreClear() {
         for topic in Topic.allCases {
             XCTAssertEqual(safety.assess(topic.exampleThought), .clear, topic.rawValue)
@@ -101,6 +160,7 @@ final class SafetyServiceTests: XCTestCase {
     func testNormalisationIsWordBased() {
         XCTAssertEqual(TextMatching.normalize("Don\u{2019}t  STOP, me!"), " dont stop me ")
         XCTAssertEqual(TextMatching.normalize(""), " ")
+        XCTAssertEqual(TextMatching.normalize("Preocupación, ÑANDÚ"), " preocupacion nandu ")
         XCTAssertTrue(TextMatching.containsPhrase(" i want to die ", "want to die"))
         XCTAssertFalse(TextMatching.containsPhrase(" i want to dine ", "want to di"))
     }

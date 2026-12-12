@@ -172,8 +172,10 @@ struct HistoryView: View {
     }
 }
 
-/// One thought on glass: the thought in Playfair, the declaration in gold,
-/// then the verse reference and a times-spoken pill.
+/// One thought on glass: the thought in Playfair, then its answer in the
+/// order it is spoken, small: Name it (the rebuke), Answer it (the verse and
+/// its reference), Beat it (the declaration in gold), then a times-spoken
+/// pill. A v1 thought has no rebuke, so that line is left out.
 private struct HistoryCard: View {
     let record: ThoughtRecord
 
@@ -185,17 +187,45 @@ private struct HistoryCard: View {
                 .lineLimit(3)
                 .fixedSize(horizontal: false, vertical: true)
 
+            // Name it.
+            if !record.rebuke.isEmpty {
+                Text(record.rebuke)
+                    .themeText(.bodyEmphasis)
+                    .foregroundColor(Theme.Colors.textSecondary)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            // Answer it.
+            if !record.verseText.isEmpty {
+                VStack(alignment: .leading, spacing: Theme.Space.xxs) {
+                    Text(record.verseText)
+                        .font(Theme.Fonts.verse(15))
+                        .lineSpacing(4)
+                        .foregroundColor(Theme.Colors.textSecondary)
+                        .lineLimit(3)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(AnswerParts.referenceLine(record.verseReference, translation: record.translation))
+                        .themeText(.eyebrow)
+                        .foregroundColor(Theme.Colors.muted)
+                        .lineLimit(1)
+                }
+            }
+
+            // Beat it.
             Text(record.declaration)
                 .themeText(.callout)
                 .foregroundColor(record.isOvercome ? Theme.Colors.goldDim : Theme.Colors.goldText)
-                .lineLimit(2)
+                .lineLimit(3)
                 .fixedSize(horizontal: false, vertical: true)
 
             HStack(alignment: .center, spacing: Theme.Space.xs) {
-                Text(record.verseReference)
-                    .themeText(.eyebrow)
-                    .foregroundColor(Theme.Colors.muted)
-                    .lineLimit(1)
+                if record.verseText.isEmpty {
+                    Text(record.verseReference)
+                        .themeText(.eyebrow)
+                        .foregroundColor(Theme.Colors.muted)
+                        .lineLimit(1)
+                }
 
                 Spacer(minLength: Theme.Space.xs)
 

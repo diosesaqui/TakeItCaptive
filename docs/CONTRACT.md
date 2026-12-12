@@ -17,8 +17,8 @@ Fixed files:
 - `project.yml`
 
 Rules
-- iOS 17 deployment target. Foundation Models code sits behind
-  `#if canImport(FoundationModels)` and `@available(iOS 26, *)`.
+- iOS 17 deployment target. Claude (through the proxy in `/proxy`) writes
+  every answer; there is no on-device model.
 - SwiftUI + MVVM + Swift concurrency. Views hold no business logic; view
   models (`@MainActor final class ...: ObservableObject`) call services.
 - `CaptiveCore` imports Foundation only. Every type the app uses from it is
@@ -35,9 +35,9 @@ Rules
 
 Core logic (CaptiveCore)
 - `SafetyService(): SafetyChecking`
-- `AnswerEngine(library: AnswerLibrary, providers: [AnswerProvider], deadline: TimeInterval): AnswerProducing`
-- `CuratedAnswerProvider(): AnswerProvider` (never returns nil when the library has pairs)
-- `KeywordTopicClassifier` (`func classify(_ text: String, preferred: [Topic]) -> Topic`)
+- `AnswerEngine(library: AnswerLibrary, providers: [AnswerProvider], verses: VerseLookup, deadline: TimeInterval): AnswerProducing` (returns `AnswerOutcome`: `.answered(Answer)` or `.declined(message:)`)
+- `LibraryAnswerProvider(library:): AnswerProvider` (never returns nil when the library has pairs)
+- `TerrainClassifier(library:)` (`func terrain(for text: String, preferred: [Terrain]) -> Terrain`), `HouseRules`
 - `CaptureService(safety:answers:storage:entitlements:settings:analytics:): CaptureHandling`
 - `FreeAllowance` (`static let freeCapturesAfterOnboarding = 2`, `static func canCapture(isSubscribed: Bool, postOnboardingCaptures: Int) -> Bool`)
 - `BridgePolicy` (`static func shouldShowBridge(afterCaptureNumber: Int) -> Bool` → 3 and 10)
@@ -45,7 +45,7 @@ Core logic (CaptiveCore)
 - `ReminderPlanner` (pure scheduling math) — storage/reminders owner
 
 App services
-- `FoundationModelsAnswerProvider()`, `ClaudeProxyAnswerProvider(endpoint: URL?)` with `static var configuredEndpoint: URL?` (Info.plist key `ClaudeProxyURL`)
+- `ClaudeProxyAnswerProvider(endpoint: URL?, deviceID: String)` with `static var configuredEndpoint: URL?` (Info.plist key `ClaudeProxyURL`); `BibleService.shared: VerseLookup`
 - `AnalyticsService.live() -> AnalyticsTracking` (Info.plist key `PostHogAPIKey`; logs only when empty)
 - `CoreDataStorageService.shared`, `CoreDataStorageService(inMemory: true)` for previews/tests
 - `UserDefaultsSettingsStore(): SettingsStoring` (also `ObservableObject`, publishes `settings`)

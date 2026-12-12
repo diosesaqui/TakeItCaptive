@@ -10,6 +10,10 @@ public enum CaptureOutcome: Equatable, Sendable {
     case needsPaywall
     /// Show the Answer screen.
     case answered(Answer)
+    /// Claude declined to write for this thought (for example a request to
+    /// harm someone). Show the calm declined screen with this message. No
+    /// fallback answer, nothing stored, nothing counted.
+    case declined(message: String)
 }
 
 /// What happened when a declaration was spoken.

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22522" systemVersion="23F79" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithCloudKit="YES" userDefinedModelVersionIdentifier="">
+    <entity name="CDThought" representedClassName="CDThought" syncable="YES">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="text" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="topic" optional="YES" attributeType="String" defaultValueString="anxiety"/>
+        <attribute name="pairID" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="verseText" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="verseReference" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="translation" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="declaration" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="timesSpoken" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="lastSpokenAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="isOvercome" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="overcomeAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="isOnboardingCapture" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="rebuke" optional="YES" attributeType="String" defaultValueString=""/>
+        <attribute name="terrain" optional="YES" attributeType="String"/>
+        <attribute name="language" optional="YES" attributeType="String"/>
+        <attribute name="reference" optional="YES" attributeType="String"/>
+        <fetchIndex name="byID">
+            <fetchIndexElement property="id" type="Binary" order="ascending"/>
+        </fetchIndex>
+        <fetchIndex name="byCreatedAt">
+            <fetchIndexElement property="createdAt" type="Binary" order="descending"/>
+        </fetchIndex>
+    </entity>
+</model>

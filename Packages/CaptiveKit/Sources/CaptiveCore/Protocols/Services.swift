@@ -20,18 +20,21 @@ public protocol SafetyChecking: Sendable {
 
 // MARK: - Answers
 
-/// One way to choose a pair for a thought. Implementations, tried in order by
-/// `AnswerEngine`: Foundation Models (iOS 26, on device), Claude via the server
-/// proxy, and the curated keyword matcher, which never fails.
+/// One way to write the answer for a thought. Implementations, tried in
+/// order by `AnswerEngine`: Claude via the server proxy
+/// (`ClaudeProxyAnswerProvider` in the app), then the reviewed library
+/// (`LibraryAnswerProvider`), which never fails while it has pairs. A new
+/// provider is a new type, not an edit.
 public protocol AnswerProvider: Sendable {
     var source: AnswerSource { get }
-    /// Returns nil when this provider is unavailable on this device or has no
-    /// confident pick, so the engine moves on to the next one.
-    func select(for request: AnswerRequest, from library: AnswerLibrary) async throws -> AnswerSelection?
+    /// Returns nil (or throws) when this provider is unavailable or has no
+    /// usable answer, so the engine moves on. Returns `.declined` only for a
+    /// real refusal: the engine then stops and shows no answer.
+    func write(for request: AnswerRequest) async throws -> ProviderReply?
 }
 
 public protocol AnswerProducing: Sendable {
-    func answer(for request: AnswerRequest) async -> Answer
+    func answer(for request: AnswerRequest) async -> AnswerOutcome
 }
 
 // MARK: - Entitlements
@@ -67,9 +70,10 @@ public extension StorageService {
     }
 
     /// Library pairs answered within the window, so they are not repeated.
+    /// Answers Claude wrote carry no pair id and are left out.
     func recentPairIDs(within interval: TimeInterval = 14 * 24 * 3600, now: Date = Date()) async throws -> Set<String> {
         let cutoff = now.addingTimeInterval(-interval)
-        return Set(try await allThoughts().filter { $0.createdAt >= cutoff }.map(\.pairID))
+        return Set(try await allThoughts().filter { $0.createdAt >= cutoff && !$0.pairID.isEmpty }.map(\.pairID))
     }
 }
 
