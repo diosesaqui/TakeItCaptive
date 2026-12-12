@@ -1,13 +1,13 @@
 ---
 name: exceedingly-host
-description: The locked AI host for Exceedingly (God-Sized Goals), the app that takes a user's biggest goal and gives them a daily declaration and action plan. Holds his face reference, look rules, settings and render prompt so every reel, ad or slideshow shows the same person. Trigger on "Exceedingly host", "God-Sized Goals host", "Exceedingly reels/ads/content", or any request to render a person for Exceedingly. Never use him for SpeakLife or Take It Captive, or Elizabeth/Emily for Exceedingly.
+description: Franchize, the locked AI host for Exceedingly (God-Sized Goals), the app that takes a user's biggest goal and gives them a daily declaration and action plan. Holds his face reference, look rules, settings and render prompt so every reel, ad or slideshow shows the same person. Trigger on "Franchize", "Exceedingly host", "God-Sized Goals host", "Exceedingly reels/ads/content", or any request to render a person for Exceedingly. Never use him for SpeakLife or Take It Captive, or Elizabeth/Emily for Exceedingly.
 ---
 
-# The Exceedingly host
+# Franchize, the Exceedingly host
 
 **The app.** Exceedingly: God-Sized Goals (Ephesians 3:20). The user names their biggest goal and gets a daily declaration and an action plan. Loop: **Name it. Speak it. Do it.**
 
-**The host** was picked by the user on 2026-12-12 (option 1 of 3), locked exactly as generated. The user says the look is modeled on them. His name is not set yet; ask before using one on screen or in captions.
+**The host** was picked by the user on 2026-12-12 (option 1 of 3), locked exactly as generated. The user says the look is modeled on them. His on-screen name is **Franchize**.
 
 ## Locked assets
 
