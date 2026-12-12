@@ -120,4 +120,6 @@ Give a table: slot · theme · hook · keyword · post IDs. Include credits used
 
 ## Cost
 
-5 reels/day × 12 Genrok credits = **60 credits/day**. Check the balance before each batch. If it's under 60, say so and offer Grok via Higgsfield or a smaller batch.
+5 reels/day × 12 Genrok credits = **60 credits/day**. Check the Genrok balance before each batch.
+
+**Fallback (approved by the user, 2026-12-12):** if Genrok can't cover every clip (balance under 12 × clips left, or a render fails for lack of credits), render the remaining clips on Higgsfield Grok Video 1.5 (`grok_video_v15`, 9:16, 720p, 8s, no audio, same face reference and prompt; about 64 Higgsfield credits per clip). Check the Higgsfield balance first; if it can't cover them either, stop and report. Always tell the user which clips used the fallback and what each service spent, and remind them to top up Genrok. This applies to every host (Elizabeth, Emily, the Exceedingly host).

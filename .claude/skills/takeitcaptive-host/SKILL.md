@@ -16,7 +16,7 @@ description: Emily, the locked AI host for Take It Captive (iOS app that turns o
 | Face reference v1 (use this URL in renders) | `https://d8j0ntlcm91z4.cloudfront.net/user_3DRsvBazp2YFCbQEi5AD3vZknsb/hf_20261212_065311_175437bb-da1b-4e83-9e78-d5082ecb5ad9.png` |
 | Local copy | `assets/emily_v1.jpg` |
 | Higgsfield job id (for edits) | `175437bb-da1b-4e83-9e78-d5082ecb5ad9` (Soul 2.0) |
-| Video model | Genrok WAN 3.0 (`wan-3-0`), 9:16, 720p, 8s, audio off. 12 credits per clip. Seedance refuses face references. |
+| Video model | Genrok WAN 3.0 (`wan-3-0`), 9:16, 720p, 8s, audio off. 12 credits per clip. If Genrok runs short, fall back to Higgsfield Grok Video 1.5 (about 64 credits/clip), as in the hook-pan skill's Cost section. Seedance refuses face references. |
 
 ## Her look (never change these)
 - **Who she is:** a woman in her late 20s with an athletic, natural, approachable vibe. She looks like a real creator, not a model.
