@@ -14,6 +14,9 @@ import CaptiveCore
 struct FallbackOfferView: View {
     @ObservedObject var model: PaywallViewModel
 
+    /// The sheet opens exactly as tall as its content, so both buttons show.
+    @State private var contentHeight: CGFloat = 0
+
     private var offer: PlanOffer? { model.fallbackOffer }
 
     /// "$19.99 for your first year"
@@ -58,8 +61,11 @@ struct FallbackOfferView: View {
                 }
             }
             .padding(.horizontal, Theme.Space.screen)
-            .padding(.bottom, Theme.Space.screenBottom)
+            .padding(.bottom, Theme.Space.s)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { contentHeight = $0 }
         }
+        .scrollBounceBehavior(.basedOnSize)
+        .presentationDetents(contentHeight > 0 ? [.height(contentHeight)] : [.medium])
         .premiumBackground(glow: 1)
         .environment(\.colorScheme, .dark)
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)

@@ -45,12 +45,14 @@ struct HoldToSpeakMic: View {
     /// The minimum-hold and full-charge beats. Cancelled on release.
     @State private var chargeTask: Task<Void, Never>?
 
-    private let size: CGFloat = 132
+    /// The gold core's diameter.
+    private let size: CGFloat
     /// The charge ring's diameter.
     private var ringSize: CGFloat { size + 26 }
 
-    init(declaration: String, onSpoken: @escaping (Int) -> Void) {
+    init(declaration: String, size: CGFloat = 132, onSpoken: @escaping (Int) -> Void) {
         self.declaration = declaration
+        self.size = size
         self.onSpoken = onSpoken
     }
 
@@ -102,14 +104,14 @@ struct HoldToSpeakMic: View {
                         radius: isPressing ? 26 : 16, x: 0, y: isPressing ? 4 : 8)
 
                 Image(systemName: isFull ? "checkmark" : "mic.fill")
-                    .font(.system(size: 42, weight: .semibold))
+                    .font(.system(size: size * 0.32, weight: .semibold))
                     .foregroundColor(Theme.Colors.ink)
                     .contentTransition(.symbolEffect(.replace))
                     .accessibilityHidden(true)
 
                 MicBurst(trigger: burstID, reduceMotion: reduceMotion)
             }
-            .frame(width: size + 80, height: size + 80)
+            .frame(width: size + 80, height: size < 100 ? size + 44 : size + 80)
             .scaleEffect(isPressing && !reduceMotion ? 1.05 : 1)
             .animation(Theme.Motion.press, value: isPressing)
             .contentShape(Circle())

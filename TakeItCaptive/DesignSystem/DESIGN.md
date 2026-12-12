@@ -46,6 +46,8 @@ Sizes scale with Dynamic Type; line spacing scales too. `Theme.Fonts.*` still wo
 - Pin bottom buttons with `.pinnedActions { GoldButton(...) }` on the ScrollView (or the GeometryReader
   around it): `.safeAreaInset(edge: .bottom)` with the fade behind, side and bottom margins included.
   Never a ZStack overlay or a VStack under the scroll view: content must always scroll clear of the button.
+- `CuedScroll { ... }.pinnedActions { ... }`: a screen of text above pinned buttons. The space above shrinks
+  before anything scrolls; if it still doesn't fit, the bottom edge fades and a chevron says there is more.
 - `GlassButton(title:systemImage:action:)`: secondary actions. `QuietButton(title:style:action:)`:
   the choice under a GoldButton; `.glass` (default) or `.plain` for a bare "Not now".
 - Custom tappables: `.buttonStyle(GoldPressStyle(scale:haptic:))`, haptic `.off`, `.selection`, `.confirm`.

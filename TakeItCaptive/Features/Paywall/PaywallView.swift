@@ -68,7 +68,6 @@ struct PaywallView: View {
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .sheet(isPresented: $model.showsFallback) {
             FallbackOfferView(model: model)
-                .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
                 .presentationCornerRadius(Theme.Radius.xLarge)
         }
@@ -431,12 +430,12 @@ struct PaywallView: View {
             GoldHalo(shape: planShape, strength: model.state == .ready ? 0.22 : 0)
         }
         .overlay(alignment: .top) {
-            if model.state == .ready {
-                planTag
-                    .alignmentGuide(VerticalAlignment.top) { dimensions in
-                        dimensions[VerticalAlignment.center]
-                    }
+            // The guide sits outside the condition; inside it the overlay
+            // ignores it and the tag drops onto the plan's name.
+            VStack(spacing: 0) {
+                if model.state == .ready { planTag }
             }
+            .alignmentGuide(VerticalAlignment.top) { $0.height / 2 }
         }
         .animation(.easeOut(duration: 0.3), value: model.state)
     }

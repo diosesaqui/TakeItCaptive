@@ -282,11 +282,11 @@ struct SpeechBubbleShape: Shape {
         path.addLine(to: CGPoint(x: x1, y: y1 - corner))
         path.addArc(tangent1End: CGPoint(x: x1, y: y1), tangent2End: CGPoint(x: tailRight, y: y1), radius: corner)
         path.addQuadCurve(to: tip,
-                          control: CGPoint(x: tailRight + (tip.x - tailRight) * 0.15,
-                                           y: y1 + tailHeight * 0.65))
+                          control: CGPoint(x: tailRight + (tip.x - tailRight) * 0.55,
+                                           y: y1 + tailHeight * 0.45))
         path.addQuadCurve(to: CGPoint(x: tailLeft, y: y1),
-                          control: CGPoint(x: tailLeft + (tip.x - tailLeft) * 0.55,
-                                           y: y1 + tailHeight * 0.30))
+                          control: CGPoint(x: tailLeft + (tip.x - tailLeft) * 0.40,
+                                           y: y1 + tailHeight * 0.75))
         path.addLine(to: CGPoint(x: x0 + corner, y: y1))
         path.addArc(tangent1End: CGPoint(x: x0, y: y1), tangent2End: CGPoint(x: x0, y: y1 - corner), radius: corner)
         path.addLine(to: CGPoint(x: x0, y: y0 + corner))

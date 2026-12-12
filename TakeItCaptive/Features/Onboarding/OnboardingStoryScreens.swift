@@ -34,29 +34,23 @@ enum OnboardingMetrics {
 /// of the inheritance arm's counter and why screens.
 struct OnboardingPage<Content: View>: View {
     let cta: String
-    var ctaVisible: Bool = true
+    var ctaVisible: Bool
+    /// Space between the blocks; tighter on the fullest screens.
+    var spacing: CGFloat
     let onNext: () -> Void
     @ViewBuilder let content: () -> Content
 
-    init(cta: String, ctaVisible: Bool = true, onNext: @escaping () -> Void,
-         @ViewBuilder content: @escaping () -> Content) {
+    init(cta: String, ctaVisible: Bool = true, spacing: CGFloat = OnboardingMetrics.section,
+         onNext: @escaping () -> Void, @ViewBuilder content: @escaping () -> Content) {
         self.cta = cta
         self.ctaVisible = ctaVisible
+        self.spacing = spacing
         self.onNext = onNext
         self.content = content
     }
 
     var body: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(alignment: .leading, spacing: OnboardingMetrics.section) {
-                content()
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, Theme.Space.screen)
-            .padding(.top, OnboardingMetrics.top)
-            .padding(.bottom, Theme.Space.l)
-        }
-        .scrollBounceBehavior(.basedOnSize)
+        CuedScroll(spacing: spacing, cueVisible: ctaVisible, content: content)
         .pinnedActions {
             GoldButton(title: cta, action: onNext)
                 .opacity(ctaVisible ? 1 : 0)
@@ -555,7 +549,7 @@ struct OnboardingBadNewsScreen: View {
     }
 
     var body: some View {
-        OnboardingPage(cta: String(localized: "Why does this happen?"), ctaVisible: landed, onNext: onNext) {
+        OnboardingPage(cta: String(localized: "Why does this happen?"), ctaVisible: landed, spacing: Theme.Space.m, onNext: onNext) {
             ThemeEyebrow(String(localized: "THE BAD NEWS"))
                 .themeAppear(visible)
             OnboardingTitle("Fear is taking more than you think.")
@@ -765,25 +759,23 @@ struct OnboardingYourTurnScreen: View {
     ]
 
     var body: some View {
-        OnboardingPage(cta: String(localized: "Show me"), onNext: onNext) {
+        OnboardingPage(cta: String(localized: "Show me"), spacing: Theme.Space.m, onNext: onNext) {
             ThemeEyebrow(String(localized: "YOUR TURN"))
                 .themeAppear(visible)
             OnboardingTitle("Take every thought captive.")
                 .themeAppear(visible, delay: 0.3)
             OnboardingVerseCard(BundledVerse(ScriptureRef.corinthians2v10v5))
                 .themeAppear(visible, delay: 0.9)
-            VStack(alignment: .leading, spacing: Theme.Space.l) {
+            VStack(alignment: .leading, spacing: Theme.Space.s) {
                 ForEach(steps.indices, id: \.self) { index in
                     stepRow(steps[index])
                         .themeAppear(visible, delay: 1.5 + Double(index) * 0.5)
                 }
             }
-            .padding(.top, Theme.Space.xs)
             Text("Every thought you don't answer, you agree with.")
                 .themeText(.headline)
                 .foregroundStyle(Theme.Colors.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, Theme.Space.xs)
                 .themeAppear(visible, delay: 3.1)
         }
         .task {

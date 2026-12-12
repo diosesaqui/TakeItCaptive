@@ -40,51 +40,42 @@ struct CapturedView: View {
     }
 
     var body: some View {
-        GeometryReader { proxy in
-            ScrollView(showsIndicators: false) {
-                VStack(spacing: 0) {
-                    // The cloud waits; the gold bubble rises as the thought
-                    // dissolves. Silent: the one capture haptic lands with
-                    // the counter.
-                    CaptiveMark(revealed: markRevealed, glow: true, haptic: false)
-                        .frame(width: 120, height: 120)
+        // Vertically centered when it fits, scrolling when it doesn't (the
+        // SpeakLife card on a small iPhone, large text).
+        CuedScroll(alignment: .center, spacing: 0, centered: true, cueVisible: showFooter) {
+            // The cloud waits; the gold bubble rises as the thought
+            // dissolves. Silent: the one capture haptic lands with
+            // the counter.
+            CaptiveMark(revealed: markRevealed, glow: true, haptic: false)
+                .frame(width: 120, height: 120)
 
-                    ZStack {
-                        DissolvingThoughtText(text: model.result.record.text,
-                                              dissolving: dissolving,
-                                              reduceMotion: reduceMotion)
-                            .accessibilityHidden(true)
+            ZStack {
+                DissolvingThoughtText(text: model.result.record.text,
+                                      dissolving: dissolving,
+                                      reduceMotion: reduceMotion)
+                    .accessibilityHidden(true)
 
-                        Text("Taken captive.")
-                            .themeText(.display)
-                            .foregroundColor(Theme.Colors.textPrimary)
-                            .multilineTextAlignment(.center)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .themeAppear(showTitle)
-                            .accessibilityAddTraits(.isHeader)
-                            .accessibilityHidden(!showTitle)
-                    }
-                    .padding(.top, Theme.Space.xl)
-                    .padding(.horizontal, Theme.Space.screen)
-
-                    counter
-                        .padding(.top, Theme.Space.xl)
-
-                    if let placement = model.bridgePlacement {
-                        SpeakLifeBridgeCard(placement: placement)
-                            .padding(.top, Theme.Space.xxl)
-                            .padding(.horizontal, Theme.Space.screen)
-                            .themeAppear(showFooter)
-                            .allowsHitTesting(showFooter)
-                            .onAppear { model.bridgeCardShown() }
-                    }
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, Theme.Space.xl)
-                // Vertically centered when it fits, scrolling when it doesn't.
-                .frame(minHeight: proxy.size.height)
+                Text("Taken captive.")
+                    .themeText(.display)
+                    .foregroundColor(Theme.Colors.textPrimary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .themeAppear(showTitle)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityHidden(!showTitle)
             }
-            .scrollBounceBehavior(.basedOnSize)
+            .padding(.top, Theme.Space.xl)
+
+            counter
+                .padding(.top, Theme.Space.xl)
+
+            if let placement = model.bridgePlacement {
+                SpeakLifeBridgeCard(placement: placement)
+                    .padding(.top, Theme.Space.xxl)
+                    .themeAppear(showFooter)
+                    .allowsHitTesting(showFooter)
+                    .onAppear { model.bridgeCardShown() }
+            }
         }
         .pinnedActions {
             GoldButton(title: String(localized: "Done")) {
@@ -119,7 +110,6 @@ struct CapturedView: View {
 
             CounterCaption(count: displayedTotal)
         }
-        .padding(.horizontal, Theme.Space.screen)
         // The bloom glows behind without taking any room in the layout.
         .background {
             CaptureBloom(active: bloom, reduceMotion: reduceMotion)
