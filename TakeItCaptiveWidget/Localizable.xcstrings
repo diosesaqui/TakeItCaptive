@@ -1,0 +1,166 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Clear for %lld hours": {
+      "comment": "Widget line after a storm was broken: whole hours of clear sky left.",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Clear for %lld hour"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Clear for %lld hours"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Despejado por %lld hora"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Despejado por %lld horas"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Clouds gathering": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clouds gathering"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se juntan las nubes"
+          }
+        }
+      },
+      "comment": "Widget line, 24 hours after the last storm was broken."
+    },
+    "Face your first storm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face your first storm"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enfrenta tu primera tormenta"
+          }
+        }
+      },
+      "comment": "Widget line before the player has broken a storm."
+    },
+    "Storm building": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storm building"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se forma la tormenta"
+          }
+        }
+      },
+      "comment": "Widget line, 48 hours after the last storm was broken."
+    },
+    "Storm raging": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storm raging"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tormenta ruge"
+          }
+        }
+      },
+      "comment": "Widget line, 4 days or more after the last storm was broken."
+    },
+    "Tap to speak to it": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to speak to it"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca para hablarle"
+          }
+        }
+      },
+      "comment": "Second line on the medium widget: a tap opens a storm round."
+    },
+    "Your sky": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your sky"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu cielo"
+          }
+        }
+      },
+      "comment": "Widget name in the widget gallery, and the heading on the Lock Screen widget."
+    },
+    "Your sky at a glance. Tap it to speak to the storm.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your sky at a glance. Tap it to speak to the storm."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu cielo de un vistazo. Tócalo para hablarle a la tormenta."
+          }
+        }
+      },
+      "comment": "Widget description in the widget gallery."
+    }
+  },
+  "version": "1.0"
+}

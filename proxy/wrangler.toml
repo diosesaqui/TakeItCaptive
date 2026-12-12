@@ -1,0 +1,21 @@
+# Cloudflare Worker that writes Take It Captive's answers with Claude.
+# Deploy from this folder:
+#   npx wrangler deploy
+#   npx wrangler secret put ANTHROPIC_API_KEY
+# The API key is a Worker secret. It is never written in this file or the app.
+name = "takeitcaptive-proxy"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# Per-device rate limit (keyed by the app's anonymous device id):
+# 20 answers per minute. Nothing is stored.
+[[ratelimits]]
+name = "DEVICE_LIMITER"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 20
+  period = 60
+
+# No request logging: the thought is never stored or logged.
+[observability]
+enabled = false

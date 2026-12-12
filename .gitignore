@@ -3,7 +3,8 @@ xcuserdata/
 DerivedData/
 .build/
 .swiftpm/
-*.xcodeproj/
-!*.xcodeproj/project.pbxproj
 *.xcworkspace/xcuserdata/
 build/
+
+# Local secrets (see Config/Secrets.example.xcconfig)
+Config/Secrets.xcconfig

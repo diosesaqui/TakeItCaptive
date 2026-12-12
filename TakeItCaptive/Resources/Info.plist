@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Bundle -->
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<!-- English and Spanish at launch. Interface text lives in
+	     Resources/Localizable.xcstrings; the display name ("Cautivo" in
+	     Spanish) and the permission texts below in Resources/InfoPlist.xcstrings.
+	     The values here are the English fallbacks. -->
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>es</string>
+	</array>
+	<key>CFBundleDisplayName</key>
+	<string>Take It Captive</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+
+	<!-- Permissions. The Home mic and Speak it use on-device speech
+	     recognition; no audio is recorded to disk or sent anywhere. -->
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Take It Captive uses the microphone so you can say your thought and speak your declaration out loud. Your audio stays on your iPhone and is never stored.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Take It Captive turns what you say into text on your iPhone. Your audio stays on your device and is never stored.</string>
+
+	<!-- takeitcaptive://storm opens a storm round (the widget uses
+	     takeitcaptive://storm?from=widget; see StormDeepLink). -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>CFBundleURLName</key>
+			<string>com.Franchiz.TakeItCaptive</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>takeitcaptive</string>
+			</array>
+		</dict>
+	</array>
+
+	<!-- Lets canOpenURL check whether SpeakLife is installed (bridge card). -->
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>speaklife</string>
+	</array>
+
+
+	<!-- Configuration read at runtime. Nothing secret lives here: the Claude
+	     API key stays on the server proxy, and a PostHog project key is a
+	     public, write-only key.
+	     Both values come from Config/Secrets.xcconfig (gitignored). ClaudeProxyURL: empty
+	     means the app answers from the reviewed library (answer_library_v2.json).
+	     PostHogAPIKey: empty means analytics only log. -->
+	<key>ClaudeProxyURL</key>
+	<string>$(CLAUDE_PROXY_URL)</string>
+	<key>PostHogAPIKey</key>
+	<string>$(POSTHOG_API_KEY)</string>
+	<key>PostHogHost</key>
+	<string>$(POSTHOG_HOST)</string>
+
+	<!-- UI -->
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+	</dict>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+	<key>UIApplicationSupportsIndirectInputEvents</key>
+	<true/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UIUserInterfaceStyle</key>
+	<string>Dark</string>
+	<key>UIStatusBarStyle</key>
+	<string>UIStatusBarStyleLightContent</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>PlayfairDisplay-Variable.ttf</string>
+		<string>Poppins-Regular.ttf</string>
+		<string>Poppins-Medium.ttf</string>
+		<string>Poppins-SemiBold.ttf</string>
+		<string>Poppins-Bold.ttf</string>
+	</array>
+</dict>
+</plist>
