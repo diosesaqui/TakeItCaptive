@@ -139,6 +139,29 @@ final class CaptureServiceTests: XCTestCase {
                        "The paywall attempt never reaches the answer engine")
     }
 
+    func testAnswersLeftUnspokenStillUseTheAllowance() async throws {
+        let h = makeHarness(subscribed: false, records: [try record(isOnboarding: true, timesSpoken: 2)])
+
+        for _ in 0..<FreeAllowance.freeCapturesAfterOnboarding {
+            let outcome = await h.service.submit(thought: "I'm so anxious", inputMethod: .typed, isOnboarding: false)
+            XCTAssertNotNil(answered(outcome))
+            // They read the answer and leave without holding to speak it.
+        }
+
+        let blocked = await h.service.submit(thought: "I'm so anxious", inputMethod: .typed, isOnboarding: false)
+        XCTAssertEqual(blocked, .needsPaywall)
+        XCTAssertEqual(h.settings.settings.answersGivenAfterOnboarding, FreeAllowance.freeCapturesAfterOnboarding)
+        let stored = await h.storage.records.count
+        XCTAssertEqual(stored, 1, "Unspoken answers are never stored")
+    }
+
+    func testSettingsSavedBeforeTheAnswerCountStillLoad() throws {
+        let old = #"{"name":"Ana","topics":[],"hardestHour":21,"remindersPerDay":5,"wakeHour":7,"sleepHour":22,"translation":"NIV","hasCompletedOnboarding":true,"remindersEnabled":false}"#
+        let settings = try JSONDecoder().decode(UserSettings.self, from: Data(old.utf8))
+        XCTAssertTrue(settings.hasCompletedOnboarding)
+        XCTAssertEqual(settings.answersGivenAfterOnboarding, 0)
+    }
+
     func testSubscriberIsNeverSentToThePaywall() async throws {
         let h = makeHarness(subscribed: true, records: (0..<12).map { _ in try! record(daysAgo: 30) })
         let outcome = await h.service.submit(thought: "I'm so anxious", inputMethod: .typed, isOnboarding: false)

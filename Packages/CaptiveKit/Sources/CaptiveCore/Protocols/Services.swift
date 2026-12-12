@@ -91,13 +91,16 @@ public struct UserSettings: Codable, Equatable, Sendable {
     public var translation: BibleTranslation
     public var hasCompletedOnboarding: Bool
     public var remindersEnabled: Bool
+    /// Answers handed out after onboarding, spoken or not. The free allowance
+    /// counts these, so leaving an answer without speaking it still uses it.
+    public var answersGivenAfterOnboarding: Int
 
     public static let remindersPerDayRange = 3...10
 
     public init(name: String = "", topics: [Topic] = [], hardestHour: Int = 21,
                 remindersPerDay: Int = 5, wakeHour: Int = 7, sleepHour: Int = 22,
                 translation: BibleTranslation = .niv, hasCompletedOnboarding: Bool = false,
-                remindersEnabled: Bool = false) {
+                remindersEnabled: Bool = false, answersGivenAfterOnboarding: Int = 0) {
         self.name = name
         self.topics = topics
         self.hardestHour = hardestHour
@@ -108,6 +111,28 @@ public struct UserSettings: Codable, Equatable, Sendable {
         self.translation = translation
         self.hasCompletedOnboarding = hasCompletedOnboarding
         self.remindersEnabled = remindersEnabled
+        self.answersGivenAfterOnboarding = answersGivenAfterOnboarding
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case name, topics, hardestHour, remindersPerDay, wakeHour, sleepHour, translation
+        case hasCompletedOnboarding, remindersEnabled, answersGivenAfterOnboarding
+    }
+
+    /// Settings saved by an earlier build have no answer count, so it reads
+    /// as 0 instead of failing the whole decode (which would reset onboarding).
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        name = try c.decode(String.self, forKey: .name)
+        topics = try c.decode([Topic].self, forKey: .topics)
+        hardestHour = try c.decode(Int.self, forKey: .hardestHour)
+        remindersPerDay = try c.decode(Int.self, forKey: .remindersPerDay)
+        wakeHour = try c.decode(Int.self, forKey: .wakeHour)
+        sleepHour = try c.decode(Int.self, forKey: .sleepHour)
+        translation = try c.decode(BibleTranslation.self, forKey: .translation)
+        hasCompletedOnboarding = try c.decode(Bool.self, forKey: .hasCompletedOnboarding)
+        remindersEnabled = try c.decode(Bool.self, forKey: .remindersEnabled)
+        answersGivenAfterOnboarding = try c.decodeIfPresent(Int.self, forKey: .answersGivenAfterOnboarding) ?? 0
     }
 }
 

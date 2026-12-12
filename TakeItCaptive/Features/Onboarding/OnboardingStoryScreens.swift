@@ -921,7 +921,7 @@ struct OnboardingPromiseScreen: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .themeAppear(visible, delay: 1.0)
             }
-            Text("Fear tells you how it will end. God already told you.")
+            Text("Fear tries to deceive you into accepting a lie about how this ends. But God has already spoken, and His word is the final word.")
                 .themeText(.bodyEmphasis)
                 .foregroundStyle(Theme.Colors.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
