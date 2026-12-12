@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 import CaptiveCore
 
 /// Settings state and actions. Works only through `SettingsStoring`,

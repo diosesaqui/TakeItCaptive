@@ -177,7 +177,7 @@ struct HoldToSpeakMic: View {
         withAnimation(.linear(duration: duration)) { progress = 1 }
         if !reduceMotion {
             // Flip after the press lands so the repeating animation starts.
-            DispatchQueue.main.async { pulse = true }
+            Task { @MainActor in pulse = true }
         }
 
         chargeTask = Task { @MainActor in
@@ -212,7 +212,8 @@ struct HoldToSpeakMic: View {
             burstID += 1
             withAnimation(.easeOut(duration: 0.3)) { progress = 1 }
             onSpoken(heldMs)
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 600_000_000)
                 withAnimation(.easeOut(duration: 0.3)) { progress = 0 }
             }
         } else {
@@ -279,10 +280,9 @@ private struct MicBurst: View {
         .onChange(of: trigger) { _, _ in
             fired = false
             visible = true
-            DispatchQueue.main.async {
+            Task { @MainActor in
                 withAnimation(.easeOut(duration: 0.8)) { fired = true }
-            }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.85) {
+                try? await Task.sleep(nanoseconds: 850_000_000)
                 visible = false
                 fired = false
             }

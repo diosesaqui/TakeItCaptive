@@ -1,3 +1,4 @@
+import CloudKit
 import CoreData
 import Foundation
 import os
@@ -135,10 +136,13 @@ final class CoreDataStorageService: StorageService, @unchecked Sendable {
 
         // SQLite stores load synchronously (shouldAddStoreAsynchronously is
         // false by default), so the error is known when this returns.
-        var capturedError: Error?
+        // A box, not a captured `var`: if the SDK marks the completion handler
+        // @Sendable, mutating a captured var there is a compile error.
+        let loadResult = StoreLoadResult()
         container.loadPersistentStores { _, error in
-            if let error { capturedError = error }
+            if let error { loadResult.error = error }
         }
+        let capturedError = loadResult.error
         if let capturedError {
             // Logged, not fatal: the app still opens (onboarding, crisis
             // screen); storage calls throw `storeUnavailable`.
@@ -379,6 +383,11 @@ final class CoreDataStorageService: StorageService, @unchecked Sendable {
         }
         #endif
     }
+}
+
+/// Carries the store-loading error out of the (synchronous) completion handler.
+private final class StoreLoadResult: @unchecked Sendable {
+    var error: Error?
 }
 
 /// Collapses bursts of calls into one, run on the main thread after a short

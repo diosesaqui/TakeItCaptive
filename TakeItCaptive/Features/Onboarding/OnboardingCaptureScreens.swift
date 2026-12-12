@@ -276,6 +276,8 @@ struct OnboardingBeatItScreen: View {
     private func requestReviewSoon() {
         guard !reviewRequested else { return }
         reviewRequested = true
+        // CaptureService applies the session rules (never after a crisis entry).
+        guard model.spoken?.requestReview != nil else { return }
         Task { @MainActor in
             try? await Task.sleep(nanoseconds: 1_500_000_000)
             requestReview()

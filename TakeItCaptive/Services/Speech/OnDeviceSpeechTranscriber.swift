@@ -175,7 +175,7 @@ final class OnDeviceSpeechTranscriber: SpeechTranscribing {
     /// Built outside the main actor: results arrive on a background queue.
     nonisolated private static func makeResultHandler(
         _ deliver: @escaping @Sendable (String?, Bool) -> Void
-    ) -> (SFSpeechRecognitionResult?, Error?) -> Void {
+    ) -> @Sendable (SFSpeechRecognitionResult?, Error?) -> Void {
         return { result, error in
             let text = result?.bestTranscription.formattedString
             let isDone = error != nil || (result?.isFinal ?? false)

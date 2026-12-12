@@ -162,7 +162,7 @@ final class StoreKitSubscriptionService: ObservableObject, SubscriptionService {
             id: product.id,
             kind: product.id == ProductID.fallbackAnnual ? .fallbackAnnual : .annual,
             displayPrice: product.displayPrice,
-            introDescription: eligible ? intro.map(Self.describe) : nil,
+            introDescription: eligible ? intro.map { Self.describe($0) } : nil,
             isIntroEligible: eligible
         )
     }

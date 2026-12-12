@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 import CaptiveCore
 
 /// Speak it, for a brand-new answer or a stored thought spoken again.

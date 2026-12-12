@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 import CaptiveCore
 
 /// History: every thought, newest first, split into Active and Overcome.

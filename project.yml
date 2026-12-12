@@ -7,9 +7,12 @@ options:
   deploymentTarget:
     iOS: "17.0"
   createIntermediateGroups: true
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
 settings:
   base:
-    # The one place the bundle id lives. Change it here once the App ID exists.
+    # The one place the bundle id lives (App ID created by Franchiz).
     PRODUCT_BUNDLE_IDENTIFIER: com.Franchiz.TakeItCaptive
     # TODO: set to your team (SpeakLife's main target uses G7398P2856).
     DEVELOPMENT_TEAM: ""

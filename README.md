@@ -23,7 +23,11 @@ Store page.
 3. Open `TakeItCaptive.xcodeproj`.
 4. Select the TakeItCaptive target > Signing & Capabilities and set your
    team (or set `DEVELOPMENT_TEAM` in `project.yml`).
-5. Run on a simulator or device.
+5. Optional: `cp Config/Secrets.example.xcconfig Config/Secrets.xcconfig`
+   and fill in the PostHog project key and the proxy address. That file is
+   gitignored; without it the app still builds, analytics only log, and
+   answers come from the on-device model and the curated library.
+6. Run on a simulator or device.
 
 The scheme uses the StoreKit configuration file
 `TakeItCaptive/Resources/Products.storekit`, so purchases, the 3-day trial and
@@ -59,8 +63,8 @@ TakeItCaptive/                    The app target
                                   AppRouter (NavigationStack path + full-screen covers)
   Services/                       Live implementations of the protocols
     Answers/                      FoundationModelsAnswerProvider (iOS 26),
-                                  ClaudeProxyAnswerProvider (Info.plist ClaudeProxyURL)
-    Analytics/                    AnalyticsService (Info.plist PostHogAPIKey)
+                                  ClaudeProxyAnswerProvider (CLAUDE_PROXY_URL in Config/Secrets.xcconfig)
+    Analytics/                    AnalyticsService (POSTHOG_API_KEY in Config/Secrets.xcconfig)
     Storage/                      CoreDataStorageService (NSPersistentCloudKitContainer),
                                   UserDefaultsSettingsStore
     Reminders/                    LocalReminderService, NotificationDelegate
@@ -128,8 +132,13 @@ App Store Connect
 Services and keys (nothing secret goes in the app)
 - [ ] Deploy the Claude proxy (for example a Cloudflare Worker holding the
       API key; sends only the thought and topic, stores nothing, 3 s timeout)
-      and set `ClaudeProxyURL` in `Info.plist`.
-- [ ] Create the PostHog project, set `PostHogAPIKey` in `Info.plist`, and add
+      (`server/claude-proxy`; the key goes in with `wrangler secret put
+      ANTHROPIC_API_KEY`), then set `CLAUDE_PROXY_URL` in
+      `Config/Secrets.xcconfig`. SpeakLife's Firebase functions already hold
+      an `ANTHROPIC_API_KEY` secret, so an HTTPS function there could serve as
+      the proxy instead, with no Firebase SDK in this app.
+- [ ] Create the PostHog project, set `POSTHOG_API_KEY` in
+      `Config/Secrets.xcconfig`, and add
       the `posthog-ios` Swift package (session replay off, text masked).
 - [ ] Add the Meta SDK for install, trial-start and subscribe events
       (Aggregated Event Measurement, no tracking prompt).

@@ -48,13 +48,13 @@
 	<!-- Configuration read at runtime. Nothing secret lives here: the Claude
 	     API key stays on the server proxy, and a PostHog project key is a
 	     public, write-only key.
-	     TODO(config): set ClaudeProxyURL once the proxy is deployed (empty
-	     means the app answers from the curated library and on-device model).
-	     TODO(config): set PostHogAPIKey (empty means analytics only log). -->
+	     Both values come from Config/Secrets.xcconfig (gitignored). ClaudeProxyURL: empty
+	     means the app answers from the curated library and on-device model.
+	     PostHogAPIKey: empty means analytics only log. -->
 	<key>ClaudeProxyURL</key>
-	<string></string>
+	<string>$(CLAUDE_PROXY_URL)</string>
 	<key>PostHogAPIKey</key>
-	<string></string>
+	<string>$(POSTHOG_API_KEY)</string>
 
 	<!-- UI -->
 	<key>UILaunchScreen</key>

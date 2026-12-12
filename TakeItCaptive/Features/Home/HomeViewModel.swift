@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 import CaptiveCore
 
 /// Home: the counter, the thought field, dictation and submit.
