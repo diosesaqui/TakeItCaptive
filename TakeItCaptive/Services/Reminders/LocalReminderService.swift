@@ -30,9 +30,11 @@ final class LocalReminderService: ReminderScheduling {
         LocalReminderService.registerCategories()
     }
 
-    /// Registers the "Speak it again" category with its "Speak it now" action.
-    /// `setNotificationCategories` replaces every category the app has, so
-    /// any future category must be added here, not registered elsewhere.
+    /// Registers the "Speak it again" category with its "Speak it now" action,
+    /// and Storm mode's "storms return" category with its "Speak to it"
+    /// action. `setNotificationCategories` replaces every category the app
+    /// has, so any future category must be added here, not registered
+    /// elsewhere.
     static func registerCategories() {
         let speakNow = UNNotificationAction(identifier: speakNowActionIdentifier,
                                             title: String(localized: "Speak it now"),
@@ -41,7 +43,15 @@ final class LocalReminderService: ReminderScheduling {
                                               actions: [speakNow],
                                               intentIdentifiers: [],
                                               options: [])
-        UNUserNotificationCenter.current().setNotificationCategories([category])
+        let speakToStorm = UNNotificationAction(identifier: StormNotificationService.speakActionIdentifier,
+                                                title: String(localized: "Speak to it",
+                                                              comment: "Action on a storm notification: opens a storm round."),
+                                                options: [.foreground])
+        let stormCategory = UNNotificationCategory(identifier: StormNotificationService.categoryIdentifier,
+                                                   actions: [speakToStorm],
+                                                   intentIdentifiers: [],
+                                                   options: [])
+        UNUserNotificationCenter.current().setNotificationCategories([category, stormCategory])
     }
 
     // MARK: - ReminderScheduling

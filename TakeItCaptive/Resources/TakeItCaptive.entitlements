@@ -3,8 +3,15 @@
 <plist version="1.0">
 <dict>
 	<!-- v1 stores entries on the device only, so no iCloud or Push
-	     capability is needed. Local notifications (reminders, trial reminder)
-	     need no entitlement. Add iCloud (CloudKit) + Push here if sync is
-	     added later. -->
+	     capability is needed. Local notifications (reminders, trial reminder,
+	     storm notifications) need no entitlement. Add iCloud (CloudKit) +
+	     Push here if sync is added later. -->
+	<!-- Storm mode shares lastSpokenAt with the "Your sky" widget through
+	     this App Group (StormProgressStore). The widget extension has the
+	     same group. -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.Franchiz.TakeItCaptive</string>
+	</array>
 </dict>
 </plist>

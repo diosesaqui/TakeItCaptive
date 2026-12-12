@@ -246,6 +246,20 @@ public enum PaywallPlacement: String, Codable, Sendable {
     case onboarding
     case allowance
     case settings
+    /// A free player's daily storm is used, or they asked for a Claude storm.
+    case storm
+}
+
+/// Where a storm round was opened from (analytics `entry`).
+public enum StormEntry: String, Codable, Sendable, Hashable {
+    /// "Face it as a storm" on the Answer screen.
+    case answer
+    /// The sky on Home.
+    case home
+    case widget
+    case notification
+    /// "Speak again" after a lost round, or picking another library storm.
+    case replay
 }
 
 /// Where the SpeakLife bridge card was tapped (analytics `placement`).

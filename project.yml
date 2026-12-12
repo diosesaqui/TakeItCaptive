@@ -45,6 +45,9 @@ targets:
         product: CaptiveCore
       - package: PostHog
         product: PostHog
+      # Storm mode's "Your sky" widget, embedded in the app.
+      - target: TakeItCaptiveWidget
+        embed: true
     settings:
       base:
         INFOPLIST_FILE: TakeItCaptive/Resources/Info.plist
@@ -55,3 +58,32 @@ targets:
       storeKitConfiguration: TakeItCaptive/Resources/Products.storekit
       testTargets:
         - package: CaptiveKit/CaptiveCoreTests
+  # Storm mode's "Your sky" widget (home screen small and medium, lock
+  # screen). Reads lastSpokenAt from the App Group
+  # group.com.Franchiz.TakeItCaptive, which both targets carry in their
+  # entitlements.
+  TakeItCaptiveWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: TakeItCaptiveWidget
+        excludes:
+          - Info.plist
+          - TakeItCaptiveWidget.entitlements
+    dependencies:
+      - package: CaptiveKit
+        product: CaptiveCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.Franchiz.TakeItCaptive.TakeItCaptiveWidget
+        INFOPLIST_FILE: TakeItCaptiveWidget/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: TakeItCaptiveWidget/TakeItCaptiveWidget.entitlements
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME: WidgetBackground
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+          - "@executable_path/../../Frameworks"

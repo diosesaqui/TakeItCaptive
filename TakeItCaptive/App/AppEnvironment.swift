@@ -17,6 +17,11 @@ final class AppEnvironment: ObservableObject {
     let analytics: AnalyticsTracking
     let capture: CaptureHandling
     let speech: SpeechTranscribing
+    // Storm mode
+    let stormLibrary: StormLibrary
+    let stormEngine: StormEngine
+    let stormProgress: StormProgressStore
+    let stormNotifications: StormNotificationService
 
     /// Live wiring.
     init() {
@@ -41,6 +46,22 @@ final class AppEnvironment: ObservableObject {
             verses: bible,
             deadline: AnswerEngine.defaultDeadline
         )
+        // Storm mode: Claude writes the storm through the same proxy, then
+        // the reviewed storm library (storm_library.json).
+        // TODO(content): storm_library.json must ship in the bundle; an empty
+        // library still plays the built-in storm but is a packaging error.
+        let stormLibrary = (try? StormLibrary.bundled()) ?? StormLibrary(storms: [])
+        self.stormLibrary = stormLibrary
+        self.stormEngine = StormEngine(
+            library: stormLibrary,
+            providers: [
+                ClaudeStormProvider(endpoint: ClaudeProxyAnswerProvider.configuredEndpoint,
+                                    deviceID: AnonymousDeviceID.current()),
+            ],
+            verses: bible
+        )
+        self.stormProgress = StormProgressStore.shared
+        self.stormNotifications = StormNotificationService()
         self.library = library
         self.bible = bible
         self.settings = settings
@@ -71,9 +92,20 @@ final class AppEnvironment: ObservableObject {
 
     /// Rolling reminder window: run on launch, after every capture, Overcome
     /// toggle, settings change and purchase.
+    ///
+    /// Storm mode: once someone has played a storm, the three storm
+    /// notifications replace the daily "speak it again" reminders, so nobody
+    /// gets two pings a day.
     func rescheduleReminders() async {
         let thoughts = (try? await storage.allThoughts()) ?? []
         let subscribed = await subscriptions.isSubscribed
-        await reminders.reschedule(thoughts: thoughts, settings: settings.settings, isSubscribed: subscribed)
+        let current = settings.settings
+        let progress = stormProgress.progress
+        var speakSettings = current
+        if progress.hasPlayedStorm {
+            speakSettings.remindersEnabled = false
+        }
+        await reminders.reschedule(thoughts: thoughts, settings: speakSettings, isSubscribed: subscribed)
+        await stormNotifications.reschedule(progress: progress, settings: current)
     }
 }

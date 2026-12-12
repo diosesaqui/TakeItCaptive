@@ -2,7 +2,7 @@ import Foundation
 import Combine
 import CaptiveCore
 
-/// Home: the counter, the thought field, dictation and submit.
+/// Home: the counter, the sky, the thought field, dictation and submit.
 @MainActor
 final class HomeViewModel: ObservableObject {
 
@@ -19,20 +19,31 @@ final class HomeViewModel: ObservableObject {
     /// example words against another person). Shown under the field in place
     /// of an answer; there is no fallback answer for a decline.
     @Published private(set) var declinedMessage: String?
+    /// Storm mode's sky behind the counter (spec: "the sky becomes the
+    /// backdrop of Home"), worked out from `lastSpokenAt`.
+    @Published private(set) var sky: SkyState
+    /// Whole hours of clear sky left ("Clear for 14 hours"); nil unless clear.
+    @Published private(set) var clearHoursLeft: Int?
 
     private let capture: CaptureHandling
     private let storage: StorageService
     private let speech: SpeechTranscribing
+    private let stormProgress: StormProgressStore
 
     /// True once dictation added words to the field, for `capture_submitted`.
     private var usedVoice = false
     /// Whatever was in the field before dictation started.
     private var textBeforeDictation = ""
 
-    init(capture: CaptureHandling, storage: StorageService, speech: SpeechTranscribing) {
+    init(capture: CaptureHandling, storage: StorageService, speech: SpeechTranscribing,
+         stormProgress: StormProgressStore = .shared) {
         self.capture = capture
         self.storage = storage
         self.speech = speech
+        self.stormProgress = stormProgress
+        let lastSpokenAt = stormProgress.progress.lastSpokenAt
+        self.sky = StormSky.state(lastSpokenAt: lastSpokenAt)
+        self.clearHoursLeft = StormSky.clearHoursLeft(lastSpokenAt: lastSpokenAt)
     }
 
     var canSubmit: Bool {
@@ -45,11 +56,28 @@ final class HomeViewModel: ObservableObject {
 
     // MARK: - Counter
 
+    /// Every storm broken counts as a thought taken captive (spec, "How it
+    /// fits"): storms that stored a thought are already in
+    /// `storage.totalSpoken()`; library storms with no stored thought are
+    /// added from `StormProgress.uncountedWins`.
     func refreshCounter() async {
         if let total = try? await storage.totalSpoken() {
-            totalSpoken = total
+            totalSpoken = total + max(0, stormProgress.progress.uncountedWins)
         }
         hasLoadedCounter = true
+    }
+
+    // MARK: - Sky
+
+    /// Rereads `lastSpokenAt` and works the sky out for now. Cheap; Home calls
+    /// it on appear, on `.stormProgressDidChange`, when the app becomes
+    /// active, and once a minute while it is on screen.
+    func refreshSky(now: Date = Date()) {
+        let lastSpokenAt = stormProgress.progress.lastSpokenAt
+        let state = StormSky.state(lastSpokenAt: lastSpokenAt, now: now)
+        let hours = StormSky.clearHoursLeft(lastSpokenAt: lastSpokenAt, now: now)
+        if state != sky { sky = state }
+        if hours != clearHoursLeft { clearHoursLeft = hours }
     }
 
     // MARK: - Dictation

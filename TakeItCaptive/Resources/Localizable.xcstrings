@@ -801,6 +801,47 @@
         }
       }
     },
+    "%lld seconds": {
+      "comment": "VoiceOver value of the round timer.",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld second"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld seconds"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld segundo"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld segundos"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld thoughts": {
       "localizations": {
         "en": {
@@ -1037,6 +1078,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Una mente que no se renueva sigue dándole la razón"
+          }
+        }
+      }
+    },
+    "A storm is building. It hasn't won. Open your mouth.": {
+      "comment": "Storm notification, 48 hours after the last storm was broken.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A storm is building. It hasn't won. Open your mouth."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se está formando una tormenta. No ha ganado. Abre tu boca."
           }
         }
       }
@@ -1441,12 +1499,87 @@
         }
       }
     },
+    "Clear for %lld hours": {
+      "comment": "Home sky line after a storm was broken: whole hours of clear sky left. Plural by hour count.",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Clear for %lld hour"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Clear for %lld hours"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Despejado por %lld hora"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Despejado por %lld horas"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Close": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Cerrar"
+          }
+        }
+      }
+    },
+    "Clouds are gathering over your sky. Speak to them.": {
+      "comment": "Storm notification, 24 hours after the last storm was broken.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clouds are gathering over your sky. Speak to them."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las nubes se juntan sobre tu cielo. Háblales."
+          }
+        }
+      }
+    },
+    "Clouds gathering": {
+      "comment": "Home sky line, 24 hours after the last storm was broken.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clouds gathering"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se juntan las nubes"
           }
         }
       }
@@ -1510,6 +1643,28 @@
           }
         }
       }
+    },
+    "Declare": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Declarar"
+          }
+        }
+      },
+      "comment": "The tap fallback: strikes the lie without speaking."
+    },
+    "Declare: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Declara: %@"
+          }
+        }
+      },
+      "comment": "VoiceOver label of the declaration card. The argument is the declaration."
     },
     "Dictate your thought": {
       "localizations": {
@@ -1641,6 +1796,34 @@
         }
       }
     },
+    "Face it as a storm": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enfréntalo como tormenta"
+          }
+        }
+      },
+      "comment": "Answer screen: turns the thought into a storm round."
+    },
+    "Face your first storm": {
+      "comment": "Home sky line before the player has broken a storm. Tapping it starts a storm round.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face your first storm"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enfrenta tu primera tormenta"
+          }
+        }
+      }
+    },
     "Fear is taking more than you think.": {
       "localizations": {
         "es": {
@@ -1750,6 +1933,17 @@
           }
         }
       }
+    },
+    "Full voice": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A toda voz"
+          }
+        }
+      },
+      "comment": "Loudness band shown on a strike."
     },
     "Get SpeakLife": {
       "localizations": {
@@ -1951,6 +2145,26 @@
         }
       }
     },
+    "Hold the mic while you speak.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén presionado el micrófono mientras hablas."
+          }
+        }
+      }
+    },
+    "Hold to speak": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén presionado para hablar"
+          }
+        }
+      }
+    },
     "Hold to speak it": {
       "localizations": {
         "es": {
@@ -2057,6 +2271,67 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ya lo dije"
+          }
+        }
+      }
+    },
+    "I spoke to my storm: %@. %lld lies silenced.": {
+      "comment": "Share card and share message. The storm's name, then the number of lies struck.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I spoke to my storm: %1$@. %#@lies@"
+          },
+          "substitutions": {
+            "lies": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg lie silenced."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg lies silenced."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le hablé a mi tormenta: %1$@. %#@lies@"
+          },
+          "substitutions": {
+            "lies": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg mentira callada."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg mentiras calladas."
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -2221,6 +2496,16 @@
         }
       }
     },
+    "Leaves the storm.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sale de la tormenta."
+          }
+        }
+      }
+    },
     "Let go when you're done.": {
       "localizations": {
         "es": {
@@ -2237,6 +2522,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Respondamos uno"
+          }
+        }
+      }
+    },
+    "Lie silenced.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mentira callada."
+          }
+        }
+      }
+    },
+    "Lies silenced: %lld of %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mentiras calladas: %1$lld de %2$lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lies silenced: %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Listening…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escuchando…"
           }
         }
       }
@@ -2340,6 +2661,17 @@
           }
         }
       }
+    },
+    "My storm, broken": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mi tormenta, rota"
+          }
+        }
+      },
+      "comment": "Share sheet preview title."
     },
     "Name": {
       "localizations": {
@@ -2601,6 +2933,16 @@
         }
       }
     },
+    "Pick a storm to speak to": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige una tormenta a la cual hablarle"
+          }
+        }
+      }
+    },
     "Pray about it": {
       "localizations": {
         "es": {
@@ -2771,12 +3113,42 @@
         }
       }
     },
+    "Say it once more, out loud.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dilo una vez más, en voz alta."
+          }
+        }
+      }
+    },
     "Say this first, to the thought": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Primero dile esto al pensamiento"
+          }
+        }
+      }
+    },
+    "Score": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puntos"
+          }
+        }
+      }
+    },
+    "Score: %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puntos: %lld"
           }
         }
       }
@@ -2827,6 +3199,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vergüenza"
+          }
+        }
+      }
+    },
+    "Share your storm": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparte tu tormenta"
+          }
+        }
+      }
+    },
+    "Shares a picture of your broken storm.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparte una imagen de tu tormenta rota."
           }
         }
       }
@@ -2921,6 +3313,16 @@
         }
       }
     },
+    "Speak again": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Habla de nuevo"
+          }
+        }
+      }
+    },
     "Speak it": {
       "localizations": {
         "es": {
@@ -3001,12 +3403,43 @@
         }
       }
     },
+    "Speak to it": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Háblale"
+          }
+        }
+      },
+      "comment": "Eyebrow over the declaration card, and the action on a storm notification."
+    },
     "Speak your thought and it is typed into the field. Nothing is recorded.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Di tu pensamiento y se escribe en el campo. No se graba nada."
+          }
+        }
+      }
+    },
+    "Speech isn't available right now. Tap Declare to strike.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El reconocimiento de voz no está disponible ahora. Toca Declarar para golpear."
+          }
+        }
+      }
+    },
+    "Speed bonus": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bono de rapidez"
           }
         }
       }
@@ -3061,6 +3494,16 @@
         }
       }
     },
+    "Starts a storm round. Speak your declarations to break it.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empieza una ronda de tormenta. Declara en voz alta para romperla."
+          }
+        }
+      }
+    },
     "Stop dictation": {
       "localizations": {
         "es": {
@@ -3080,6 +3523,71 @@
           }
         }
       }
+    },
+    "Storm building": {
+      "comment": "Home sky line, 48 hours after the last storm was broken.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storm building"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se forma la tormenta"
+          }
+        }
+      }
+    },
+    "Storm raging": {
+      "comment": "Home sky line, 4 days or more after the last storm was broken.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storm raging"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tormenta ruge"
+          }
+        }
+      }
+    },
+    "Strikes": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rayos"
+          }
+        }
+      }
+    },
+    "Strikes the lie without speaking.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Golpea la mentira sin hablar."
+          }
+        }
+      }
+    },
+    "Strong": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuerte"
+          }
+        }
+      },
+      "comment": "Loudness band shown on a strike."
     },
     "Support": {
       "localizations": {
@@ -3411,6 +3919,16 @@
         }
       }
     },
+    "The mic isn't available right now. Tap Declare to strike.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El micrófono no está disponible ahora. Toca Declarar para golpear."
+          }
+        }
+      }
+    },
     "The more you speak it, the more you beat it.": {
       "localizations": {
         "es": {
@@ -3441,6 +3959,85 @@
         }
       }
     },
+    "The storm had to bow. Welcome back.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tormenta tuvo que inclinarse. Bienvenido de vuelta."
+          }
+        }
+      },
+      "comment": "Win headline for a returning player (comeback round)."
+    },
+    "The storm is breaking.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tormenta se está rompiendo."
+          }
+        }
+      }
+    },
+    "The storm is broken.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tormenta se rompió."
+          }
+        }
+      }
+    },
+    "The storm is raging, but it still has to obey. Come speak to it.": {
+      "comment": "Storm notification, 4 days after the last storm was broken. The last one sent.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The storm is raging, but it still has to obey. Come speak to it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tormenta ruge, pero aún tiene que obedecer. Ven a hablarle."
+          }
+        }
+      }
+    },
+    "The storm is rolling in…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tormenta se acerca…"
+          }
+        }
+      },
+      "comment": "Shown while the storm is being written or picked."
+    },
+    "The storm is still talking.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tormenta sigue hablando."
+          }
+        }
+      }
+    },
+    "The storm is still talking. Your words aren't done.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tormenta sigue hablando. Tus palabras no han terminado."
+          }
+        }
+      }
+    },
     "The storm may still come.": {
       "localizations": {
         "es": {
@@ -3450,6 +4047,37 @@
           }
         }
       }
+    },
+    "The storm rolls in": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llega la tormenta"
+          }
+        }
+      }
+    },
+    "The storm rolls in.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llega la tormenta."
+          }
+        }
+      }
+    },
+    "The storm says: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tormenta dice: %@"
+          }
+        }
+      },
+      "comment": "VoiceOver label of the current lie."
     },
     "The thought": {
       "localizations": {
@@ -3571,6 +4199,26 @@
         }
       }
     },
+    "Time is up. The storm is still talking.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se acabó el tiempo. La tormenta sigue hablando."
+          }
+        }
+      }
+    },
+    "Time left": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiempo restante"
+          }
+        }
+      }
+    },
     "Time the thought was taking, handed back to you to live in peace.": {
       "localizations": {
         "es": {
@@ -3617,6 +4265,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tratar de ignorarlo"
+          }
+        }
+      }
+    },
+    "Turns this thought into a storm you break by speaking declarations out loud.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Convierte este pensamiento en una tormenta que rompes declarando en voz alta."
           }
         }
       }
@@ -3727,6 +4385,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mira el terreno que ganas"
+          }
+        }
+      }
+    },
+    "We can't write a storm for that one, but these are ready.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No podemos escribir una tormenta para eso, pero estas están listas."
           }
         }
       }
@@ -4107,6 +4775,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Puedes haber recibido salvación y perdón, y aun así seguir sin avanzar."
+          }
+        }
+      }
+    },
+    "You declared": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Declaraste"
           }
         }
       }

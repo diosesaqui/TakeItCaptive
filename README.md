@@ -189,3 +189,19 @@ Open questions from the spec
 
 Also open in code: search for `TODO(` (for example `TODO(intl)` for crisis
 lines outside the US, `TODO(legal)`, `TODO(assets)`, `TODO(attribution)`).
+
+## Storm mode
+
+Face a thought as a cinematic storm and break it by speaking declarations out
+loud. See `docs/STORM_MODE.md` (how it fits together, defaults you can change)
+and `docs/STORM_ASSETS.md` (where the four video loops, stills and sounds go).
+
+Setup on top of the steps above:
+
+1. Signing & Capabilities: set your team on both targets, TakeItCaptive and
+   TakeItCaptiveWidget, and make sure App Groups shows
+   `group.com.Franchiz.TakeItCaptive` ticked on both (automatic signing
+   registers it; otherwise create it in the Apple Developer portal).
+2. Redeploy the proxy (`cd proxy && npx wrangler deploy`) so storms can be
+   written by Claude. Until then storms come from the reviewed library.
+3. Drop the processed loops into `TakeItCaptive/Resources/Storm/`.

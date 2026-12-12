@@ -1,0 +1,2786 @@
+{
+  "version": 1,
+  "storms": [
+    {
+      "category": "fear",
+      "name": {
+        "en": "Fear and anxiety",
+        "es": "Miedo y ansiedad"
+      },
+      "pairs": [
+        {
+          "id": "fear-01",
+          "reference": "ISA 41:10",
+          "en": {
+            "lie": "You're on your own in this.",
+            "declaration": "Fear, you have no place here, because God is with me and He holds me up."
+          },
+          "es": {
+            "lie": "En esto no tienes a nadie.",
+            "declaration": "Miedo, aquí no tienes lugar, porque Dios está conmigo y me sostiene."
+          }
+        },
+        {
+          "id": "fear-02",
+          "reference": "2TI 1:7",
+          "en": {
+            "lie": "You'll always be this anxious.",
+            "declaration": "God did not give me a spirit of fear; He gave me power, love and self-control."
+          },
+          "es": {
+            "lie": "Siempre vas a vivir con esta ansiedad.",
+            "declaration": "Dios no me dio espíritu de temor, sino de poder, de amor y de dominio propio."
+          }
+        },
+        {
+          "id": "fear-03",
+          "reference": "PSA 56:3",
+          "en": {
+            "lie": "Something bad is about to happen.",
+            "declaration": "Even in the moment I feel afraid, I put my whole trust in God."
+          },
+          "es": {
+            "lie": "Algo malo está por pasar.",
+            "declaration": "Aun en el momento en que siento temor, pongo toda mi confianza en Dios."
+          }
+        },
+        {
+          "id": "fear-04",
+          "reference": "JOS 1:9",
+          "en": {
+            "lie": "You can't face what's ahead.",
+            "declaration": "I am strong and courageous, because the Lord my God is with me wherever I go."
+          },
+          "es": {
+            "lie": "No puedes con lo que viene.",
+            "declaration": "Soy fuerte y valiente, porque el Señor mi Dios está conmigo dondequiera que voy."
+          }
+        },
+        {
+          "id": "fear-05",
+          "reference": "MRK 4:39",
+          "en": {
+            "lie": "This storm is too big for you.",
+            "declaration": "Storm, be still. Jesus rebuked the wind, and I speak His calm over this."
+          },
+          "es": {
+            "lie": "Esta tormenta es demasiado grande para ti.",
+            "declaration": "Tormenta, calla y enmudece; Jesús reprendió al viento y yo hablo su paz aquí."
+          }
+        },
+        {
+          "id": "fear-06",
+          "reference": "JHN 14:27",
+          "en": {
+            "lie": "You'll never feel peace again.",
+            "declaration": "Jesus gives me His peace, so my heart is not troubled and I am not afraid."
+          },
+          "es": {
+            "lie": "Nunca vas a volver a sentir paz.",
+            "declaration": "Jesús me da su paz, así que mi corazón no se turba ni tiene miedo."
+          }
+        },
+        {
+          "id": "fear-07",
+          "reference": "PSA 91:1-2",
+          "en": {
+            "lie": "Nowhere is safe for you.",
+            "declaration": "I dwell in the shelter of the Most High; He is my refuge and my fortress."
+          },
+          "es": {
+            "lie": "No hay lugar seguro para ti.",
+            "declaration": "Habito al abrigo del Altísimo; Él es mi refugio y mi castillo."
+          }
+        },
+        {
+          "id": "fear-08",
+          "reference": "PSA 46:1",
+          "en": {
+            "lie": "No one will help you when it hits.",
+            "declaration": "God is my refuge and strength, and He is right here with me in trouble."
+          },
+          "es": {
+            "lie": "Nadie te va a ayudar cuando llegue.",
+            "declaration": "Dios es mi amparo y mi fortaleza, mi pronto auxilio en medio de la angustia."
+          }
+        },
+        {
+          "id": "fear-09",
+          "reference": "ISA 43:2",
+          "en": {
+            "lie": "You're going under this time.",
+            "declaration": "When I pass through deep waters, God is with me and they do not overwhelm me."
+          },
+          "es": {
+            "lie": "Esta vez te vas a hundir.",
+            "declaration": "Cuando paso por aguas profundas, Dios está conmigo y los ríos no me anegan."
+          }
+        },
+        {
+          "id": "fear-10",
+          "reference": "1JN 4:18",
+          "en": {
+            "lie": "God is waiting to punish you.",
+            "declaration": "Fear, you have no hold on me; God's perfect love drives you out."
+          },
+          "es": {
+            "lie": "Dios está esperando para castigarte.",
+            "declaration": "Temor, no tienes poder sobre mí; el perfecto amor de Dios te echa fuera."
+          }
+        },
+        {
+          "id": "fear-11",
+          "reference": "MAT 6:34",
+          "en": {
+            "lie": "What if tomorrow falls apart?",
+            "declaration": "I do not worry about tomorrow; I live this day with God, one day at a time."
+          },
+          "es": {
+            "lie": "¿Y si mañana todo se derrumba?",
+            "declaration": "No me afano por el mañana; vivo este día con Dios, un día a la vez."
+          }
+        },
+        {
+          "id": "fear-12",
+          "reference": "PSA 112:7",
+          "en": {
+            "lie": "Bad news is coming. Brace yourself.",
+            "declaration": "I do not fear bad news; my heart is steady, trusting in the Lord."
+          },
+          "es": {
+            "lie": "Vienen malas noticias. Prepárate.",
+            "declaration": "No temo a las malas noticias; mi corazón está firme, confiado en el Señor."
+          }
+        },
+        {
+          "id": "fear-13",
+          "reference": "PRO 3:24",
+          "en": {
+            "lie": "You won't sleep tonight either.",
+            "declaration": "When I lie down I am not afraid, and my sleep is sweet."
+          },
+          "es": {
+            "lie": "Esta noche tampoco vas a dormir.",
+            "declaration": "Cuando me acuesto no tengo temor, y mi sueño es tranquilo y suave."
+          }
+        },
+        {
+          "id": "fear-14",
+          "reference": "DEU 31:6",
+          "en": {
+            "lie": "You'll have to face this alone.",
+            "declaration": "I am not afraid, because the Lord goes with me and never leaves me."
+          },
+          "es": {
+            "lie": "Vas a tener que enfrentar esto sin nadie.",
+            "declaration": "No tengo miedo, porque el Señor va conmigo y nunca me deja ni me desampara."
+          }
+        },
+        {
+          "id": "fear-15",
+          "reference": "PSA 118:6",
+          "en": {
+            "lie": "They have the power to ruin you.",
+            "declaration": "The Lord is on my side; I am not afraid of what people can do."
+          },
+          "es": {
+            "lie": "Ellos tienen poder para arruinarte.",
+            "declaration": "El Señor está de mi lado; no temo lo que me pueda hacer el hombre."
+          }
+        },
+        {
+          "id": "fear-16",
+          "reference": "ISA 26:3",
+          "en": {
+            "lie": "Your mind will never be quiet.",
+            "declaration": "Racing thoughts, be still; my mind rests on God and He keeps me in perfect peace."
+          },
+          "es": {
+            "lie": "Tu mente nunca va a descansar.",
+            "declaration": "Pensamientos acelerados, calma; mi mente persevera en Dios y Él me guarda en completa paz."
+          }
+        },
+        {
+          "id": "fear-17",
+          "reference": "PSA 94:19",
+          "en": {
+            "lie": "Your worry will swallow you whole.",
+            "declaration": "When anxious thoughts pile up, God's comfort brings joy to my soul."
+          },
+          "es": {
+            "lie": "La preocupación te va a consumir.",
+            "declaration": "Cuando mis pensamientos se multiplican, el consuelo de Dios alegra mi alma."
+          }
+        },
+        {
+          "id": "fear-18",
+          "reference": "MAT 14:27",
+          "en": {
+            "lie": "You're sinking and no one sees.",
+            "declaration": "Jesus says take courage, it is I; so I take courage and I am not afraid."
+          },
+          "es": {
+            "lie": "Te estás hundiendo y nadie lo ve.",
+            "declaration": "Jesús me dice: ten ánimo, yo soy; por eso tengo ánimo y no temo."
+          }
+        },
+        {
+          "id": "fear-19",
+          "reference": "ROM 8:31",
+          "en": {
+            "lie": "Everything is against you.",
+            "declaration": "God is for me, and with Him on my side, who can stand against me?"
+          },
+          "es": {
+            "lie": "Todo está en tu contra.",
+            "declaration": "Dios está por mí; si Él está a mi favor, ¿quién contra mí?"
+          }
+        },
+        {
+          "id": "fear-20",
+          "reference": "PSA 32:7",
+          "en": {
+            "lie": "There's nowhere left to hide.",
+            "declaration": "God is my hiding place; He guards me from trouble and surrounds me with songs of deliverance."
+          },
+          "es": {
+            "lie": "Ya no tienes dónde esconderte.",
+            "declaration": "Dios es mi refugio; me guarda de la angustia y me rodea con cánticos de liberación."
+          }
+        },
+        {
+          "id": "fear-21",
+          "reference": "LUK 12:32",
+          "en": {
+            "lie": "You're going to lose everything.",
+            "declaration": "I am not afraid, because my Father is pleased to give me the kingdom."
+          },
+          "es": {
+            "lie": "Lo vas a perder todo.",
+            "declaration": "No tengo temor, porque a mi Padre le agrada darme el reino."
+          }
+        },
+        {
+          "id": "fear-22",
+          "reference": "PSA 3:3",
+          "en": {
+            "lie": "Keep your head down. You're beaten.",
+            "declaration": "The Lord is a shield around me, my glory and the One who lifts my head."
+          },
+          "es": {
+            "lie": "Agacha la cabeza. Ya perdiste.",
+            "declaration": "El Señor es escudo alrededor de mí, mi gloria y quien levanta mi cabeza."
+          }
+        },
+        {
+          "id": "fear-23",
+          "reference": "ZEP 3:17",
+          "en": {
+            "lie": "God is far away from this.",
+            "declaration": "The Lord my God is with me, mighty to save, and He quiets me with His love."
+          },
+          "es": {
+            "lie": "Dios está lejos de todo esto.",
+            "declaration": "El Señor mi Dios está en medio de mí, poderoso para salvar, y me calma con su amor."
+          }
+        },
+        {
+          "id": "fear-24",
+          "reference": "2CO 10:5",
+          "en": {
+            "lie": "You can't stop these thoughts.",
+            "declaration": "I take this thought captive and make it bow to Christ."
+          },
+          "es": {
+            "lie": "No puedes parar estos pensamientos.",
+            "declaration": "Llevo cautivo este pensamiento y lo sujeto a la obediencia de Cristo."
+          }
+        },
+        {
+          "id": "fear-25",
+          "reference": "PSA 121:7-8",
+          "en": {
+            "lie": "Anything could happen to you out there.",
+            "declaration": "The Lord guards me from all evil and watches over my coming and going."
+          },
+          "es": {
+            "lie": "Allá afuera te puede pasar cualquier cosa.",
+            "declaration": "El Señor me guarda de todo mal y cuida mi salida y mi entrada."
+          }
+        }
+      ]
+    },
+    {
+      "category": "health",
+      "name": {
+        "en": "Health",
+        "es": "Salud"
+      },
+      "pairs": [
+        {
+          "id": "health-01",
+          "reference": "EXO 15:26",
+          "en": {
+            "lie": "Your body is failing you.",
+            "declaration": "I belong to the Lord who heals, and I listen closely to His voice."
+          },
+          "es": {
+            "lie": "Tu cuerpo te está fallando.",
+            "declaration": "Pertenezco al Señor que sana, y escucho con atención su voz."
+          }
+        },
+        {
+          "id": "health-02",
+          "reference": "PSA 103:2-3",
+          "en": {
+            "lie": "God has forgotten about your body.",
+            "declaration": "My soul blesses the Lord, who forgives all my sins and heals all my diseases."
+          },
+          "es": {
+            "lie": "Dios se olvidó de tu cuerpo.",
+            "declaration": "Mi alma bendice al Señor, que perdona todas mis culpas y sana todas mis dolencias."
+          }
+        },
+        {
+          "id": "health-03",
+          "reference": "ISA 53:5",
+          "en": {
+            "lie": "There's no healing for you.",
+            "declaration": "Jesus was wounded for me, and by His stripes I am healed."
+          },
+          "es": {
+            "lie": "Para ti no hay sanidad.",
+            "declaration": "Jesús fue herido por mí, y por sus llagas recibo sanidad."
+          }
+        },
+        {
+          "id": "health-04",
+          "reference": "JER 30:17",
+          "en": {
+            "lie": "Nobody cares what you're going through.",
+            "declaration": "The Lord is the One who restores my health and heals my wounds; I am not forgotten."
+          },
+          "es": {
+            "lie": "A nadie le importa lo que estás pasando.",
+            "declaration": "El Señor es quien restaura mi salud y sana mis heridas; Él no me ha olvidado."
+          }
+        },
+        {
+          "id": "health-05",
+          "reference": "PRO 4:20-22",
+          "en": {
+            "lie": "Words can't change anything in your body.",
+            "declaration": "I keep God's words in my heart, and they are life and health to my whole body."
+          },
+          "es": {
+            "lie": "Las palabras no cambian nada en tu cuerpo.",
+            "declaration": "Guardo las palabras de Dios en mi corazón, y son vida y medicina para todo mi cuerpo."
+          }
+        },
+        {
+          "id": "health-06",
+          "reference": "MAT 8:17",
+          "en": {
+            "lie": "You have to carry this by yourself.",
+            "declaration": "Jesus took my infirmities and carried my diseases, so I do not carry them alone."
+          },
+          "es": {
+            "lie": "Esto lo tienes que cargar sin nadie.",
+            "declaration": "Jesús tomó mis enfermedades y llevó mis dolencias; no las cargo por mi cuenta."
+          }
+        },
+        {
+          "id": "health-07",
+          "reference": "1PE 2:24",
+          "en": {
+            "lie": "You're being punished with this.",
+            "declaration": "Jesus bore my sins in His body; this is not punishment, and by His wounds I am healed."
+          },
+          "es": {
+            "lie": "Esto es un castigo para ti.",
+            "declaration": "Jesús llevó mis pecados en su cuerpo; esto no es castigo, y por su herida recibo sanidad."
+          }
+        },
+        {
+          "id": "health-08",
+          "reference": "PSA 41:3",
+          "en": {
+            "lie": "You'll be stuck in this bed forever.",
+            "declaration": "The Lord sustains me on my sickbed, and He is the One who restores me."
+          },
+          "es": {
+            "lie": "Te vas a quedar en esa cama para siempre.",
+            "declaration": "El Señor me sostiene en mi lecho de dolor, y Él es quien me restaura."
+          }
+        },
+        {
+          "id": "health-09",
+          "reference": "PSA 107:20",
+          "en": {
+            "lie": "Nothing can reach this.",
+            "declaration": "God sends out His word and heals, and I receive His word into my body today."
+          },
+          "es": {
+            "lie": "Nada puede llegar hasta esto.",
+            "declaration": "Dios envía su palabra y sana, y hoy recibo su palabra en mi cuerpo."
+          }
+        },
+        {
+          "id": "health-10",
+          "reference": "MAL 4:2",
+          "en": {
+            "lie": "This night will never end.",
+            "declaration": "The Sun of righteousness rises over me with healing in His wings."
+          },
+          "es": {
+            "lie": "Esta noche no va a terminar nunca.",
+            "declaration": "El Sol de justicia nace sobre mí y trae salud en sus alas."
+          }
+        },
+        {
+          "id": "health-11",
+          "reference": "2CO 12:9",
+          "en": {
+            "lie": "You're too weak to get through this.",
+            "declaration": "God's grace is enough for me, and His power is made perfect in my weakness."
+          },
+          "es": {
+            "lie": "Estás demasiado débil para salir de esto.",
+            "declaration": "La gracia de Dios me basta, y su poder se perfecciona en mi debilidad."
+          }
+        },
+        {
+          "id": "health-12",
+          "reference": "ISA 40:29",
+          "en": {
+            "lie": "You have no strength left.",
+            "declaration": "When I am weak and faint, God gives me power and increases my strength."
+          },
+          "es": {
+            "lie": "Ya no te quedan fuerzas.",
+            "declaration": "Cuando estoy sin fuerzas, Dios me da aliento y multiplica mis fuerzas."
+          }
+        },
+        {
+          "id": "health-13",
+          "reference": "PSA 73:26",
+          "en": {
+            "lie": "Your heart can't take any more.",
+            "declaration": "Even when my flesh and heart grow weak, God is the strength of my heart."
+          },
+          "es": {
+            "lie": "Tu corazón ya no aguanta más.",
+            "declaration": "Aunque mi cuerpo y mi corazón desfallezcan, Dios es la roca de mi corazón."
+          }
+        },
+        {
+          "id": "health-14",
+          "reference": "ROM 8:11",
+          "en": {
+            "lie": "Your body is beyond help.",
+            "declaration": "The same Spirit who raised Jesus from the dead lives in me and gives life to my body."
+          },
+          "es": {
+            "lie": "Tu cuerpo ya no tiene remedio.",
+            "declaration": "El Espíritu que levantó a Jesús de los muertos vive en mí y da vida a mi cuerpo."
+          }
+        },
+        {
+          "id": "health-15",
+          "reference": "MRK 5:34",
+          "en": {
+            "lie": "You've waited too long. Give up.",
+            "declaration": "Like the woman who reached for Jesus, I reach for Him in faith and go in peace."
+          },
+          "es": {
+            "lie": "Ya esperaste demasiado. Ríndete.",
+            "declaration": "Como la mujer que tocó a Jesús, me acerco a Él con fe y camino en paz."
+          }
+        },
+        {
+          "id": "health-16",
+          "reference": "JAS 1:5",
+          "en": {
+            "lie": "You don't know what to do next.",
+            "declaration": "God gives me wisdom generously for every choice about my care, without finding fault."
+          },
+          "es": {
+            "lie": "No sabes qué hacer ahora.",
+            "declaration": "Dios me da sabiduría en abundancia para cada decisión sobre mi cuidado, sin reprocharme nada."
+          }
+        },
+        {
+          "id": "health-17",
+          "reference": "2CO 4:16",
+          "en": {
+            "lie": "You're wasting away.",
+            "declaration": "I do not lose heart; when my body is weak, my inner self is renewed day by day."
+          },
+          "es": {
+            "lie": "Te estás apagando poco a poco.",
+            "declaration": "No desmayo; aunque mi cuerpo se desgaste, mi interior se renueva de día en día."
+          }
+        },
+        {
+          "id": "health-18",
+          "reference": "LUK 8:50",
+          "en": {
+            "lie": "Stop believing. It's too late.",
+            "declaration": "Jesus says do not fear, only believe, so I keep believing Him today."
+          },
+          "es": {
+            "lie": "Deja de creer. Ya es tarde.",
+            "declaration": "Jesús dice no temas, cree solamente; por eso hoy sigo creyéndole."
+          }
+        },
+        {
+          "id": "health-19",
+          "reference": "MAT 9:35",
+          "en": {
+            "lie": "This is too much even for God.",
+            "declaration": "Jesus healed every disease and every sickness, and nothing I face is too big for Him."
+          },
+          "es": {
+            "lie": "Esto es demasiado hasta para Dios.",
+            "declaration": "Jesús sanó toda enfermedad y todo achaque; nada de lo que yo enfrento es demasiado para Él."
+          }
+        },
+        {
+          "id": "health-20",
+          "reference": "HEB 13:8",
+          "en": {
+            "lie": "Jesus doesn't heal anymore.",
+            "declaration": "The Jesus who healed then is the same Jesus with me today."
+          },
+          "es": {
+            "lie": "Jesús ya no sana a nadie.",
+            "declaration": "El mismo Jesús que sanaba entonces es el mismo que hoy está conmigo."
+          }
+        },
+        {
+          "id": "health-21",
+          "reference": "LUK 4:39",
+          "en": {
+            "lie": "This sickness has the last word.",
+            "declaration": "Sickness, you do not have the last word over me; Jesus rebuked the fever and His word stands."
+          },
+          "es": {
+            "lie": "Esta enfermedad tiene la última palabra.",
+            "declaration": "Enfermedad, no tienes la última palabra sobre mí; Jesús reprendió a la fiebre y su palabra permanece."
+          }
+        },
+        {
+          "id": "health-22",
+          "reference": "NAM 1:7",
+          "en": {
+            "lie": "God doesn't know what you're facing.",
+            "declaration": "The Lord is good, my stronghold in this hard day, and He cares for me."
+          },
+          "es": {
+            "lie": "Dios no sabe lo que estás enfrentando.",
+            "declaration": "El Señor es bueno, mi fortaleza en este día de angustia, y me conoce."
+          }
+        },
+        {
+          "id": "health-23",
+          "reference": "PSA 42:11",
+          "en": {
+            "lie": "You'll never be glad again.",
+            "declaration": "Soul, do not be downcast; I put my hope in God, and I still praise Him."
+          },
+          "es": {
+            "lie": "Nunca vas a volver a alegrarte.",
+            "declaration": "Alma mía, no te abatas; espero en Dios y todavía le alabo."
+          }
+        },
+        {
+          "id": "health-24",
+          "reference": "ISA 40:31",
+          "en": {
+            "lie": "You'll always be this tired.",
+            "declaration": "I wait on the Lord, and He renews my strength to rise like an eagle."
+          },
+          "es": {
+            "lie": "Este cansancio nunca se te va a quitar.",
+            "declaration": "Espero en el Señor, y Él renueva mis fuerzas como las del águila."
+          }
+        },
+        {
+          "id": "health-25",
+          "reference": "MAT 11:28",
+          "en": {
+            "lie": "There's no rest for you.",
+            "declaration": "I come to Jesus weary and burdened, and He gives me rest."
+          },
+          "es": {
+            "lie": "Para ti no hay descanso.",
+            "declaration": "Vengo a Jesús con mi carga y mi cansancio, y Él me hace descansar."
+          }
+        }
+      ]
+    },
+    {
+      "category": "finances",
+      "name": {
+        "en": "Finances",
+        "es": "Finanzas"
+      },
+      "pairs": [
+        {
+          "id": "finances-01",
+          "reference": "PHP 4:19",
+          "en": {
+            "lie": "There won't be enough this month.",
+            "declaration": "My God supplies every need I have according to His riches in Christ Jesus."
+          },
+          "es": {
+            "lie": "Este mes no te va a alcanzar.",
+            "declaration": "Mi Dios suple todo lo que me falta conforme a sus riquezas en Cristo Jesús."
+          }
+        },
+        {
+          "id": "finances-02",
+          "reference": "MAT 6:31-33",
+          "en": {
+            "lie": "How are you going to pay for everything?",
+            "declaration": "My Father knows what I need, so I seek His kingdom first and leave the rest with Him."
+          },
+          "es": {
+            "lie": "¿Cómo vas a pagar todo esto?",
+            "declaration": "Mi Padre sabe lo que necesito; busco primero su reino y le dejo lo demás."
+          }
+        },
+        {
+          "id": "finances-03",
+          "reference": "PSA 23:1",
+          "en": {
+            "lie": "You're always going to be short.",
+            "declaration": "Lack, you are not my shepherd; the Lord is my shepherd and I have what I need."
+          },
+          "es": {
+            "lie": "Siempre te va a faltar.",
+            "declaration": "Escasez, tú no eres mi pastor; el Señor es mi pastor y nada me falta."
+          }
+        },
+        {
+          "id": "finances-04",
+          "reference": "DEU 8:18",
+          "en": {
+            "lie": "You'll never get ahead.",
+            "declaration": "The Lord gives me the strength to work and earn, and I remember Him."
+          },
+          "es": {
+            "lie": "Nunca vas a salir adelante.",
+            "declaration": "El Señor me da la fuerza para trabajar y ganar, y me acuerdo de Él."
+          }
+        },
+        {
+          "id": "finances-05",
+          "reference": "2CO 9:8",
+          "en": {
+            "lie": "You have nothing left to give.",
+            "declaration": "God's grace abounds to me, so I have what I need and enough to share."
+          },
+          "es": {
+            "lie": "Ya no tienes nada que dar.",
+            "declaration": "La gracia de Dios abunda en mí; tengo lo que necesito y hasta para compartir."
+          }
+        },
+        {
+          "id": "finances-06",
+          "reference": "PSA 37:25",
+          "en": {
+            "lie": "Your family is going to go without.",
+            "declaration": "God does not abandon those who are His, and He does not forget my family."
+          },
+          "es": {
+            "lie": "Tu familia se va a quedar sin nada.",
+            "declaration": "Dios no desampara a los suyos, y no se olvida de mi familia."
+          }
+        },
+        {
+          "id": "finances-07",
+          "reference": "LUK 12:24",
+          "en": {
+            "lie": "Nobody is looking out for you.",
+            "declaration": "God feeds the ravens, and I am worth far more to Him than they are."
+          },
+          "es": {
+            "lie": "Nadie está cuidando de ti.",
+            "declaration": "Dios alimenta a los cuervos, y yo valgo mucho más para Él."
+          }
+        },
+        {
+          "id": "finances-08",
+          "reference": "PSA 34:10",
+          "en": {
+            "lie": "You're missing out on every good thing.",
+            "declaration": "I seek the Lord, and I do not lack any good thing."
+          },
+          "es": {
+            "lie": "Te estás perdiendo de todo lo bueno.",
+            "declaration": "Busco al Señor de corazón, y no me falta ningún bien."
+          }
+        },
+        {
+          "id": "finances-09",
+          "reference": "HEB 13:5",
+          "en": {
+            "lie": "Money is the only thing that keeps you safe.",
+            "declaration": "My life is free from the love of money, because God never leaves me."
+          },
+          "es": {
+            "lie": "Solo el dinero te puede dar seguridad.",
+            "declaration": "Mi vida está libre del amor al dinero, porque Dios nunca me deja."
+          }
+        },
+        {
+          "id": "finances-10",
+          "reference": "PHP 4:11-12",
+          "en": {
+            "lie": "You'll only be happy when you have more.",
+            "declaration": "I have learned to be content in every situation, with plenty or with little."
+          },
+          "es": {
+            "lie": "Solo vas a estar bien cuando tengas más.",
+            "declaration": "Yo he aprendido a contentarme en toda situación, con mucho o con poco."
+          }
+        },
+        {
+          "id": "finances-11",
+          "reference": "MAT 6:26",
+          "en": {
+            "lie": "If you stop worrying, it all falls apart.",
+            "declaration": "My heavenly Father feeds the birds, and I am valuable to Him."
+          },
+          "es": {
+            "lie": "Si dejas de preocuparte, todo se cae.",
+            "declaration": "Mi Padre celestial alimenta a las aves, y para Él yo valgo mucho más."
+          }
+        },
+        {
+          "id": "finances-12",
+          "reference": "PRO 10:22",
+          "en": {
+            "lie": "Every good thing comes with a catch.",
+            "declaration": "I walk in the blessing of the Lord, and He adds no sorrow to it."
+          },
+          "es": {
+            "lie": "Todo lo bueno trae su trampa.",
+            "declaration": "Camino en la bendición del Señor, y Él no añade tristeza con ella."
+          }
+        },
+        {
+          "id": "finances-13",
+          "reference": "GEN 22:14",
+          "en": {
+            "lie": "You can't see a way out of this.",
+            "declaration": "The Lord is my provider; on His mountain there is provision I cannot see yet."
+          },
+          "es": {
+            "lie": "No ves ninguna salida.",
+            "declaration": "El Señor es mi proveedor; en su monte hay provisión que todavía no veo."
+          }
+        },
+        {
+          "id": "finances-14",
+          "reference": "PSA 37:3-4",
+          "en": {
+            "lie": "Cut corners. Everyone else does.",
+            "declaration": "I trust in the Lord and do good, and I delight myself in Him."
+          },
+          "es": {
+            "lie": "Haz trampa. Todos lo hacen.",
+            "declaration": "Confío en el Señor y hago el bien, y mi delicia está en Él."
+          }
+        },
+        {
+          "id": "finances-15",
+          "reference": "2KI 4:7",
+          "en": {
+            "lie": "You'll be buried in debt forever.",
+            "declaration": "Debt, you are not my master; the God who provided for the widow's debt sees mine."
+          },
+          "es": {
+            "lie": "Nunca vas a salir de esta deuda.",
+            "declaration": "Deuda, no eres mi dueña; el Dios que proveyó para la deuda de la viuda ve la mía."
+          }
+        },
+        {
+          "id": "finances-16",
+          "reference": "PSA 145:15-16",
+          "en": {
+            "lie": "You'll come up empty again.",
+            "declaration": "I look to the Lord; He opens His hand and gives me what I need in its time."
+          },
+          "es": {
+            "lie": "Otra vez te vas a quedar con las manos vacías.",
+            "declaration": "Mis ojos esperan en el Señor; Él abre su mano y me da a su tiempo."
+          }
+        },
+        {
+          "id": "finances-17",
+          "reference": "LAM 3:24",
+          "en": {
+            "lie": "Your bank balance says who you are.",
+            "declaration": "The Lord is my portion, so my hope rests in Him and not in my balance."
+          },
+          "es": {
+            "lie": "Tu saldo dice quién eres.",
+            "declaration": "El Señor es mi porción; mi esperanza está en Él, no en mi saldo."
+          }
+        },
+        {
+          "id": "finances-18",
+          "reference": "1TI 6:6",
+          "en": {
+            "lie": "You need more before you can rest.",
+            "declaration": "Godliness with contentment is great gain, and I rest content in God today."
+          },
+          "es": {
+            "lie": "Necesitas más antes de poder descansar.",
+            "declaration": "La piedad con contentamiento es gran ganancia, y hoy descanso en Dios con lo que tengo."
+          }
+        },
+        {
+          "id": "finances-19",
+          "reference": "PRO 16:3",
+          "en": {
+            "lie": "Your plans will never work out.",
+            "declaration": "I commit my work to the Lord, and He establishes my plans."
+          },
+          "es": {
+            "lie": "Tus planes nunca van a funcionar.",
+            "declaration": "Encomiendo mi trabajo al Señor, y Él afirma mis planes."
+          }
+        },
+        {
+          "id": "finances-20",
+          "reference": "COL 3:23-24",
+          "en": {
+            "lie": "Your work doesn't matter to anyone.",
+            "declaration": "I work with my whole heart for the Lord, and He sees and rewards it."
+          },
+          "es": {
+            "lie": "Tu trabajo no le importa a nadie.",
+            "declaration": "Hago mi trabajo de corazón para el Señor, y Él lo ve y lo recompensa."
+          }
+        },
+        {
+          "id": "finances-21",
+          "reference": "1KI 17:16",
+          "en": {
+            "lie": "It's about to run out.",
+            "declaration": "The God who kept the widow's flour and oil from running dry is my provider."
+          },
+          "es": {
+            "lie": "Ya se te va a acabar.",
+            "declaration": "El Dios que no dejó acabar la harina ni el aceite de la viuda es mi proveedor."
+          }
+        },
+        {
+          "id": "finances-22",
+          "reference": "JHN 6:11",
+          "en": {
+            "lie": "What you have is too little.",
+            "declaration": "Jesus gave thanks for a little and fed thousands; I give thanks for what is in my hand."
+          },
+          "es": {
+            "lie": "Lo que tienes es muy poco.",
+            "declaration": "Jesús dio gracias por lo poco y alimentó a miles; yo doy gracias por lo que tengo."
+          }
+        },
+        {
+          "id": "finances-23",
+          "reference": "PSA 20:7",
+          "en": {
+            "lie": "Your job is the only thing holding you up.",
+            "declaration": "Some trust in chariots and horses, but my trust is in the name of the Lord my God."
+          },
+          "es": {
+            "lie": "Tu trabajo es lo único que te sostiene.",
+            "declaration": "Unos confían en carros y otros en caballos, pero yo confío en el nombre del Señor mi Dios."
+          }
+        },
+        {
+          "id": "finances-24",
+          "reference": "ISA 48:17",
+          "en": {
+            "lie": "Every money choice you make is wrong.",
+            "declaration": "The Lord teaches me what is good for me and leads me in the way I should go."
+          },
+          "es": {
+            "lie": "Todo lo que decides con el dinero sale mal.",
+            "declaration": "El Señor me enseña lo que me conviene y me guía por el camino que debo andar."
+          }
+        },
+        {
+          "id": "finances-25",
+          "reference": "PHP 4:6-7",
+          "en": {
+            "lie": "Stay up and do the math again.",
+            "declaration": "I give thanks and bring my needs to God, and His peace guards my heart and mind."
+          },
+          "es": {
+            "lie": "No duermas, vuelve a sacar las cuentas.",
+            "declaration": "Presento mis necesidades a Dios con gratitud, y su paz guarda mi corazón y mi mente."
+          }
+        }
+      ]
+    },
+    {
+      "category": "family",
+      "name": {
+        "en": "Family and children",
+        "es": "Familia e hijos"
+      },
+      "pairs": [
+        {
+          "id": "family-01",
+          "reference": "PSA 127:3",
+          "en": {
+            "lie": "You're failing your kids.",
+            "declaration": "My children are a heritage from the Lord, and I treasure them as His reward."
+          },
+          "es": {
+            "lie": "Les estás fallando a tus hijos.",
+            "declaration": "Mis hijos son herencia del Señor, y los atesoro como su recompensa."
+          }
+        },
+        {
+          "id": "family-02",
+          "reference": "ISA 54:13",
+          "en": {
+            "lie": "Your kids will never know God.",
+            "declaration": "I place my children in the Lord's hands; He is their teacher and their peace."
+          },
+          "es": {
+            "lie": "Tus hijos nunca van a conocer a Dios.",
+            "declaration": "Pongo a mis hijos en las manos del Señor; Él es su maestro y su paz."
+          }
+        },
+        {
+          "id": "family-03",
+          "reference": "JOS 24:15",
+          "en": {
+            "lie": "Your home is too broken for God.",
+            "declaration": "As for me, I serve the Lord, and I dedicate my house to Him."
+          },
+          "es": {
+            "lie": "Tu casa está demasiado rota para Dios.",
+            "declaration": "En cuanto a mí, yo sirvo al Señor, y le dedico mi casa."
+          }
+        },
+        {
+          "id": "family-04",
+          "reference": "PSA 103:17",
+          "en": {
+            "lie": "Your family's past will repeat in them.",
+            "declaration": "God's love rests on me, and His righteousness reaches to my children's children."
+          },
+          "es": {
+            "lie": "Lo que pasó en tu familia se va a repetir en ellos.",
+            "declaration": "La misericordia de Dios está sobre mí, y su justicia alcanza a los hijos de mis hijos."
+          }
+        },
+        {
+          "id": "family-05",
+          "reference": "ISA 44:3",
+          "en": {
+            "lie": "Your children's hearts are dry ground.",
+            "declaration": "God pours His Spirit on dry ground, and I speak His blessing over my children."
+          },
+          "es": {
+            "lie": "El corazón de tus hijos es tierra seca.",
+            "declaration": "Dios derrama su Espíritu sobre tierra seca, y yo declaro su bendición sobre mis hijos."
+          }
+        },
+        {
+          "id": "family-06",
+          "reference": "LUK 15:20",
+          "en": {
+            "lie": "Your child is too far gone.",
+            "declaration": "My child is never too far for the Father who runs toward the one coming home."
+          },
+          "es": {
+            "lie": "Tu hijo está demasiado lejos.",
+            "declaration": "Ningún hijo mío está demasiado lejos para el Padre que corre a abrazar al que regresa."
+          }
+        },
+        {
+          "id": "family-07",
+          "reference": "PRO 22:6",
+          "en": {
+            "lie": "Everything you taught them was wasted.",
+            "declaration": "What I sowed in my children in the Lord's way is never wasted."
+          },
+          "es": {
+            "lie": "Todo lo que les enseñaste fue en vano.",
+            "declaration": "Lo que he sembrado en mis hijos en el camino del Señor nunca es en vano."
+          }
+        },
+        {
+          "id": "family-08",
+          "reference": "ISA 49:25",
+          "en": {
+            "lie": "Something has a hold on your child.",
+            "declaration": "The Lord contends with whatever contends with my family, and my children are in His hands."
+          },
+          "es": {
+            "lie": "Algo tiene atrapado a tu hijo.",
+            "declaration": "El Señor pelea contra lo que pelea contra mi familia, y mis hijos están en sus manos."
+          }
+        },
+        {
+          "id": "family-09",
+          "reference": "EPH 6:4",
+          "en": {
+            "lie": "Yelling is the only way they'll listen.",
+            "declaration": "I raise my children in the Lord's instruction, without stirring them to anger."
+          },
+          "es": {
+            "lie": "Gritar es lo único que funciona con ellos.",
+            "declaration": "Crío a mis hijos en la instrucción del Señor, sin provocarlos a ira."
+          }
+        },
+        {
+          "id": "family-10",
+          "reference": "JAS 1:19",
+          "en": {
+            "lie": "Say it louder. Make them hear you.",
+            "declaration": "Strife, you do not run this house; I am quick to listen and slow to anger."
+          },
+          "es": {
+            "lie": "Grítalo más fuerte. Que te escuchen.",
+            "declaration": "Contienda, no gobiernas esta casa; escucho con calma y no me apresuro a enojarme."
+          }
+        },
+        {
+          "id": "family-11",
+          "reference": "PRO 15:1",
+          "en": {
+            "lie": "Fight fire with fire.",
+            "declaration": "I answer with a gentle word, and it turns away the anger in my home."
+          },
+          "es": {
+            "lie": "Responde con la misma moneda.",
+            "declaration": "Respondo con una palabra suave, y la blanda respuesta quita la ira en mi casa."
+          }
+        },
+        {
+          "id": "family-12",
+          "reference": "COL 3:13",
+          "en": {
+            "lie": "You can't forgive what they did.",
+            "declaration": "I forgive as the Lord forgave me, and bitterness has no room in my family."
+          },
+          "es": {
+            "lie": "Lo que te hicieron no se perdona.",
+            "declaration": "Perdono como el Señor me perdonó, y la amargura no tiene lugar en mi familia."
+          }
+        },
+        {
+          "id": "family-13",
+          "reference": "ROM 12:18",
+          "en": {
+            "lie": "Peace in this family is impossible.",
+            "declaration": "As far as it depends on me, I live at peace with my family."
+          },
+          "es": {
+            "lie": "En esta familia la paz es imposible.",
+            "declaration": "En cuanto depende de mí, vivo en paz con mi familia."
+          }
+        },
+        {
+          "id": "family-14",
+          "reference": "NUM 6:24-26",
+          "en": {
+            "lie": "Something will happen to them out there.",
+            "declaration": "Over my children I speak the Lord's blessing, His shining face and His peace."
+          },
+          "es": {
+            "lie": "Allá afuera les va a pasar algo.",
+            "declaration": "Sobre mis hijos declaro la bendición del Señor, su rostro que resplandece y su paz."
+          }
+        },
+        {
+          "id": "family-15",
+          "reference": "PSA 121:3",
+          "en": {
+            "lie": "You have to watch them every second.",
+            "declaration": "The Lord who watches over my family never sleeps, so I can rest tonight."
+          },
+          "es": {
+            "lie": "Tienes que vigilarlos cada segundo.",
+            "declaration": "El Señor que guarda a mi familia nunca duerme, así que esta noche descanso."
+          }
+        },
+        {
+          "id": "family-16",
+          "reference": "ISA 40:11",
+          "en": {
+            "lie": "You're too worn out to parent well.",
+            "declaration": "The Lord gently leads me as a parent and carries my little ones close to His heart."
+          },
+          "es": {
+            "lie": "No te alcanza la fuerza para criar bien.",
+            "declaration": "El Señor me guía con ternura en la crianza y lleva a mis pequeños junto a su corazón."
+          }
+        },
+        {
+          "id": "family-17",
+          "reference": "PHP 1:6",
+          "en": {
+            "lie": "God gave up on your family.",
+            "declaration": "God is not finished with my family; He who began a good work carries it on."
+          },
+          "es": {
+            "lie": "Dios se rindió con tu familia.",
+            "declaration": "Dios no ha terminado con mi familia; el que comenzó la buena obra la sigue perfeccionando."
+          }
+        },
+        {
+          "id": "family-18",
+          "reference": "1SA 1:27",
+          "en": {
+            "lie": "Your prayers for them don't count.",
+            "declaration": "The Lord heard Hannah's prayer for her child, and He hears my prayers for mine."
+          },
+          "es": {
+            "lie": "Tus oraciones por ellos no cuentan.",
+            "declaration": "El Señor escuchó la oración de Ana por su hijo, y escucha mis oraciones por los míos."
+          }
+        },
+        {
+          "id": "family-19",
+          "reference": "PSA 139:13",
+          "en": {
+            "lie": "This child came at the wrong time.",
+            "declaration": "God knit my child together in the womb, and no life He forms is a mistake."
+          },
+          "es": {
+            "lie": "Este hijo llegó en mal momento.",
+            "declaration": "Dios formó en el vientre a este hijo mío, y ninguna vida que Él forma es un error."
+          }
+        },
+        {
+          "id": "family-20",
+          "reference": "MIC 7:7",
+          "en": {
+            "lie": "Nothing in your family will ever change.",
+            "declaration": "I watch for the Lord and wait for the God of my salvation; my God hears me."
+          },
+          "es": {
+            "lie": "En tu familia nada va a cambiar nunca.",
+            "declaration": "Yo miro al Señor y espero al Dios de mi salvación; mi Dios me oye."
+          }
+        },
+        {
+          "id": "family-21",
+          "reference": "JER 31:16-17",
+          "en": {
+            "lie": "Your tears for them mean nothing.",
+            "declaration": "God sees my tears for my children, and there is hope for my future."
+          },
+          "es": {
+            "lie": "Tus lágrimas por ellos no valen nada.",
+            "declaration": "Dios ve mis lágrimas por mis hijos, y hay esperanza para mi futuro."
+          }
+        },
+        {
+          "id": "family-22",
+          "reference": "PSA 127:1",
+          "en": {
+            "lie": "Holding this family together is all on you.",
+            "declaration": "The Lord builds my house, so I do not carry this family by my own strength."
+          },
+          "es": {
+            "lie": "Mantener unida a esta familia depende solo de ti.",
+            "declaration": "El Señor edifica mi casa, así que no sostengo a esta familia con mis propias fuerzas."
+          }
+        },
+        {
+          "id": "family-23",
+          "reference": "GAL 6:9",
+          "en": {
+            "lie": "Stop trying with them. It's pointless.",
+            "declaration": "I do not grow weary of doing good at home, because a harvest comes in due time."
+          },
+          "es": {
+            "lie": "Ya no vale la pena esforzarte con ellos.",
+            "declaration": "No me canso de hacer el bien en mi casa, porque a su tiempo viene la cosecha."
+          }
+        },
+        {
+          "id": "family-24",
+          "reference": "1CO 13:7",
+          "en": {
+            "lie": "Love has run out in this house.",
+            "declaration": "God's love in me bears all things, believes all things, hopes all things and endures."
+          },
+          "es": {
+            "lie": "En esta casa ya se acabó el amor.",
+            "declaration": "El amor de Dios en mí todo lo sufre, todo lo cree, todo lo espera, todo lo soporta."
+          }
+        },
+        {
+          "id": "family-25",
+          "reference": "MAT 19:14",
+          "en": {
+            "lie": "Jesus doesn't have time for your kids.",
+            "declaration": "Jesus welcomes my children, and I do not stand in the way of them coming to Him."
+          },
+          "es": {
+            "lie": "Jesús no tiene tiempo para tus hijos.",
+            "declaration": "Jesús recibe a mis hijos, y yo no les impido que vengan a Él."
+          }
+        }
+      ]
+    },
+    {
+      "category": "marriage",
+      "name": {
+        "en": "Marriage",
+        "es": "Matrimonio"
+      },
+      "pairs": [
+        {
+          "id": "marriage-01",
+          "reference": "ECC 4:12",
+          "en": {
+            "lie": "Your marriage is hanging by a thread.",
+            "declaration": "My marriage is a cord of three strands; with God woven in, it is not quickly broken."
+          },
+          "es": {
+            "lie": "Tu matrimonio cuelga de un hilo.",
+            "declaration": "Mi matrimonio es un cordón de tres dobleces; con Dios en medio, no se rompe fácilmente."
+          }
+        },
+        {
+          "id": "marriage-02",
+          "reference": "1CO 13:4-5",
+          "en": {
+            "lie": "Keep score. They owe you.",
+            "declaration": "The love God gives me is patient and kind, and it keeps no record of wrongs."
+          },
+          "es": {
+            "lie": "Lleva la cuenta. Te deben mucho.",
+            "declaration": "El amor que Dios me da es paciente y bondadoso, y no guarda rencor."
+          }
+        },
+        {
+          "id": "marriage-03",
+          "reference": "1CO 13:8",
+          "en": {
+            "lie": "The love is gone. It's over.",
+            "declaration": "Love never fails, and the God who is love has not left my marriage."
+          },
+          "es": {
+            "lie": "Ya no hay amor. Se acabó.",
+            "declaration": "El amor nunca deja de ser, y el Dios que es amor no ha dejado mi matrimonio."
+          }
+        },
+        {
+          "id": "marriage-04",
+          "reference": "EPH 4:2-3",
+          "en": {
+            "lie": "You'll never be on the same page.",
+            "declaration": "I walk in humility, gentleness and patience, and I guard the unity of the Spirit in peace."
+          },
+          "es": {
+            "lie": "Nunca van a estar de acuerdo.",
+            "declaration": "Camino con humildad, mansedumbre y paciencia, y guardo la unidad del Espíritu en paz."
+          }
+        },
+        {
+          "id": "marriage-05",
+          "reference": "EPH 4:32",
+          "en": {
+            "lie": "They don't deserve your kindness.",
+            "declaration": "I am kind and tenderhearted, and I forgive because God in Christ forgave me."
+          },
+          "es": {
+            "lie": "No se merece tu bondad.",
+            "declaration": "Vivo con bondad y ternura, y perdono porque Dios me perdonó en Cristo."
+          }
+        },
+        {
+          "id": "marriage-06",
+          "reference": "SNG 8:7",
+          "en": {
+            "lie": "This flood will wash your love away.",
+            "declaration": "Many waters cannot quench love; this flood of trouble does not wash my love away."
+          },
+          "es": {
+            "lie": "Esta inundación se va a llevar su amor.",
+            "declaration": "Las muchas aguas no pueden apagar el amor; esta tormenta no ahoga el amor que tengo."
+          }
+        },
+        {
+          "id": "marriage-07",
+          "reference": "COL 3:14",
+          "en": {
+            "lie": "You have nothing in common anymore.",
+            "declaration": "I put on love above everything, and love is the bond that holds us together."
+          },
+          "es": {
+            "lie": "Ya no tienen nada en común.",
+            "declaration": "Me visto de amor sobre todas las cosas, y el amor es el vínculo que nos une."
+          }
+        },
+        {
+          "id": "marriage-08",
+          "reference": "1PE 4:8",
+          "en": {
+            "lie": "That mistake will define your marriage.",
+            "declaration": "I choose to love deeply, because love covers a multitude of sins."
+          },
+          "es": {
+            "lie": "Ese error va a definir su matrimonio.",
+            "declaration": "Yo elijo amar profundamente, porque el amor cubre multitud de pecados."
+          }
+        },
+        {
+          "id": "marriage-09",
+          "reference": "ROM 15:5",
+          "en": {
+            "lie": "You two are too different to make it.",
+            "declaration": "The God of endurance and encouragement gives me a heart of harmony in Christ."
+          },
+          "es": {
+            "lie": "Son demasiado diferentes para salir adelante.",
+            "declaration": "El Dios de la paciencia y la consolación me da un corazón de armonía en Cristo."
+          }
+        },
+        {
+          "id": "marriage-10",
+          "reference": "PHP 2:3-4",
+          "en": {
+            "lie": "Look out for yourself first.",
+            "declaration": "Pride, you have no place in my marriage; I look to my spouse's good, not only mine."
+          },
+          "es": {
+            "lie": "Primero cuídate tú.",
+            "declaration": "Orgullo, no tienes lugar en mi matrimonio; busco el bien de mi pareja, no solo el mío."
+          }
+        },
+        {
+          "id": "marriage-11",
+          "reference": "JOL 2:25",
+          "en": {
+            "lie": "You've wasted years on this.",
+            "declaration": "God restores the years the locusts ate, and no year of my marriage is beyond His reach."
+          },
+          "es": {
+            "lie": "Perdiste años en esto.",
+            "declaration": "Dios restituye los años que comió la langosta; ningún año de mi matrimonio se le escapa."
+          }
+        },
+        {
+          "id": "marriage-12",
+          "reference": "MAT 18:20",
+          "en": {
+            "lie": "God isn't in this house anymore.",
+            "declaration": "Jesus is present where His people gather in His name, and I welcome Him into my home."
+          },
+          "es": {
+            "lie": "Dios ya no está en esta casa.",
+            "declaration": "Jesús está donde los suyos se reúnen en su nombre, y yo lo recibo en mi hogar."
+          }
+        },
+        {
+          "id": "marriage-13",
+          "reference": "1JN 4:7",
+          "en": {
+            "lie": "You can't love them anymore.",
+            "declaration": "Love comes from God, and because I am born of God, I can love again."
+          },
+          "es": {
+            "lie": "Ya no puedes amar a tu pareja.",
+            "declaration": "El amor es de Dios, y porque soy de Dios, puedo volver a amar."
+          }
+        },
+        {
+          "id": "marriage-14",
+          "reference": "GAL 5:22-23",
+          "en": {
+            "lie": "Snap back. They pushed first.",
+            "declaration": "The Spirit's fruit grows in me: love, joy, peace, patience, kindness and self-control."
+          },
+          "es": {
+            "lie": "Contraataca. Tu pareja empezó.",
+            "declaration": "El fruto del Espíritu crece en mí: amor, gozo, paz, paciencia, bondad y dominio propio."
+          }
+        },
+        {
+          "id": "marriage-15",
+          "reference": "PRO 10:12",
+          "en": {
+            "lie": "Bring up every old fight.",
+            "declaration": "Hatred stirs up strife, but love covers offenses, and I choose love today."
+          },
+          "es": {
+            "lie": "Saca a relucir todas las peleas viejas.",
+            "declaration": "El odio despierta pleitos, pero el amor cubre las faltas, y yo escojo el amor hoy."
+          }
+        },
+        {
+          "id": "marriage-16",
+          "reference": "ROM 5:5",
+          "en": {
+            "lie": "Your heart has gone cold.",
+            "declaration": "God has poured His love into my heart by the Holy Spirit, and my heart is not cold."
+          },
+          "es": {
+            "lie": "Tu corazón ya se enfrió.",
+            "declaration": "Dios ha derramado su amor en mi corazón por el Espíritu Santo, y mi corazón no está frío."
+          }
+        },
+        {
+          "id": "marriage-17",
+          "reference": "ISA 43:19",
+          "en": {
+            "lie": "It'll always be like this between you.",
+            "declaration": "God is doing a new thing, making a way in the wilderness, and I look for it."
+          },
+          "es": {
+            "lie": "Entre ustedes siempre va a ser así.",
+            "declaration": "Dios hace cosa nueva y abre camino en el desierto; mis ojos están abiertos para verlo."
+          }
+        },
+        {
+          "id": "marriage-18",
+          "reference": "EZK 36:26",
+          "en": {
+            "lie": "Your heart is hard. It can't soften.",
+            "declaration": "God takes out my heart of stone and gives me a heart of flesh."
+          },
+          "es": {
+            "lie": "Tu corazón está duro. Ya no se ablanda.",
+            "declaration": "Dios quita de mí el corazón de piedra y me da un corazón de carne."
+          }
+        },
+        {
+          "id": "marriage-19",
+          "reference": "PRO 16:24",
+          "en": {
+            "lie": "Words only make it worse.",
+            "declaration": "My words are gracious and sweet, bringing healing to my home instead of harm."
+          },
+          "es": {
+            "lie": "Hablar solo empeora todo.",
+            "declaration": "Mis palabras son suaves como panal de miel, y traen medicina a mi casa."
+          }
+        },
+        {
+          "id": "marriage-20",
+          "reference": "LAM 3:22-23",
+          "en": {
+            "lie": "Yesterday's fight ruined everything.",
+            "declaration": "God's mercies are new every morning, and I start this day in His faithfulness."
+          },
+          "es": {
+            "lie": "La pelea de ayer lo arruinó todo.",
+            "declaration": "Las misericordias de Dios son nuevas cada mañana, y yo empiezo este día en su fidelidad."
+          }
+        },
+        {
+          "id": "marriage-21",
+          "reference": "1PE 3:9",
+          "en": {
+            "lie": "Hurt them back. They hurt you.",
+            "declaration": "I do not repay insult with insult; I answer with blessing, because I am called to bless."
+          },
+          "es": {
+            "lie": "Devuélvele la ofensa. Te ofendió primero.",
+            "declaration": "No devuelvo ofensa por ofensa; respondo con bendición, porque Dios me llamó a bendecir."
+          }
+        },
+        {
+          "id": "marriage-22",
+          "reference": "MAT 5:9",
+          "en": {
+            "lie": "Win this argument at any cost.",
+            "declaration": "I am a peacemaker, and as a child of God I sow peace in my home."
+          },
+          "es": {
+            "lie": "Gana esta discusión cueste lo que cueste.",
+            "declaration": "Siembro paz en mi hogar, porque los que hacen paz son hijos de Dios."
+          }
+        },
+        {
+          "id": "marriage-23",
+          "reference": "PRO 17:14",
+          "en": {
+            "lie": "Say it. Start the fight.",
+            "declaration": "Strife, you do not get a foothold; I drop this quarrel before it breaks out."
+          },
+          "es": {
+            "lie": "Dilo. Empieza la pelea.",
+            "declaration": "Contienda, no entras en mi casa; dejo esta pelea antes de que comience."
+          }
+        },
+        {
+          "id": "marriage-24",
+          "reference": "JAS 4:7",
+          "en": {
+            "lie": "Your spouse is the enemy.",
+            "declaration": "The enemy is not my spouse; I submit to God, resist the devil, and he flees from me."
+          },
+          "es": {
+            "lie": "Tu pareja es el enemigo.",
+            "declaration": "El enemigo no es mi pareja; me someto a Dios, resisto al diablo y él huye de mí."
+          }
+        },
+        {
+          "id": "marriage-25",
+          "reference": "EPH 4:29",
+          "en": {
+            "lie": "Tell them exactly what you think.",
+            "declaration": "No harsh word comes out of my mouth, only words that build up and give grace."
+          },
+          "es": {
+            "lie": "Dile todo lo que piensas, sin filtro.",
+            "declaration": "De mi boca no sale palabra dañina, sino palabras que edifican y dan gracia."
+          }
+        }
+      ]
+    },
+    {
+      "category": "grief",
+      "name": {
+        "en": "Grief",
+        "es": "Duelo"
+      },
+      "pairs": [
+        {
+          "id": "grief-01",
+          "reference": "PSA 34:18",
+          "en": {
+            "lie": "God is far from your pain.",
+            "declaration": "The Lord is near to the brokenhearted, and He is near to me right now."
+          },
+          "es": {
+            "lie": "Dios está lejos de tu dolor.",
+            "declaration": "El Señor está cerca de los quebrantados de corazón, y ahora mismo está cerca de mí."
+          }
+        },
+        {
+          "id": "grief-02",
+          "reference": "MAT 5:4",
+          "en": {
+            "lie": "You shouldn't still be crying.",
+            "declaration": "My tears are not weakness; Jesus says those who mourn are blessed and comforted."
+          },
+          "es": {
+            "lie": "Ya no deberías seguir llorando.",
+            "declaration": "Mis lágrimas no son debilidad; Jesús llama dichosos a los que lloran, porque reciben consuelo."
+          }
+        },
+        {
+          "id": "grief-03",
+          "reference": "REV 21:4",
+          "en": {
+            "lie": "This pain will never end.",
+            "declaration": "I hold the promise that God wipes away every tear and makes death and mourning pass away."
+          },
+          "es": {
+            "lie": "Este dolor nunca se va a acabar.",
+            "declaration": "Me aferro a la promesa: Dios enjuga toda lágrima, y la muerte y el llanto dejan de ser."
+          }
+        },
+        {
+          "id": "grief-04",
+          "reference": "1TH 4:13-14",
+          "en": {
+            "lie": "There's no hope after this loss.",
+            "declaration": "I grieve, but not without hope, because Jesus died and rose again."
+          },
+          "es": {
+            "lie": "Después de esta pérdida no hay esperanza.",
+            "declaration": "Yo lloro, pero no sin esperanza, porque creo que Jesús murió y resucitó."
+          }
+        },
+        {
+          "id": "grief-05",
+          "reference": "JHN 11:25",
+          "en": {
+            "lie": "Death has the final say.",
+            "declaration": "Death, you are not the final word; Jesus is the resurrection and the life, and I believe Him."
+          },
+          "es": {
+            "lie": "La muerte tiene la última palabra.",
+            "declaration": "Muerte, no tienes la última palabra; Jesús es la resurrección y la vida, y yo le creo."
+          }
+        },
+        {
+          "id": "grief-06",
+          "reference": "JHN 11:35",
+          "en": {
+            "lie": "God doesn't feel what you feel.",
+            "declaration": "Jesus wept beside a grave, so I know He is not distant from my tears."
+          },
+          "es": {
+            "lie": "Dios no siente lo que sientes.",
+            "declaration": "Jesús lloró junto a una tumba, así que sé que no está lejos de mis lágrimas."
+          }
+        },
+        {
+          "id": "grief-07",
+          "reference": "PSA 147:3",
+          "en": {
+            "lie": "Your heart will stay broken forever.",
+            "declaration": "The Lord heals the brokenhearted, and He gently binds up the wounds in my heart."
+          },
+          "es": {
+            "lie": "Tu corazón se va a quedar roto para siempre.",
+            "declaration": "El Señor sana a los quebrantados de corazón, y venda con ternura las heridas de mi alma."
+          }
+        },
+        {
+          "id": "grief-08",
+          "reference": "2CO 1:3-4",
+          "en": {
+            "lie": "Nobody can comfort this kind of hurt.",
+            "declaration": "The God of all comfort comforts me in all my troubles, even this one."
+          },
+          "es": {
+            "lie": "Nadie puede consolar este dolor.",
+            "declaration": "El Dios de toda consolación me consuela en todas mis tribulaciones, también en esta."
+          }
+        },
+        {
+          "id": "grief-09",
+          "reference": "PSA 56:8",
+          "en": {
+            "lie": "No one sees how much you're hurting.",
+            "declaration": "God sees every tear I cry; He keeps count of them, and not one is forgotten."
+          },
+          "es": {
+            "lie": "Nadie ve cuánto te duele.",
+            "declaration": "Dios ve cada lágrima mía; las guarda en su redoma, y ninguna se pierde."
+          }
+        },
+        {
+          "id": "grief-10",
+          "reference": "ISA 53:4",
+          "en": {
+            "lie": "You have to carry this sorrow alone.",
+            "declaration": "Jesus carried my sorrows, so I do not carry this grief by myself."
+          },
+          "es": {
+            "lie": "Esta tristeza la cargas sin nadie.",
+            "declaration": "Jesús llevó mis dolores, y no cargo este duelo por mi cuenta."
+          }
+        },
+        {
+          "id": "grief-11",
+          "reference": "JHN 14:1-3",
+          "en": {
+            "lie": "Heaven is just a nice story.",
+            "declaration": "My heart is not troubled; Jesus is preparing a place in His Father's house."
+          },
+          "es": {
+            "lie": "El cielo es solo un cuento bonito.",
+            "declaration": "Mi corazón no se turba; Jesús prepara lugar en la casa de su Padre."
+          }
+        },
+        {
+          "id": "grief-12",
+          "reference": "1CO 15:55",
+          "en": {
+            "lie": "Death won.",
+            "declaration": "Death, where is your victory and your sting? I belong to Jesus, and He has defeated you."
+          },
+          "es": {
+            "lie": "La muerte ganó.",
+            "declaration": "Muerte, ¿dónde está tu victoria y tu aguijón? Pertenezco a Jesús, y Él te venció."
+          }
+        },
+        {
+          "id": "grief-13",
+          "reference": "ECC 3:4",
+          "en": {
+            "lie": "If you laugh again, you've forgotten them.",
+            "declaration": "There is a time to weep and a time to laugh; my joy does not erase my love."
+          },
+          "es": {
+            "lie": "Si vuelves a reír, es que te olvidaste.",
+            "declaration": "Hay tiempo de llorar y tiempo de reír, y mi alegría no borra mi amor."
+          }
+        },
+        {
+          "id": "grief-14",
+          "reference": "LAM 3:31-33",
+          "en": {
+            "lie": "God is punishing you with this.",
+            "declaration": "God does not delight in my sorrow; He does not cast me off, and His compassion is great."
+          },
+          "es": {
+            "lie": "Dios te está castigando con esto.",
+            "declaration": "Dios no se complace en mi tristeza; no me desecha, y su compasión es grande."
+          }
+        },
+        {
+          "id": "grief-15",
+          "reference": "JHN 16:22",
+          "en": {
+            "lie": "Joy is gone for good.",
+            "declaration": "I have sorrow now, but Jesus gives a joy that no one can take from me."
+          },
+          "es": {
+            "lie": "La alegría se fue para siempre.",
+            "declaration": "Ahora tengo tristeza, pero Jesús me da un gozo que nadie me puede quitar."
+          }
+        },
+        {
+          "id": "grief-16",
+          "reference": "2CO 4:17-18",
+          "en": {
+            "lie": "This is all there is.",
+            "declaration": "I fix my eyes on the unseen, because what is seen is temporary and the unseen is eternal."
+          },
+          "es": {
+            "lie": "Esto es todo lo que hay.",
+            "declaration": "Fijo mis ojos en lo invisible, porque lo visible es temporal y lo invisible es eterno."
+          }
+        },
+        {
+          "id": "grief-17",
+          "reference": "PSA 62:8",
+          "en": {
+            "lie": "Hold it in. Don't fall apart.",
+            "declaration": "I pour out my heart before God, because He is my refuge, tears and all."
+          },
+          "es": {
+            "lie": "Aguántatelo. No te derrumbes.",
+            "declaration": "Derramo mi corazón delante de Dios, porque Él es mi refugio, con lágrimas y todo."
+          }
+        },
+        {
+          "id": "grief-18",
+          "reference": "HEB 4:15",
+          "en": {
+            "lie": "Nobody understands what this is like.",
+            "declaration": "Jesus understands my weakness, and He meets me with compassion in this grief."
+          },
+          "es": {
+            "lie": "Nadie entiende lo que es esto.",
+            "declaration": "Jesús se compadece de mi debilidad y me recibe con compasión en este duelo."
+          }
+        },
+        {
+          "id": "grief-19",
+          "reference": "PSA 46:10",
+          "en": {
+            "lie": "Keep busy so you don't have to feel it.",
+            "declaration": "I can be still and know that He is God, even in the quiet that hurts."
+          },
+          "es": {
+            "lie": "No te detengas, así no sientes nada.",
+            "declaration": "Puedo detenerme y saber que Él es Dios, aun en el silencio que duele."
+          }
+        },
+        {
+          "id": "grief-20",
+          "reference": "ISA 66:13",
+          "en": {
+            "lie": "No one will ever hold you like that again.",
+            "declaration": "As a mother comforts her child, so God comforts me in this loss."
+          },
+          "es": {
+            "lie": "Nadie te va a volver a abrazar así.",
+            "declaration": "Como una madre consuela a su hijo, así me consuela Dios en esta pérdida."
+          }
+        },
+        {
+          "id": "grief-21",
+          "reference": "DEU 33:27",
+          "en": {
+            "lie": "You're falling and there's no bottom.",
+            "declaration": "The eternal God is my refuge, and underneath me are His everlasting arms."
+          },
+          "es": {
+            "lie": "Te estás cayendo y no hay fondo.",
+            "declaration": "El Dios eterno es mi refugio, y debajo de mí están sus brazos eternos."
+          }
+        },
+        {
+          "id": "grief-22",
+          "reference": "JHN 14:18",
+          "en": {
+            "lie": "You've been left behind.",
+            "declaration": "Jesus does not leave me as an orphan; He comes to me in my sorrow."
+          },
+          "es": {
+            "lie": "Te dejaron atrás.",
+            "declaration": "Jesús no me deja en orfandad; Él viene a mí en medio de mi tristeza."
+          }
+        },
+        {
+          "id": "grief-23",
+          "reference": "PSA 27:13",
+          "en": {
+            "lie": "Nothing good is left for you here.",
+            "declaration": "I am still certain to see the goodness of the Lord in the land of the living."
+          },
+          "es": {
+            "lie": "Aquí ya no te queda nada bueno.",
+            "declaration": "Sigo creyendo que la bondad del Señor me espera en la tierra de los vivientes."
+          }
+        },
+        {
+          "id": "grief-24",
+          "reference": "ROM 8:38-39",
+          "en": {
+            "lie": "This loss cut you off from God's love.",
+            "declaration": "Neither death nor life can separate me from the love of God in Christ Jesus."
+          },
+          "es": {
+            "lie": "Esta pérdida te separó del amor de Dios.",
+            "declaration": "Ni la muerte ni la vida me pueden apartar del amor de Dios en Cristo Jesús."
+          }
+        },
+        {
+          "id": "grief-25",
+          "reference": "PSA 126:5",
+          "en": {
+            "lie": "Your tears are wasted.",
+            "declaration": "My tears are not wasted; those who sow in tears reap with songs of joy."
+          },
+          "es": {
+            "lie": "Tus lágrimas se desperdician.",
+            "declaration": "Mis lágrimas no se pierden; los que siembran con lágrimas cosechan con regocijo."
+          }
+        }
+      ]
+    },
+    {
+      "category": "shame",
+      "name": {
+        "en": "Shame",
+        "es": "Vergüenza"
+      },
+      "pairs": [
+        {
+          "id": "shame-01",
+          "reference": "ROM 8:1",
+          "en": {
+            "lie": "After what you did, God is done with you.",
+            "declaration": "Shame, you have no claim on me; there is no condemnation for me in Christ Jesus."
+          },
+          "es": {
+            "lie": "Después de lo que hiciste, Dios terminó contigo.",
+            "declaration": "Vergüenza, no tienes derecho sobre mí; en Cristo Jesús ya no hay condenación para mí."
+          }
+        },
+        {
+          "id": "shame-02",
+          "reference": "1JN 1:9",
+          "en": {
+            "lie": "You've confessed it too many times.",
+            "declaration": "I confess my sin, and God is faithful and just to forgive me and make me clean."
+          },
+          "es": {
+            "lie": "Ya lo confesaste demasiadas veces.",
+            "declaration": "Confieso mi pecado, y Dios es fiel y justo para perdonarme y limpiarme de toda maldad."
+          }
+        },
+        {
+          "id": "shame-03",
+          "reference": "PSA 103:12",
+          "en": {
+            "lie": "Your past is always right behind you.",
+            "declaration": "As far as the east is from the west, God has removed my sins from me."
+          },
+          "es": {
+            "lie": "Tu pasado siempre te va a perseguir.",
+            "declaration": "Tan lejos como está el oriente del occidente, Dios alejó de mí mis pecados."
+          }
+        },
+        {
+          "id": "shame-04",
+          "reference": "ISA 1:18",
+          "en": {
+            "lie": "That stain will never come out.",
+            "declaration": "Though my sins were like scarlet, God makes me white as snow."
+          },
+          "es": {
+            "lie": "Esa mancha nunca se va a quitar.",
+            "declaration": "Aunque mis pecados eran como la grana, Dios los vuelve blancos como la nieve."
+          }
+        },
+        {
+          "id": "shame-05",
+          "reference": "2CO 5:17",
+          "en": {
+            "lie": "You'll always be who you used to be.",
+            "declaration": "I am in Christ, a new creation; the old is gone and the new has come."
+          },
+          "es": {
+            "lie": "Siempre vas a ser quien eras antes.",
+            "declaration": "Estoy en Cristo y soy nueva criatura; lo viejo pasó y todo es hecho nuevo."
+          }
+        },
+        {
+          "id": "shame-06",
+          "reference": "MIC 7:19",
+          "en": {
+            "lie": "God keeps digging up your old sins.",
+            "declaration": "God has thrown my sins into the deep sea, and I do not go fishing for them."
+          },
+          "es": {
+            "lie": "Dios sigue sacando tus pecados viejos.",
+            "declaration": "Dios echó mis pecados en lo profundo del mar, y yo no salgo a pescarlos."
+          }
+        },
+        {
+          "id": "shame-07",
+          "reference": "HEB 8:12",
+          "en": {
+            "lie": "God is still holding it against you.",
+            "declaration": "God has forgiven my wrongs and remembers my sins no more, so I stop rehearsing them."
+          },
+          "es": {
+            "lie": "Dios todavía te lo tiene en cuenta.",
+            "declaration": "Dios perdonó mis maldades y no se acuerda más de mis pecados; ya no los repaso."
+          }
+        },
+        {
+          "id": "shame-08",
+          "reference": "PSA 34:5",
+          "en": {
+            "lie": "Don't let anyone see your face.",
+            "declaration": "I look to Jesus, and my face shines; I am not covered in shame."
+          },
+          "es": {
+            "lie": "Que nadie vea tu cara.",
+            "declaration": "Miro a Jesús y mi rostro se ilumina; la vergüenza ya no me cubre."
+          }
+        },
+        {
+          "id": "shame-09",
+          "reference": "ISA 54:4",
+          "en": {
+            "lie": "You'll be humiliated when they find out.",
+            "declaration": "I am not afraid of disgrace, because God has lifted the shame of my past."
+          },
+          "es": {
+            "lie": "Te van a humillar cuando se enteren.",
+            "declaration": "No temo la deshonra, porque Dios quitó de mí la vergüenza de mi pasado."
+          }
+        },
+        {
+          "id": "shame-10",
+          "reference": "ISA 61:7",
+          "en": {
+            "lie": "Shame is all you'll ever get.",
+            "declaration": "Instead of shame, God gives me a double portion and everlasting joy."
+          },
+          "es": {
+            "lie": "Lo único que te toca es vergüenza.",
+            "declaration": "En lugar de vergüenza, Dios me da doble porción y gozo perpetuo."
+          }
+        },
+        {
+          "id": "shame-11",
+          "reference": "HEB 4:16",
+          "en": {
+            "lie": "You can't come to God like this.",
+            "declaration": "I come boldly to the throne of grace, and I find mercy right when I need it."
+          },
+          "es": {
+            "lie": "Así no puedes acercarte a Dios.",
+            "declaration": "Me acerco confiadamente al trono de la gracia, y hallo misericordia justo cuando la necesito."
+          }
+        },
+        {
+          "id": "shame-12",
+          "reference": "HEB 10:22",
+          "en": {
+            "lie": "Your conscience will never be clean.",
+            "declaration": "I draw near to God with a sincere heart, washed clean from a guilty conscience."
+          },
+          "es": {
+            "lie": "Tu conciencia nunca va a estar limpia.",
+            "declaration": "Me acerco a Dios con corazón sincero, y mi conciencia está limpia de toda culpa."
+          }
+        },
+        {
+          "id": "shame-13",
+          "reference": "LUK 15:22",
+          "en": {
+            "lie": "You can only come back as a servant.",
+            "declaration": "My Father clothes me in the best robe; I come home as His child, not a servant."
+          },
+          "es": {
+            "lie": "Si vuelves, solo puedes volver como sirviente.",
+            "declaration": "Mi Padre me viste con el mejor vestido; vuelvo a casa como familia, no como siervo."
+          }
+        },
+        {
+          "id": "shame-14",
+          "reference": "JHN 8:10-11",
+          "en": {
+            "lie": "Everyone is ready to throw stones at you.",
+            "declaration": "Jesus does not condemn me, and His grace frees me to walk away from sin."
+          },
+          "es": {
+            "lie": "Todos están listos para tirarte piedras.",
+            "declaration": "Jesús no me condena, y su gracia me libra para dejar atrás el pecado."
+          }
+        },
+        {
+          "id": "shame-15",
+          "reference": "COL 2:13-14",
+          "en": {
+            "lie": "You still owe God for this.",
+            "declaration": "Jesus canceled the record against me and nailed it to the cross; it is paid."
+          },
+          "es": {
+            "lie": "Todavía le debes a Dios por esto.",
+            "declaration": "Jesús anuló el acta que había contra mí y la clavó en la cruz; está pagada."
+          }
+        },
+        {
+          "id": "shame-16",
+          "reference": "EPH 1:7",
+          "en": {
+            "lie": "Grace can't cover something this bad.",
+            "declaration": "I am redeemed through His blood and forgiven according to the riches of His grace."
+          },
+          "es": {
+            "lie": "La gracia no alcanza para algo tan malo.",
+            "declaration": "Tengo redención por su sangre y perdón según las riquezas de su gracia."
+          }
+        },
+        {
+          "id": "shame-17",
+          "reference": "ROM 5:1",
+          "en": {
+            "lie": "God is angry with you.",
+            "declaration": "I am justified by faith, and I have peace with God through Jesus Christ."
+          },
+          "es": {
+            "lie": "Dios está enojado contigo.",
+            "declaration": "Por la fe tengo justificación y paz con Dios por medio de nuestro Señor Jesucristo."
+          }
+        },
+        {
+          "id": "shame-18",
+          "reference": "ROM 5:8",
+          "en": {
+            "lie": "You have to clean yourself up first.",
+            "declaration": "Christ died for me while I was still a sinner; His love came first."
+          },
+          "es": {
+            "lie": "Primero tienes que arreglarte tú.",
+            "declaration": "Cristo murió por mí cuando yo aún estaba en mi pecado; su amor llegó primero."
+          }
+        },
+        {
+          "id": "shame-19",
+          "reference": "1JN 3:20",
+          "en": {
+            "lie": "Your own heart condemns you. Listen to it.",
+            "declaration": "Even when my heart condemns me, God is greater than my heart and He knows everything."
+          },
+          "es": {
+            "lie": "Tu propio corazón te condena. Hazle caso.",
+            "declaration": "Aunque mi corazón me reprenda, Dios es mayor que mi corazón y lo conoce todo."
+          }
+        },
+        {
+          "id": "shame-20",
+          "reference": "PRO 24:16",
+          "en": {
+            "lie": "You fell again. Stay down.",
+            "declaration": "Even if I fall seven times, I get back up, because I stand in His righteousness."
+          },
+          "es": {
+            "lie": "Volviste a caer. Quédate en el suelo.",
+            "declaration": "Aunque caiga siete veces, me vuelvo a levantar, porque estoy en su justicia."
+          }
+        },
+        {
+          "id": "shame-21",
+          "reference": "PHP 3:13-14",
+          "en": {
+            "lie": "You'll never get past what you did.",
+            "declaration": "I forget what is behind and press on toward God's upward call in Christ Jesus."
+          },
+          "es": {
+            "lie": "Nunca vas a superar lo que hiciste.",
+            "declaration": "Olvido lo que queda atrás y sigo hacia el premio del llamado de Dios en Cristo Jesús."
+          }
+        },
+        {
+          "id": "shame-22",
+          "reference": "ROM 8:33-34",
+          "en": {
+            "lie": "Everyone has a charge against you.",
+            "declaration": "God is the One who justifies me, and Jesus Himself intercedes for me; who can condemn me?"
+          },
+          "es": {
+            "lie": "Todos tienen algo contra ti.",
+            "declaration": "Dios es quien me justifica y Jesús mismo intercede por mí; ¿quién me puede condenar?"
+          }
+        },
+        {
+          "id": "shame-23",
+          "reference": "GAL 2:20",
+          "en": {
+            "lie": "That old you is still in charge.",
+            "declaration": "I am crucified with Christ; He lives in me, loved me and gave Himself for me."
+          },
+          "es": {
+            "lie": "Tu viejo yo sigue mandando.",
+            "declaration": "Mi viejo yo fue crucificado con Cristo; ahora Cristo vive en mí, el que me amó."
+          }
+        },
+        {
+          "id": "shame-24",
+          "reference": "LUK 7:48",
+          "en": {
+            "lie": "People like you don't get forgiven.",
+            "declaration": "Jesus speaks the same words over me: your sins are forgiven."
+          },
+          "es": {
+            "lie": "La gente como tú no recibe perdón.",
+            "declaration": "Jesús me dice a mí también: tus pecados te son perdonados."
+          }
+        },
+        {
+          "id": "shame-25",
+          "reference": "HEB 12:2",
+          "en": {
+            "lie": "This shame is too heavy to look up.",
+            "declaration": "Jesus endured the cross and scorned its shame, so I lift my eyes to Him."
+          },
+          "es": {
+            "lie": "La vergüenza pesa demasiado para levantar la vista.",
+            "declaration": "Jesús sufrió la cruz y menospreció la vergüenza, por eso pongo mis ojos en Él."
+          }
+        }
+      ]
+    },
+    {
+      "category": "loneliness",
+      "name": {
+        "en": "Loneliness",
+        "es": "Soledad"
+      },
+      "pairs": [
+        {
+          "id": "loneliness-01",
+          "reference": "DEU 31:8",
+          "en": {
+            "lie": "Everyone eventually leaves you.",
+            "declaration": "The Lord goes before me and stays with me; He never leaves me nor forsakes me."
+          },
+          "es": {
+            "lie": "Al final todos te dejan.",
+            "declaration": "El Señor va delante de mí y está conmigo; nunca me deja ni me desampara."
+          }
+        },
+        {
+          "id": "loneliness-02",
+          "reference": "MAT 28:20",
+          "en": {
+            "lie": "No one is with you tonight.",
+            "declaration": "Jesus is with me always, tonight and every night, to the end of the age."
+          },
+          "es": {
+            "lie": "Esta noche nadie está contigo.",
+            "declaration": "Jesús está conmigo todos los días, esta noche también, hasta el fin del mundo."
+          }
+        },
+        {
+          "id": "loneliness-03",
+          "reference": "JHN 15:15",
+          "en": {
+            "lie": "You don't have a single real friend.",
+            "declaration": "Jesus calls me His friend, and He shares His heart with me."
+          },
+          "es": {
+            "lie": "No tienes ni un solo amigo de verdad.",
+            "declaration": "Jesús me llama a su amistad y me cuenta lo que oyó de su Padre."
+          }
+        },
+        {
+          "id": "loneliness-04",
+          "reference": "PSA 27:10",
+          "en": {
+            "lie": "Even your own family walked away.",
+            "declaration": "Even if my own family walks away, the Lord takes me in and holds me close."
+          },
+          "es": {
+            "lie": "Hasta tu propia familia se alejó.",
+            "declaration": "Aunque mi propia familia se aleje, el Señor me recoge y me tiene cerca."
+          }
+        },
+        {
+          "id": "loneliness-05",
+          "reference": "PSA 139:7-10",
+          "en": {
+            "lie": "You're too far away for anyone to reach.",
+            "declaration": "There is nowhere I can go from God's presence; even there His hand holds me."
+          },
+          "es": {
+            "lie": "Estás tan lejos que nadie te alcanza.",
+            "declaration": "No hay lugar adonde huya de la presencia de Dios; aun allí me sostiene su mano."
+          }
+        },
+        {
+          "id": "loneliness-06",
+          "reference": "PSA 25:16",
+          "en": {
+            "lie": "God doesn't notice lonely people.",
+            "declaration": "When I feel lonely, God turns toward me and is gracious to me."
+          },
+          "es": {
+            "lie": "Dios no se fija en los que están solos.",
+            "declaration": "Cuando me siento en soledad, Dios se vuelve hacia mí y tiene misericordia de mí."
+          }
+        },
+        {
+          "id": "loneliness-07",
+          "reference": "ROM 8:35",
+          "en": {
+            "lie": "This emptiness proves no one loves you.",
+            "declaration": "Nothing, not distress or this empty season, can separate me from the love of Christ."
+          },
+          "es": {
+            "lie": "Este vacío prueba que nadie te ama.",
+            "declaration": "Nada, ni la angustia ni esta temporada vacía, me puede apartar del amor de Cristo."
+          }
+        },
+        {
+          "id": "loneliness-08",
+          "reference": "JAS 4:8",
+          "en": {
+            "lie": "Reaching out to God won't change anything.",
+            "declaration": "I draw near to God, and He draws near to me."
+          },
+          "es": {
+            "lie": "Acercarte a Dios no cambia nada.",
+            "declaration": "Me acerco a Dios, y Él se acerca a mí en este momento."
+          }
+        },
+        {
+          "id": "loneliness-09",
+          "reference": "PRO 18:24",
+          "en": {
+            "lie": "No one will stick around for you.",
+            "declaration": "I have a friend who stays closer than a brother, and He is Jesus."
+          },
+          "es": {
+            "lie": "Nadie se va a quedar contigo.",
+            "declaration": "Tengo un amigo más unido que un hermano, y ese amigo es Jesús."
+          }
+        },
+        {
+          "id": "loneliness-10",
+          "reference": "JHN 15:9",
+          "en": {
+            "lie": "You're too much for anyone to love.",
+            "declaration": "As the Father loves Jesus, so Jesus loves me, and I remain in His love."
+          },
+          "es": {
+            "lie": "Eres demasiado para que alguien te ame.",
+            "declaration": "Como el Padre ama a Jesús, así Jesús me ama, y permanezco en su amor."
+          }
+        },
+        {
+          "id": "loneliness-11",
+          "reference": "EPH 2:19",
+          "en": {
+            "lie": "You don't belong anywhere.",
+            "declaration": "I am no stranger; I am a member of God's household, and I belong."
+          },
+          "es": {
+            "lie": "No perteneces a ningún lugar.",
+            "declaration": "En la casa de Dios no hay extraños; soy de su familia y pertenezco."
+          }
+        },
+        {
+          "id": "loneliness-12",
+          "reference": "1JN 3:1",
+          "en": {
+            "lie": "Nobody would ever claim you.",
+            "declaration": "See what great love the Father has given me: I am called a child of God."
+          },
+          "es": {
+            "lie": "Nadie te reclamaría como parte de su vida.",
+            "declaration": "Mira cuánto amor me ha dado el Padre: me cuenta entre sus hijos."
+          }
+        },
+        {
+          "id": "loneliness-13",
+          "reference": "PSA 139:17-18",
+          "en": {
+            "lie": "No one ever thinks about you.",
+            "declaration": "God's thoughts toward me outnumber the sand, and when I wake up, I am still with Him."
+          },
+          "es": {
+            "lie": "Nadie piensa nunca en ti.",
+            "declaration": "Los pensamientos de Dios hacia mí son más que la arena; despierto, y aún estoy con Él."
+          }
+        },
+        {
+          "id": "loneliness-14",
+          "reference": "GEN 28:15",
+          "en": {
+            "lie": "Wherever you go, you'll be by yourself.",
+            "declaration": "God is with me and watches over me wherever I go; He does not leave me."
+          },
+          "es": {
+            "lie": "Vayas a donde vayas, vas a estar sin nadie.",
+            "declaration": "Dios está conmigo y me guarda por dondequiera que voy; no me deja."
+          }
+        },
+        {
+          "id": "loneliness-15",
+          "reference": "PSA 16:11",
+          "en": {
+            "lie": "Joy is for people who have someone.",
+            "declaration": "In God's presence I find fullness of joy, and He shows me the path of life."
+          },
+          "es": {
+            "lie": "La alegría es para los que tienen a alguien.",
+            "declaration": "En la presencia de Dios hay plenitud de gozo, y Él me muestra la senda de la vida."
+          }
+        },
+        {
+          "id": "loneliness-16",
+          "reference": "REV 3:20",
+          "en": {
+            "lie": "No one is knocking on your door.",
+            "declaration": "Jesus knocks on my door, and I open it; He comes in and shares my table."
+          },
+          "es": {
+            "lie": "Nadie toca a tu puerta.",
+            "declaration": "Jesús llama a mi puerta y yo le abro; Él entra y cena conmigo."
+          }
+        },
+        {
+          "id": "loneliness-17",
+          "reference": "PSA 73:23",
+          "en": {
+            "lie": "No one is holding your hand through this.",
+            "declaration": "I am always with God, and He holds my right hand."
+          },
+          "es": {
+            "lie": "Nadie te toma de la mano en esto.",
+            "declaration": "Siempre estoy con Dios, y Él me toma de la mano derecha."
+          }
+        },
+        {
+          "id": "loneliness-18",
+          "reference": "MAT 1:23",
+          "en": {
+            "lie": "God is up there, and you're down here.",
+            "declaration": "Jesus is Immanuel, God with us, and that means God is with me here."
+          },
+          "es": {
+            "lie": "Dios está allá arriba y tú aquí abajo.",
+            "declaration": "Jesús es Emanuel, Dios con nosotros, y eso significa que Dios está aquí conmigo."
+          }
+        },
+        {
+          "id": "loneliness-19",
+          "reference": "JHN 16:32",
+          "en": {
+            "lie": "Being left means something is wrong with you.",
+            "declaration": "Even Jesus was left by His friends, yet He was not alone, and neither am I."
+          },
+          "es": {
+            "lie": "Si te dejaron, es que algo está mal contigo.",
+            "declaration": "Hasta a Jesús lo dejaron sus amigos, pero el Padre estaba con Él, y conmigo también."
+          }
+        },
+        {
+          "id": "loneliness-20",
+          "reference": "1CO 12:27",
+          "en": {
+            "lie": "You don't fit in with anyone.",
+            "declaration": "I am part of the body of Christ, and I have a place in it."
+          },
+          "es": {
+            "lie": "No encajas con nadie.",
+            "declaration": "Soy parte del cuerpo de Cristo, y tengo un lugar en él."
+          }
+        },
+        {
+          "id": "loneliness-21",
+          "reference": "LUK 15:4-5",
+          "en": {
+            "lie": "If you wandered off, nobody would notice.",
+            "declaration": "Jesus goes after the one who wanders, and He carries me home on His shoulders with joy."
+          },
+          "es": {
+            "lie": "Si te alejaras, nadie lo notaría.",
+            "declaration": "Jesús va tras la oveja que se aleja, y me lleva sobre sus hombros con gozo."
+          }
+        },
+        {
+          "id": "loneliness-22",
+          "reference": "ISA 49:16",
+          "en": {
+            "lie": "You've been forgotten.",
+            "declaration": "God has engraved me on the palms of His hands; He does not forget me."
+          },
+          "es": {
+            "lie": "Te olvidaron.",
+            "declaration": "Dios me tiene presente en las palmas de sus manos; Él no se olvida de mí."
+          }
+        },
+        {
+          "id": "loneliness-23",
+          "reference": "JER 31:3",
+          "en": {
+            "lie": "Love always runs out on you.",
+            "declaration": "God has loved me with an everlasting love, and He draws me with kindness."
+          },
+          "es": {
+            "lie": "El amor siempre se te acaba.",
+            "declaration": "Dios me ha amado con amor eterno, y me atrae con misericordia."
+          }
+        },
+        {
+          "id": "loneliness-24",
+          "reference": "PSA 145:18",
+          "en": {
+            "lie": "Calling out to God goes nowhere.",
+            "declaration": "The Lord is near to all who call on Him, and I call on Him now."
+          },
+          "es": {
+            "lie": "Clamar a Dios no llega a ningún lado.",
+            "declaration": "El Señor está cerca de todos los que le invocan, y yo le invoco ahora."
+          }
+        },
+        {
+          "id": "loneliness-25",
+          "reference": "EXO 33:14",
+          "en": {
+            "lie": "Nobody goes with you into tomorrow.",
+            "declaration": "God's presence goes with me, and He gives me rest."
+          },
+          "es": {
+            "lie": "Nadie va contigo al mañana.",
+            "declaration": "La presencia de Dios va conmigo, y Él me da descanso."
+          }
+        }
+      ]
+    },
+    {
+      "category": "identity",
+      "name": {
+        "en": "Who I am",
+        "es": "Quién soy"
+      },
+      "pairs": [
+        {
+          "id": "identity-01",
+          "reference": "EPH 2:10",
+          "en": {
+            "lie": "You're nobody special.",
+            "declaration": "I am God's workmanship, created in Christ Jesus for the good works He prepared for me."
+          },
+          "es": {
+            "lie": "No eres nadie especial.",
+            "declaration": "Soy hechura de Dios en Cristo Jesús, para las buenas obras que Él preparó para mí."
+          }
+        },
+        {
+          "id": "identity-02",
+          "reference": "PSA 139:14",
+          "en": {
+            "lie": "Something is wrong with how you were made.",
+            "declaration": "I am fearfully and wonderfully made, and God's works are marvelous, including me."
+          },
+          "es": {
+            "lie": "Algo está mal en cómo te hicieron.",
+            "declaration": "Dios me hizo de manera formidable y maravillosa, y mi alma lo sabe muy bien."
+          }
+        },
+        {
+          "id": "identity-03",
+          "reference": "1PE 2:9",
+          "en": {
+            "lie": "You were never chosen for anything.",
+            "declaration": "I am chosen by God, part of His royal priesthood, called out of darkness into His light."
+          },
+          "es": {
+            "lie": "Nunca te escogieron para nada.",
+            "declaration": "Dios me escogió; soy parte de su real sacerdocio, y me llamó de las tinieblas a su luz."
+          }
+        },
+        {
+          "id": "identity-04",
+          "reference": "GAL 3:26",
+          "en": {
+            "lie": "You're not really God's child.",
+            "declaration": "Through faith in Christ Jesus I am a child of God, fully His."
+          },
+          "es": {
+            "lie": "No eres de verdad parte de la familia de Dios.",
+            "declaration": "Por la fe en Cristo Jesús soy de la familia de Dios, y le pertenezco por completo."
+          }
+        },
+        {
+          "id": "identity-05",
+          "reference": "JHN 1:12",
+          "en": {
+            "lie": "You have no right to call God Father.",
+            "declaration": "I received Jesus, and He gave me the right to be a child of God."
+          },
+          "es": {
+            "lie": "No tienes derecho a llamar Padre a Dios.",
+            "declaration": "Recibí a Jesús, y Él me dio potestad de llamar Padre a Dios."
+          }
+        },
+        {
+          "id": "identity-06",
+          "reference": "EPH 1:4-5",
+          "en": {
+            "lie": "You were an accident. Nobody planned you.",
+            "declaration": "God chose me in Christ before the foundation of the world and adopted me in love."
+          },
+          "es": {
+            "lie": "Fuiste un accidente. Nadie te planeó.",
+            "declaration": "Dios me escogió en Cristo antes de la fundación del mundo y me adoptó en amor."
+          }
+        },
+        {
+          "id": "identity-07",
+          "reference": "ROM 8:17",
+          "en": {
+            "lie": "You'll always be on the outside looking in.",
+            "declaration": "I am God's child, and that makes me His heir and a co-heir with Christ."
+          },
+          "es": {
+            "lie": "Siempre vas a estar afuera mirando hacia adentro.",
+            "declaration": "Pertenezco a la familia de Dios, y con Cristo tengo parte en su herencia."
+          }
+        },
+        {
+          "id": "identity-08",
+          "reference": "COL 2:10",
+          "en": {
+            "lie": "Something is always missing in you.",
+            "declaration": "I am complete in Christ, who is the head over every power and authority."
+          },
+          "es": {
+            "lie": "Siempre te falta algo.",
+            "declaration": "En Cristo tengo plenitud, y Él es la cabeza de todo principado y potestad."
+          }
+        },
+        {
+          "id": "identity-09",
+          "reference": "ROM 8:37",
+          "en": {
+            "lie": "You always lose.",
+            "declaration": "In all these things I am more than a conqueror through Him who loves me."
+          },
+          "es": {
+            "lie": "Siempre pierdes.",
+            "declaration": "En todas estas cosas hago más que vencer por medio de Aquel que me amó."
+          }
+        },
+        {
+          "id": "identity-10",
+          "reference": "PHP 4:13",
+          "en": {
+            "lie": "You can't do this.",
+            "declaration": "I can do all things through Christ who gives me strength."
+          },
+          "es": {
+            "lie": "No puedes con esto.",
+            "declaration": "Todo lo puedo en Cristo que me fortalece, también esto que tengo delante."
+          }
+        },
+        {
+          "id": "identity-11",
+          "reference": "JER 1:5",
+          "en": {
+            "lie": "God doesn't even know your name.",
+            "declaration": "Before God formed me in the womb, He knew me and set me apart."
+          },
+          "es": {
+            "lie": "Dios ni sabe cómo te llamas.",
+            "declaration": "Antes de formarme en el vientre, Dios me conoció y me apartó para Él."
+          }
+        },
+        {
+          "id": "identity-12",
+          "reference": "1CO 6:19-20",
+          "en": {
+            "lie": "You're worth nothing to anyone.",
+            "declaration": "I was bought at a price; I am not my own, and I belong to God."
+          },
+          "es": {
+            "lie": "No vales nada para nadie.",
+            "declaration": "Dios pagó un precio por mí; no me pertenezco, soy de Dios."
+          }
+        },
+        {
+          "id": "identity-13",
+          "reference": "COL 3:3",
+          "en": {
+            "lie": "Your life is whatever people say it is.",
+            "declaration": "My life is hidden with Christ in God, and no opinion can reach it there."
+          },
+          "es": {
+            "lie": "Tu vida es lo que la gente diga.",
+            "declaration": "Mi vida está escondida con Cristo en Dios, y ninguna opinión la alcanza allí."
+          }
+        },
+        {
+          "id": "identity-14",
+          "reference": "1JN 4:4",
+          "en": {
+            "lie": "What's against you is bigger than you.",
+            "declaration": "Greater is He who is in me than he who is in the world."
+          },
+          "es": {
+            "lie": "Lo que está en tu contra es más grande que tú.",
+            "declaration": "Mayor es el que está en mí que el que está en el mundo."
+          }
+        },
+        {
+          "id": "identity-15",
+          "reference": "MAT 5:14",
+          "en": {
+            "lie": "Stay small. Stay hidden.",
+            "declaration": "I am the light of the world, and I do not hide the light God put in me."
+          },
+          "es": {
+            "lie": "No te muestres. Escóndete.",
+            "declaration": "Soy luz del mundo, y no escondo la luz que Dios puso en mí."
+          }
+        },
+        {
+          "id": "identity-16",
+          "reference": "JHN 15:16",
+          "en": {
+            "lie": "You picked God. He never picked you.",
+            "declaration": "I did not choose Jesus first; He chose me and appointed me to bear lasting fruit."
+          },
+          "es": {
+            "lie": "Tú escogiste a Dios, pero Él nunca te escogió.",
+            "declaration": "No escogí yo a Jesús primero; Él me escogió y me puso para dar fruto que permanece."
+          }
+        },
+        {
+          "id": "identity-17",
+          "reference": "EPH 2:6",
+          "en": {
+            "lie": "You're stuck at the bottom.",
+            "declaration": "God raised me up with Christ and seated me with Him in the heavenly places."
+          },
+          "es": {
+            "lie": "Te quedaste en el fondo.",
+            "declaration": "Dios me levantó con Cristo y me hizo sentar con Él en los lugares celestiales."
+          }
+        },
+        {
+          "id": "identity-18",
+          "reference": "2TI 1:9",
+          "en": {
+            "lie": "You have to earn your place.",
+            "declaration": "God called me by His grace and purpose, not by my works, before time began."
+          },
+          "es": {
+            "lie": "Tienes que ganarte tu lugar.",
+            "declaration": "Dios me llamó por su gracia y propósito, no por mis obras, desde antes de los tiempos."
+          }
+        },
+        {
+          "id": "identity-19",
+          "reference": "1CO 2:16",
+          "en": {
+            "lie": "Your mind is a mess. You can't think straight.",
+            "declaration": "Confusion, you do not rule my thoughts; I have the mind of Christ."
+          },
+          "es": {
+            "lie": "Tu mente es un desastre. No piensas bien.",
+            "declaration": "Confusión, no gobiernas mis pensamientos; tengo la mente de Cristo."
+          }
+        },
+        {
+          "id": "identity-20",
+          "reference": "GEN 1:27",
+          "en": {
+            "lie": "There's nothing of God in you.",
+            "declaration": "God created me in His own image, and I carry His likeness."
+          },
+          "es": {
+            "lie": "No hay nada de Dios en ti.",
+            "declaration": "Dios me creó a su imagen, y llevo su semejanza."
+          }
+        },
+        {
+          "id": "identity-21",
+          "reference": "EPH 1:6",
+          "en": {
+            "lie": "God tolerates you at best.",
+            "declaration": "I am accepted in the Beloved, and God's glorious grace is freely given to me."
+          },
+          "es": {
+            "lie": "Dios apenas te tolera.",
+            "declaration": "Dios me recibe en el Amado, y su gloriosa gracia me es dada gratuitamente."
+          }
+        },
+        {
+          "id": "identity-22",
+          "reference": "EPH 3:12",
+          "en": {
+            "lie": "You have to keep your distance from God.",
+            "declaration": "In Christ I come into God's presence with boldness and confidence."
+          },
+          "es": {
+            "lie": "Tienes que mantenerte lejos de Dios.",
+            "declaration": "En Cristo yo entro a la presencia de Dios con seguridad y confianza."
+          }
+        },
+        {
+          "id": "identity-23",
+          "reference": "PSA 100:3",
+          "en": {
+            "lie": "You don't belong to anyone.",
+            "declaration": "God made me, and I am His; I am a sheep of His pasture."
+          },
+          "es": {
+            "lie": "No le perteneces a nadie.",
+            "declaration": "Dios me hizo y le pertenezco; soy oveja de su prado."
+          }
+        },
+        {
+          "id": "identity-24",
+          "reference": "1SA 16:7",
+          "en": {
+            "lie": "People see you, and they're right about you.",
+            "declaration": "People look at the outside, but the Lord looks at my heart."
+          },
+          "es": {
+            "lie": "La gente te mira y tiene razón sobre ti.",
+            "declaration": "La gente mira lo de afuera, pero el Señor mira mi corazón."
+          }
+        },
+        {
+          "id": "identity-25",
+          "reference": "2CO 3:18",
+          "en": {
+            "lie": "You'll never change.",
+            "declaration": "I behold the Lord's glory, and I am being transformed into His image, glory to glory."
+          },
+          "es": {
+            "lie": "Tú nunca vas a cambiar.",
+            "declaration": "Contemplo la gloria del Señor, y su Espíritu me transforma a su imagen de gloria en gloria."
+          }
+        }
+      ]
+    }
+  ]
+}

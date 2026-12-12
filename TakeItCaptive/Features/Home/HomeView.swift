@@ -5,13 +5,19 @@ import CaptiveCore
 /// Home: calm and mostly empty. The gold counter at the top (or, before the
 /// first capture, one line inviting it), History and Settings behind small
 /// glass icons, one editorial prompt, one glass field, one mic, "Answer it".
+/// Behind the counter, Storm mode's sky shows the current storm stage; the
+/// sky capsule under the counter (or a tap on the open sky) starts a round.
 struct HomeView: View {
 
     @EnvironmentObject private var router: AppRouter
     @StateObject private var model: HomeViewModel
     @Environment(\.requestReview) private var requestReview
+    @Environment(\.scenePhase) private var scenePhase
     @FocusState private var fieldFocused: Bool
     @State private var appeared = false
+    /// True between onAppear and onDisappear: the sky's video plays and its
+    /// minute timer runs only while Home is on screen.
+    @State private var isOnScreen = false
 
     private let analytics: AnalyticsTracking
 
@@ -33,9 +39,7 @@ struct HomeView: View {
 
             ScrollView {
                 VStack(spacing: 0) {
-                    counterHero
-                        .padding(.top, Theme.Space.xs)
-                        .themeAppear(appeared && model.hasLoadedCounter)
+                    skyArea
 
                     VStack(alignment: .leading, spacing: Theme.Space.l) {
                         Text("What thought is trying to take ground?")
@@ -67,7 +71,7 @@ struct HomeView: View {
                         }
                         .themeAppear(appeared, delay: 0.3)
                     }
-                    .padding(.top, Theme.Space.xxl)
+                    .padding(.top, Theme.Space.xl)
                 }
                 .padding(.horizontal, Theme.Space.screen)
                 .padding(.bottom, Theme.Space.l)
@@ -83,6 +87,13 @@ struct HomeView: View {
                 .accessibilityHint(Text("Writes a rebuke, a verse and a declaration that answer your thought."))
             }
         }
+        .background {
+            HomeSkyLayer(stage: model.sky.stage, isPlaying: skyIsPlaying) {
+                openSky()
+            }
+            .opacity(appeared ? 1 : 0)
+            .animation(.easeOut(duration: 0.8), value: appeared)
+        }
         .premiumBackground(glow: 0.4)
         .toolbar(.hidden, for: .navigationBar)
         // A rating request Captured earned is made here, once Home is back
@@ -90,12 +101,36 @@ struct HomeView: View {
         .task(id: router.pendingReview) { await requestPendingReview() }
         .onAppear {
             appeared = true
+            isOnScreen = true
+            model.refreshSky()
             Task { @MainActor in await model.refreshCounter() }
         }
         .onReceive(NotificationCenter.default.publisher(for: .thoughtsDidChange)) { _ in
             Task { @MainActor in await model.refreshCounter() }
         }
-        .onDisappear { model.stopDictation() }
+        .onReceive(NotificationCenter.default.publisher(for: .stormProgressDidChange)) { _ in
+            Task { @MainActor in
+                model.refreshSky()
+                await model.refreshCounter()
+            }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { model.refreshSky() }
+        }
+        // "Clear for 14 hours" counts down, and the sky darkens on schedule,
+        // while Home stays open.
+        .task(id: isOnScreen) {
+            guard isOnScreen else { return }
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: 60_000_000_000)
+                guard !Task.isCancelled else { break }
+                model.refreshSky()
+            }
+        }
+        .onDisappear {
+            isOnScreen = false
+            model.stopDictation()
+        }
         .onChange(of: model.text) { _, _ in model.textDidChange() }
     }
 
@@ -128,6 +163,55 @@ struct HomeView: View {
             }
         }
     }
+
+    // MARK: - Sky
+
+    /// The counter and the sky capsule, over the open sky. A tap anywhere in
+    /// this area (outside the capsule) starts a round too.
+    private var skyArea: some View {
+        VStack(spacing: Theme.Space.s) {
+            counterHero
+                .themeAppear(appeared && model.hasLoadedCounter)
+
+            StormSkyCapsule(state: model.sky, clearHoursLeft: model.clearHoursLeft) {
+                startStorm()
+            }
+            .themeAppear(appeared, delay: 0.1)
+        }
+        .padding(.top, Theme.Space.xs)
+        .frame(maxWidth: .infinity)
+        .contentShape(Rectangle())
+        .onTapGesture { openSky() }
+    }
+
+    /// The sky's video runs only while Home is what the player sees.
+    private var skyIsPlaying: Bool {
+        scenePhase == .active && isOnScreen && router.cover == nil && router.path.isEmpty
+    }
+
+    /// A tap on the open sky. While the keyboard or dictation is up, the
+    /// first tap only puts the keyboard away, so dismissing it never starts
+    /// a round by surprise.
+    private func openSky() {
+        guard !fieldFocused, !model.isListening else {
+            fieldFocused = false
+            return
+        }
+        guard !model.isSubmitting else { return }
+        Haptics.selection()
+        startStorm()
+    }
+
+    /// Opens a round on the player's last storm (a library storm when there
+    /// is none yet).
+    private func startStorm() {
+        guard !model.isSubmitting else { return }
+        fieldFocused = false
+        model.stopDictation()
+        router.startStorm(StormLaunch(kind: .lastStorm, entry: .home))
+    }
+
+    // MARK: - Counter
 
     /// The gold hero number, or before the first capture a short line that
     /// invites one instead of a lonely 0.
