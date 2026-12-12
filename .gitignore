@@ -3,8 +3,6 @@ xcuserdata/
 DerivedData/
 .build/
 .swiftpm/
-*.xcodeproj/
-!*.xcodeproj/project.pbxproj
 *.xcworkspace/xcuserdata/
 build/
 

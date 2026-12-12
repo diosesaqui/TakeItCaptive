@@ -17,17 +17,19 @@ Store page.
 
 ## Open and run
 
-1. Install XcodeGen: `brew install xcodegen`
-2. From the repo root: `xcodegen generate`
-   (`project.yml` is the source of truth; the `.xcodeproj` is not committed)
-3. Open `TakeItCaptive.xcodeproj`.
-4. Select the TakeItCaptive target > Signing & Capabilities and set your
-   team (or set `DEVELOPMENT_TEAM` in `project.yml`).
-5. Optional: `cp Config/Secrets.example.xcconfig Config/Secrets.xcconfig`
+1. Pull the repo and open `TakeItCaptive.xcodeproj` (Xcode 16 or later).
+2. Select the TakeItCaptive target > Signing & Capabilities and set your team.
+3. Optional: `cp Config/Secrets.example.xcconfig Config/Secrets.xcconfig`
    and fill in the PostHog project key and the proxy address. That file is
    gitignored; without it the app still builds, analytics only log, and
    answers come from the on-device model and the curated library.
-6. Run on a simulator or device.
+4. Build and run on a simulator or device. Cmd-U runs the CaptiveKit tests.
+
+The project uses a folder-synced group, so any file added under
+`TakeItCaptive/` joins the app target automatically. `project.yml` is kept
+so the project can also be regenerated with XcodeGen
+(`brew install xcodegen && xcodegen generate`), which replaces the
+committed project.
 
 The scheme uses the StoreKit configuration file
 `TakeItCaptive/Resources/Products.storekit`, so purchases, the 3-day trial and

@@ -1,6 +1,7 @@
-# XcodeGen spec. Generate the Xcode project with:
+# XcodeGen spec, kept for regenerating the project:
 #   brew install xcodegen && xcodegen generate
-# The .xcodeproj is not committed; this file is the source of truth.
+# TakeItCaptive.xcodeproj is committed, so this step is optional; running it
+# replaces the committed project.
 name: TakeItCaptive
 options:
   bundleIdPrefix: com.Franchiz
