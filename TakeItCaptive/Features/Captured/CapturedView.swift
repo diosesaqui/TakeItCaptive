@@ -117,12 +117,7 @@ struct CapturedView: View {
                 .shadow(color: Theme.Colors.gold.opacity(bloom ? 0.5 : 0.2), radius: bloom ? 24 : 12)
                 .scaleEffect(counterPop ? 1.08 : 1)
 
-            Text("counter.caption \(displayedTotal)",
-                 comment: "Under the big counter: 'declaration spoken' / 'declarations spoken'. The number is shown above, so the value leaves it out.")
-                .themeText(.caption)
-                .foregroundColor(Theme.Colors.textSecondary)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
+            CounterCaption(count: displayedTotal)
         }
         .padding(.horizontal, Theme.Space.screen)
         // The bloom glows behind without taking any room in the layout.

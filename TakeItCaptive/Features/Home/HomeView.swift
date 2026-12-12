@@ -222,14 +222,7 @@ struct HomeView: View {
                 RollingCounter(value: model.totalSpoken, font: ThemeTextStyle.counter.font)
                     .foregroundStyle(Theme.Gradients.goldText)
                     .shadow(color: Theme.Colors.gold.opacity(0.35), radius: 18)
-                // The caption's plural comes from the catalog; the number
-                // itself is the counter above it.
-                Text("counter.caption \(model.totalSpoken)",
-                     comment: "Under the big counter: 'declaration spoken' / 'declarations spoken'. The number is shown above, so the value leaves it out.")
-                    .themeText(.caption)
-                    .foregroundColor(Theme.Colors.textSecondary)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
+                CounterCaption(count: model.totalSpoken)
             }
             .frame(maxWidth: .infinity)
             .accessibilityElement(children: .ignore)

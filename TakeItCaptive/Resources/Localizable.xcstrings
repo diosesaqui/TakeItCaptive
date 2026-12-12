@@ -4939,42 +4939,24 @@
         }
       }
     },
-    "counter.caption %lld": {
+    "declaration spoken": {
+      "comment": "Line under the big counter when it reads 1. The number is above it, so this leaves the number out; one and many are separate strings because a plural variation has to name its number.",
       "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "declaration spoken"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "declarations spoken"
-                }
-              }
-            }
-          }
-        },
         "es": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "declaración pronunciada"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "declaraciones pronunciadas"
-                }
-              }
-            }
+          "stringUnit": {
+            "state": "translated",
+            "value": "declaración pronunciada"
+          }
+        }
+      }
+    },
+    "declarations spoken": {
+      "comment": "Line under the big counter when it reads anything but 1. The number is above it, so this leaves the number out.",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "declaraciones pronunciadas"
           }
         }
       }
