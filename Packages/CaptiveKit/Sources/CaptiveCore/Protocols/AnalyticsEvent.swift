@@ -20,6 +20,14 @@ public enum AnalyticsEvent: Equatable, Sendable {
     case speaklifeBridgeTapped(placement: BridgePlacement)
     case reminderOpened
     case reviewPromptRequested(placement: ReviewPlacement)
+    // Storm mode
+    case stormStarted(source: StormSource, category: StormCategory, entry: StormEntry, isComeback: Bool)
+    /// One lightning strike, by loudness band.
+    case strike(band: LoudnessBand)
+    case stormWon(score: Int, secondsLeft: Int, strikes: Int, isComeback: Bool)
+    case stormLost(strikes: Int, strikesNeeded: Int)
+    case widgetTapped(sky: String)
+    case stormNotificationOpened(kind: String)
 
     public enum SubscriptionEventKind: String, Sendable {
         case trialStarted = "trial_started"
@@ -44,6 +52,12 @@ public enum AnalyticsEvent: Equatable, Sendable {
         case .speaklifeBridgeTapped: return "speaklife_bridge_tapped"
         case .reminderOpened: return "reminder_opened"
         case .reviewPromptRequested: return "review_prompt_requested"
+        case .stormStarted: return "storm_started"
+        case .strike: return "strike"
+        case .stormWon: return "storm_won"
+        case .stormLost: return "storm_lost"
+        case .widgetTapped: return "widget_tapped"
+        case .stormNotificationOpened: return "storm_notification_opened"
         }
     }
 
@@ -77,6 +91,20 @@ public enum AnalyticsEvent: Equatable, Sendable {
             return ["placement": placement.rawValue]
         case let .reviewPromptRequested(placement):
             return ["placement": placement.rawValue]
+        case let .stormStarted(source, category, entry, isComeback):
+            return ["source": source.rawValue, "storm": category.rawValue, "entry": entry.rawValue,
+                    "is_comeback": String(isComeback)]
+        case let .strike(band):
+            return ["loudness_band": band.name]
+        case let .stormWon(score, secondsLeft, strikes, isComeback):
+            return ["score": String(score), "seconds_left": String(secondsLeft), "strikes": String(strikes),
+                    "is_comeback": String(isComeback)]
+        case let .stormLost(strikes, needed):
+            return ["strikes": String(strikes), "strikes_needed": String(needed)]
+        case let .widgetTapped(sky):
+            return ["sky": sky]
+        case let .stormNotificationOpened(kind):
+            return ["kind": kind]
         }
     }
 }

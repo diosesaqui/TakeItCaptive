@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "storms": [
+    {
+      "category": "fear",
+      "name": {
+        "en": "Fear",
+        "es": "Miedo"
+      },
+      "pairs": [
+        {
+          "id": "fear-01",
+          "reference": "ISA 41:10",
+          "en": {
+            "lie": "You'll never get out of this.",
+            "declaration": "God is with me, and He holds me up with His righteous right hand."
+          },
+          "es": {
+            "lie": "Nunca vas a salir de esto.",
+            "declaration": "Dios está conmigo y me sostiene con la diestra de su justicia."
+          }
+        },
+        {
+          "id": "fear-02",
+          "reference": "2TI 1:7",
+          "en": {
+            "lie": "This fear will always win.",
+            "declaration": "I have a spirit of power, of love and of a sound mind."
+          },
+          "es": {
+            "lie": "Este miedo siempre va a ganar.",
+            "declaration": "Tengo espíritu de poder, de amor y de dominio propio."
+          }
+        },
+        {
+          "id": "fear-03",
+          "reference": "PSA 23:4",
+          "en": {
+            "lie": "Something bad is coming for you.",
+            "declaration": "Fear, you have no place in my house, because my God is with me."
+          },
+          "es": {
+            "lie": "Algo malo viene por ti.",
+            "declaration": "Miedo, no tienes lugar en mi casa, porque mi Dios está conmigo."
+          }
+        },
+        {
+          "id": "fear-04",
+          "reference": "JHN 14:27",
+          "en": {
+            "lie": "There is no peace for you.",
+            "declaration": "Jesus gives me His peace, so my heart is not troubled or afraid."
+          },
+          "es": {
+            "lie": "No hay paz para ti.",
+            "declaration": "Jesús me da su paz, así que mi corazón no se turba ni tiene miedo."
+          }
+        },
+        {
+          "id": "fear-05",
+          "reference": "PHP 4:6-7",
+          "en": {
+            "lie": "You have to carry this alone.",
+            "declaration": "I give every worry to God with thanks, and His peace guards my heart."
+          },
+          "es": {
+            "lie": "Tienes que cargar esto solo.",
+            "declaration": "Le entrego cada preocupación a Dios con gratitud, y su paz guarda mi corazón."
+          }
+        },
+        {
+          "id": "fear-06",
+          "reference": "ISA 26:3",
+          "en": {
+            "lie": "Your mind will never be quiet.",
+            "declaration": "God keeps my mind in perfect peace, because I trust in Him today."
+          },
+          "es": {
+            "lie": "Tu mente nunca va a descansar.",
+            "declaration": "Dios guarda mi mente en completa paz, porque confío en Él hoy."
+          }
+        }
+      ]
+    },
+    {
+      "category": "health",
+      "name": {
+        "en": "Health",
+        "es": "Salud"
+      },
+      "pairs": [
+        {
+          "id": "health-01",
+          "reference": "JER 30:17",
+          "en": {
+            "lie": "You are not going to get better.",
+            "declaration": "God restores my health and heals my wounds, and my body belongs to Him."
+          },
+          "es": {
+            "lie": "No te vas a mejorar.",
+            "declaration": "Dios me devuelve la salud y sana mis heridas, y mi cuerpo es suyo."
+          }
+        },
+        {
+          "id": "health-02",
+          "reference": "ISA 53:5",
+          "en": {
+            "lie": "This sickness has the last word.",
+            "declaration": "By the wounds of Jesus I am healed, and His life fills my body."
+          },
+          "es": {
+            "lie": "Esta enfermedad tiene la última palabra.",
+            "declaration": "Por las heridas de Jesús soy sano, y su vida llena mi cuerpo."
+          }
+        },
+        {
+          "id": "health-03",
+          "reference": "PSA 103:3",
+          "en": {
+            "lie": "Your body is failing you.",
+            "declaration": "The Lord heals all my diseases, and I receive His strength today."
+          },
+          "es": {
+            "lie": "Tu cuerpo te está fallando.",
+            "declaration": "El Señor sana todas mis dolencias, y recibo su fuerza hoy."
+          }
+        },
+        {
+          "id": "health-04",
+          "reference": "EXO 15:26",
+          "en": {
+            "lie": "No one can help you now.",
+            "declaration": "The Lord is my healer, and I rest in His care tonight."
+          },
+          "es": {
+            "lie": "Nadie te puede ayudar ahora.",
+            "declaration": "El Señor es mi sanador, y descanso en su cuidado esta noche."
+          }
+        },
+        {
+          "id": "health-05",
+          "reference": "3JN 1:2",
+          "en": {
+            "lie": "You will always feel this weak.",
+            "declaration": "My soul prospers in God, and I walk in health and strength today."
+          },
+          "es": {
+            "lie": "Siempre vas a sentirte débil.",
+            "declaration": "Mi alma prospera en Dios, y camino en salud y fuerza hoy."
+          }
+        },
+        {
+          "id": "health-06",
+          "reference": "PRO 4:22",
+          "en": {
+            "lie": "There is no strength left in you.",
+            "declaration": "God's words are life to me and health to my whole body today."
+          },
+          "es": {
+            "lie": "Ya no te queda fuerza.",
+            "declaration": "Las palabras de Dios son vida para mí y salud para todo mi cuerpo."
+          }
+        }
+      ]
+    }
+  ]
+}

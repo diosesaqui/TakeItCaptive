@@ -42,12 +42,23 @@ struct RootView: View {
                         router.cover = nil
                         Task { @MainActor in await env.rescheduleReminders() }
                     })
+                case .storm(let launch):
+                    StormFlowView(launch: launch, env: env)
                 }
             }
             // Both screens read these; hand them to the cover explicitly so
             // a presentation never starts without them.
             .environmentObject(env)
             .environmentObject(router)
+        }
+        // The widget's link: takeitcaptive://storm?from=widget
+        .onOpenURL { url in
+            guard let entry = StormDeepLink.entry(for: url) else { return }
+            if entry == .widget {
+                env.analytics.track(.widgetTapped(sky: env.stormProgress.skyState.name))
+            }
+            guard hasCompletedOnboarding else { return }
+            router.startStorm(StormLaunch(kind: .lastStorm, entry: entry))
         }
     }
 

@@ -21,10 +21,13 @@ final class AppRouter: ObservableObject {
     enum Cover: Identifiable, Equatable {
         case crisis
         case paywall(PaywallPlacement)
+        /// A storm round, full screen (Storm mode).
+        case storm(StormLaunch)
         var id: String {
             switch self {
             case .crisis: return "crisis"
             case .paywall(let p): return "paywall-\(p.rawValue)"
+            case .storm(let launch): return "storm-\(launch.id.uuidString)"
             }
         }
     }
@@ -61,6 +64,13 @@ final class AppRouter: ObservableObject {
     }
 
     func showPaywall(_ placement: PaywallPlacement) { cover = .paywall(placement) }
+
+    /// Opens a storm round over everything (Answer screen, Home sky, widget,
+    /// storm notification).
+    func startStorm(_ launch: StormLaunch) {
+        pendingReview = nil
+        cover = .storm(launch)
+    }
 
     /// Opened from a "speak it again" notification.
     func openReminder(thoughtID: UUID) {

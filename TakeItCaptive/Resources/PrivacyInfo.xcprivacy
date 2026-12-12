@@ -49,7 +49,8 @@
 	</array>
 
 	<!-- Required-reason APIs. UserDefaults holds settings and onboarding
-	     state for this app only (CA92.1). -->
+	     state for this app only (CA92.1), and Storm mode's progress in the
+	     App Group shared with the app's own widget extension (1C8F.1). -->
 	<key>NSPrivacyAccessedAPITypes</key>
 	<array>
 		<dict>
@@ -58,6 +59,7 @@
 			<key>NSPrivacyAccessedAPITypeReasons</key>
 			<array>
 				<string>CA92.1</string>
+				<string>1C8F.1</string>
 			</array>
 		</dict>
 	</array>

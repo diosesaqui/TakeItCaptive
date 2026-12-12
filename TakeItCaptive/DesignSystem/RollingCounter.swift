@@ -85,3 +85,32 @@ struct RollingCounter: View {
         onLanded?()
     }
 }
+
+/// The line under a big counter: "declaration spoken" / "declarations spoken".
+///
+/// One and many are two top-level strings, not one plural entry, because the
+/// line leaves the number out — the number is the counter above it — and a
+/// plural variation has to name its own number. That makes the choice ours:
+/// English and Spanish both switch at exactly one, which is all the app ships.
+struct CounterCaption: View {
+    let count: Int
+
+    var body: some View {
+        caption
+            .themeText(.caption)
+            .foregroundColor(Theme.Colors.textSecondary)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    @ViewBuilder
+    private var caption: some View {
+        if count == 1 {
+            Text("declaration spoken",
+                 comment: "Line under the big counter when it reads 1. The number is above it, so this leaves the number out.")
+        } else {
+            Text("declarations spoken",
+                 comment: "Line under the big counter when it reads anything but 1. The number is above it, so this leaves the number out.")
+        }
+    }
+}

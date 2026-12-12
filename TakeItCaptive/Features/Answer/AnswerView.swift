@@ -33,10 +33,18 @@ struct AnswerView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .pinnedActions {
-            GoldButton(title: String(localized: "Speak it")) {
-                router.push(.speakNew(AnswerBox(answer: answer)))
+            VStack(spacing: Theme.Space.s) {
+                GoldButton(title: String(localized: "Speak it")) {
+                    router.push(.speakNew(AnswerBox(answer: answer)))
+                }
+                .accessibilityHint(Text("Opens the mic so you can speak the rebuke, then the declaration, out loud."))
+
+                // Storm mode: this thought becomes the storm.
+                GlassButton(title: String(localized: "Face it as a storm"), systemImage: "cloud.bolt.fill") {
+                    router.startStorm(StormLaunch(kind: .answer(answer), entry: .answer))
+                }
+                .accessibilityHint(Text("Turns this thought into a storm you break by speaking declarations out loud."))
             }
-            .accessibilityHint(Text("Opens the mic so you can speak the rebuke, then the declaration, out loud."))
             .themeAppear(appeared, delay: 0.7)
         }
         .premiumBackground(glow: 0.5)

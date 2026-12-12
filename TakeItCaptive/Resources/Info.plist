@@ -42,6 +42,22 @@
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Take It Captive turns what you say into text on your iPhone. Your audio stays on your device and is never stored.</string>
 
+	<!-- takeitcaptive://storm opens a storm round (the widget uses
+	     takeitcaptive://storm?from=widget; see StormDeepLink). -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>CFBundleURLName</key>
+			<string>com.Franchiz.TakeItCaptive</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>takeitcaptive</string>
+			</array>
+		</dict>
+	</array>
+
 	<!-- Lets canOpenURL check whether SpeakLife is installed (bridge card). -->
 	<key>LSApplicationQueriesSchemes</key>
 	<array>

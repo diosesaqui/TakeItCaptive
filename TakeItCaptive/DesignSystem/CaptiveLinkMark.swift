@@ -112,34 +112,54 @@ struct CaptiveMark: View {
             .offset(x: floating ? side * 0.008 : 0, y: floating ? side * 0.004 : 0)
     }
 
+    /// Every measurement is a typed local: as one chain the type checker
+    /// cannot solve it in reasonable time.
     private func bubble(side: CGFloat) -> some View {
-        SpeechBubbleShape()
-            .fill(LinearGradient(colors: [Theme.Colors.bubbleGold, Theme.Colors.gold,
-                                          Theme.Colors.goldDeep, Theme.Colors.bubbleOrange],
-                                 startPoint: .topLeading, endPoint: .bottomTrailing))
+        let width: CGFloat = side * 0.52
+        let height: CGFloat = side * 0.48
+        let edgeLight: CGFloat = max(side * 0.016, 1)
+        let liftRadius: CGFloat = side * 0.035
+        let liftDrop: CGFloat = side * 0.02
+        let bloomRadius: CGFloat = side * 0.07
+        let bloomOpacity: Double = glow && revealed ? 0.30 + 0.30 * bloom : 0
+        let rise: CGFloat = revealed ? 0 : side * 0.10
+        let seatX: CGFloat = side * 0.14
+        let seatY: CGFloat = side * 0.16
+        let bob: CGFloat = floating ? -side * 0.012 : 0
+        let landing: Animation = reduceMotion ? .easeOut(duration: 0.25) : Theme.Motion.land
+
+        return SpeechBubbleShape()
+            .fill(Self.bubbleGold)
             // Inner edge light along the top.
             .overlay(
                 SpeechBubbleShape()
-                    .stroke(LinearGradient(colors: [Color.white.opacity(0.6), Color.white.opacity(0)],
-                                           startPoint: .top, endPoint: .center),
-                            lineWidth: max(side * 0.016, 1))
+                    .stroke(Self.edgeLight, lineWidth: edgeLight)
                     .clipShape(SpeechBubbleShape())
             )
-            .frame(width: side * 0.52, height: side * 0.48)
+            .frame(width: width, height: height)
             // Lift off the cloud, then the warm glow.
-            .shadow(color: Theme.Colors.nightDeep.opacity(0.45), radius: side * 0.035, x: 0, y: side * 0.02)
-            .shadow(color: Theme.Colors.bubbleGold.opacity(glow && revealed ? 0.30 + 0.30 * bloom : 0),
-                    radius: side * 0.07)
+            .shadow(color: Theme.Colors.nightDeep.opacity(0.45), radius: liftRadius, x: 0, y: liftDrop)
+            .shadow(color: Theme.Colors.bubbleGold.opacity(bloomOpacity), radius: bloomRadius)
             // The reveal: rise and grow from the tail's corner.
             .scaleEffect(revealed ? 1 : 0.55, anchor: .bottomTrailing)
             .opacity(revealed ? 1 : 0)
-            .offset(y: revealed ? 0 : side * 0.10)
-            .animation(reduceMotion ? .easeOut(duration: 0.25) : Theme.Motion.land, value: revealed)
+            .offset(y: rise)
+            .animation(landing, value: revealed)
             // Seated in front of the cloud, lower right.
-            .offset(x: side * 0.14, y: side * 0.16)
+            .offset(x: seatX, y: seatY)
             // Idle bob.
-            .offset(y: floating ? -side * 0.012 : 0)
+            .offset(y: bob)
     }
+
+    /// The bubble's gold, and the light along its top edge.
+    private static let bubbleGold = LinearGradient(
+        colors: [Theme.Colors.bubbleGold, Theme.Colors.gold,
+                 Theme.Colors.goldDeep, Theme.Colors.bubbleOrange],
+        startPoint: .topLeading, endPoint: .bottomTrailing)
+
+    private static let edgeLight = LinearGradient(
+        colors: [Color.white.opacity(0.6), Color.white.opacity(0)],
+        startPoint: .top, endPoint: .center)
 
     // MARK: Motion
 

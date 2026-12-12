@@ -21,6 +21,14 @@ struct TakeItCaptiveApp: App {
                 router.openReminder(thoughtID: thoughtID)
             }
         }
+        // A storm notification opens straight into a round on the last storm.
+        // The delegate tracks storm_notification_opened itself.
+        NotificationDelegate.shared.onOpenStorm = { _ in
+            Task { @MainActor in
+                guard env.settings.settings.hasCompletedOnboarding else { return }
+                router.startStorm(StormLaunch(kind: .lastStorm, entry: .notification))
+            }
+        }
     }
 
     var body: some Scene {

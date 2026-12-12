@@ -69,3 +69,11 @@ Features
 - `PaywallView(placement: PaywallPlacement, onFinish: () -> Void)` (handles the one-time fallback offer itself)
 - `OnboardingFlowView(onFinish: () -> Void)`
 - `SettingsView`, `HowJesusAnsweredView`, `SpeakLifeBridgeCard(placement: BridgePlacement)`, `SpeakLifeOpener.open(placement:analytics:)`
+
+## Storm mode (added Dec 12, 2026)
+
+- `AppRouter.Cover.storm(StormLaunch)` and `AppRouter.startStorm(_:)`; `RootView` shows `StormFlowView`.
+- `AppEnvironment`: `stormLibrary`, `stormEngine`, `stormProgress` (`StormProgressStore.shared`), `stormNotifications`.
+- `PaywallPlacement.storm`; `StormEntry`; new `AnalyticsEvent` storm cases.
+- App Group `group.com.Franchiz.TakeItCaptive`, key `storm.progress.v1` (JSON `StormProgress`), read by the widget.
+- URL scheme `takeitcaptive://storm?from=widget`; notification category `STORM_RETURN`, userInfo key `stormReturn`.
