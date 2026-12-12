@@ -39,7 +39,7 @@ Write `batch_YYYY-MM-DD.json` (see `templates/batch_example.json`) with one entr
   1. Time span + what they tried ("I begged God for peace for 3 years.")
   2. "Nothing changed" beat ("Nothing changed. Then I read")
   3. The turn, pointing at Jesus / a verse ("how Jesus actually prayed.")
-  4. The curiosity gap (the "closer"): an open loop that sends people to the caption. Pick it from the 25 in `templates/hook_closers.md`, which all say "I'm about to admit something real." **"Embarrassed" at most once per day. No closer twice in a day, and none reused within 5 days.** Store it in the reel's `closer` field.
+  4. The curiosity gap (the "closer"): an open loop that sends people to the caption. Pick it from the 25 in `templates/hook_closers.md`, which all say "I'm about to admit something real." **"Embarrassed" at most once per day. No closer twice in a day, and none reused within 5 days.** Store it in the reel's `closer` field. The approved example hooks at the bottom of that file set the quality bar.
   Also vary lines 1–3: not every hook needs "X years" + "Then I read". Mix in a question ("Why does God feel silent at 2am?"), a contrast ("I knew the verses. I still panicked."), or a Jesus fact ("Jesus never asked God to calm the storm.").
   The caption's opening line ("After 2 years of…, here's what I'm admitting:") should also echo that reel's line 4, not repeat the same phrase every time.
 - **scene**: outfit + setting + **pose/action** + light. Never repeat an outfit within a week. No phone visible (it's a selfie). No logos or brands.
@@ -100,6 +100,7 @@ Fire all 5 in parallel. Renders take about 2–4 min. Poll `get_raw_generation` 
 1. `blotato_create_presigned_upload_url` → `curl -X PUT -H "Content-Type: video/mp4" --data-binary @final.mp4 <presignedUrl>` → use `publicUrl`.
 2. `blotato_create_post` per account with `scheduledTime: YYYY-MM-DDTHH:MM:00-05:00` (ET; use `-04:00` during daylight saving):
    - **Instagram**: `mediaType: reel`, `shareToFeed: true`, `isAiGenerated: true`, caption + `tags_ig` (≤5).
+     - **Trial reels (A/B testing):** when a reel has `ig_trial: true`, also pass `trial: {graduationStrategy: "SS_PERFORMANCE"}`. Instagram first shows it only to non-followers, then shares it to followers if it performs. Default: 3 of the 5 daily reels are trials and 2 are normal. Compare trials only against other trials, because they reach a different audience. Requires 1,000+ followers; if a trial post fails, repost it as a normal reel. Other platforms are unaffected.
    - **TikTok**: `privacyLevel: PUBLIC_TO_EVERYONE`, all disabled* false, `isBrandedContent: false`, `isYourBrand: false`, `isAiGenerated: true`, caption + `tags_tt`.
    - **YouTube**: `title: yt_title`, `privacyStatus: public`, `shouldNotifySubscribers: true`, `containsSyntheticMedia: true`, `isMadeForKids: false`, `playlistIds: [Devotionals]`. Description = caption without the comment CTA (the DM automation is Instagram-only).
    - **Threads / X**: `short`.
