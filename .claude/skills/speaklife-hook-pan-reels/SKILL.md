@@ -41,7 +41,21 @@ Write `batch_YYYY-MM-DD.json` (see `templates/batch_example.json`) with one entr
   3. The turn, pointing at Jesus / a verse ("how Jesus actually prayed.")
   4. The curiosity gap ("And I'm embarrassed to admit:" / "Here's what I'm admitting:" / "And it wrecked me:")
   Vary line 4 so the feed doesn't feel templated.
-- **scene**: outfit + setting + light. Never repeat an outfit within a week. Mix city, nature, home, car (parked), café, beach, golden hour, overcast. No phone visible (it's a selfie). No logos or brands.
+- **scene**: outfit + setting + **pose/action** + light. Never repeat an outfit within a week. No phone visible (it's a selfie). No logos or brands.
+  - **Vary the pose. At most 1 of the 5 reels per day may be standing.** The rest are sitting, lying or doing something. Rotate through:
+    - Sitting in the driver's seat of a parked car, seatbelt off, window light on her face, parking lot or trees outside
+    - Sitting on a wooden dock at a lake, knees pulled up, water and trees behind her
+    - Lying in bed propped on pillows, white sheets, soft morning or lamp light, hair spread on the pillow
+    - Curled up on a couch under a knit blanket, warm lamp, mug in one hand
+    - In a café booth by the window, latte on the table
+    - On a porch step or front stoop, elbows on knees
+    - On a bedroom floor against the bed, journal and open Bible beside her
+    - Sitting on a kitchen counter at night, under-cabinet lights
+    - Passenger seat on a road trip (car parked, nobody driving), open field outside
+    - On a park bench or picnic blanket
+    - Walking slowly (gentle bob in the frame), only occasionally
+  - **Vary the action/beat too**, not only "looks up, then smiles": e.g. tucks hair behind her ear, pulls the blanket up, sips coffee and looks away, rests her cheek on her knee, lets out a slow breath and closes her eyes, glances out the car window, lowers the mug and looks back with a small smile. Write it into `scene` as one or two beats; the prompt's default expression line is only the fallback.
+  - Camera stays an arm's-length front-camera selfie with a slow orbit/drift. In tight spaces (car, bed) make it a gentle sideways drift or tilt instead of a full orbit.
 - **caption**: the reference format, a numbered confession:
   - Opener: "After [time] of [struggle], here's what I'm admitting:"
   - 6–7 numbered beats: the failed approach → the verse where Jesus SPEAKS to the thing → the reframe (we speak to the storm, we don't describe it to God) → what she says out loud now (an actual quoted declaration) → honest line ("some nights my voice shakes") → identity close.
@@ -57,11 +71,16 @@ Keyword automations persist. Before creating one, check `blotato_list_automation
 
 ## Step 2 — Render (Genrok WAN 3.0)
 
-For each reel, call `generate_raw` with `model: wan-3-0`, `aspect_ratio: 9:16`, `resolution: 720p`, `duration: 8`, `audio: false`, `references.images: [{url: <face ref v2>}]`, a unique `idempotency_key` (`speaklife-hookpan-YYYYMMDD-rN`), and this prompt with `{scene}` swapped in:
+For each reel, call `generate_raw` with `model: wan-3-0`, `aspect_ratio: 9:16`, `resolution: 720p`, `duration: 8`, `audio: false`, `references.images: [{url: <face ref v2>}]`, a unique `idempotency_key` (`speaklife-hookpan-YYYYMMDD-rN`), and this prompt with `{scene}`, `{action}` and `{camera}` filled in:
 
 ```
-Vertical front-camera iPhone selfie video of the woman in @image1 (same face, same slim neatly groomed eyebrows, long straight jet-black hair), filmed handheld at arm's length from a low angle slightly below her chin. {scene} She does NOT speak, mouth closed, no talking. Quiet reflective expression: looks into the lens with a small knowing half-smile, then slowly glances up and off to the side as if remembering something, presses her lips together, then looks back at the camera with a soft vulnerable smile. Camera: slow smooth handheld orbit, the phone drifts gently from her left to her right around her face with slight natural wobble, so the background swings across the frame. Realistic matte skin texture, authentic UGC phone footage, no text, no captions.
+Vertical front-camera iPhone selfie video of the woman in @image1 (same face, same slim neatly groomed eyebrows, long straight jet-black hair), filmed handheld at arm's length, slightly below her eye line. {scene} She does NOT speak, mouth closed, no talking. Quiet reflective mood: {action} — ending with a soft, vulnerable half-smile back into the lens. Camera: {camera}, slight natural handheld wobble, so the background shifts across the frame. Realistic matte skin texture, authentic UGC phone footage, no text, no captions.
 ```
+
+Fill-ins:
+- `{scene}`: outfit + setting + pose (sitting / lying / curled up; see the rotation above).
+- `{action}`: 1–2 small beats. Fallback: "she looks into the lens with a small knowing half-smile, then slowly glances off to the side as if remembering something and presses her lips together".
+- `{camera}`: open spaces → "slow smooth handheld orbit, the phone drifts gently from her left to her right around her face"; car/bed/couch → "gentle slow sideways drift and slight tilt of the phone".
 
 Fire all 5 in parallel. Renders take about 2–4 min. Poll `get_raw_generation` every ~60s. A failed run refunds its credits.
 
