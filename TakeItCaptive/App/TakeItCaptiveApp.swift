@@ -14,12 +14,10 @@ struct TakeItCaptiveApp: App {
         _router = StateObject(wrappedValue: router)
 
         NotificationDelegate.shared.install()
-        let analytics = env.analytics
+        // The delegate tracks reminder_opened itself, once per tap.
+        NotificationDelegate.shared.analytics = env.analytics
         NotificationDelegate.shared.onOpenReminder = { thoughtID in
             Task { @MainActor in
-                // TODO(analytics): drop this if NotificationDelegate tracks
-                // reminder_opened itself, so it is not counted twice.
-                analytics.track(.reminderOpened)
                 router.openReminder(thoughtID: thoughtID)
             }
         }

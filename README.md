@@ -37,7 +37,7 @@ iCloud account; without one the store still works locally.
 
 SwiftUI + MVVM + Swift concurrency. Views hold no business logic; view models
 (`@MainActor final class ...: ObservableObject`) call services through narrow
-protocols. `CONTRACT.md` lists every shared name.
+protocols. `docs/CONTRACT.md` lists every shared name.
 
 ```
 Packages/CaptiveKit/              Swift package, Foundation only, testable anywhere
