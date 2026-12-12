@@ -12,7 +12,7 @@ Store page.
 - App Store name: Take It Captive: Bible Verses
 - Subtitle: Answer Every Anxious Thought
 - iOS 17 and up, iPhone only, portrait, dark
-- No accounts, no Firebase, no RevenueCat. StoreKit 2, Core Data + CloudKit,
+- No accounts, no Firebase, no RevenueCat. StoreKit 2, Core Data (on the device only, no iCloud in v1),
   PostHog, and an optional Claude proxy.
 
 ## Open and run
@@ -36,8 +36,8 @@ The scheme uses the StoreKit configuration file
 the $19.99 fallback offer work locally without App Store Connect. Use Debug >
 StoreKit > Manage Transactions in Xcode to expire, refund or renew.
 
-CloudKit sync needs a signed build with the iCloud capability and a signed-in
-iCloud account; without one the store still works locally.
+Entries are saved in a local Core Data store on the device. There is no
+iCloud sync in v1; the model is CloudKit-compatible so it can be added later.
 
 ## Architecture
 
@@ -107,11 +107,8 @@ How the pieces fit:
 ## Before launch
 
 Apple Developer portal
-- [ ] App ID `com.Franchiz.TakeItCaptive` (the bundle id in `project.yml`) with
-      the iCloud (CloudKit) and Push Notifications capabilities.
-- [ ] iCloud container `iCloud.com.franchiz.takeitcaptive`, attached to the App ID.
-- [ ] In the CloudKit Console, deploy the development schema to production
-      (after running a dev build that creates every record type).
+- [x] App ID `com.Franchiz.TakeItCaptive` (created). No extra capabilities
+      are needed: v1 has no iCloud, and reminders are local notifications.
 - [ ] Set the team in `project.yml` (`DEVELOPMENT_TEAM`).
 
 App Store Connect

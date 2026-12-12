@@ -1,4 +1,3 @@
-import CloudKit
 import CoreData
 import Foundation
 import os
@@ -6,7 +5,8 @@ import CaptiveCore
 
 extension Notification.Name {
     /// Posted on the main thread when the thought store changed underneath the
-    /// app, most often because CloudKit imported changes from another device.
+    /// app (for example another context saved, or, once sync is added, an
+    /// import from another device).
     /// Screens that show thoughts (Home counter, History) should reload.
     /// The notification carries no user info, and never any thought text.
     static let thoughtsDidChange = Notification.Name("TakeItCaptive.thoughtsDidChange")
@@ -24,10 +24,9 @@ enum CoreDataStorageError: Error, Equatable {
 /// no code generation) so the Swift types are fixed here. Nothing above the
 /// storage layer sees this class.
 ///
-/// CloudKit rules for the model (`TakeItCaptive.xcdatamodeld`): every attribute
-/// is optional or has a default, no unique constraints, no relationships.
-/// Never rename or retype an attribute once the schema is deployed to the
-/// CloudKit production environment; add a new attribute instead.
+/// The model (`TakeItCaptive.xcdatamodeld`) follows CloudKit's rules (every
+/// attribute optional or defaulted, no unique constraints, no relationships)
+/// so iCloud sync can be switched on later without a migration.
 @objc(CDThought)
 final class CDThought: NSManagedObject {
     @NSManaged var id: UUID?
@@ -47,15 +46,16 @@ final class CDThought: NSManagedObject {
     @NSManaged var isOnboardingCapture: Bool
 }
 
-/// Thoughts in Core Data, mirrored to the user's private CloudKit database so
-/// history and the counter follow them to a new phone with no login. Works
-/// offline; CloudKit syncs when it can.
+/// Thoughts in a local Core Data store on the device. v1 has no iCloud sync.
+/// TODO(sync): to add iCloud later, swap NSPersistentContainer for
+/// NSPersistentCloudKitContainer with a private-database container and add
+/// the iCloud + Push capabilities; the model is already CloudKit-compatible.
 ///
 /// All work runs on one private-queue background context, so writes are
 /// serialized and never touch the main thread.
 ///
-/// Duplicates: CloudKit can leave two rows with the same `id` after a sync
-/// (for example after a reset or a restore). Reads collapse rows by `id`, and
+/// Duplicates: a sync (once added) can leave two rows with the same `id`.
+/// Reads collapse rows by `id`, and
 /// writes update every copy, so the user never sees a duplicate and no copy is
 /// deleted (deleting on two devices at once could delete both).
 final class CoreDataStorageService: StorageService, @unchecked Sendable {
@@ -64,7 +64,6 @@ final class CoreDataStorageService: StorageService, @unchecked Sendable {
 
     static let shared = CoreDataStorageService()
 
-    static let cloudKitContainerIdentifier = "iCloud.com.franchiz.takeitcaptive"
     private static let modelName = "TakeItCaptive"
     private static let entityName = "CDThought"
     private static let transactionAuthor = "app"
@@ -84,26 +83,20 @@ final class CoreDataStorageService: StorageService, @unchecked Sendable {
         return model
     }()
 
-    /// XCTest host runs must never mirror test rows into a real iCloud account.
-    private static var isRunningTests: Bool {
-        ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
-            || NSClassFromString("XCTestCase") != nil
-    }
-
-    let container: NSPersistentCloudKitContainer
+    let container: NSPersistentContainer
     private let context: NSManagedObjectContext
     private let loadError: Error?
     private let changeCoalescer = MainThreadCoalescer()
     private var remoteChangeObserver: NSObjectProtocol?
     private static let logger = Logger(subsystem: "com.franchiz.takeitcaptive", category: "storage")
 
-    /// - Parameter inMemory: a throwaway store for previews and tests, with no
-    ///   CloudKit. It is a SQLite file in a unique temporary directory rather
+    /// - Parameter inMemory: a throwaway store for previews and tests. It is a
+    ///   SQLite file in a unique temporary directory rather
     ///   than `/dev/null`: SpeakLife's suite showed that a `/dev/null` store
     ///   can silently lose committed rows once SQLite's page cache spills.
     init(inMemory: Bool = false) {
-        let container = NSPersistentCloudKitContainer(name: CoreDataStorageService.modelName,
-                                                      managedObjectModel: CoreDataStorageService.managedObjectModel)
+        let container = NSPersistentContainer(name: CoreDataStorageService.modelName,
+                                              managedObjectModel: CoreDataStorageService.managedObjectModel)
 
         let description: NSPersistentStoreDescription
         if let existing = container.persistentStoreDescriptions.first {
@@ -123,15 +116,6 @@ final class CoreDataStorageService: StorageService, @unchecked Sendable {
                 .appendingPathComponent(UUID().uuidString, isDirectory: true)
             try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
             description.url = directory.appendingPathComponent("\(CoreDataStorageService.modelName).sqlite")
-            // Must be cleared, not just left unset: the container fills it in
-            // from the iCloud entitlement on its own.
-            description.cloudKitContainerOptions = nil
-        } else if CoreDataStorageService.isRunningTests {
-            description.cloudKitContainerOptions = nil
-        } else {
-            let options = NSPersistentCloudKitContainerOptions(containerIdentifier: CoreDataStorageService.cloudKitContainerIdentifier)
-            options.databaseScope = .private
-            description.cloudKitContainerOptions = options
         }
 
         // SQLite stores load synchronously (shouldAddStoreAsynchronously is
@@ -165,7 +149,6 @@ final class CoreDataStorageService: StorageService, @unchecked Sendable {
         self.loadError = capturedError
 
         observeRemoteChanges()
-        initializeCloudKitSchemaIfRequested(inMemory: inMemory)
     }
 
     deinit {
@@ -358,30 +341,11 @@ final class CoreDataStorageService: StorageService, @unchecked Sendable {
             object: container.persistentStoreCoordinator,
             queue: nil
         ) { _ in
-            // Several notifications arrive per CloudKit import; screens need one.
+            // Several notifications can arrive per change; screens need one.
             coalescer.schedule {
                 NotificationCenter.default.post(name: .thoughtsDidChange, object: nil)
             }
         }
-    }
-
-    /// Pushes the schema to the CloudKit development environment. Slow and
-    /// needs a signed-in iCloud account, so it runs only when the app is
-    /// launched with the `-initializeCloudKitSchema` argument (add it in the
-    /// scheme's Run arguments once, run on a device, then remove it).
-    /// TODO(cloudkit): after that run, deploy the schema to Production in the
-    /// CloudKit Console before the first App Store build.
-    private func initializeCloudKitSchemaIfRequested(inMemory: Bool) {
-        #if DEBUG
-        guard !inMemory, !Self.isRunningTests,
-              ProcessInfo.processInfo.arguments.contains("-initializeCloudKitSchema") else { return }
-        do {
-            try container.initializeCloudKitSchema(options: [])
-            Self.logger.info("CloudKit schema initialized")
-        } catch {
-            Self.logger.error("CloudKit schema init failed: \(String(describing: error), privacy: .public)")
-        }
-        #endif
     }
 }
 

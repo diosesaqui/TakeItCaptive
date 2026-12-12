@@ -27,7 +27,7 @@ Rules
 - Never put thought text in analytics. Use `AnalyticsEvent` only.
 - Notification `userInfo` key for a thought: `"thoughtID"` (UUID string).
   Notification category id: `"SPEAK_IT_AGAIN"`; trial reminder id: `"trial-ending"`.
-- CloudKit container id: `iCloud.com.franchiz.takeitcaptive`.
+- Storage: local Core Data only in v1 (no iCloud).
 - SpeakLife App Store URL: `https://apps.apple.com/app/speaklife-bible-affirmations/id1617492998`.
   SpeakLife URL scheme: `speaklife://`.
 
