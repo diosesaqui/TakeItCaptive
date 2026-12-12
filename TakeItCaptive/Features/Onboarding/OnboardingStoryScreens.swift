@@ -498,18 +498,19 @@ struct OnboardingYourTurnScreen: View {
 
 // MARK: - Act 3: good news
 
+/// The pair to the bad-news screen: the same number, counted up again, but as
+/// time given back to live in peace once the thought is taken captive.
 struct OnboardingGoodNewsScreen: View {
     let days: Int
     let onNext: () -> Void
 
     @State private var visible = false
-    @State private var value: Int
+    @State private var value = 0
     @State private var landed = false
 
     init(days: Int, onNext: @escaping () -> Void) {
         self.days = days
         self.onNext = onNext
-        _value = State(initialValue: days)
     }
 
     var body: some View {
@@ -522,31 +523,41 @@ struct OnboardingGoodNewsScreen: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
                 .themeAppear(visible, delay: 0.3)
+            Text("Take it captive, and you get back")
+                .font(Theme.Fonts.ui(17, weight: .semibold))
+                .foregroundColor(Theme.Colors.textPrimary)
+                .themeAppear(visible, delay: 0.8)
             HStack(alignment: .firstTextBaseline, spacing: 10) {
                 RollingCounter(value: value, font: Theme.Fonts.ui(64, weight: .bold),
-                               accessibilityUnit: "days a year") {
+                               accessibilityUnit: "days a year in peace") {
                     withAnimation(.spring(response: 0.35, dampingFraction: 0.5)) { landed = true }
                 }
                 .foregroundStyle(Theme.Gradients.goldText)
                 .shadow(color: Theme.Colors.gold.opacity(landed ? 0.55 : 0.2), radius: landed ? 22 : 8)
-                Text("days a year")
+                .scaleEffect(landed ? 1.06 : 1, anchor: .leading)
+                Text(days == 1 ? "day a year" : "days a year")
                     .font(Theme.Fonts.ui(22, weight: .bold))
                     .foregroundStyle(Theme.Gradients.goldText)
                     .accessibilityHidden(true)
             }
             .themeAppear(visible, delay: 0.8)
-            Text(landed ? "in agreement with the thought. That time is handed back."
-                        : "in agreement with the thought.")
+            Text("to live in peace.")
                 .font(Theme.Fonts.ui(17, weight: .semibold))
                 .foregroundColor(Theme.Colors.textPrimary)
-                .fixedSize(horizontal: false, vertical: true)
-                .animation(.easeOut(duration: 0.4), value: landed)
                 .themeAppear(visible, delay: 1.2)
+            Text("Time the thought was taking, handed back to you.")
+                .font(Theme.Fonts.ui(15, weight: .medium))
+                .foregroundColor(Theme.Colors.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .opacity(landed ? 1 : 0)
+                .animation(.easeOut(duration: 0.5), value: landed)
         }
         .task {
             visible = true
-            try? await Task.sleep(nanoseconds: 1_800_000_000)
-            value = 0
+            // Count up from zero once the number is on screen, the same way
+            // the bad-news number does.
+            try? await Task.sleep(nanoseconds: 1_300_000_000)
+            value = days
             if days == 0 { landed = true }
         }
     }
