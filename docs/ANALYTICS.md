@@ -2,7 +2,8 @@
 
 Every event goes through `AnalyticsEvent` (CaptiveCore) and `AnalyticsService`.
 Properties are enums, numbers and store facts only: never what someone wrote.
-Every event also carries `app = take_it_captive` and `language` (`en` / `es`).
+Every event also carries `app = take_it_captive`, `language` (`en` / `es`) and
+`$geoip_disable = true`, so PostHog looks up no location (`AnalyticsPrivacy`).
 
 The PostHog dashboard "Take It Captive: growth" (project 810915) reads these
 names. `AnalyticsEventTests` pins them; renaming one breaks a funnel.
