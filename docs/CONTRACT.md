@@ -51,7 +51,7 @@ App services
 - `UserDefaultsSettingsStore(): SettingsStoring` (also `ObservableObject`, publishes `settings`)
 - `LocalReminderService(): ReminderScheduling`
 - `NotificationDelegate.shared` with `var onOpenReminder: ((UUID) -> Void)?`
-- `StoreKitSubscriptionService(analytics:): SubscriptionService`
+- `StoreKitSubscriptionService(analytics:): SubscriptionService`: the two yearly subscriptions, plus the one-time `com.franchiz.takeitcaptive.lifetime` (full access, never offered on the paywall; rule in `PremiumAccess`)
 - `OnDeviceSpeechTranscriber(): SpeechTranscribing`
 
 Design system (`TakeItCaptive/DesignSystem`)

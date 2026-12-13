@@ -44,6 +44,9 @@ final class PaywallViewModel: ObservableObject {
     private var onFinish: (() -> Void)?
     private var viewedLogged = false
     private var finished = false
+    /// A purchase or restore is running and will finish the paywall itself.
+    private var isHandlingPurchase = false
+    private var premiumObserver: AnyCancellable?
 
     /// The fallback offer is shown once ever, across launches.
     static let fallbackShownKey = "paywall.fallbackOfferShown"
@@ -93,6 +96,17 @@ final class PaywallViewModel: ObservableObject {
         guard self.env == nil else { return }
         self.env = env
         self.onFinish = onFinish
+        premiumObserver = env.subscriptions.premiumChanges.sink { [weak self] _ in
+            self?.finishIfPremium()
+        }
+    }
+
+    /// Never sell to someone who already has access: a code redeemed in the
+    /// App Store while the paywall is open closes it.
+    private func finishIfPremium() {
+        guard !isHandlingPurchase, env?.subscriptions.isSubscribedNow == true else { return }
+        showsFallback = false
+        finish()
     }
 
     /// Call from the view's `.task`.
@@ -174,10 +188,20 @@ final class PaywallViewModel: ObservableObject {
     private func purchase(_ plan: PlanOffer) {
         guard let env, !isPurchasing else { return }
         isPurchasing = true
+        isHandlingPurchase = true
         let analyticsPlan = Self.analyticsPlan(plan)
-        env.analytics.track(.purchaseStarted(placement: placement, plan: analyticsPlan,
-                                             trialEligible: plan.isIntroEligible))
         Task {
+            defer {
+                isHandlingPurchase = false
+                finishIfPremium()
+            }
+            // Check again before charging anyone.
+            guard await !env.subscriptions.isSubscribed else {
+                isPurchasing = false
+                return
+            }
+            env.analytics.track(.purchaseStarted(placement: placement, plan: analyticsPlan,
+                                                 trialEligible: plan.isIntroEligible))
             let result = await env.subscriptions.purchase(plan)
             isPurchasing = false
             switch result {
@@ -216,7 +240,12 @@ final class PaywallViewModel: ObservableObject {
     func restore() {
         guard let env, !isPurchasing else { return }
         isPurchasing = true
+        isHandlingPurchase = true
         Task {
+            defer {
+                isHandlingPurchase = false
+                finishIfPremium()
+            }
             let restored = await env.subscriptions.restore()
             isPurchasing = false
             env.analytics.track(.restoreFinished(placement: placement, restored: restored))
@@ -224,7 +253,7 @@ final class PaywallViewModel: ObservableObject {
                 await env.rescheduleReminders()
                 finish()
             } else {
-                alertMessage = String(localized: "We couldn't find a subscription on this Apple ID to restore.")
+                alertMessage = String(localized: "We couldn't find a Take It Captive Premium purchase for this Apple ID.")
             }
         }
     }
@@ -236,7 +265,7 @@ final class PaywallViewModel: ObservableObject {
     /// finishes.
     func close() {
         guard !isPurchasing else { return }
-        if placement == .onboarding, canShowFallback {
+        if placement == .onboarding, env?.subscriptions.isSubscribedNow != true, canShowFallback {
             UserDefaults.standard.set(true, forKey: Self.fallbackShownKey)
             env?.analytics.track(.fallbackOfferViewed)
             showsFallback = true
