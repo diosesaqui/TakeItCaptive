@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 import CaptiveCore
 
 /// A plan as the paywall shows it. StoreKit types stay inside the StoreKit
@@ -31,6 +32,9 @@ protocol SubscriptionService: AnyObject, EntitlementChecking {
     /// Premium now, from verified transactions: an active subscription or the
     /// Lifetime purchase.
     var isSubscribedNow: Bool { get }
+    /// `isSubscribedNow` each time it changes, on the main queue. Access can
+    /// arrive from outside the app: a redeemed code, an approved purchase.
+    var premiumChanges: AnyPublisher<Bool, Never> { get }
     /// Starts listening to `Transaction.updates`. Call once at launch.
     func start()
     func loadOffers() async -> [PlanOffer]

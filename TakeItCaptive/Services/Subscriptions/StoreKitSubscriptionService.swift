@@ -23,6 +23,7 @@
 //
 
 import Foundation
+import Combine
 import StoreKit
 import CaptiveCore
 
@@ -30,6 +31,11 @@ import CaptiveCore
 final class StoreKitSubscriptionService: ObservableObject, SubscriptionService {
     /// Premium access: an active subscription or the Lifetime purchase.
     @Published private(set) var isSubscribedNow = false
+
+    /// Delivered after the value is set, so readers of `isSubscribedNow` agree.
+    var premiumChanges: AnyPublisher<Bool, Never> {
+        $isSubscribedNow.dropFirst().removeDuplicates().receive(on: DispatchQueue.main).eraseToAnyPublisher()
+    }
 
     private let analytics: AnalyticsTracking
     private let defaults: UserDefaults
