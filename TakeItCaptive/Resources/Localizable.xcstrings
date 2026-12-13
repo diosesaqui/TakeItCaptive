@@ -2603,6 +2603,16 @@
         }
       }
     },
+    "Leave a review on the App Store" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deja una reseña en el App Store"
+          }
+        }
+      }
+    },
     "Leaves the storm." : {
       "localizations" : {
         "es" : {
@@ -3001,6 +3011,16 @@
         }
       }
     },
+    "Opens the App Store to leave a review." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre el App Store para dejar una reseña."
+          }
+        }
+      }
+    },
     "Opens the mic so you can speak the rebuke, then the declaration, out loud." : {
       "localizations" : {
         "es" : {
@@ -3118,6 +3138,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compras restauradas"
+          }
+        }
+      }
+    },
+    "Rate Take It Captive" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Califica Take It Captive"
           }
         }
       }

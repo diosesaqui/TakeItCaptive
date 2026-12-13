@@ -58,5 +58,6 @@ is reported at the next open. App Store Server Notifications (or RevenueCat) wou
 
 ## Other
 
-`speaklife_bridge_tapped`, `reminder_opened`, `review_prompt_requested`, and Storm mode: `storm_started`,
+`speaklife_bridge_tapped`, `reminder_opened`, `review_prompt_requested`, `rate_app_tapped` (the Rate row in
+Settings opened the App Store review page; `placement`: settings), and Storm mode: `storm_started`,
 `strike`, `storm_won`, `storm_lost`, `storm_limit_reached`, `widget_tapped`, `storm_notification_opened`.

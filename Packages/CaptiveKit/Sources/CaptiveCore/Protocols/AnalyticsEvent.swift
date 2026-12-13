@@ -52,6 +52,9 @@ public enum AnalyticsEvent: Equatable, Sendable {
     case speaklifeBridgeTapped(placement: BridgePlacement)
     case reminderOpened
     case reviewPromptRequested(placement: ReviewPlacement)
+    /// The "Rate Take It Captive" row was tapped and the App Store review
+    /// page is opening. Apple doesn't say whether a review was left.
+    case rateAppTapped(placement: RateAppPlacement)
     // Storm mode
     case stormStarted(source: StormSource, category: StormCategory, entry: StormEntry, isComeback: Bool)
     /// One lightning strike, by loudness band.
@@ -99,6 +102,7 @@ public enum AnalyticsEvent: Equatable, Sendable {
         case .speaklifeBridgeTapped: return "speaklife_bridge_tapped"
         case .reminderOpened: return "reminder_opened"
         case .reviewPromptRequested: return "review_prompt_requested"
+        case .rateAppTapped: return "rate_app_tapped"
         case .stormStarted: return "storm_started"
         case .strike: return "strike"
         case .stormWon: return "storm_won"
@@ -160,6 +164,8 @@ public enum AnalyticsEvent: Equatable, Sendable {
         case let .speaklifeBridgeTapped(placement):
             return ["placement": placement.rawValue]
         case let .reviewPromptRequested(placement):
+            return ["placement": placement.rawValue]
+        case let .rateAppTapped(placement):
             return ["placement": placement.rawValue]
         case let .stormStarted(source, category, entry, isComeback):
             return ["source": source.rawValue, "storm": category.rawValue, "entry": entry.rawValue,
