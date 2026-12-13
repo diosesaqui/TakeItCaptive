@@ -195,6 +195,8 @@ struct OnboardingIntroScreen: View {
             .contentShape(Rectangle())
             .onTapGesture(perform: tap)
         }
+        // Four beats, often tapped through fast: not frustration.
+        .expectsFastTaps()
         .animation(.easeInOut(duration: 0.5), value: beat)
         .onAppear {
             guard !reduceMotion else { breathe = true; return }
@@ -219,12 +221,18 @@ struct OnboardingIntroScreen: View {
 
 // MARK: - Act 1: name
 
+/// The name is optional: the field says so, and Continue works when it is
+/// empty.
 struct OnboardingNameScreen: View {
     @Binding var name: String
     let onContinue: () -> Void
 
     @FocusState private var focused: Bool
     @State private var visible = false
+    /// Continue sits where the intro's "Tap to continue" was and fades in
+    /// late, so it ignores taps until it shows. Otherwise one extra tap on
+    /// the intro would skip this question before anyone saw it.
+    @State private var continueReady = false
 
     init(name: Binding<String>, onContinue: @escaping () -> Void) {
         _name = name
@@ -242,7 +250,7 @@ struct OnboardingNameScreen: View {
                     .themeText(.headline)
                     .foregroundColor(Theme.Colors.textPrimary)
                     .accessibilityAddTraits(.isHeader)
-                TextField("", text: $name, prompt: Text("Name").foregroundColor(Theme.Colors.muted))
+                TextField("", text: $name, prompt: Text("Name (optional)").foregroundColor(Theme.Colors.muted))
                     .textContentType(.givenName)
                     .textInputAutocapitalization(.words)
                     .autocorrectionDisabled()
@@ -251,7 +259,7 @@ struct OnboardingNameScreen: View {
                     .onSubmit(onContinue)
                     .glassField(isFocused: focused)
                     .onChange(of: name) { _, _ in Haptics.selection() }
-                    .accessibilityLabel("Your first name")
+                    .accessibilityLabel("Your first name, optional")
                     .padding(.top, Theme.Space.xs)
                     .themeAppear(visible, delay: 2.2)
             }
@@ -261,14 +269,22 @@ struct OnboardingNameScreen: View {
         .scrollBounceBehavior(.basedOnSize)
         .scrollDismissesKeyboard(.interactively)
         .pinnedActions {
-            GoldButton(title: String(localized: "Continue"), action: onContinue)
-                .themeAppear(visible, delay: 2.5)
+            GoldButton(title: String(localized: "Continue")) {
+                // Also covers VoiceOver, which can activate without a touch.
+                guard continueReady else { return }
+                onContinue()
+            }
+            .themeAppear(visible, delay: 2.5)
+            .allowsHitTesting(continueReady)
         }
         .task {
             visible = true
             try? await Task.sleep(nanoseconds: 2_400_000_000)
             if Task.isCancelled { return }
             focused = true
+            try? await Task.sleep(nanoseconds: 200_000_000)
+            if Task.isCancelled { return }
+            continueReady = true
         }
     }
 }

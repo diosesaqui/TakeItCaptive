@@ -2791,12 +2791,12 @@
         }
       }
     },
-    "Name" : {
+    "Name (optional)" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nombre"
+            "value" : "Nombre (opcional)"
           }
         }
       }
@@ -4992,12 +4992,12 @@
         }
       }
     },
-    "Your first name" : {
+    "Your first name, optional" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tu nombre"
+            "value" : "Tu nombre, opcional"
           }
         }
       }
