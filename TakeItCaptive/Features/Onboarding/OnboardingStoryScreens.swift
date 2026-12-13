@@ -269,9 +269,13 @@ struct OnboardingNameScreen: View {
         .scrollBounceBehavior(.basedOnSize)
         .scrollDismissesKeyboard(.interactively)
         .pinnedActions {
-            GoldButton(title: String(localized: "Continue"), action: onContinue)
-                .themeAppear(visible, delay: 2.5)
-                .allowsHitTesting(continueReady)
+            GoldButton(title: String(localized: "Continue")) {
+                // Also covers VoiceOver, which can activate without a touch.
+                guard continueReady else { return }
+                onContinue()
+            }
+            .themeAppear(visible, delay: 2.5)
+            .allowsHitTesting(continueReady)
         }
         .task {
             visible = true
