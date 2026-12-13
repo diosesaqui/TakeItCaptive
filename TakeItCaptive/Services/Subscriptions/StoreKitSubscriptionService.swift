@@ -7,6 +7,8 @@
 //  `PurchaseResult`, so a RevenueCat version replaces this one file.
 //
 //    - Two auto-renewable yearly products in one group (ProductID).
+//    - One non-consumable, ProductID.lifetime, unlocks the same access. It is
+//      never offered on the paywall and sends no `sub_*` events.
 //    - Only `.verified` transactions are trusted.
 //    - `Transaction.updates` is listened to from `start()` (launch).
 //    - The entitlement comes from `Transaction.currentEntitlements`.
@@ -26,6 +28,7 @@ import CaptiveCore
 
 @MainActor
 final class StoreKitSubscriptionService: ObservableObject, SubscriptionService {
+    /// Premium access: an active subscription or the Lifetime purchase.
     @Published private(set) var isSubscribedNow = false
 
     private let analytics: AnalyticsTracking
@@ -34,6 +37,7 @@ final class StoreKitSubscriptionService: ObservableObject, SubscriptionService {
     private var updatesTask: Task<Void, Never>?
     private var started = false
 
+    /// The subscriptions. Lifetime is checked on its own (`PremiumAccess`).
     static let productIDs = [ProductID.annual, ProductID.fallbackAnnual]
 
     private enum Keys {
@@ -278,20 +282,23 @@ final class StoreKitSubscriptionService: ObservableObject, SubscriptionService {
         await transaction.finish()
     }
 
-    /// The entitlement, from verified current entitlements. Reports `expired`
-    /// when an active subscription is found gone (not refunded).
+    /// The entitlement, from verified current entitlements (`PremiumAccess`).
+    /// Reports `expired` when an active subscription is found gone (not refunded).
     private func refreshEntitlement() async {
-        var active = false
+        var purchases: [OwnedPurchase] = []
         let now = Date()
         for await result in Transaction.currentEntitlements {
-            guard case .verified(let transaction) = result,
-                  Self.productIDs.contains(transaction.productID),
-                  transaction.revocationDate == nil else { continue }
-            if let expiration = transaction.expirationDate, expiration < now { continue }
-            active = true
-            defaults.set(transaction.productID, forKey: Keys.lastProductID)
-            await reportAutoRenewOffIfNeeded(transaction)
+            guard case .verified(let transaction) = result else { continue }
+            let purchase = OwnedPurchase(transaction)
+            purchases.append(purchase)
+            if Self.access(for: [purchase], now: now).hasSubscription {
+                defaults.set(transaction.productID, forKey: Keys.lastProductID)
+                await reportAutoRenewOffIfNeeded(transaction)
+            }
         }
+        let access = Self.access(for: purchases, now: now)
+        // The `sub_*` events and their bookkeeping follow the subscription only.
+        let active = access.hasSubscription
         let wasSubscribed = defaults.bool(forKey: Keys.wasSubscribed)
         if wasSubscribed && !active {
             if defaults.bool(forKey: Keys.lastLossWasRefund) {
@@ -309,9 +316,13 @@ final class StoreKitSubscriptionService: ObservableObject, SubscriptionService {
             defaults.set(false, forKey: Keys.lastLossWasRefund)
         }
         defaults.set(active, forKey: Keys.wasSubscribed)
-        if isSubscribedNow != active {
-            isSubscribedNow = active
+        if isSubscribedNow != access.isPremium {
+            isSubscribedNow = access.isPremium
         }
+    }
+
+    private static func access(for purchases: [OwnedPurchase], now: Date = Date()) -> PremiumAccess {
+        PremiumAccess(purchases: purchases, subscriptionIDs: productIDs, lifetimeID: ProductID.lifetime, now: now)
     }
 
     /// Reports `sub_auto_renew_off` once per subscription period when auto-renew
@@ -379,5 +390,13 @@ final class StoreKitSubscriptionService: ObservableObject, SubscriptionService {
         trials.remove(at: index)
         defaults.set(trials, forKey: Keys.inTrial)
         return true
+    }
+}
+
+private extension OwnedPurchase {
+    init(_ transaction: Transaction) {
+        self.init(productID: transaction.productID,
+                  expirationDate: transaction.expirationDate,
+                  revocationDate: transaction.revocationDate)
     }
 }

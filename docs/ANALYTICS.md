@@ -51,7 +51,7 @@ names. `AnalyticsEventTests` pins them; renaming one breaks a funnel.
 `sub_trial_started`, `sub_converted`, `sub_renewed`, `sub_refunded`, `sub_expired`, `sub_auto_renew_off`
 carry `plan`, `product_id`, `offer` (free_trial / intro_price / none), and when StoreKit says, `price` (what
 that transaction charged, "0" for a trial) and `currency`. `sub_expired` carries only the last plan seen.
-`sub_auto_renew_off` during a free trial is a cancelled trial.
+`sub_auto_renew_off` during a free trial is a cancelled trial. The one-time Lifetime purchase sends none of these.
 
 Without a server these are seen when the app is opened, so a trial that converts while the app stays closed
 is reported at the next open. App Store Server Notifications (or RevenueCat) would close that gap.
