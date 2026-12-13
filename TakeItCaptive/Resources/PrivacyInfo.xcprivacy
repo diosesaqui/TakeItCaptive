@@ -14,7 +14,9 @@
 	<!-- What the app collects. Keep in step with the App Privacy label in
 	     App Store Connect.
 	     - Product interaction: PostHog funnel events (typed, never thought
-	       text), not linked to identity.
+	       text), not linked to identity. PostHog's location lookup is off.
+	     - Purchase history: the plan, price and currency on subscription
+	       events, sent to PostHog, not linked to identity.
 	     - Other user content: the thought text, sent to the Claude proxy for
 	       one answer on phones without Apple Intelligence, not stored and not
 	       linked to identity.
@@ -25,6 +27,18 @@
 		<dict>
 			<key>NSPrivacyCollectedDataType</key>
 			<string>NSPrivacyCollectedDataTypeProductInteraction</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypePurchaseHistory</string>
 			<key>NSPrivacyCollectedDataTypeLinked</key>
 			<false/>
 			<key>NSPrivacyCollectedDataTypeTracking</key>

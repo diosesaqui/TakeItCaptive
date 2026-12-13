@@ -160,8 +160,8 @@ App Store Connect
     offer pay up front $19.99 for the first year.
 - [ ] Keep `Products.storekit` in step with those products.
 - [ ] App Privacy label matching `PrivacyInfo.xcprivacy` (product interaction
-      for analytics; thought text sent to the Claude proxy for one answer, not
-      stored, not linked; no tracking).
+      and purchase history for analytics; thought text sent to the Claude proxy
+      for one answer, not stored; nothing linked to identity; no tracking).
 - [ ] Privacy policy URL and Terms (EULA) URL, and set the same links in
       Settings (`SettingsLinks` in `SettingsView.swift`) and on the paywall.
 - [ ] Description states that the app is not a substitute for professional care.

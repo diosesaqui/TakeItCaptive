@@ -99,9 +99,9 @@ struct MultiAnalytics: AnalyticsTracking {
 }
 
 #if canImport(PostHog)
-/// PostHog, configured for privacy: anonymous ids by default, no session
-/// replay, no autocaptured screens, text inputs masked should replay ever be
-/// turned on.
+/// PostHog, configured for privacy: anonymous ids by default, no location
+/// (GeoIP lookup off on every event), no session replay, no autocaptured
+/// screens, text inputs masked should replay ever be turned on.
 final class PostHogAnalytics: AnalyticsTracking, @unchecked Sendable {
 
     init(apiKey: String, host: String = "https://us.i.posthog.com") {
@@ -113,12 +113,16 @@ final class PostHogAnalytics: AnalyticsTracking, @unchecked Sendable {
         config.sessionReplayConfig.maskAllTextInputs = true
         config.sessionReplayConfig.maskAllImages = true
         PostHogSDK.shared.setup(config)
+        // No location: skip PostHog's GeoIP lookup on every event, including
+        // any the SDK sends itself. Not declared in the privacy manifest.
+        PostHogSDK.shared.register(AnalyticsPrivacy.properties)
     }
 
     func track(_ event: AnalyticsEvent) {
         var properties: [String: Any] = [:]
         for (key, value) in AnalyticsService.withLanguage(event.properties) { properties[key] = value }
         properties[AnalyticsService.appPropertyKey] = AnalyticsService.appPropertyValue
+        for (key, value) in AnalyticsPrivacy.properties { properties[key] = value }
         PostHogSDK.shared.capture(event.name, properties: properties)
     }
 }
