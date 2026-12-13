@@ -17,7 +17,7 @@ let package = Package(
         .testTarget(
             name: "CaptiveCoreTests",
             dependencies: ["CaptiveCore"],
-            resources: [.copy("Resources")]
+            resources: [.copy("Fixtures")]
         ),
     ]
 )
