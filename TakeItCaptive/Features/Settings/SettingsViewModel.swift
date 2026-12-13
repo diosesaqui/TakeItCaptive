@@ -26,6 +26,7 @@ final class SettingsViewModel: ObservableObject {
     let analytics: AnalyticsTracking
 
     private let environment: AppEnvironment
+    private var premiumObserver: AnyCancellable?
 
     init(environment: AppEnvironment) {
         self.environment = environment
@@ -35,6 +36,9 @@ final class SettingsViewModel: ObservableObject {
         self.hardestHour = current.hardestHour
         self.remindersPerDay = current.remindersPerDay
         self.isSubscribed = environment.subscriptions.isSubscribedNow
+        premiumObserver = environment.subscriptions.premiumChanges.sink { [weak self] premium in
+            self?.isSubscribed = premium
+        }
     }
 
     /// Re-reads the store and the entitlement (on appear, and after the

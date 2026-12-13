@@ -4541,16 +4541,6 @@
         }
       }
     },
-    "We couldn't find a subscription on this Apple ID to restore." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No encontramos una suscripción para restaurar en este Apple ID."
-          }
-        }
-      }
-    },
     "We couldn't find a Take It Captive Premium purchase for this Apple ID." : {
       "localizations" : {
         "es" : {

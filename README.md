@@ -158,6 +158,10 @@ App Store Connect
     3-day free trial.
   - `com.franchiz.takeitcaptive.annual.fallback`: $29.99/year, introductory
     offer pay up front $19.99 for the first year.
+- [ ] One-time purchase (non-consumable) `com.franchiz.takeitcaptive.lifetime`, "Lifetime",
+      $99.99. Unlocks everything for good. It is not on the paywall; people
+      get it with App Store codes. Submit it with the first app version that
+      has the `PremiumAccess` code.
 - [ ] Keep `Products.storekit` in step with those products.
 - [ ] App Privacy label matching `PrivacyInfo.xcprivacy` (product interaction
       and purchase history for analytics; thought text sent to the Claude proxy

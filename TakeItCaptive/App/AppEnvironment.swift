@@ -1,3 +1,4 @@
+import Combine
 import SwiftUI
 import CaptiveCore
 
@@ -121,7 +122,14 @@ final class AppEnvironment: ObservableObject {
         bible.preload(AppLanguage.current())
         subscriptions.start()
         await rescheduleReminders()
+        // Access that arrives or ends while the app is open (a redeemed code,
+        // a refund) updates the reminders right away.
+        premiumObserver = subscriptions.premiumChanges.sink { [weak self] _ in
+            Task { @MainActor in await self?.rescheduleReminders() }
+        }
     }
+
+    private var premiumObserver: AnyCancellable?
 
     /// Rolling reminder window: run on launch, after every capture, Overcome
     /// toggle, settings change and purchase.

@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 import CaptiveCore
 
 /// A plan as the paywall shows it. StoreKit types stay inside the StoreKit
@@ -28,8 +29,12 @@ enum PurchaseResult: Equatable {
 /// no server). Later RevenueCat can implement the same protocol.
 @MainActor
 protocol SubscriptionService: AnyObject, EntitlementChecking {
-    /// Current entitlement, refreshed from verified transactions.
+    /// Premium now, from verified transactions: an active subscription or the
+    /// Lifetime purchase.
     var isSubscribedNow: Bool { get }
+    /// `isSubscribedNow` each time it changes, on the main queue. Access can
+    /// arrive from outside the app: a redeemed code, an approved purchase.
+    var premiumChanges: AnyPublisher<Bool, Never> { get }
     /// Starts listening to `Transaction.updates`. Call once at launch.
     func start()
     func loadOffers() async -> [PlanOffer]
@@ -46,5 +51,8 @@ enum ProductID {
     /// $29.99/year with a pay-up-front $19.99 first-year introductory offer.
     /// Shown once, when the onboarding paywall is dismissed.
     static let fallbackAnnual = "com.franchiz.takeitcaptive.annual.fallback"
+    /// One-time purchase that unlocks everything for good. Not on the paywall:
+    /// `loadOffers` never returns it. People get it with an App Store code.
+    static let lifetime = "com.franchiz.takeitcaptive.lifetime"
     static let subscriptionGroup = "Take It Captive Premium"
 }

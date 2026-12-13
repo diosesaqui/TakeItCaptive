@@ -4,7 +4,26 @@
 
   ],
   "products" : [
-
+    {
+      "displayPrice" : "99.99",
+      "familyShareable" : false,
+      "internalID" : "6500000901",
+      "localizations" : [
+        {
+          "description" : "Full access to everything, for good.",
+          "displayName" : "Lifetime",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Acceso completo a todo, para siempre.",
+          "displayName" : "De por vida",
+          "locale" : "es_MX"
+        }
+      ],
+      "productID" : "com.franchiz.takeitcaptive.lifetime",
+      "referenceName" : "Lifetime",
+      "type" : "NonConsumable"
+    }
   ],
   "settings" : {
     "_failTransactionsEnabled" : false,
