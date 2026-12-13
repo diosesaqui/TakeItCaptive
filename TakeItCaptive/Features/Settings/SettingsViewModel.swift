@@ -103,6 +103,16 @@ final class SettingsViewModel: ObservableObject {
         }
     }
 
+    // MARK: - Rating
+
+    /// The App Store review page. Nil hides the Rate row.
+    let reviewURL: URL? = AppStoreReviewLink.writeReviewURL()
+
+    /// Call when the Rate row is tapped, before opening `reviewURL`.
+    func rateAppTapped() {
+        analytics.track(.rateAppTapped(placement: .settings))
+    }
+
     // MARK: - Labels
 
     /// "9 PM" or "21:00", following the user's clock setting.

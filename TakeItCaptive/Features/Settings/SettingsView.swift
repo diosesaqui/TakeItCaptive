@@ -4,7 +4,7 @@ import CaptiveCore
 
 /// Settings (spec, "MVP scope and screens"): SpeakLife row on top, then How
 /// Jesus answered, reminders, language, purchases, crisis resources, and
-/// the care disclaimer, legal links and version at the bottom.
+/// the Rate row, legal links, care disclaimer and version at the bottom.
 ///
 /// Pushed as `AppRouter.Route.settings` inside Home's NavigationStack, so it
 /// does not make its own stack. Reads `AppEnvironment` and `AppRouter` from
@@ -291,10 +291,13 @@ private struct SettingsScreen: View {
 
     private var aboutSection: some View {
         VStack(alignment: .leading, spacing: Theme.Space.m) {
-            if !SettingsLinks.legal.isEmpty {
+            if model.reviewURL != nil || !SettingsLinks.legal.isEmpty {
                 SettingsSection(String(localized: "About")) {
+                    if let reviewURL = model.reviewURL {
+                        rateRow(reviewURL)
+                    }
                     ForEach(Array(SettingsLinks.legal.enumerated()), id: \.element.title) { index, link in
-                        if index > 0 {
+                        if index > 0 || model.reviewURL != nil {
                             SettingsDivider()
                         }
                         Link(destination: link.url) {
@@ -320,6 +323,23 @@ private struct SettingsScreen: View {
             }
             .padding(.horizontal, Theme.Space.xxs)
         }
+    }
+
+    /// Opens the App Store's review page. It only invites a rating: Apple
+    /// doesn't allow asking for a set number of stars (guideline 5.6.1).
+    private func rateRow(_ url: URL) -> some View {
+        Button {
+            model.rateAppTapped()
+            openURL(url)
+        } label: {
+            SettingsRow(title: String(localized: "Rate Take It Captive"),
+                        subtitle: String(localized: "Leave a review on the App Store"),
+                        systemImage: "star",
+                        accessory: .external)
+        }
+        .buttonStyle(SettingsRowPressStyle())
+        .accessibilityLabel("Rate Take It Captive")
+        .accessibilityHint("Opens the App Store to leave a review.")
     }
 
     // MARK: - Alerts

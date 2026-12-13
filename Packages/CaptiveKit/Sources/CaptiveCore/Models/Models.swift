@@ -274,3 +274,8 @@ public enum ReviewPlacement: String, Codable, Sendable {
     case onboarding
     case fifthCapture = "5th_capture"
 }
+
+/// Where the App Store review page was opened from (analytics `placement`).
+public enum RateAppPlacement: String, Codable, Sendable {
+    case settings
+}
