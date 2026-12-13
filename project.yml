@@ -23,7 +23,7 @@ settings:
     PRODUCT_BUNDLE_IDENTIFIER: com.Franchiz.TakeItCaptive
     # SpeakLife's team, the same one its main target signs with.
     DEVELOPMENT_TEAM: "G7398P2856"
-    MARKETING_VERSION: "1.0.0"
+    MARKETING_VERSION: "1.1"
     CURRENT_PROJECT_VERSION: "1"
     SWIFT_VERSION: "5.10"
     SWIFT_STRICT_CONCURRENCY: targeted
