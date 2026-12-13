@@ -321,29 +321,25 @@ final class OnboardingViewModel: ObservableObject {
 
     // MARK: Derived
 
-    private var trimmedName: String {
-        name.trimmingCharacters(in: .whitespacesAndNewlines)
-    }
-
     /// Their name as echoed under the name question, or a stand-in when they
     /// left it empty ("friend" in English; Spanish has no warm word for it
     /// that doesn't guess a gender, so the catalog says "no name").
     var displayName: String {
-        trimmedName.isEmpty ? String(localized: "friend", comment: "Echoed as the answer when no name was typed") : trimmedName
+        OnboardingName.given(name) ?? String(localized: "friend", comment: "Echoed as the answer when no name was typed")
     }
 
     /// The reaction under the name: with their name, or without one.
     var nameReaction: String {
-        trimmedName.isEmpty
-            ? String(localized: "Hi, friend. A few quick questions. No need to overthink it.")
-            : String(localized: "Hi, \(trimmedName). A few quick questions. No need to overthink it.")
+        OnboardingName.line(name,
+                            named: { String(localized: "Hi, \($0). A few quick questions. No need to overthink it.") },
+                            unnamed: String(localized: "Hi, friend. A few quick questions. No need to overthink it."))
     }
 
     /// The reviewing screen's last line: with their name, or without one.
     var helpLine: String {
-        trimmedName.isEmpty
-            ? String(localized: "I can help with that, friend.")
-            : String(localized: "I can help with that, \(trimmedName).")
+        OnboardingName.line(name,
+                            named: { String(localized: "I can help with that, \($0).") },
+                            unnamed: String(localized: "I can help with that, friend."))
     }
 
     var resolvedHardestTime: HardestTime { hardestTime ?? .night }
@@ -460,9 +456,10 @@ final class OnboardingViewModel: ObservableObject {
 
     // MARK: Act 1 and 2
 
+    /// The name is optional: an empty field moves on too, saved as "".
     func submitName() {
-        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        env?.settings.update { $0.name = trimmed }
+        let given = OnboardingName.given(name) ?? ""
+        env?.settings.update { $0.name = given }
         advance(from: .name)
     }
 
