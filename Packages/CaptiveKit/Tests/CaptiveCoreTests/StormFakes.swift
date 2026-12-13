@@ -10,10 +10,10 @@ enum StormFixtures {
 
     /// Two storms (fear, health) of six reviewed pairs each, English and
     /// Spanish, in the exact `storm_library.json` schema. Lives in
-    /// Tests/CaptiveCoreTests/Resources.
+    /// Tests/CaptiveCoreTests/Fixtures.
     static func library() throws -> StormLibrary {
         let url = try XCTUnwrap(
-            Bundle.module.url(forResource: "fixture_storm_library", withExtension: "json", subdirectory: "Resources")
+            Bundle.module.url(forResource: "fixture_storm_library", withExtension: "json", subdirectory: "Fixtures")
                 ?? Bundle.module.url(forResource: "fixture_storm_library", withExtension: "json"),
             "fixture_storm_library.json is missing from the test bundle"
         )

@@ -7,11 +7,11 @@ import XCTest
 enum Fixtures {
     /// Two or three reviewed pairs per terrain, English and Spanish, in the
     /// exact `answer_library_v2.json` schema. Lives in
-    /// Tests/CaptiveCoreTests/Resources, copied into the test bundle by
-    /// `resources: [.copy("Resources")]`.
+    /// Tests/CaptiveCoreTests/Fixtures, copied into the test bundle by
+    /// `resources: [.copy("Fixtures")]`.
     static func library() throws -> AnswerLibrary {
         let url = try XCTUnwrap(
-            Bundle.module.url(forResource: "fixture_library", withExtension: "json", subdirectory: "Resources")
+            Bundle.module.url(forResource: "fixture_library", withExtension: "json", subdirectory: "Fixtures")
                 ?? Bundle.module.url(forResource: "fixture_library", withExtension: "json"),
             "fixture_library.json is missing from the test bundle"
         )
