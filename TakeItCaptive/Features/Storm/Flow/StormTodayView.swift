@@ -24,6 +24,7 @@ struct StormTodayView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Space.m) {
+                closeButton
                 Text("What storm are you facing today?")
                     .themeText(.title)
                     .foregroundColor(Theme.Colors.textPrimary)
@@ -49,6 +50,20 @@ struct StormTodayView: View {
             .padding(Theme.Space.screen)
         }
         .scrollDismissesKeyboard(.interactively)
+    }
+
+    /// At the top too: "Not now" is below the list, off most screens.
+    private var closeButton: some View {
+        Button(action: onClose) {
+            Image(systemName: "xmark")
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundColor(Theme.Colors.textPrimary)
+                .frame(width: Theme.Space.tapTarget, height: Theme.Space.tapTarget)
+                .contentShape(Circle())
+                .premiumGlass(in: Circle(), interactive: true)
+        }
+        .buttonStyle(GoldPressStyle(scale: 0.92, haptic: .selection))
+        .accessibilityLabel(Text("Close"))
     }
 
     private var nameIt: some View {

@@ -1886,7 +1886,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enfrentar esta tormenta"
+            "value" : "Enfrenta esta tormenta"
           }
         }
       }
@@ -3288,7 +3288,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La misma de la última vez: %@"
+            "value" : "La misma de antes: %@"
           }
         }
       }
