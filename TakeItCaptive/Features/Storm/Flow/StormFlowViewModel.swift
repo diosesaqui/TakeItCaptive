@@ -15,6 +15,9 @@ final class StormFlowViewModel: ObservableObject {
 
     enum State: Equatable {
         case preparing
+        /// A new day since the last storm: what are they facing today?
+        /// `canName` is true when Claude can write a storm for their words.
+        case askToday(last: StormScript, canName: Bool)
         case playing(script: StormScript, cards: [StormCard], isComeback: Bool, round: Int)
         case finished(result: StormRoundResult, cards: [StormCard], showBridgeCard: Bool)
         /// Claude would not write this storm. Offer the library storms.
@@ -52,6 +55,38 @@ final class StormFlowViewModel: ObservableObject {
         await start(kind: launch.kind, entry: launch.entry, chargeable: true)
     }
 
+    // MARK: - Today's storm
+
+    /// A library storm picked when asked for today's storm.
+    func pickToday(_ category: StormCategory) async {
+        await answerToday(.library(category))
+    }
+
+    /// Their own words for today's storm.
+    func nameToday(_ text: String) async {
+        let words = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !words.isEmpty else { return }
+        await answerToday(.named(words))
+    }
+
+    /// The same storm as last time, with new declarations.
+    func sameAsLast(_ last: StormScript) async {
+        let canUseClaude = StormAllowance.canUseClaude(isSubscribed: await env.subscriptions.isSubscribed)
+        switch StormDay.followUp(to: last, canUseClaude: canUseClaude) {
+        case .claude(let text, _):
+            await answerToday(.named(text), fallback: last.category)
+        case .library(let category):
+            await answerToday(.library(category))
+        }
+    }
+
+    /// Only the first answer counts: a second tap finds the state changed.
+    private func answerToday(_ kind: StormLaunch.Kind, fallback: StormCategory? = nil) async {
+        guard case .askToday = state else { return }
+        state = .preparing
+        await start(kind: kind, entry: launch.entry, chargeable: true, fallback: fallback)
+    }
+
     /// A library storm picked after Claude declined.
     func pick(_ category: StormCategory) async {
         state = .preparing
@@ -64,7 +99,8 @@ final class StormFlowViewModel: ObservableObject {
         await start(kind: .replay(script), entry: .replay, chargeable: false)
     }
 
-    private func start(kind: StormLaunch.Kind, entry: StormEntry, chargeable: Bool) async {
+    private func start(kind: StormLaunch.Kind, entry: StormEntry, chargeable: Bool,
+                       fallback: StormCategory? = nil) async {
         let isSubscribed = await env.subscriptions.isSubscribed
         let progress = env.stormProgress.progress
 
@@ -96,10 +132,30 @@ final class StormFlowViewModel: ObservableObject {
                 outcome = env.stormEngine.libraryStorm(category, language: answer.language, avoiding: recent)
             }
         case .lastStorm:
-            if let last = env.stormProgress.lastScript {
-                outcome = .ready(last)
-            } else {
+            switch StormDay.opening(last: env.stormProgress.lastScript,
+                                    startedAt: env.stormProgress.lastScriptStartedAt) {
+            case .first:
                 outcome = env.stormEngine.libraryStorm(defaultCategory(), language: language, avoiding: recent)
+            case .again(let last):
+                outcome = .ready(last)
+            case .ask(let last):
+                state = .askToday(last: last, canName: StormAllowance.canUseClaude(isSubscribed: isSubscribed))
+                return
+            }
+        case .named(let text):
+            if env.safety.assess(text) == .crisis {
+                state = .crisis
+                return
+            }
+            let category = fallback
+                ?? TerrainClassifier(library: env.library).classify(text).map { StormCategory(terrain: $0) }
+                ?? defaultCategory()
+            if StormAllowance.canUseClaude(isSubscribed: isSubscribed) {
+                outcome = await env.stormEngine.storm(
+                    for: StormRequest(stormText: text, language: language, fallbackCategory: category),
+                    avoiding: recent)
+            } else {
+                outcome = env.stormEngine.libraryStorm(category, language: language, avoiding: recent)
             }
         case .library(let category):
             outcome = env.stormEngine.libraryStorm(category, language: language, avoiding: recent)

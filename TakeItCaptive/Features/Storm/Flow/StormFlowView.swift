@@ -52,9 +52,21 @@ struct StormFlowView: View {
                              Task { @MainActor in await model.speakAgain(result.script) }
                          },
                          onDone: { close(storedThought: result.won) })
+        case let .askToday(last, canName):
+            StormTodayView(storms: model.storms, name: { model.name(of: $0) }, lastName: lastName(last),
+                           canName: canName,
+                           onPick: { category in Task { @MainActor in await model.pickToday(category) } },
+                           onName: { text in Task { @MainActor in await model.nameToday(text) } },
+                           onSameAsLast: { Task { @MainActor in await model.sameAsLast(last) } },
+                           onClose: { close() })
         case .chooseLibraryStorm:
             chooser
         }
+    }
+
+    /// A library storm's name follows the phone's language; Claude's is kept.
+    private func lastName(_ last: StormScript) -> String {
+        last.source == .library ? model.name(of: last.category) : last.name
     }
 
     private var preparing: some View {

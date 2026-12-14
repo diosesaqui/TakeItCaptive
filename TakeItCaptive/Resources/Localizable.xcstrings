@@ -1881,6 +1881,16 @@
         }
       }
     },
+    "Face this storm" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enfrentar esta tormenta"
+          }
+        }
+      }
+    },
     "Face your first storm" : {
       "comment" : "Home sky line before the player has broken a storm. Tapping it starts a storm round.",
       "localizations" : {
@@ -2503,6 +2513,16 @@
         }
       }
     },
+    "It's a new day. Choose your storm and speak to it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es un nuevo día. Elige tu tormenta y háblale."
+          }
+        }
+      }
+    },
     "It's taking %@." : {
       "localizations" : {
         "es" : {
@@ -2807,6 +2827,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nómbralo"
+          }
+        }
+      }
+    },
+    "Name it in your own words" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nómbrala con tus propias palabras"
           }
         }
       }
@@ -3249,6 +3279,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Revisando tus respuestas…"
+          }
+        }
+      }
+    },
+    "Same as last time: %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La misma de la última vez: %@"
           }
         }
       }
@@ -4772,6 +4812,16 @@
         }
       }
     },
+    "What storm are you facing today?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué tormenta enfrentas hoy?"
+          }
+        }
+      }
+    },
     "What thought is trying to take ground?" : {
       "localizations" : {
         "es" : {
@@ -5158,6 +5208,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tu turno"
+          }
+        }
+      }
+    },
+    "Your words are sent to write your storm, then forgotten. They're never stored on our server." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus palabras se envían para escribir tu tormenta y luego se olvidan. Nunca se guardan en nuestro servidor."
           }
         }
       }
