@@ -8,11 +8,15 @@ struct StormLaunch: Identifiable, Equatable {
         /// the storm. A new answer is stored as a thought when the storm is
         /// broken.
         case answer(Answer)
-        /// The player's last storm again (Home sky, widget, notification).
-        /// Falls back to a library storm when there is none yet.
+        /// Today's storm again (Home sky, widget, notification). On a new
+        /// day the flow asks for today's storm first (`StormDay`). Falls back
+        /// to a library storm when there is none yet.
         case lastStorm
         /// A library storm the player picked.
         case library(StormCategory)
+        /// What the player typed when asked for today's storm. Sent to write
+        /// the storm, never stored.
+        case named(String)
         /// The same script again, after "Speak again".
         case replay(StormScript)
     }

@@ -24,9 +24,13 @@ out loud. Every storm broken counts as one thought taken captive.
 
 - Answer screen: "Face it as a storm" under "Speak it".
 - Home: the sky behind the counter shows the current stage; the sky capsule
-  (or the open sky) starts a round on the last storm.
+  (or the open sky) starts a round on today's storm.
 - Widget (`takeitcaptive://storm?from=widget`) and the three storm
-  notifications open straight into a round on the last storm.
+  notifications open the same way.
+- A storm belongs to the day it was started (`StormDay`, the phone's own time
+  zone). On a new day those three ask "What storm are you facing today?"
+  first (`StormTodayView`): pick a storm, name it (subscribers, written by
+  Claude), or face the last one again with new declarations.
 
 ## Defaults for the Doc's open questions (change them in one place)
 

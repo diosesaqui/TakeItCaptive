@@ -22,7 +22,7 @@ struct TakeItCaptiveApp: App {
                 router.openReminder(thoughtID: thoughtID)
             }
         }
-        // A storm notification opens straight into a round on the last storm.
+        // A storm notification opens the storm flow (it asks first on a new day).
         // The delegate tracks storm_notification_opened itself.
         NotificationDelegate.shared.onOpenStorm = { _ in
             Task { @MainActor in

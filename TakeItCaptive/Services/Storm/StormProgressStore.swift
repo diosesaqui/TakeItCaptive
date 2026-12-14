@@ -18,6 +18,8 @@ final class StormProgressStore: @unchecked Sendable {
     static let appGroupID = "group.com.Franchiz.TakeItCaptive"
     static let progressKey = "storm.progress.v1"
     static let lastScriptKey = "storm.lastScript.v1"
+    /// When the last storm was started, so a new day asks for a new one.
+    static let lastScriptStartedAtKey = "storm.lastScriptStartedAt.v1"
     /// Library pair ids played recently, so the next library storm prefers
     /// fresh lines.
     static let recentPairIDsKey = "storm.recentPairIDs.v1"
@@ -66,7 +68,14 @@ final class StormProgressStore: @unchecked Sendable {
         Self.decode(local.data(forKey: Self.lastScriptKey))
     }
 
-    func saveLastScript(_ script: StormScript) {
+    /// When `lastScript` was started; nil for one saved before this was kept.
+    var lastScriptStartedAt: Date? {
+        local.object(forKey: Self.lastScriptStartedAtKey) as? Date
+    }
+
+    func saveLastScript(_ script: StormScript, now: Date = Date()) {
+        local.set(StormDay.startedAt(saving: script, over: lastScript, lastStartedAt: lastScriptStartedAt, now: now),
+                  forKey: Self.lastScriptStartedAtKey)
         if let data = try? JSONEncoder().encode(script) {
             local.set(data, forKey: Self.lastScriptKey)
         }
