@@ -51,7 +51,12 @@ final class LocalReminderService: ReminderScheduling {
                                                    actions: [speakToStorm],
                                                    intentIdentifiers: [],
                                                    options: [])
-        UNUserNotificationCenter.current().setNotificationCategories([category, stormCategory])
+        // Morning and evening check-ins: tapping one opens its screen.
+        let checkInCategory = UNNotificationCategory(identifier: CheckInNotificationService.categoryIdentifier,
+                                                     actions: [],
+                                                     intentIdentifiers: [],
+                                                     options: [])
+        UNUserNotificationCenter.current().setNotificationCategories([category, stormCategory, checkInCategory])
     }
 
     // MARK: - ReminderScheduling

@@ -26,6 +26,9 @@ final class HomeViewModel: ObservableObject {
     @Published private(set) var clearHoursLeft: Int?
     /// Quick Catch: caught thoughts waiting in the Inbox.
     @Published private(set) var caughtCount = 0
+    /// The check-in Home offers now (morning until noon, evening from 5 PM,
+    /// until it's done that day).
+    @Published private(set) var suggestedCheckIn: CheckInSlot?
 
     private let capture: CaptureHandling
     private let safety: SafetyChecking
@@ -76,6 +79,8 @@ final class HomeViewModel: ObservableObject {
     func refreshInbox() {
         let count = QuickCatchStore.shared.count
         if count != caughtCount { caughtCount = count }
+        let slot = CheckInProgressStore.shared.suggestedSlot()
+        if slot != suggestedCheckIn { suggestedCheckIn = slot }
     }
 
     // MARK: - Sky
