@@ -211,7 +211,7 @@ struct PaywallView: View {
             switch index {
             case 0:
                 ThemeEyebrow(String(localized: "THE THOUGHT"))
-                Text(OnboardingWildernessScreen.quoted(model.thought ?? Topic.anxiety.exampleThought))
+                Text(OnboardingWildernessSection.quoted(model.thought ?? Topic.anxiety.exampleThought))
                     .strikethrough(true, color: Theme.Colors.muted)
                     .themeText(.bodyEmphasis)
                     .foregroundColor(Theme.Colors.muted)

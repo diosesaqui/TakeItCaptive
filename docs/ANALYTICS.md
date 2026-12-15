@@ -14,7 +14,7 @@ names. `AnalyticsEventTests` pins them; renaming one breaks a funnel.
 |---|---|---|
 | `app_first_opened` | Once per install, first time the app is active (not for someone updating who already finished onboarding) | |
 | `app_opened` | Every launch and every return from the background | `from_background` |
-| `onboarding_step_viewed` | Each of the 20 onboarding screens | `step_number`, `step_name` |
+| `onboarding_step_viewed` | Each of the 13 onboarding screens (20 before Dec 2026; step numbers changed then, names kept: why_romans_12_2 now includes how Jesus answered, your_turn the storm, good_news the promise; what_you_do, age_range, what_it_costs, reviewing, how_jesus_answered, spoke_to_storm and promise are gone) | `step_number`, `step_name` |
 | `onboarding_topics_selected` | Topics picked | `topics` |
 | `reminder_permission_answered` | The notifications question, onboarding or settings | `placement`, `allow_tapped`, `granted` |
 | `onboarding_completed` | Onboarding done for good (after the paywall) | `subscribed` |

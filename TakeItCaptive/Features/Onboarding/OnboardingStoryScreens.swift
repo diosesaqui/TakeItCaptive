@@ -2,10 +2,11 @@
 //  OnboardingStoryScreens.swift
 //  TakeItCaptive
 //
-//  Acts 1 and 3: the opening beats and the name, then the teaching screens
-//  (bad news, Romans 12:2, Matthew 4:1-11, Mark 4:39, 2 Corinthians 10:5,
-//  good news, the promise). Lifted from the inheritance arm's intro, name,
-//  counter and why screens.
+//  Acts 1 and 3: the opening beats and the name, then the teaching screens:
+//  bad news, why (Romans 12:2 and Matthew 4:1-11), your turn (Mark 4:39 and
+//  2 Corinthians 10:5), good news with the promise (Joshua 21:45, Isaiah
+//  26:3). Lifted from the inheritance arm's intro, name, counter and why
+//  screens.
 //
 //  Every user-facing string is a localization key: a Text literal, or
 //  String(localized:) where a component takes a plain String.
@@ -523,33 +524,20 @@ private let ledgerStartNanos: UInt64 = 2_000_000_000
 
 // MARK: - Act 3: bad news
 
-/// Their own answers, multiplied out in three steps: hours a day, days a
-/// year, then years of life if it keeps going. Each lands heavy.
+/// Their own answer, multiplied out: hours a day, then days a year. Each
+/// lands heavy.
 struct OnboardingBadNewsScreen: View {
     let hours: Int
     let days: Int
-    let years: Double
-    let yearsFractionDigits: Int
-    /// `years`, written for the reader's locale: "5.8".
-    let yearsText: String
-    let yearsAhead: Int
-    /// "It's taking your sleep, your peace, and your joy."
-    let costsLine: String
     let onNext: () -> Void
 
     @State private var visible = false
     @State private var start = false
     @State private var landed = false
 
-    init(hours: Int, days: Int, years: Double, yearsFractionDigits: Int, yearsText: String,
-         yearsAhead: Int, costsLine: String, onNext: @escaping () -> Void) {
+    init(hours: Int, days: Int, onNext: @escaping () -> Void) {
         self.hours = hours
         self.days = days
-        self.years = years
-        self.yearsFractionDigits = yearsFractionDigits
-        self.yearsText = yearsText
-        self.yearsAhead = yearsAhead
-        self.costsLine = costsLine
         self.onNext = onNext
     }
 
@@ -559,8 +547,6 @@ struct OnboardingBadNewsScreen: View {
                   accessibilityText: String(localized: "\(hours) hours a day")),
             .init(label: String(localized: "DAYS A YEAR"), value: Double(days), fractionDigits: 0,
                   accessibilityText: String(localized: "\(days) days a year")),
-            .init(label: String(localized: "YEARS OF YOUR LIFE"), value: years, fractionDigits: yearsFractionDigits,
-                  accessibilityText: String(localized: "\(yearsText) years of your life")),
         ]
     }
 
@@ -570,7 +556,7 @@ struct OnboardingBadNewsScreen: View {
                 .themeAppear(visible)
             OnboardingTitle("Fear is taking more than you think.")
                 .themeAppear(visible, delay: 0.3)
-            Text(costsLine)
+            Text("It's taking time that was meant for peace.")
                 .themeText(.bodyEmphasis)
                 .foregroundStyle(Theme.Colors.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -582,20 +568,13 @@ struct OnboardingBadNewsScreen: View {
                 landed = true
             }
             .themeAppear(visible, delay: 1.4)
-            VStack(alignment: .leading, spacing: Theme.Space.s) {
-                Text("That's \(Text(yearsText).foregroundColor(Theme.Colors.goldText)) years of your life handed to fear.")
-                    .themeText(.headline)
-                    .foregroundStyle(Theme.Colors.textPrimary)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text("What it adds up to if it keeps going, at \(hours) hours a day for the next \(yearsAhead) years.",
-                     comment: "Plural on both numbers: hours a day, then years ahead")
-                    .themeText(.caption)
-                    .foregroundStyle(Theme.Colors.muted)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .opacity(landed ? 1 : 0)
-            .accessibilityHidden(!landed)
-            .animation(.easeOut(duration: 0.5), value: landed)
+            Text("That's \(Text(days.formatted()).foregroundColor(Theme.Colors.goldText)) days a year handed to fear.")
+                .themeText(.headline)
+                .foregroundStyle(Theme.Colors.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
+                .opacity(landed ? 1 : 0)
+                .accessibilityHidden(!landed)
+                .animation(.easeOut(duration: 0.5), value: landed)
         }
         .task {
             visible = true
@@ -606,8 +585,10 @@ struct OnboardingBadNewsScreen: View {
     }
 }
 
-// MARK: - Act 3: why (Romans 12:2)
+// MARK: - Act 3: why (Romans 12:2, then Matthew 4:1-11)
 
+/// Why a saved, forgiven mind stays stuck, then how Jesus answered the
+/// thoughts in the wilderness. One screen since Dec 2026 (it was two).
 struct OnboardingWhyScreen: View {
     let onNext: () -> Void
     @State private var visible = false
@@ -615,7 +596,7 @@ struct OnboardingWhyScreen: View {
     init(onNext: @escaping () -> Void) { self.onNext = onNext }
 
     var body: some View {
-        OnboardingPage(cta: String(localized: "How did Jesus answer?"), onNext: onNext) {
+        OnboardingPage(cta: String(localized: "Keep going"), onNext: onNext) {
             ThemeEyebrow(String(localized: "WHY IT HAPPENS"))
                 .themeAppear(visible)
             OnboardingTitle("You can be saved, forgiven, and still stuck.")
@@ -628,18 +609,19 @@ struct OnboardingWhyScreen: View {
             OnboardingVerseCard(BundledVerse(ScriptureRef.romans12v2))
                 .padding(.top, Theme.Space.xs)
                 .themeAppear(visible, delay: 1.7)
+            OnboardingWildernessSection(visible: visible, baseDelay: 2.4)
+                .padding(.top, Theme.Space.l)
         }
         .onAppear { visible = true }
     }
 }
 
-// MARK: - Act 3: how Jesus answered (Matthew 4:1-11)
-
-struct OnboardingWildernessScreen: View {
-    let onNext: () -> Void
-    @State private var visible = false
-
-    init(onNext: @escaping () -> Void) { self.onNext = onNext }
+/// How Jesus answered (Matthew 4:1-11): the three thoughts and the Word He
+/// answered each with. Part of the why screen.
+struct OnboardingWildernessSection: View {
+    let visible: Bool
+    /// When the section starts rising in, in seconds after the screen.
+    let baseDelay: Double
 
     /// One card per temptation and its answer.
     struct Temptation: Identifiable {
@@ -661,32 +643,33 @@ struct OnboardingWildernessScreen: View {
         ]
     }
 
-    private let temptations = OnboardingWildernessScreen.temptations
+    private let temptations = OnboardingWildernessSection.temptations
 
     var body: some View {
-        OnboardingPage(cta: String(localized: "Keep going"), onNext: onNext) {
+        VStack(alignment: .leading, spacing: OnboardingMetrics.section) {
             ThemeEyebrow(ScriptureRef.passageDisplay(book: "MAT", chapter: 4, from: 1, to: 11))
-                .themeAppear(visible)
+                .themeAppear(visible, delay: baseDelay)
             OnboardingTitle("In the wilderness, Satan came with thoughts.")
-                .themeAppear(visible, delay: 0.3)
+                .themeAppear(visible, delay: baseDelay + 0.3)
             Text("Jesus didn't argue with them or ignore them. He answered each one: \(Text("\u{201C}It is written.\u{201D}").foregroundColor(Theme.Colors.goldText))")
                 .themeText(.bodyEmphasis)
                 .foregroundStyle(Theme.Colors.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
-                .themeAppear(visible, delay: 0.9)
+                .themeAppear(visible, delay: baseDelay + 0.9)
             VStack(spacing: Theme.Space.m) {
                 ForEach(temptations) { temptation in
                     card(temptation)
-                        .themeAppear(visible, delay: 1.5 + Double(temptation.id - 1) * 0.6)
+                        .themeAppear(visible, delay: baseDelay + 1.5 + Double(temptation.id - 1) * 0.6)
                 }
             }
             .padding(.top, Theme.Space.xs)
         }
-        .task {
-            visible = true
+        .task(id: visible) {
+            guard visible else { return }
             // A soft beat as each card lands.
+            try? await Task.sleep(nanoseconds: UInt64((baseDelay + 1.5) * 1_000_000_000))
             for index in temptations.indices {
-                try? await Task.sleep(nanoseconds: index == 0 ? 1_500_000_000 : 600_000_000)
+                if index > 0 { try? await Task.sleep(nanoseconds: 600_000_000) }
                 if Task.isCancelled { return }
                 Haptics.soft()
             }
@@ -730,17 +713,28 @@ struct OnboardingWildernessScreen: View {
     }
 }
 
-// MARK: - Act 3: Jesus spoke to the storm (Mark 4:39)
+// MARK: - Act 3: your turn (Mark 4:39, then 2 Corinthians 10:5)
 
-struct OnboardingStormScreen: View {
+/// He didn't worry about the storm, He spoke to it; now take every thought
+/// captive. One screen since Dec 2026 (it was two).
+struct OnboardingYourTurnScreen: View {
     let onNext: () -> Void
     @State private var visible = false
     private let stormVerse = BundledVerse(ScriptureRef.mark4v39)
 
     init(onNext: @escaping () -> Void) { self.onNext = onNext }
 
+    private let steps: [(String, String, String)] = [
+        ("text.cursor", String(localized: "Name it."), String(localized: "Call the thought what it is.")),
+        ("book.fill", String(localized: "Answer it."), String(localized: "Answer it with what God says.")),
+        ("mic.fill", String(localized: "Beat it."), String(localized: "Speak the answer out loud.")),
+    ]
+
+    /// When "Your turn" starts, after the storm part.
+    private let turnDelay = 2.0
+
     var body: some View {
-        OnboardingPage(cta: String(localized: "So what do I do?"), onNext: onNext) {
+        OnboardingPage(cta: String(localized: "Show me"), spacing: Theme.Space.m, onNext: onNext) {
             ThemeEyebrow(stormVerse.referenceDisplay)
                 .themeAppear(visible)
             VStack(alignment: .leading, spacing: Theme.Space.xs) {
@@ -754,51 +748,33 @@ struct OnboardingStormScreen: View {
             }
             OnboardingVerseCard(stormVerse)
                 .padding(.top, Theme.Space.xs)
-                .themeAppear(visible, delay: 1.7)
-        }
-        .onAppear { visible = true }
-    }
-}
+                .themeAppear(visible, delay: 1.5)
 
-// MARK: - Act 3: your turn (2 Corinthians 10:5)
-
-struct OnboardingYourTurnScreen: View {
-    let onNext: () -> Void
-    @State private var visible = false
-
-    init(onNext: @escaping () -> Void) { self.onNext = onNext }
-
-    private let steps: [(String, String, String)] = [
-        ("text.cursor", String(localized: "Name it."), String(localized: "Call the thought what it is.")),
-        ("book.fill", String(localized: "Answer it."), String(localized: "Answer it with what God says.")),
-        ("mic.fill", String(localized: "Beat it."), String(localized: "Speak the answer out loud.")),
-    ]
-
-    var body: some View {
-        OnboardingPage(cta: String(localized: "Show me"), spacing: Theme.Space.m, onNext: onNext) {
             ThemeEyebrow(String(localized: "YOUR TURN"))
-                .themeAppear(visible)
+                .padding(.top, Theme.Space.l)
+                .themeAppear(visible, delay: turnDelay)
             OnboardingTitle("Take every thought captive.")
-                .themeAppear(visible, delay: 0.3)
+                .themeAppear(visible, delay: turnDelay + 0.3)
             OnboardingVerseCard(BundledVerse(ScriptureRef.corinthians2v10v5))
-                .themeAppear(visible, delay: 0.9)
+                .themeAppear(visible, delay: turnDelay + 0.9)
             VStack(alignment: .leading, spacing: Theme.Space.s) {
                 ForEach(steps.indices, id: \.self) { index in
                     stepRow(steps[index])
-                        .themeAppear(visible, delay: 1.5 + Double(index) * 0.5)
+                        .themeAppear(visible, delay: turnDelay + 1.5 + Double(index) * 0.5)
                 }
             }
             Text("Every thought you don't answer, you agree with.")
                 .themeText(.headline)
                 .foregroundStyle(Theme.Colors.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
-                .themeAppear(visible, delay: 3.1)
+                .themeAppear(visible, delay: turnDelay + 3.1)
         }
         .task {
             visible = true
             // A soft beat as each step lands.
+            try? await Task.sleep(nanoseconds: UInt64((turnDelay + 1.5) * 1_000_000_000))
             for index in steps.indices {
-                try? await Task.sleep(nanoseconds: index == 0 ? 1_500_000_000 : 500_000_000)
+                if index > 0 { try? await Task.sleep(nanoseconds: 500_000_000) }
                 if Task.isCancelled { return }
                 Haptics.soft()
             }
@@ -828,33 +804,28 @@ struct OnboardingYourTurnScreen: View {
     }
 }
 
-// MARK: - Act 3: good news
+// MARK: - Act 3: good news, then the promise (Joshua 21:45, Isaiah 26:3)
 
-/// The pair to the bad-news screen, laid out the same way: the same three
-/// numbers, counted up from zero in gold, as time handed back once the
-/// thought is taken captive. Each lands firm, not heavy.
+/// The pair to the bad-news screen, laid out the same way: the same numbers,
+/// counted up from zero in gold, as time handed back once the thought is
+/// taken captive (each lands firm, not heavy). Then the storm may still
+/// come, but how it ends is already written. One screen since Dec 2026.
 struct OnboardingGoodNewsScreen: View {
     let hours: Int
     let days: Int
-    let years: Double
-    let yearsFractionDigits: Int
-    let yearsText: String
-    /// "your sleep, your peace, and your joy"
-    let costsList: String
     let onNext: () -> Void
 
     @State private var visible = false
     @State private var start = false
     @State private var landed = false
 
-    init(hours: Int, days: Int, years: Double, yearsFractionDigits: Int, yearsText: String,
-         costsList: String, onNext: @escaping () -> Void) {
+    /// Joshua 21:45 and Isaiah 26:3 from the bundled Bible in the app's
+    /// language, so verse and interface always match.
+    private let verses = [BundledVerse(ScriptureRef.joshua21v45), BundledVerse(ScriptureRef.isaiah26v3)]
+
+    init(hours: Int, days: Int, onNext: @escaping () -> Void) {
         self.hours = hours
         self.days = days
-        self.years = years
-        self.yearsFractionDigits = yearsFractionDigits
-        self.yearsText = yearsText
-        self.costsList = costsList
         self.onNext = onNext
     }
 
@@ -864,18 +835,16 @@ struct OnboardingGoodNewsScreen: View {
                   accessibilityText: String(localized: "\(hours) hours a day back")),
             .init(label: String(localized: "DAYS A YEAR"), value: Double(days), fractionDigits: 0,
                   accessibilityText: String(localized: "\(days) days a year back")),
-            .init(label: String(localized: "YEARS OF YOUR LIFE"), value: years, fractionDigits: yearsFractionDigits,
-                  accessibilityText: String(localized: "\(yearsText) years of your life back")),
         ]
     }
 
     var body: some View {
-        OnboardingPage(cta: String(localized: "What if the storm comes?"), ctaVisible: landed, onNext: onNext) {
+        OnboardingPage(cta: String(localized: "Let's answer one"), ctaVisible: landed, onNext: onNext) {
             ThemeEyebrow(String(localized: "THE GOOD NEWS"))
                 .themeAppear(visible)
             OnboardingTitle("Answering a thought takes under a minute.")
                 .themeAppear(visible, delay: 0.3)
-            Text("Fear never had a right to \(costsList).")
+            Text("Fear never had a right to your peace.")
                 .themeText(.bodyEmphasis)
                 .foregroundStyle(Theme.Colors.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -887,15 +856,43 @@ struct OnboardingGoodNewsScreen: View {
                 landed = true
             }
             .themeAppear(visible, delay: 1.4)
-            VStack(alignment: .leading, spacing: Theme.Space.s) {
-                Text("Take it captive, and you take those years back.")
+
+            // The promise, once the numbers land.
+            Group {
+                VStack(alignment: .leading, spacing: Theme.Space.s) {
+                    Text("Take it captive, and you take those days back.")
+                        .themeText(.headline)
+                        .foregroundStyle(Theme.Colors.textPrimary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text("Time the thought was taking, handed back to you to live in peace.")
+                        .themeText(.body)
+                        .foregroundStyle(Theme.Colors.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                ThemeEyebrow(String(localized: "HIS PROMISES"))
+                    .padding(.top, Theme.Space.l)
+                VStack(alignment: .leading, spacing: Theme.Space.xs) {
+                    OnboardingTitle("The storm may still come.")
+                    Text("The outcome is already settled.")
+                        .themeText(.title)
+                        .foregroundStyle(Theme.Gradients.goldText)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Text("Fear tries to deceive you into accepting a lie about how this ends. But God has already spoken, and His word is the final word.")
+                    .themeText(.bodyEmphasis)
+                    .foregroundStyle(Theme.Colors.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                VStack(spacing: Theme.Space.m) {
+                    ForEach(verses.indices, id: \.self) { index in
+                        OnboardingVerseCard(verses[index])
+                    }
+                }
+                .padding(.top, Theme.Space.xs)
+                Text("Not one has failed. Not one will fail you.")
                     .themeText(.headline)
                     .foregroundStyle(Theme.Colors.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
-                Text("Time the thought was taking, handed back to you to live in peace.")
-                    .themeText(.body)
-                    .foregroundStyle(Theme.Colors.textSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, Theme.Space.xs)
             }
             .opacity(landed ? 1 : 0)
             .accessibilityHidden(!landed)
@@ -906,64 +903,6 @@ struct OnboardingGoodNewsScreen: View {
             try? await Task.sleep(nanoseconds: ledgerStartNanos)
             if Task.isCancelled { return }
             start = true
-        }
-    }
-}
-
-// MARK: - Act 3: the promise (Joshua 21:45, Isaiah 26:3)
-
-/// Right after the good news: the storm may still come, but how it ends is
-/// already written. Not one of His promises has failed.
-struct OnboardingPromiseScreen: View {
-    let onNext: () -> Void
-    @State private var visible = false
-
-    init(onNext: @escaping () -> Void) { self.onNext = onNext }
-
-    /// Joshua 21:45 and Isaiah 26:3 from the bundled Bible in the app's
-    /// language, so verse and interface always match.
-    private let verses = [BundledVerse(ScriptureRef.joshua21v45), BundledVerse(ScriptureRef.isaiah26v3)]
-
-    var body: some View {
-        OnboardingPage(cta: String(localized: "Let's answer one"), onNext: onNext) {
-            ThemeEyebrow(String(localized: "HIS PROMISES"))
-                .themeAppear(visible)
-            VStack(alignment: .leading, spacing: Theme.Space.xs) {
-                OnboardingTitle("The storm may still come.")
-                    .themeAppear(visible, delay: 0.3)
-                Text("The outcome is already settled.")
-                    .themeText(.title)
-                    .foregroundStyle(Theme.Gradients.goldText)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .themeAppear(visible, delay: 1.0)
-            }
-            Text("Fear tries to deceive you into accepting a lie about how this ends. But God has already spoken, and His word is the final word.")
-                .themeText(.bodyEmphasis)
-                .foregroundStyle(Theme.Colors.textSecondary)
-                .fixedSize(horizontal: false, vertical: true)
-                .themeAppear(visible, delay: 1.6)
-            VStack(spacing: Theme.Space.m) {
-                ForEach(verses.indices, id: \.self) { index in
-                    OnboardingVerseCard(verses[index])
-                        .themeAppear(visible, delay: 2.2 + Double(index) * 0.6)
-                }
-            }
-            .padding(.top, Theme.Space.xs)
-            Text("Not one has failed. Not one will fail you.")
-                .themeText(.headline)
-                .foregroundStyle(Theme.Colors.textPrimary)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, Theme.Space.xs)
-                .themeAppear(visible, delay: 3.6)
-        }
-        .task {
-            visible = true
-            // A soft beat as each verse lands.
-            for index in verses.indices {
-                try? await Task.sleep(nanoseconds: index == 0 ? 2_200_000_000 : 600_000_000)
-                if Task.isCancelled { return }
-                Haptics.soft()
-            }
         }
     }
 }
