@@ -17,6 +17,8 @@ final class AppRouter: ObservableObject {
         case speakAgain(UUID)
         case captured(SpokenBox)
         case history
+        /// Quick Catch: caught thoughts waiting to be answered.
+        case inbox
         case settings
         case howJesusAnswered
     }
@@ -26,11 +28,14 @@ final class AppRouter: ObservableObject {
         case paywall(PaywallPlacement)
         /// A storm round, full screen (Storm mode).
         case storm(StormLaunch)
+        /// Quick Catch, from the widget, the control or the app.
+        case quickCatch(CatchEntry)
         var id: String {
             switch self {
             case .crisis: return "crisis"
             case .paywall(let p): return "paywall-\(p.rawValue)"
             case .storm(let launch): return "storm-\(launch.id.uuidString)"
+            case .quickCatch(let entry): return "quickCatch-\(entry.rawValue)"
             }
         }
     }
@@ -104,6 +109,8 @@ struct SortBox: Hashable {
     let id = UUID()
     let thought: String
     let inputMethod: InputMethod
+    /// The Quick Catch Inbox item it came from, removed once answered.
+    var inboxItemID: UUID? = nil
     static func == (l: Self, r: Self) -> Bool { l.id == r.id }
     func hash(into h: inout Hasher) { h.combine(id) }
 }

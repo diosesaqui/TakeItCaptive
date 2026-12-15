@@ -24,6 +24,8 @@ final class HomeViewModel: ObservableObject {
     @Published private(set) var sky: SkyState
     /// Whole hours of clear sky left ("Clear for 14 hours"); nil unless clear.
     @Published private(set) var clearHoursLeft: Int?
+    /// Quick Catch: caught thoughts waiting in the Inbox.
+    @Published private(set) var caughtCount = 0
 
     private let capture: CaptureHandling
     private let safety: SafetyChecking
@@ -67,6 +69,13 @@ final class HomeViewModel: ObservableObject {
             totalSpoken = total + max(0, stormProgress.progress.uncountedWins)
         }
         hasLoadedCounter = true
+    }
+
+    // MARK: - Quick Catch
+
+    func refreshInbox() {
+        let count = QuickCatchStore.shared.count
+        if count != caughtCount { caughtCount = count }
     }
 
     // MARK: - Sky

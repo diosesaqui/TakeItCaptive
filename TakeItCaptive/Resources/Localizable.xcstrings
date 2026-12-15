@@ -5541,6 +5541,216 @@
           }
         }
       }
+    },
+    "Catch a thought" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atrapa un pensamiento"
+          }
+        }
+      }
+    },
+    "Catches a thought in a few seconds, so you can answer it later in Take It Captive." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atrapa un pensamiento en pocos segundos para que le respondas después en Take It Captive."
+          }
+        }
+      }
+    },
+    "Thought" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pensamiento"
+          }
+        }
+      }
+    },
+    "What thought is trying to get in?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué pensamiento está intentando entrar?"
+          }
+        }
+      }
+    },
+    "Caught. Answer it at your next check-in." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atrapado. Respóndele en tu próxima revisión."
+          }
+        }
+      }
+    },
+    "You don't have to carry this alone. Call or text 988, the Suicide and Crisis Lifeline. In an emergency, call 911." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No tienes que cargar con esto a solas. Llama o envía un mensaje al 988, la Línea de Prevención del Suicidio y Crisis. Si es una emergencia, llama al 911."
+          }
+        }
+      }
+    },
+    "Nothing was caught. Try again when the thought comes." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se atrapó nada. Inténtalo de nuevo cuando llegue el pensamiento."
+          }
+        }
+      }
+    },
+    "QUICK CATCH" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CAPTURA RÁPIDA"
+          }
+        }
+      }
+    },
+    "It waits in your Inbox. Answer it at your next check-in. Catching is always free." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espera en tu bandeja. Respóndele en tu próxima revisión. Atrapar siempre es gratis."
+          }
+        }
+      }
+    },
+    "Catch it" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atrápalo"
+          }
+        }
+      }
+    },
+    "Caught." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atrapado."
+          }
+        }
+      }
+    },
+    "It's in your Inbox. It doesn't get to run your day." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Está en tu bandeja. No va a dirigir tu día."
+          }
+        }
+      }
+    },
+    "Answer it now" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Respóndele ahora"
+          }
+        }
+      }
+    },
+    "Nothing waiting. Catch a thought from the widget, the Control Center or Siri, and it lands here." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay nada en espera. Atrapa un pensamiento desde el widget, el Centro de control o Siri, y llegará aquí."
+          }
+        }
+      }
+    },
+    "Let it go" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déjalo ir"
+          }
+        }
+      }
+    },
+    "Double tap to sort and answer it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca dos veces para probarlo y responderle."
+          }
+        }
+      }
+    },
+    "Inbox" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bandeja"
+          }
+        }
+      }
+    },
+    "%lld caught, waiting to be answered" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld caught, waiting to be answered"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld caught, waiting to be answered"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld atrapado, esperando respuesta"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld atrapados, esperando respuesta"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

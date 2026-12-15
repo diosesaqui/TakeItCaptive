@@ -23,6 +23,8 @@ final class AppEnvironment: ObservableObject {
     let stormEngine: StormEngine
     let stormProgress: StormProgressStore
     let stormNotifications: StormNotificationService
+    // Quick Catch
+    let quickCatch: QuickCatchStore
 
     /// Live wiring.
     init() {
@@ -63,6 +65,7 @@ final class AppEnvironment: ObservableObject {
         )
         self.stormProgress = StormProgressStore.shared
         self.stormNotifications = StormNotificationService()
+        self.quickCatch = QuickCatchStore.shared
         self.library = library
         self.bible = bible
         self.settings = settings
@@ -109,6 +112,8 @@ final class AppEnvironment: ObservableObject {
             }
             analytics.track(.appOpened(fromBackground: hasBeenActive))
             hasBeenActive = true
+            // Catches made by the App Shortcut while the app was closed.
+            quickCatch.reportUnreported(to: analytics)
         case .background:
             openPending = true
         default:

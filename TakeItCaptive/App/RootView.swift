@@ -44,6 +44,8 @@ struct RootView: View {
                     })
                 case .storm(let launch):
                     StormFlowView(launch: launch, env: env)
+                case .quickCatch(let entry):
+                    QuickCatchView(entry: entry, env: env)
                 }
             }
             // Both screens read these; hand them to the cover explicitly so
@@ -53,6 +55,12 @@ struct RootView: View {
         }
         // The widget's link: takeitcaptive://storm?from=widget
         .onOpenURL { url in
+            // Quick Catch: takeitcaptive://catch?from=widget|control
+            if let catchEntry = QuickCatchLink.entry(for: url) {
+                guard hasCompletedOnboarding else { return }
+                router.cover = .quickCatch(catchEntry)
+                return
+            }
             guard let entry = StormDeepLink.entry(for: url) else { return }
             if entry == .widget {
                 env.analytics.track(.widgetTapped(sky: env.stormProgress.skyState.name))
@@ -77,7 +85,7 @@ struct RootView: View {
     private func destination(for route: AppRouter.Route) -> some View {
         switch route {
         case .sort(let box):
-            SortView(thought: box.thought, inputMethod: box.inputMethod, env: env)
+            SortView(thought: box.thought, inputMethod: box.inputMethod, inboxItemID: box.inboxItemID, env: env)
         case .answer(let box):
             AnswerView(answer: box.answer)
         case .speakNew(let box):
@@ -88,6 +96,8 @@ struct RootView: View {
             CapturedView(result: box.result)
         case .history:
             HistoryView(env: env)
+        case .inbox:
+            InboxView(env: env)
         case .settings:
             SettingsView()
         case .howJesusAnswered:
