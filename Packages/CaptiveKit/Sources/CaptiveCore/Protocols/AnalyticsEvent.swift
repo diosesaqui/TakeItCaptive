@@ -69,6 +69,8 @@ public enum AnalyticsEvent: Equatable, Sendable {
     case thoughtSorted(verdict: VoiceVerdict, testsOpened: Bool, terrain: Terrain?)
     /// "It came back" tapped on a saved thought.
     case thoughtRecurred(terrain: Terrain?, timesReturned: Int)
+    /// A thought caught for later (Quick Catch). Never its text.
+    case thoughtCaught(entry: CatchEntry)
 
     public enum SubscriptionEventKind: String, Sendable {
         case trialStarted = "trial_started"
@@ -117,6 +119,7 @@ public enum AnalyticsEvent: Equatable, Sendable {
         case .stormNotificationOpened: return "storm_notification_opened"
         case .thoughtSorted: return "thought_sorted"
         case .thoughtRecurred: return "thought_recurred"
+        case .thoughtCaught: return "thought_caught"
         }
     }
 
@@ -197,6 +200,8 @@ public enum AnalyticsEvent: Equatable, Sendable {
             var p = ["times_returned": String(timesReturned)]
             if let terrain { p["terrain"] = terrain.rawValue }
             return p
+        case let .thoughtCaught(entry):
+            return ["entry": entry.rawValue]
         }
     }
 }

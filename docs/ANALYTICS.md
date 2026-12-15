@@ -36,6 +36,7 @@ names. `AnalyticsEventTests` pins them; renaming one breaks a funnel.
 |---|---|---|
 | `thought_sorted` | A thought sorted before its answer, once per submit that passed the crisis check | `verdict` (god / mine / not_mine), `tests_opened`, `terrain` (only when an answer followed) |
 | `thought_recurred` | "It came back" tapped on a saved thought | `terrain`, `times_returned` |
+| `thought_caught` | A thought caught for later (Quick Catch) | `entry` (app / widget / control / shortcut / checkin). `shortcut` is Siri, the Shortcuts app or the Action button; catches made with the app closed are sent on the next open |
 
 ## Paywall and purchase
 

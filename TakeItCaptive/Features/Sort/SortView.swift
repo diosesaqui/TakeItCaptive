@@ -33,9 +33,10 @@ struct SortView: View {
     private let tests = SortView.tests
 
     @MainActor
-    init(thought: String, inputMethod: InputMethod, env: AppEnvironment) {
+    init(thought: String, inputMethod: InputMethod, inboxItemID: UUID? = nil, env: AppEnvironment) {
         _model = StateObject(wrappedValue: SortViewModel(thought: thought, inputMethod: inputMethod,
-                                                         capture: env.capture))
+                                                         capture: env.capture, inboxItemID: inboxItemID,
+                                                         quickCatch: env.quickCatch))
     }
 
     var body: some View {

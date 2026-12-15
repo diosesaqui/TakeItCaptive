@@ -17,11 +17,17 @@ final class SortViewModel: ObservableObject {
     let thought: String
     private let inputMethod: InputMethod
     private let capture: CaptureHandling
+    /// The Quick Catch Inbox item this thought came from, if any.
+    private let inboxItemID: UUID?
+    private let quickCatch: QuickCatchStore?
 
-    init(thought: String, inputMethod: InputMethod, capture: CaptureHandling) {
+    init(thought: String, inputMethod: InputMethod, capture: CaptureHandling,
+         inboxItemID: UUID? = nil, quickCatch: QuickCatchStore? = nil) {
         self.thought = thought
         self.inputMethod = inputMethod
         self.capture = capture
+        self.inboxItemID = inboxItemID
+        self.quickCatch = quickCatch
     }
 
     func openTests() {
@@ -41,7 +47,12 @@ final class SortViewModel: ObservableObject {
         if case .declined(let message) = outcome {
             declinedMessage = message
         }
-        if case .answered = outcome {} else { chosen = nil }
+        if case .answered = outcome {
+            // Answered: it leaves the Inbox.
+            if let inboxItemID { quickCatch?.remove(id: inboxItemID) }
+        } else {
+            chosen = nil
+        }
         return outcome
     }
 }

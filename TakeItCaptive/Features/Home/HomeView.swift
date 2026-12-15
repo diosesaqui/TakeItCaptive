@@ -42,6 +42,12 @@ struct HomeView: View {
                 VStack(spacing: 0) {
                     skyArea
 
+                    if model.caughtCount > 0 {
+                        inboxBanner
+                            .padding(.top, Theme.Space.l)
+                            .transition(.opacity)
+                    }
+
                     VStack(alignment: .leading, spacing: Theme.Space.l) {
                         Text("What thought is trying to take ground?")
                             .themeText(.title)
@@ -102,7 +108,11 @@ struct HomeView: View {
             appeared = true
             isOnScreen = true
             model.refreshSky()
+            model.refreshInbox()
             Task { @MainActor in await model.refreshCounter() }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .quickCatchDidChange)) { _ in
+            model.refreshInbox()
         }
         .onReceive(NotificationCenter.default.publisher(for: .thoughtsDidChange)) { _ in
             Task { @MainActor in await model.refreshCounter() }
@@ -208,6 +218,33 @@ struct HomeView: View {
         fieldFocused = false
         model.stopDictation()
         router.startStorm(StormLaunch(kind: .lastStorm, entry: .home))
+    }
+
+    // MARK: - Quick Catch
+
+    /// "3 caught, waiting": opens the Inbox.
+    private var inboxBanner: some View {
+        Button {
+            router.push(.inbox)
+        } label: {
+            HStack(spacing: Theme.Space.s) {
+                Image(systemName: "tray.full.fill")
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(Theme.Colors.goldText)
+                    .accessibilityHidden(true)
+                Text("\(model.caughtCount) caught, waiting to be answered")
+                    .themeText(.bodyEmphasis)
+                    .foregroundColor(Theme.Colors.textPrimary)
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundColor(Theme.Colors.muted)
+                    .accessibilityHidden(true)
+            }
+            .padding(Theme.Space.m)
+            .premiumGlass(cornerRadius: Theme.Radius.medium, interactive: true)
+        }
+        .buttonStyle(GoldPressStyle(scale: 0.98, haptic: .selection))
     }
 
     // MARK: - Counter
