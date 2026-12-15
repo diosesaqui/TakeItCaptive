@@ -92,6 +92,14 @@ actor InMemoryStorage: StorageService {
         records[index].isOvercome = overcome
         records[index].overcomeAt = overcome ? date : nil
     }
+
+    @discardableResult
+    func recordReturn(thoughtID: UUID, at date: Date) async throws -> ThoughtRecord {
+        guard let index = records.firstIndex(where: { $0.id == thoughtID }) else { throw FakeError.boom }
+        records[index].returnDates.append(date)
+        records[index].returnDates.sort()
+        return records[index]
+    }
 }
 
 // MARK: - Settings

@@ -7,6 +7,9 @@ import CaptiveCore
 @MainActor
 final class AppRouter: ObservableObject {
     enum Route: Hashable {
+        /// "Whose voice is this?": the sort before the answer. Its Answer
+        /// screen takes its place (`replaceTop(with:)`).
+        case sort(SortBox)
         case answer(AnswerBox)
         /// Speak it for a brand-new answer (first speaking stores the thought).
         case speakNew(AnswerBox)
@@ -45,6 +48,13 @@ final class AppRouter: ObservableObject {
     @Published var pendingReview: PendingReview?
 
     func push(_ route: Route) { path.append(route) }
+
+    /// Swaps the top screen for `route`, so Back skips the screen it replaced
+    /// (the sort step, once its answer is shown).
+    func replaceTop(with route: Route) {
+        if !path.isEmpty { path.removeLast() }
+        path.append(route)
+    }
     func popToRoot() { path.removeAll() }
 
     /// Back to Home, which then asks for the rating when one was earned.
@@ -85,6 +95,15 @@ final class AppRouter: ObservableObject {
 struct AnswerBox: Hashable {
     let id = UUID()
     let answer: Answer
+    static func == (l: Self, r: Self) -> Bool { l.id == r.id }
+    func hash(into h: inout Hasher) { h.combine(id) }
+}
+
+/// A thought waiting to be sorted, with how it was entered.
+struct SortBox: Hashable {
+    let id = UUID()
+    let thought: String
+    let inputMethod: InputMethod
     static func == (l: Self, r: Self) -> Bool { l.id == r.id }
     func hash(into h: inout Hasher) { h.combine(id) }
 }

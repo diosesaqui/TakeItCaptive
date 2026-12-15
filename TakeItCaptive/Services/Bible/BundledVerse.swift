@@ -43,6 +43,10 @@ enum ScriptureRef {
     static let joshua21v45 = VerseReference(book: "JOS", chapter: 21, verse: 45)!
     static let isaiah26v3 = VerseReference(book: "ISA", chapter: 26, verse: 3)!
     static let psalm34v18 = VerseReference(book: "PSA", chapter: 34, verse: 18)!
+    // The three tests on "Whose voice is this?"
+    static let philippians4v8 = VerseReference(book: "PHP", chapter: 4, verse: 8)!
+    static let john10v10 = VerseReference(book: "JHN", chapter: 10, verse: 10)!
+    static let john10v27 = VerseReference(book: "JHN", chapter: 10, verse: 27)!
 
     /// "Matthew 4:1-11" as a passage heading in the user's language, with an
     /// en dash: "Mateo 4:1–11".

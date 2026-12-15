@@ -104,6 +104,28 @@ function language(body: Body): Language {
   return body.language === "es" ? "es" : "en";
 }
 
+// "Whose voice is this?": the user sorted the thought before asking. Only
+// these exact values are read; anything else writes as before, for a lie.
+type Verdict = "god" | "mine" | "not_mine";
+
+function verdict(body: Body): Verdict | null {
+  const value = body.verdict;
+  return value === "god" || value === "mine" || value === "not_mine" ? value : null;
+}
+
+// Added after the thought for God's voice and the user's own thought: no
+// rebuke, and a declaration that agrees with it rather than fighting it.
+const VERDICT_NOTE: Record<"god" | "mine", Record<Language, string>> = {
+  god: {
+    en: "\n\nThe person tested this thought and believes it is God's voice: true, life-giving, from the Shepherd. Do not treat it as a lie and do not rebuke it. Leave \"rebuke\" empty. Pick the terrain it touches, a reference that supports trusting and acting on it, and a first-person declaration of faith and obedience that agrees with it.",
+    es: "\n\nLa persona probó este pensamiento y cree que es la voz de Dios: verdadero, que da vida, del Pastor. No lo trates como una mentira y no lo reprendas. Deja \"rebuke\" vacío. Elige el terreno que toca, una referencia que respalde confiar y actuar, y una declaración en primera persona de fe y obediencia que esté de acuerdo con él.",
+  },
+  mine: {
+    en: "\n\nThe person tested this thought and says it is their own: a real feeling, worry or need, not an attack. Do not rebuke it or command it to leave. Leave \"rebuke\" empty. Pick the terrain it touches, a reference about bringing it to God, and a gentle, grace-based first-person declaration of trust.",
+    es: "\n\nLa persona probó este pensamiento y dice que es suyo: un sentimiento, una preocupación o una necesidad real, no un ataque. No lo reprendas ni le ordenes que se vaya. Deja \"rebuke\" vacío. Elige el terreno que toca, una referencia sobre llevárselo a Dios, y una declaración de confianza en primera persona, llena de gracia.",
+  },
+};
+
 function deviceID(body: Body): string {
   return typeof body.deviceID === "string" && body.deviceID.length <= 64 ? body.deviceID : "";
 }
@@ -159,13 +181,15 @@ async function handleAnswer(request: Request, env: Env, body: Body): Promise<Res
   const thought = trimmedString(body.thought);
   if (!thought || thought.length > MAX_THOUGHT_LENGTH) return json({ status: "error" }, 400);
   const lang = language(body);
+  const sorted = verdict(body);
+  const note = sorted === "god" || sorted === "mine" ? VERDICT_NOTE[sorted][lang] : "";
 
   const limited = await rateLimit(request, env, deviceID(body));
   if (limited) return limited;
 
   const result = await callClaude(env, {
     system: lang === "es" ? SYSTEM_PROMPT_ES : SYSTEM_PROMPT_EN,
-    user: (lang === "es" ? "El pensamiento: " : "The thought: ") + thought,
+    user: (lang === "es" ? "El pensamiento: " : "The thought: ") + thought + note,
     maxTokens: ANSWER_MAX_TOKENS,
     timeoutMs: CLAUDE_TIMEOUT_MS,
   });

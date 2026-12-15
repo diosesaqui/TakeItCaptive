@@ -53,6 +53,11 @@ public actor CaptureService: CaptureHandling {
     // MARK: - CaptureHandling
 
     public func submit(thought: String, inputMethod: InputMethod, isOnboarding: Bool) async -> CaptureOutcome {
+        await submit(thought: thought, inputMethod: inputMethod, isOnboarding: isOnboarding, sort: nil)
+    }
+
+    public func submit(thought: String, inputMethod: InputMethod, isOnboarding: Bool,
+                       sort: ThoughtSort?) async -> CaptureOutcome {
         let text = thought.trimmingCharacters(in: .whitespacesAndNewlines)
 
         // 1. Safety, before anything else can run.
@@ -80,6 +85,7 @@ public actor CaptureService: CaptureHandling {
                 analytics.track(.captureSubmitted(terrain: nil, inputMethod: inputMethod,
                                                   isFirstCapture: isFirstCapture, language: language))
                 analytics.track(.answerLimitReached(answersUsed: used))
+                trackSort(sort, terrain: nil)
                 return .needsPaywall
             }
         }
@@ -90,14 +96,17 @@ public actor CaptureService: CaptureHandling {
         let request = AnswerRequest(thought: text,
                                     language: language,
                                     preferredTerrains: settings.settings.topics.map(\.terrain),
-                                    excludedPairIDs: recentPairIDs)
+                                    excludedPairIDs: recentPairIDs,
+                                    verdict: sort?.verdict)
         switch await answers.answer(for: request) {
         case .declined(let message):
             analytics.track(.captureSubmitted(terrain: nil, inputMethod: inputMethod,
                                               isFirstCapture: isFirstCapture, language: language))
             analytics.track(.answerDeclined(language: language))
+            trackSort(sort, terrain: nil)
             return .declined(message: message)
-        case .answered(let answer):
+        case .answered(let written):
+            let answer = written.sorted(as: sort?.verdict)
             if !isOnboarding {
                 settings.update { $0.answersGivenAfterOnboarding += 1 }
             }
@@ -106,8 +115,15 @@ public actor CaptureService: CaptureHandling {
             analytics.track(.answerShown(terrain: answer.terrain, source: answer.source,
                                          latencyMs: answer.latencyMs, language: answer.language,
                                          reviewedLines: answer.usedReviewedLines))
+            trackSort(sort, terrain: answer.terrain)
             return .answered(answer)
         }
+    }
+
+    /// `thought_sorted`, once per sorted submit that got past safety.
+    private func trackSort(_ sort: ThoughtSort?, terrain: Terrain?) {
+        guard let sort else { return }
+        analytics.track(.thoughtSorted(verdict: sort.verdict, testsOpened: sort.testsOpened, terrain: terrain))
     }
 
     public func completeCapture(_ answer: Answer, holdDurationMs: Int, isOnboarding: Bool) async throws -> SpokenResult {
@@ -138,6 +154,13 @@ public actor CaptureService: CaptureHandling {
 
     public func setOvercome(thoughtID: UUID, _ overcome: Bool) async throws {
         try await storage.setOvercome(thoughtID: thoughtID, overcome, at: now())
+    }
+
+    @discardableResult
+    public func markCameBack(thoughtID: UUID) async throws -> ThoughtRecord {
+        let updated = try await storage.recordReturn(thoughtID: thoughtID, at: now())
+        analytics.track(.thoughtRecurred(terrain: updated.effectiveTerrain, timesReturned: updated.returnDates.count))
+        return updated
     }
 
     // MARK: - Session

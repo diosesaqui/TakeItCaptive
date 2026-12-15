@@ -77,3 +77,11 @@ Features
 - `PaywallPlacement.storm`; `StormEntry`; new `AnalyticsEvent` storm cases.
 - App Group `group.com.Franchiz.TakeItCaptive`, key `storm.progress.v1` (JSON `StormProgress`), read by the widget.
 - URL scheme `takeitcaptive://storm?from=widget`; notification category `STORM_RETURN`, userInfo key `stormReturn`.
+
+## Whose voice is this? and It came back (added Dec 15, 2026)
+
+- `VoiceVerdict` (god, mine, not_mine) and `ThoughtSort` in CaptiveCore; `Answer.verdict`, `Answer.sorted(as:)` (no rebuke unless not_mine).
+- `ThoughtRecord.verdict`, `ThoughtRecord.returnDates`, `RecurrenceSummary`. Core Data model `TakeItCaptive 3` (verdict String, returnDates Binary: JSON seconds since 1970).
+- `StorageService.recordReturn(thoughtID:at:)`, `CaptureHandling.submit(thought:inputMethod:isOnboarding:sort:)` and `markCameBack(thoughtID:)`.
+- `AppRouter.Route.sort(SortBox)` and `replaceTop(with:)`. Home runs the on-device crisis check, then pushes the sort; the sort's answer replaces it.
+- Proxy request field `verdict` (optional). For god and mine the proxy asks for no rebuke and a declaration that agrees with the thought.

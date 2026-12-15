@@ -76,6 +76,8 @@ struct RootView: View {
     @MainActor @ViewBuilder
     private func destination(for route: AppRouter.Route) -> some View {
         switch route {
+        case .sort(let box):
+            SortView(thought: box.thought, inputMethod: box.inputMethod, env: env)
         case .answer(let box):
             AnswerView(answer: box.answer)
         case .speakNew(let box):
