@@ -5931,6 +5931,26 @@
           }
         }
       }
+    },
+    "Want a short check-in each morning and evening to guard your mind?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Quieres una revisión corta cada mañana y cada noche para guardar tu mente?"
+          }
+        }
+      }
+    },
+    "Guard the gate in the morning, review it at night" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda la puerta en la mañana, revísala en la noche"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
