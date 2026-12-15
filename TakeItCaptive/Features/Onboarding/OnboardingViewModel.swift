@@ -2,19 +2,22 @@
 //  OnboardingViewModel.swift
 //  TakeItCaptive
 //
-//  Drives the 20-screen onboarding, retold from SpeakLife's inheritance arm
-//  around thoughts:
+//  Drives the 13-screen onboarding (20 until Dec 2026), retold from
+//  SpeakLife's inheritance arm around thoughts:
 //
 //    Act 1  intro (4 beats, the mark locks) → name
-//    Act 2  topics → hardest time → what you do with it → how long it
-//           replays (hours) → age range → what it's costing → reviewing
-//    Act 3  bad news (hours a day → days a year → years of life) →
-//           Romans 12:2 → Matthew 4:1-11 → Mark 4:39 →
-//           2 Corinthians 10:5 → good news (the years back) →
-//           the promise (Joshua 21:45, Isaiah 26:3)
+//    Act 2  topics → hardest time → how long it replays (hours)
+//    Act 3  bad news (hours a day → days a year) →
+//           why (Romans 12:2, then Matthew 4:1-11) →
+//           your turn (Mark 4:39, then 2 Corinthians 10:5) →
+//           good news (the days back, then Joshua 21:45, Isaiah 26:3)
 //    Act 4  name it and answer it (a real capture) → beat it (spoken,
 //           counter 1, rating prompt)
 //    Act 5  reminders (+ iOS prompt) → paywall
+//
+//  Cut in Dec 2026 to get people to their first thought sooner: what you
+//  do with it, age range, what it's costing and reviewing; four story
+//  screens became two, and good news took in the promise.
 //
 //  Holds no view code. Services come from AppEnvironment, set once by
 //  `configure(_:)` when the flow appears.
@@ -31,29 +34,25 @@ final class OnboardingViewModel: ObservableObject {
 
     enum Step: Int, CaseIterable {
         // Order is the flow order: `advance(from:)` moves to rawValue + 1.
-        case intro = 1, name, topics, hardestTime, response, replay, age, costs,
-             reviewing, badNews, whyStuck, howJesusAnswered, storm, yourTurn,
-             goodNews, promise, nameIt, beatIt, reminder, paywall
+        case intro = 1, name, topics, hardestTime, replay, badNews, whyStuck,
+             yourTurn, goodNews, nameIt, beatIt, reminder, paywall
 
-        /// `step_name` in `onboarding_step_viewed`.
+        /// `step_name` in `onboarding_step_viewed`. The merged screens keep
+        /// the name of their first part (why_romans_12_2 now includes how
+        /// Jesus answered; your_turn includes the storm; good_news includes
+        /// the promise), so funnels by name keep working; step numbers
+        /// changed.
         var analyticsName: String {
             switch self {
             case .intro: return "intro"
             case .name: return "name"
             case .topics: return "topics"
             case .hardestTime: return "hardest_time"
-            case .response: return "what_you_do"
             case .replay: return "replay_length"
-            case .age: return "age_range"
-            case .costs: return "what_it_costs"
-            case .reviewing: return "reviewing"
             case .badNews: return "bad_news"
             case .whyStuck: return "why_romans_12_2"
-            case .howJesusAnswered: return "how_jesus_answered"
-            case .storm: return "spoke_to_storm"
             case .yourTurn: return "your_turn"
             case .goodNews: return "good_news"
-            case .promise: return "promise"
             case .nameIt: return "name_it"
             case .beatIt: return "beat_it"
             case .reminder: return "reminder"
@@ -105,16 +104,6 @@ final class OnboardingViewModel: ObservableObject {
             }
         }
 
-        /// "Hits hardest ___" on the reviewing screen.
-        var summaryPhrase: String {
-            switch self {
-            case .morning: return String(localized: "in the morning")
-            case .day: return String(localized: "during the day")
-            case .night: return String(localized: "at night")
-            case .allTheTime: return String(localized: "all the time")
-            }
-        }
-
         /// "weighted toward ___" on the reminder screen.
         var reminderPhrase: String {
             switch self {
@@ -126,42 +115,7 @@ final class OnboardingViewModel: ObservableObject {
         }
     }
 
-    enum Response: String, CaseIterable, Identifiable {
-        case argue, ignore, scroll, pray, agree
-        var id: String { rawValue }
-
-        var label: String {
-            switch self {
-            case .argue: return String(localized: "Argue with it")
-            case .ignore: return String(localized: "Try to ignore it")
-            case .scroll: return String(localized: "Scroll to escape it")
-            case .pray: return String(localized: "Pray about it")
-            case .agree: return String(localized: "End up agreeing with it")
-            }
-        }
-
-        var symbol: String {
-            switch self {
-            case .argue: return "bubble.left.and.exclamationmark.bubble.right.fill"
-            case .ignore: return "eye.slash.fill"
-            case .scroll: return "iphone"
-            case .pray: return "hands.sparkles.fill"
-            case .agree: return "arrow.uturn.down"
-            }
-        }
-
-        var reaction: String {
-            switch self {
-            case .argue: return String(localized: "Arguing keeps it talking. Jesus didn't argue. He answered.")
-            case .ignore: return String(localized: "An ignored thought comes back louder.")
-            case .scroll: return String(localized: "Scrolling quiets it for a minute. It doesn't answer it.")
-            case .pray: return String(localized: "Good. Now add what Jesus did: answer it out loud.")
-            case .agree: return String(localized: "That's an honest answer. It's exactly what we're here to change.")
-            }
-        }
-    }
-
-    // MARK: - Story answers: replay, age, costs (Acts 2 and 3)
+    // MARK: - Story answers: replay (Acts 2 and 3)
     //
     // Owned by the story screens. The capture/answer engine does not read
     // these; keep its edits out of this section.
@@ -189,85 +143,7 @@ final class OnboardingViewModel: ObservableObject {
             case .dayAndNight: return "moon.stars.fill"
             }
         }
-
-        /// Typed above the age question.
-        var reaction: String {
-            switch self {
-            case .anHour: return String(localized: "An hour a day. It adds up faster than it feels.")
-            case .fewHours: return String(localized: "A few hours, every day. That's a heavy thing to carry.")
-            case .mostOfTheDay: return String(localized: "Most of the day. No wonder you're worn out.")
-            case .dayAndNight: return String(localized: "Day and night. Then it's been taking your rest too.")
-            }
-        }
     }
-
-    /// Asked only for the years-ahead math. Held in memory for this flow,
-    /// never saved, never sent to analytics.
-    enum AgeRange: String, CaseIterable, Identifiable {
-        case from18to24 = "18_24", from25to34 = "25_34", from35to44 = "35_44",
-             from45to54 = "45_54", over55 = "55_plus"
-        var id: String { rawValue }
-
-        var label: String {
-            switch self {
-            case .from18to24: return String(localized: "18\u{2013}24")
-            case .from25to34: return String(localized: "25\u{2013}34")
-            case .from35to44: return String(localized: "35\u{2013}44")
-            case .from45to54: return String(localized: "45\u{2013}54")
-            case .over55: return String(localized: "55+")
-            }
-        }
-
-        /// The middle of the range, in years.
-        var midpoint: Int {
-            switch self {
-            case .from18to24: return 21
-            case .from25to34: return 30
-            case .from35to44: return 40
-            case .from45to54: return 50
-            case .over55: return 62
-            }
-        }
-
-        /// Years to 80 from the midpoint, never fewer than 10.
-        var yearsAhead: Int { max(10, 80 - midpoint) }
-    }
-
-    /// What the thought is costing them, reflected back on the pain screens.
-    enum Cost: String, CaseIterable, Identifiable {
-        case sleep, peace, joy, health, relationships, focus, timeWithGod
-        var id: String { rawValue }
-
-        /// The chip.
-        var label: String {
-            switch self {
-            case .sleep: return String(localized: "Sleep")
-            case .peace: return String(localized: "Peace")
-            case .joy: return String(localized: "Joy")
-            case .health: return String(localized: "Health")
-            case .relationships: return String(localized: "Relationships")
-            case .focus: return String(localized: "Focus")
-            case .timeWithGod: return String(localized: "Time with God")
-            }
-        }
-
-        /// "It's taking ___." One item of the list.
-        var possessive: String {
-            switch self {
-            case .sleep: return String(localized: "your sleep")
-            case .peace: return String(localized: "your peace")
-            case .joy: return String(localized: "your joy")
-            case .health: return String(localized: "your health")
-            case .relationships: return String(localized: "your relationships")
-            case .focus: return String(localized: "your focus")
-            case .timeWithGod: return String(localized: "your time with God")
-            }
-        }
-    }
-
-    /// Story state. Lives here, apart from the capture state below.
-    @Published private(set) var ageRange: AgeRange?
-    @Published private(set) var costs: [Cost] = []
 
     // MARK: - End of story answers
 
@@ -278,7 +154,6 @@ final class OnboardingViewModel: ObservableObject {
     @Published var name = ""
     @Published private(set) var topics: [Topic] = []
     @Published private(set) var hardestTime: HardestTime?
-    @Published private(set) var response: Response?
     @Published private(set) var replay: Replay?
 
     /// Act 4.
@@ -335,13 +210,6 @@ final class OnboardingViewModel: ObservableObject {
                             unnamed: String(localized: "Hi, friend. A few quick questions. No need to overthink it."))
     }
 
-    /// The reviewing screen's last line: with their name, or without one.
-    var helpLine: String {
-        OnboardingName.line(name,
-                            named: { String(localized: "I can help with that, \($0).") },
-                            unnamed: String(localized: "I can help with that, friend."))
-    }
-
     var resolvedHardestTime: HardestTime { hardestTime ?? .night }
     var firstTopic: Topic { topics.first ?? .anxiety }
 
@@ -362,9 +230,6 @@ final class OnboardingViewModel: ObservableObject {
     // MARK: - Story math and copy (Acts 2 and 3)
 
     var resolvedReplay: Replay { replay ?? .fewHours }
-    var resolvedAgeRange: AgeRange { ageRange ?? .from35to44 }
-    /// What they picked, or peace when nothing was (the chips need one).
-    var resolvedCosts: [Cost] { costs.isEmpty ? [.peace] : costs }
 
     /// Their answer, in hours a day.
     var hoursPerDay: Int { resolvedReplay.hours }
@@ -372,51 +237,6 @@ final class OnboardingViewModel: ObservableObject {
     /// Hours a day × 365, in full 24-hour days.
     var daysPerYear: Int {
         Int((Double(hoursPerDay) * 365 / 24).rounded())
-    }
-
-    /// Years from their age-range midpoint to 80, never fewer than 10.
-    var yearsAhead: Int { resolvedAgeRange.yearsAhead }
-
-    /// hours / 24 × years ahead: to one decimal under 10, whole from 10 up.
-    var yearsOfLife: Double {
-        let exact = Double(hoursPerDay) / 24 * Double(yearsAhead)
-        let tenths = (exact * 10).rounded() / 10
-        return tenths < 10 ? tenths : exact.rounded()
-    }
-
-    /// 0 or 1: how many decimals `yearsOfLife` shows.
-    var yearsFractionDigits: Int {
-        yearsOfLife < 10 && yearsOfLife.rounded() != yearsOfLife ? 1 : 0
-    }
-
-    /// `yearsOfLife` written for the reader's locale: "5.8", "20".
-    var yearsOfLifeText: String {
-        yearsOfLife.formatted(.number.precision(.fractionLength(yearsFractionDigits)))
-    }
-
-    /// "your sleep, your peace, and your joy" in the reader's language.
-    var costsList: String {
-        resolvedCosts.map(\.possessive).formatted(.list(type: .and))
-    }
-
-    /// "It's taking your sleep, your peace, and your joy."
-    var costsLine: String {
-        String(localized: "It's taking \(costsList).")
-    }
-
-    /// The costs echoed under the question: "Your sleep, your peace, and your joy".
-    var costsEcho: String {
-        let list = costsList
-        return list.prefix(1).uppercased() + String(list.dropFirst())
-    }
-
-    var reviewSummary: String {
-        let when = resolvedHardestTime == .allTheTime
-            ? String(localized: "Hits all the time.")
-            : String(localized: "Hits hardest \(resolvedHardestTime.summaryPhrase).")
-        let hours = String(localized: "About \(hoursPerDay) hours a day replaying it.")
-        let taking = String(localized: "Taking \(costsList).")
-        return [String(localized: "\(topicsSummary)."), when, hours, taking].joined(separator: " ")
     }
 
     // MARK: - End of story math and copy
@@ -480,32 +300,12 @@ final class OnboardingViewModel: ObservableObject {
         advance(from: .hardestTime)
     }
 
-    func selectResponse(id: String) {
-        guard let picked = Response(rawValue: id) else { return }
-        response = picked
-        advance(from: .response)
-    }
-
-    // MARK: - Story questions: replay, age, costs
+    // MARK: - Story questions: replay
 
     func selectReplay(id: String) {
         guard let hours = Int(id), let picked = Replay(rawValue: hours) else { return }
         replay = picked
         advance(from: .replay)
-    }
-
-    /// Kept in memory only: not saved to settings, not sent to analytics.
-    func selectAge(id: String) {
-        guard let picked = AgeRange(rawValue: id) else { return }
-        ageRange = picked
-        advance(from: .age)
-    }
-
-    func selectCosts(ids: [String]) {
-        let picked = ids.compactMap(Cost.init(rawValue:))
-        guard !picked.isEmpty else { return }
-        costs = picked
-        advance(from: .costs)
     }
 
     // MARK: - End of story questions
