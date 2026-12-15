@@ -30,6 +30,13 @@ names. `AnalyticsEventTests` pins them; renaming one breaks a funnel.
 | `declaration_spoken` | A declaration held and spoken (first time or again) | `terrain`, `hold_duration_ms` |
 | `safety_screen_shown` | The crisis screen | |
 
+## Discernment (Whose voice is this? and It came back)
+
+| Event | When | Properties |
+|---|---|---|
+| `thought_sorted` | A thought sorted before its answer, once per submit that passed the crisis check | `verdict` (god / mine / not_mine), `tests_opened`, `terrain` (only when an answer followed) |
+| `thought_recurred` | "It came back" tapped on a saved thought | `terrain`, `times_returned` |
+
 ## Paywall and purchase
 
 | Event | When | Properties |

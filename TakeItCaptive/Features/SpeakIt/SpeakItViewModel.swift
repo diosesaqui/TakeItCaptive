@@ -31,6 +31,10 @@ final class SpeakItViewModel: ObservableObject {
     /// "Isaías 26:3 · RV1909" (the reference alone on old thoughts).
     @Published private(set) var verseReference: String = ""
     @Published var errorMessage: String?
+    /// "It came back" on a stored thought: how often it has returned.
+    @Published private(set) var recurrence: RecurrenceSummary?
+    /// True once "It came back" was tapped on this visit.
+    @Published private(set) var markedCameBack = false
 
     private let mode: Mode
     private let capture: CaptureHandling
@@ -65,12 +69,33 @@ final class SpeakItViewModel: ObservableObject {
                 declaration = record.declaration
                 verseText = record.verseText
                 verseReference = AnswerParts.referenceLine(record.verseReference, translation: record.translation)
+                recurrence = record.recurrence
                 state = .ready
             } else {
                 state = .missing
             }
         } catch {
             state = .missing
+        }
+    }
+
+    /// Only a stored thought can come back (History, a reminder, a check-in).
+    var canMarkCameBack: Bool {
+        if case .again = mode { return state == .ready || state == .saving }
+        return false
+    }
+
+    /// "It came back": one tap instead of typing the thought again. Once per
+    /// visit.
+    func markCameBack() async {
+        guard case .again(let id) = mode, !markedCameBack else { return }
+        markedCameBack = true
+        do {
+            let updated = try await capture.markCameBack(thoughtID: id)
+            recurrence = updated.recurrence
+        } catch {
+            markedCameBack = false
+            errorMessage = String(localized: "That didn't save. Please try again.")
         }
     }
 

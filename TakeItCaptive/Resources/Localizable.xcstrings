@@ -1780,16 +1780,6 @@
         }
       }
     },
-    "Double tap to speak it again." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toca dos veces para decirlo otra vez."
-          }
-        }
-      }
-    },
     "during the day" : {
       "localizations" : {
         "es" : {
@@ -5228,6 +5218,326 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "TU TURNO"
+          }
+        }
+      }
+    },
+    "God's voice" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La voz de Dios"
+          }
+        }
+      }
+    },
+    "My own" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mi propia voz"
+          }
+        }
+      }
+    },
+    "Not mine" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No es mía"
+          }
+        }
+      }
+    },
+    "True, full of life, and it sounds like the Shepherd." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es verdad, está llena de vida y suena como el Pastor."
+          }
+        }
+      }
+    },
+    "A real feeling or worry to bring to Him." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un sentimiento o una preocupación real para llevarle a Él."
+          }
+        }
+      }
+    },
+    "A lie. It comes to steal, kill or destroy." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una mentira. Viene a robar, matar y destruir."
+          }
+        }
+      }
+    },
+    "You heard His voice. Here's a verse to act on." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escuchaste Su voz. Aquí tienes un versículo para ponerlo en práctica."
+          }
+        }
+      }
+    },
+    "Your own thought. Bring it to Him and stand on this." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es tu propio pensamiento. Llévaselo a Él y afírmate en esto."
+          }
+        }
+      }
+    },
+    "Not yours. Answer it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No es tuyo. Respóndele."
+          }
+        }
+      }
+    },
+    "Is it true by God's Word?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Es verdad según la Palabra de Dios?"
+          }
+        }
+      }
+    },
+    "Does it steal, kill or destroy, or bring life?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Roba, mata o destruye, o trae vida?"
+          }
+        }
+      }
+    },
+    "Does it sound like the Shepherd?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Suena como el Pastor?"
+          }
+        }
+      }
+    },
+    "TEST IT" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PRUÉBALO"
+          }
+        }
+      }
+    },
+    "Whose voice is this?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿De quién es esta voz?"
+          }
+        }
+      }
+    },
+    "Gets the answer written for this choice." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trae la respuesta escrita para esta elección."
+          }
+        }
+      }
+    },
+    "THREE TESTS" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TRES PRUEBAS"
+          }
+        }
+      }
+    },
+    "Not sure? Test it" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Dudas? Pruébalo"
+          }
+        }
+      }
+    },
+    "Shows three questions from Scripture to test the thought." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muestra tres preguntas de la Escritura para probar el pensamiento."
+          }
+        }
+      }
+    },
+    "Losing ground" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perdiendo terreno"
+          }
+        }
+      }
+    },
+    "Came back %lld times" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Came back once"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Came back %lld times"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Volvió una vez"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Volvió %lld veces"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "last today" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "la última, hoy"
+          }
+        }
+      }
+    },
+    "last %lld days ago" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "last yesterday"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "last %lld days ago"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "la última, ayer"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "la última hace %lld días"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Marked. Now answer it again." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anotado. Ahora respóndele otra vez."
+          }
+        }
+      }
+    },
+    "It came back" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volvió"
+          }
+        }
+      }
+    },
+    "Logs that this thought showed up again, so you can watch it lose ground." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anota que este pensamiento volvió, para que lo veas perder terreno."
+          }
+        }
+      }
+    },
+    "Double tap to speak it again. Swipe right if it came back." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca dos veces para decirlo otra vez. Desliza a la derecha si volvió."
           }
         }
       }

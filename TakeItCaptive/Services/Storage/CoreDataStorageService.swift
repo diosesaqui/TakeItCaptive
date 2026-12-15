@@ -24,9 +24,9 @@ enum CoreDataStorageError: Error, Equatable {
 /// no code generation) so the Swift types are fixed here. Nothing above the
 /// storage layer sees this class.
 ///
-/// Model versions: `TakeItCaptive` (v1) and `TakeItCaptive 2` (current; adds
-/// rebuke, terrain, language and reference, all optional), migrated
-/// lightweight by inference. Add new attributes as a new version, never by
+/// Model versions: `TakeItCaptive` (v1), `TakeItCaptive 2` (adds rebuke,
+/// terrain, language and reference) and `TakeItCaptive 3` (current; adds
+/// verdict and returnDates), all optional, migrated lightweight by inference. Add new attributes as a new version, never by
 /// editing a shipped one.
 ///
 /// The model (`TakeItCaptive.xcdatamodeld`) follows CloudKit's rules (every
@@ -59,6 +59,13 @@ final class CDThought: NSManagedObject {
     @NSManaged var language: String?
     /// USFM reference, `VerseReference.usfm`.
     @NSManaged var reference: String?
+    // Model version 3 (Whose voice is this? and It came back). Optional, so
+    // the v2 store migrates lightweight; v2 rows read them as nil.
+    /// `VoiceVerdict.rawValue`.
+    @NSManaged var verdict: String?
+    /// "It came back" dates, JSON-encoded `[Date]` (seconds since 1970).
+    /// Binary rather than a relationship keeps the model CloudKit-ready.
+    @NSManaged var returnDates: Data?
 }
 
 /// Thoughts in a local Core Data store on the device. v1 has no iCloud sync.
@@ -229,6 +236,23 @@ final class CoreDataStorageService: StorageService, @unchecked Sendable {
         }
     }
 
+    @discardableResult
+    func recordReturn(thoughtID: UUID, at date: Date) async throws -> ThoughtRecord {
+        try checkLoaded()
+        return try await context.perform {
+            let copies = try self.fetchCopies(of: thoughtID)
+            guard var record = Self.collapseDuplicates(copies).first else {
+                throw CoreDataStorageError.notFound(thoughtID)
+            }
+            record.returnDates = (record.returnDates + [date]).sorted()
+            for object in copies {
+                Self.apply(record, to: object)
+            }
+            try self.saveContext()
+            return record
+        }
+    }
+
     func setOvercome(thoughtID: UUID, _ overcome: Bool, at date: Date) async throws {
         try checkLoaded()
         try await context.perform {
@@ -291,6 +315,20 @@ final class CoreDataStorageService: StorageService, @unchecked Sendable {
         object.terrain = record.terrain?.rawValue
         object.language = record.language?.rawValue
         object.reference = record.reference?.usfm
+        object.verdict = record.verdict?.rawValue
+        object.returnDates = Self.encodeDates(record.returnDates)
+    }
+
+    // "It came back" dates as plain seconds since 1970, so the stored form
+    // never depends on a date strategy.
+    static func encodeDates(_ dates: [Date]) -> Data? {
+        guard !dates.isEmpty else { return nil }
+        return try? JSONEncoder().encode(dates.map(\.timeIntervalSince1970))
+    }
+
+    static func decodeDates(_ data: Data?) -> [Date] {
+        guard let data, let seconds = try? JSONDecoder().decode([Double].self, from: data) else { return [] }
+        return seconds.map(Date.init(timeIntervalSince1970:))
     }
 
     /// Nil for a row with no id (only possible from a damaged sync).
@@ -316,7 +354,9 @@ final class CoreDataStorageService: StorageService, @unchecked Sendable {
             lastSpokenAt: object.lastSpokenAt,
             isOvercome: object.isOvercome,
             overcomeAt: object.overcomeAt,
-            isOnboardingCapture: object.isOnboardingCapture
+            isOnboardingCapture: object.isOnboardingCapture,
+            verdict: object.verdict.flatMap { VoiceVerdict(rawValue: $0) },
+            returnDates: decodeDates(object.returnDates)
         )
     }
 
@@ -328,9 +368,12 @@ final class CoreDataStorageService: StorageService, @unchecked Sendable {
         for object in objects {
             guard let candidate = record(from: object) else { continue }
             if let current = best[candidate.id] {
-                if isPreferred(candidate, over: current) {
-                    best[candidate.id] = candidate
-                }
+                // Returns marked on either copy all count.
+                let returns = Array(Set(current.returnDates + candidate.returnDates)).sorted()
+                var winner = isPreferred(candidate, over: current) ? candidate : current
+                winner.returnDates = returns
+                if winner.verdict == nil { winner.verdict = current.verdict ?? candidate.verdict }
+                best[candidate.id] = winner
             } else {
                 best[candidate.id] = candidate
             }

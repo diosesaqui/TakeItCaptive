@@ -37,6 +37,16 @@ final class HistoryViewModel: ObservableObject {
         hasLoaded = true
     }
 
+    /// "It came back": logs a return of a saved thought.
+    func markCameBack(_ record: ThoughtRecord) async {
+        do {
+            try await capture.markCameBack(thoughtID: record.id)
+            await load()
+        } catch {
+            errorMessage = String(localized: "That didn't save. Please try again.")
+        }
+    }
+
     /// Marks a thought overcome (stops its reminders) or moves it back.
     func setOvercome(_ record: ThoughtRecord, _ isOvercome: Bool) async {
         do {

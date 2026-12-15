@@ -6,9 +6,10 @@ import CaptiveCore
 /// ships in the app; the proxy holds it, adds the system prompt for the
 /// language, and rate-limits per device.
 ///
-/// Sends exactly three things: the thought, the language ("en"/"es") and an
-/// anonymous random device id (`AnonymousDeviceID`, for rate limiting only).
-/// Nothing else, ever: no topics, no settings, no history. The proxy stores
+/// Sends the thought, the language ("en"/"es"), an anonymous random device
+/// id (`AnonymousDeviceID`, for rate limiting only) and, for a sorted
+/// thought, its verdict ("god", "mine", "not_mine"). Nothing else, ever: no
+/// topics, no settings, no history. The proxy stores
 /// and logs no thought text.
 ///
 /// Gets back `{status:"ok", terrain, rebuke, declaration, reference}` or
@@ -60,6 +61,8 @@ struct ClaudeProxyAnswerProvider: AnswerProvider {
         let thought: String
         let language: String
         let deviceID: String
+        /// `VoiceVerdict.rawValue`; left out when the thought was not sorted.
+        let verdict: String?
     }
 
     struct ProxyResponse: Decodable {
@@ -88,7 +91,8 @@ struct ClaudeProxyAnswerProvider: AnswerProvider {
         urlRequest.httpBody = try JSONEncoder().encode(ProxyRequest(
             thought: String(thought.prefix(Self.maxThoughtLength)),
             language: request.language.rawValue,
-            deviceID: deviceID
+            deviceID: deviceID,
+            verdict: request.verdict?.rawValue
         ))
 
         let (data, response) = try await session.data(for: urlRequest)

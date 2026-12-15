@@ -53,13 +53,19 @@ public struct AnswerRequest: Equatable, Sendable {
     /// Library pairs shown in the last 14 days, skipped when the terrain has
     /// others.
     public let excludedPairIDs: Set<String>
+    /// Whose voice the user said the thought is, when they sorted it first.
+    /// The proxy writes for the verdict (no rebuke for God's voice or their
+    /// own); nil writes as before, for a lie.
+    public let verdict: VoiceVerdict?
 
     public init(thought: String, language: AppLanguage = .en,
-                preferredTerrains: [Terrain] = [], excludedPairIDs: Set<String> = []) {
+                preferredTerrains: [Terrain] = [], excludedPairIDs: Set<String> = [],
+                verdict: VoiceVerdict? = nil) {
         self.thought = thought
         self.language = language
         self.preferredTerrains = preferredTerrains
         self.excludedPairIDs = excludedPairIDs
+        self.verdict = verdict
     }
 }
 
@@ -123,12 +129,16 @@ public struct Answer: Equatable, Sendable {
     /// True when a written line failed the house rules or its verse was not
     /// found, and a reviewed line took its place.
     public let usedReviewedLines: Bool
+    /// Whose voice the user sorted the thought as, before this answer
+    /// showed. Nil for a thought that was not sorted (onboarding, older
+    /// builds). See `Answer.sorted(as:)`.
+    public var verdict: VoiceVerdict?
 
     public init(thought: String, terrain: Terrain, language: AppLanguage,
                 rebuke: String, declaration: String, reference: VerseReference,
                 verseText: String, referenceDisplay: String, translation: String,
                 source: AnswerSource, latencyMs: Int, pairID: String? = nil,
-                usedReviewedLines: Bool = false) {
+                usedReviewedLines: Bool = false, verdict: VoiceVerdict? = nil) {
         self.thought = thought
         self.terrain = terrain
         self.language = language
@@ -142,6 +152,7 @@ public struct Answer: Equatable, Sendable {
         self.latencyMs = latencyMs
         self.pairID = pairID
         self.usedReviewedLines = usedReviewedLines
+        self.verdict = verdict
     }
 }
 
@@ -192,13 +203,20 @@ public struct ThoughtRecord: Equatable, Hashable, Sendable, Identifiable {
     /// The first capture, made inside onboarding. It is free and does not
     /// count against the free allowance.
     public var isOnboardingCapture: Bool
+    /// Whose voice the user sorted it as. Nil on thoughts captured before
+    /// the sort step, and on the onboarding capture.
+    public var verdict: VoiceVerdict?
+    /// Each time the user marked "It came back", oldest first. The capture
+    /// itself is not a return. See `RecurrenceSummary`.
+    public var returnDates: [Date]
 
     public init(id: UUID = UUID(), text: String, topic: Topic? = nil, terrain: Terrain? = nil,
                 language: AppLanguage? = nil, rebuke: String = "", reference: VerseReference? = nil,
                 pairID: String = "", verseText: String, verseReference: String, translation: String,
                 declaration: String, createdAt: Date = Date(), timesSpoken: Int = 1,
                 lastSpokenAt: Date? = Date(), isOvercome: Bool = false,
-                overcomeAt: Date? = nil, isOnboardingCapture: Bool = false) {
+                overcomeAt: Date? = nil, isOnboardingCapture: Bool = false,
+                verdict: VoiceVerdict? = nil, returnDates: [Date] = []) {
         self.id = id
         self.text = text
         self.topic = topic
@@ -217,6 +235,8 @@ public struct ThoughtRecord: Equatable, Hashable, Sendable, Identifiable {
         self.isOvercome = isOvercome
         self.overcomeAt = overcomeAt
         self.isOnboardingCapture = isOnboardingCapture
+        self.verdict = verdict
+        self.returnDates = returnDates.sorted()
     }
 
     public init(answer: Answer, createdAt: Date = Date(), isOnboardingCapture: Bool = false) {
@@ -225,7 +245,13 @@ public struct ThoughtRecord: Equatable, Hashable, Sendable, Identifiable {
                   verseText: answer.verseText, verseReference: answer.referenceDisplay,
                   translation: answer.translation, declaration: answer.declaration,
                   createdAt: createdAt, timesSpoken: 1, lastSpokenAt: createdAt,
-                  isOnboardingCapture: isOnboardingCapture)
+                  isOnboardingCapture: isOnboardingCapture, verdict: answer.verdict)
+    }
+
+    /// How often this thought has come back, for "Came back 4 times, last 6
+    /// days ago" and the week-by-week bars.
+    public var recurrence: RecurrenceSummary {
+        RecurrenceSummary(returnDates: returnDates)
     }
 
     /// The terrain for analytics: the stored one, or a v1 topic's terrain.

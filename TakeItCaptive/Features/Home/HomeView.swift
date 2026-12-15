@@ -25,6 +25,7 @@ struct HomeView: View {
     init(env: AppEnvironment) {
         _model = StateObject(wrappedValue: HomeViewModel(
             capture: env.capture,
+            safety: env.safety,
             storage: env.storage,
             speech: env.speech
         ))
@@ -338,7 +339,15 @@ struct HomeView: View {
     private func submit() {
         fieldFocused = false
         Task { @MainActor in
-            guard let outcome = await model.submit() else { return }
+            guard let step = await model.submitForSort() else { return }
+            let outcome: CaptureOutcome
+            switch step {
+            case .sort(let thought, let method):
+                router.push(.sort(SortBox(thought: thought, inputMethod: method)))
+                return
+            case .outcome(let result):
+                outcome = result
+            }
             switch outcome {
             case .crisis:
                 router.showCrisis()

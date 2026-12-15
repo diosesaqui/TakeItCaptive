@@ -55,6 +55,10 @@ public protocol StorageService: Sendable {
     @discardableResult
     func recordSpoken(thoughtID: UUID, at date: Date) async throws -> ThoughtRecord
     func setOvercome(thoughtID: UUID, _ overcome: Bool, at date: Date) async throws
+    /// "It came back": appends `date` to the thought's `returnDates`.
+    /// Returns the update.
+    @discardableResult
+    func recordReturn(thoughtID: UUID, at date: Date) async throws -> ThoughtRecord
 }
 
 public extension StorageService {
