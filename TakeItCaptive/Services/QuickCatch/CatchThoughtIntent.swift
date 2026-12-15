@@ -6,7 +6,7 @@ import CaptiveCore
 /// Quick Catch Inbox without opening the app. Catching is free.
 struct CatchThoughtIntent: AppIntent {
     static let title: LocalizedStringResource = "Catch a thought"
-    static let description = IntentDescription("Catches a thought in a few seconds, so you can answer it later in Take It Captive.")
+    static let description: IntentDescription? = IntentDescription("Catches a thought in a few seconds, so you can answer it later in Take It Captive.")
     static let openAppWhenRun = false
 
     @Parameter(title: "Thought",
