@@ -317,7 +317,9 @@ struct OnboardingReminderScreen: View {
                 // keep the text as it is until then.
                 OnboardingTitle("The more you speak it, the more you beat it.")
                     .themeAppear(visible, delay: 0.2)
-                Text("Want us to send this verse back to you through the day?")
+                Text(model.previewsCheckIns
+                     ? String(localized: "Want a short check-in each morning and evening to guard your mind?")
+                     : String(localized: "Want us to send this verse back to you through the day?"))
                     .themeText(.body)
                     .foregroundStyle(Theme.Colors.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -357,7 +359,9 @@ struct OnboardingReminderScreen: View {
     private var schedule: some View {
         let times = model.reminderPreviewMinutes
         return VStack(alignment: .leading, spacing: Theme.Space.m) {
-            Text("\(times.count) times a day, more around \(model.resolvedHardestTime.reminderPhrase)")
+            Text(model.previewsCheckIns
+                 ? String(localized: "Guard the gate in the morning, review it at night")
+                 : String(localized: "\(times.count) times a day, more around \(model.resolvedHardestTime.reminderPhrase)"))
                 .themeText(.bodyEmphasis)
                 .foregroundStyle(Theme.Colors.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)

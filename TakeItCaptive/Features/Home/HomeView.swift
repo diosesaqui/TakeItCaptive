@@ -25,6 +25,7 @@ struct HomeView: View {
     init(env: AppEnvironment) {
         _model = StateObject(wrappedValue: HomeViewModel(
             capture: env.capture,
+            safety: env.safety,
             storage: env.storage,
             speech: env.speech
         ))
@@ -40,6 +41,18 @@ struct HomeView: View {
             CuedScroll(alignment: .center, spacing: 0, top: 0) {
                 VStack(spacing: 0) {
                     skyArea
+
+                    if let slot = model.suggestedCheckIn {
+                        checkInBanner(slot)
+                            .padding(.top, Theme.Space.l)
+                            .transition(.opacity)
+                    }
+
+                    if model.caughtCount > 0 {
+                        inboxBanner
+                            .padding(.top, Theme.Space.l)
+                            .transition(.opacity)
+                    }
 
                     VStack(alignment: .leading, spacing: Theme.Space.l) {
                         Text("What thought is trying to take ground?")
@@ -101,7 +114,11 @@ struct HomeView: View {
             appeared = true
             isOnScreen = true
             model.refreshSky()
+            model.refreshInbox()
             Task { @MainActor in await model.refreshCounter() }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .quickCatchDidChange)) { _ in
+            model.refreshInbox()
         }
         .onReceive(NotificationCenter.default.publisher(for: .thoughtsDidChange)) { _ in
             Task { @MainActor in await model.refreshCounter() }
@@ -113,7 +130,10 @@ struct HomeView: View {
             }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { model.refreshSky() }
+            if phase == .active {
+                model.refreshSky()
+                model.refreshInbox()
+            }
         }
         // "Clear for 14 hours" counts down, and the sky darkens on schedule,
         // while Home stays open.
@@ -207,6 +227,64 @@ struct HomeView: View {
         fieldFocused = false
         model.stopDictation()
         router.startStorm(StormLaunch(kind: .lastStorm, entry: .home))
+    }
+
+    // MARK: - Quick Catch
+
+    /// "Guard the gate" in the morning, "Review the gate" in the evening.
+    private func checkInBanner(_ slot: CheckInSlot) -> some View {
+        Button {
+            router.push(.checkIn(slot))
+        } label: {
+            HStack(spacing: Theme.Space.s) {
+                Image(systemName: slot == .morning ? "sunrise.fill" : "moon.stars.fill")
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(Theme.Colors.goldText)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(slot == .morning ? String(localized: "Guard the gate") : String(localized: "Review the gate"))
+                        .themeText(.bodyEmphasis)
+                        .foregroundColor(Theme.Colors.textPrimary)
+                    Text(slot == .morning ? String(localized: "Morning check-in, 30 seconds")
+                                          : String(localized: "Evening check-in, 60 seconds"))
+                        .themeText(.caption)
+                        .foregroundColor(Theme.Colors.textSecondary)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundColor(Theme.Colors.muted)
+                    .accessibilityHidden(true)
+            }
+            .padding(Theme.Space.m)
+            .premiumGlass(cornerRadius: Theme.Radius.medium, interactive: true)
+        }
+        .buttonStyle(GoldPressStyle(scale: 0.98, haptic: .selection))
+    }
+
+    /// "3 caught, waiting": opens the Inbox.
+    private var inboxBanner: some View {
+        Button {
+            router.push(.inbox)
+        } label: {
+            HStack(spacing: Theme.Space.s) {
+                Image(systemName: "tray.full.fill")
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(Theme.Colors.goldText)
+                    .accessibilityHidden(true)
+                Text("\(model.caughtCount) caught, waiting to be answered")
+                    .themeText(.bodyEmphasis)
+                    .foregroundColor(Theme.Colors.textPrimary)
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundColor(Theme.Colors.muted)
+                    .accessibilityHidden(true)
+            }
+            .padding(Theme.Space.m)
+            .premiumGlass(cornerRadius: Theme.Radius.medium, interactive: true)
+        }
+        .buttonStyle(GoldPressStyle(scale: 0.98, haptic: .selection))
     }
 
     // MARK: - Counter
@@ -338,7 +416,15 @@ struct HomeView: View {
     private func submit() {
         fieldFocused = false
         Task { @MainActor in
-            guard let outcome = await model.submit() else { return }
+            guard let step = await model.submitForSort() else { return }
+            let outcome: CaptureOutcome
+            switch step {
+            case .sort(let thought, let method):
+                router.push(.sort(SortBox(thought: thought, inputMethod: method)))
+                return
+            case .outcome(let result):
+                outcome = result
+            }
             switch outcome {
             case .crisis:
                 router.showCrisis()

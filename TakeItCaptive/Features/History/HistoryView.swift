@@ -107,10 +107,28 @@ struct HistoryView: View {
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
             overcomeButton(record)
         }
+        .swipeActions(edge: .leading, allowsFullSwipe: true) {
+            if !record.isOvercome {
+                cameBackButton(record)
+            }
+        }
         .contextMenu {
+            if !record.isOvercome {
+                cameBackButton(record)
+            }
             overcomeButton(record)
         }
-        .accessibilityHint("Double tap to speak it again.")
+        .accessibilityHint("Double tap to speak it again. Swipe right if it came back.")
+    }
+
+    private func cameBackButton(_ record: ThoughtRecord) -> some View {
+        Button {
+            Haptics.selection()
+            Task { @MainActor in await model.markCameBack(record) }
+        } label: {
+            Label("It came back", systemImage: "arrow.counterclockwise")
+        }
+        .tint(Theme.Colors.cloud)
     }
 
     @ViewBuilder
@@ -252,6 +270,8 @@ private struct HistoryCard: View {
                     }
             }
             .padding(.top, Theme.Space.xxs)
+
+            RecurrenceSummaryView(summary: record.recurrence)
         }
         .padding(Theme.Space.card)
         .frame(maxWidth: .infinity, alignment: .leading)

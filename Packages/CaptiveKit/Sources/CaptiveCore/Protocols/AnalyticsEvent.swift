@@ -63,6 +63,19 @@ public enum AnalyticsEvent: Equatable, Sendable {
     case stormLost(strikes: Int, strikesNeeded: Int)
     case widgetTapped(sky: String)
     case stormNotificationOpened(kind: String)
+    // Discernment
+    /// A thought sorted before its answer ("Whose voice is this?").
+    /// `terrain` is nil when no answer followed (paywall, decline).
+    case thoughtSorted(verdict: VoiceVerdict, testsOpened: Bool, terrain: Terrain?)
+    /// "It came back" tapped on a saved thought.
+    case thoughtRecurred(terrain: Terrain?, timesReturned: Int)
+    /// A thought caught for later (Quick Catch). Never its text.
+    case thoughtCaught(entry: CatchEntry)
+    /// A check-in screen opened (from its notification or Home).
+    case checkinStarted(slot: CheckInSlot)
+    /// A check-in finished. `itemsAnswered`: catches answered or let go, and
+    /// thoughts marked "It came back", during it.
+    case checkinCompleted(slot: CheckInSlot, itemsAnswered: Int)
 
     public enum SubscriptionEventKind: String, Sendable {
         case trialStarted = "trial_started"
@@ -109,6 +122,11 @@ public enum AnalyticsEvent: Equatable, Sendable {
         case .stormLost: return "storm_lost"
         case .widgetTapped: return "widget_tapped"
         case .stormNotificationOpened: return "storm_notification_opened"
+        case .thoughtSorted: return "thought_sorted"
+        case .thoughtRecurred: return "thought_recurred"
+        case .thoughtCaught: return "thought_caught"
+        case .checkinStarted: return "checkin_started"
+        case .checkinCompleted: return "checkin_completed"
         }
     }
 
@@ -181,6 +199,20 @@ public enum AnalyticsEvent: Equatable, Sendable {
             return ["sky": sky]
         case let .stormNotificationOpened(kind):
             return ["kind": kind]
+        case let .thoughtSorted(verdict, testsOpened, terrain):
+            var p = ["verdict": verdict.rawValue, "tests_opened": String(testsOpened)]
+            if let terrain { p["terrain"] = terrain.rawValue }
+            return p
+        case let .thoughtRecurred(terrain, timesReturned):
+            var p = ["times_returned": String(timesReturned)]
+            if let terrain { p["terrain"] = terrain.rawValue }
+            return p
+        case let .thoughtCaught(entry):
+            return ["entry": entry.rawValue]
+        case let .checkinStarted(slot):
+            return ["slot": slot.rawValue]
+        case let .checkinCompleted(slot, itemsAnswered):
+            return ["slot": slot.rawValue, "items_answered": String(itemsAnswered)]
         }
     }
 }

@@ -1,27 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "“%@”" : {
-      "comment" : "A thought in quotation marks",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“%@”"
-          }
-        }
-      }
-    },
-    "“It is written.”" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“Escrito está.”"
-          }
-        }
-      }
-    },
     "%@ every %lld days to start" : {
       "localizations" : {
         "en" : {
@@ -542,6 +521,46 @@
         }
       }
     },
+    "%lld caught, waiting to be answered" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld caught, waiting to be answered"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld caught, waiting to be answered"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld atrapado, esperando respuesta"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld atrapados, esperando respuesta"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld days a year" : {
       "localizations" : {
         "en" : {
@@ -993,6 +1012,16 @@
         }
       }
     },
+    "A lie. It comes to steal, kill or destroy." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una mentira. Viene a robar, matar y destruir."
+          }
+        }
+      }
+    },
     "A lower price for your first year" : {
       "localizations" : {
         "es" : {
@@ -1009,6 +1038,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Una mente que no se renueva sigue dándole la razón"
+          }
+        }
+      }
+    },
+    "A morning and an evening check-in. Turn them off to get speak it again reminders through the day instead." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una revisión en la mañana y otra en la noche. Desactívalas para recibir en su lugar recordatorios para decirlo otra vez durante el día."
+          }
+        }
+      }
+    },
+    "A real feeling or worry to bring to Him." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un sentimiento o una preocupación real para llevarle a Él."
           }
         }
       }
@@ -1110,6 +1159,16 @@
         }
       }
     },
+    "Answer it now" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Respóndele ahora"
+          }
+        }
+      }
+    },
     "Answer it with what God says." : {
       "localizations" : {
         "es" : {
@@ -1126,6 +1185,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Respóndelo."
+          }
+        }
+      }
+    },
+    "Answer what you caught today and mark what came back. 60 seconds." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Responde lo que atrapaste hoy y marca lo que volvió. 60 segundos."
           }
         }
       }
@@ -1181,6 +1250,16 @@
         }
       }
     },
+    "BEAT IT" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VÉNCELO"
+          }
+        }
+      }
+    },
     "Back home" : {
       "localizations" : {
         "es" : {
@@ -1207,16 +1286,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Véncelo"
-          }
-        }
-      }
-    },
-    "BEAT IT" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "VÉNCELO"
           }
         }
       }
@@ -1271,6 +1340,16 @@
         }
       }
     },
+    "CAUGHT TODAY" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ATRAPADO HOY"
+          }
+        }
+      }
+    },
     "Call 911 in an emergency" : {
       "localizations" : {
         "es" : {
@@ -1321,12 +1400,112 @@
         }
       }
     },
+    "Came back %lld times" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Came back once"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Came back %lld times"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Volvió una vez"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Volvió %lld veces"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Cancel anytime." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancela cuando quieras."
+          }
+        }
+      }
+    },
+    "Catch a thought" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atrapa un pensamiento"
+          }
+        }
+      }
+    },
+    "Catch it" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atrápalo"
+          }
+        }
+      }
+    },
+    "Catches a thought in a few seconds, so you can answer it later in Take It Captive." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atrapa un pensamiento en pocos segundos para que le respondas después en Take It Captive."
+          }
+        }
+      }
+    },
+    "Caught." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atrapado."
+          }
+        }
+      }
+    },
+    "Caught. Answer it at your next check-in." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atrapado. Respóndele en tu próxima revisión."
+          }
+        }
+      }
+    },
+    "Caught. Answer it tonight, or now from your Inbox." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atrapado. Respóndele esta noche o ahora desde tu bandeja."
           }
         }
       }
@@ -1466,16 +1645,6 @@
         }
       }
     },
-    "Day and night" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Día y noche"
-          }
-        }
-      }
-    },
     "DAYS A YEAR" : {
       "localizations" : {
         "es" : {
@@ -1486,24 +1655,22 @@
         }
       }
     },
-    "declaration spoken" : {
-      "comment" : "Line under the big counter when it reads 1. The number is above it, so this leaves the number out.",
+    "DID ANY COME BACK?" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "declaración pronunciada"
+            "value" : "¿VOLVIÓ ALGUNO?"
           }
         }
       }
     },
-    "declarations spoken" : {
-      "comment" : "Line under the big counter when it reads anything but 1. The number is above it, so this leaves the number out.",
+    "Day and night" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "declaraciones pronunciadas"
+            "value" : "Día y noche"
           }
         }
       }
@@ -1550,6 +1717,26 @@
         }
       }
     },
+    "Does it sound like the Shepherd?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Suena como el Pastor?"
+          }
+        }
+      }
+    },
+    "Does it steal, kill or destroy, or bring life?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Roba, mata o destruye, o trae vida?"
+          }
+        }
+      }
+    },
     "Done" : {
       "localizations" : {
         "es" : {
@@ -1580,12 +1767,22 @@
         }
       }
     },
-    "Double tap to speak it again." : {
+    "Double tap to sort and answer it." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toca dos veces para decirlo otra vez."
+            "value" : "Toca dos veces para probarlo y responderle."
+          }
+        }
+      }
+    },
+    "Double tap to speak it again. Swipe right if it came back." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca dos veces para decirlo otra vez. Desliza a la derecha si volvió."
           }
         }
       }
@@ -1600,12 +1797,32 @@
         }
       }
     },
+    "EVENING CHECK-IN" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "REVISIÓN DE LA NOCHE"
+          }
+        }
+      }
+    },
     "Edit it to say it your way, then tap Answer it." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Edítalo para decirlo a tu manera y luego toca Respóndelo."
+          }
+        }
+      }
+    },
+    "Evening check-in, 60 seconds" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisión de la noche, 60 segundos"
           }
         }
       }
@@ -1698,6 +1915,16 @@
         }
       }
     },
+    "Fear never had a right to your peace." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El miedo nunca tuvo derecho a tu paz."
+          }
+        }
+      }
+    },
     "Fear of the future" : {
       "comment" : "Onboarding topic chip",
       "localizations" : {
@@ -1779,17 +2006,6 @@
         }
       }
     },
-    "friend" : {
-      "comment" : "Echoed as the answer when no name was typed",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sin nombre"
-          }
-        }
-      }
-    },
     "Full voice" : {
       "comment" : "Loudness band shown on a strike.",
       "localizations" : {
@@ -1821,12 +2037,72 @@
         }
       }
     },
+    "Gets the answer written for this choice." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trae la respuesta escrita para esta elección."
+          }
+        }
+      }
+    },
     "God could never use someone like me." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dios nunca podría usar a alguien como yo."
+          }
+        }
+      }
+    },
+    "God's voice" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La voz de Dios"
+          }
+        }
+      }
+    },
+    "Guard the gate" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda la puerta"
+          }
+        }
+      }
+    },
+    "Guard the gate in the morning, review it at night" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda la puerta en la mañana, revísala en la noche"
+          }
+        }
+      }
+    },
+    "HIS PROMISES" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SUS PROMESAS"
+          }
+        }
+      }
+    },
+    "HOURS A DAY" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HORAS AL DÍA"
           }
         }
       }
@@ -1912,16 +2188,6 @@
         }
       }
     },
-    "HIS PROMISES" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SUS PROMESAS"
-          }
-        }
-      }
-    },
     "History" : {
       "localizations" : {
         "es" : {
@@ -1998,16 +2264,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mantén presionado y di la respuesta en voz alta."
-          }
-        }
-      }
-    },
-    "HOURS A DAY" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "HORAS AL DÍA"
           }
         }
       }
@@ -2133,6 +2389,16 @@
         }
       }
     },
+    "IT IS WRITTEN" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ESCRITO ESTÁ"
+          }
+        }
+      }
+    },
     "In the middle of everything else. It doesn't get the last word." : {
       "localizations" : {
         "es" : {
@@ -2163,6 +2429,36 @@
         }
       }
     },
+    "Inbox" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bandeja"
+          }
+        }
+      }
+    },
+    "Is it true by God's Word?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Es verdad según la Palabra de Dios?"
+          }
+        }
+      }
+    },
+    "It came back" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volvió"
+          }
+        }
+      }
+    },
     "It is written" : {
       "localizations" : {
         "es" : {
@@ -2173,12 +2469,12 @@
         }
       }
     },
-    "IT IS WRITTEN" : {
+    "It waits in your Inbox. Answer it at your next check-in. Catching is always free." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ESCRITO ESTÁ"
+            "value" : "Espera en tu bandeja. Respóndele en tu próxima revisión. Atrapar siempre es gratis."
           }
         }
       }
@@ -2189,6 +2485,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Es un nuevo día. Elige tu tormenta y háblale."
+          }
+        }
+      }
+    },
+    "It's in your Inbox. It doesn't get to run your day." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Está en tu bandeja. No va a dirigir tu día."
+          }
+        }
+      }
+    },
+    "It's taking time that was meant for peace." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te está quitando tiempo que era para la paz."
           }
         }
       }
@@ -2253,16 +2569,6 @@
         }
       }
     },
-    "keeps agreeing with the lie." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "sigue dándole la razón a la mentira."
-          }
-        }
-      }
-    },
     "Language" : {
       "localizations" : {
         "es" : {
@@ -2303,12 +2609,32 @@
         }
       }
     },
+    "Let it go" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déjalo ir"
+          }
+        }
+      }
+    },
     "Let's answer one" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Respondamos uno"
+          }
+        }
+      }
+    },
+    "Lets Take It Captive send your check-ins and reminders." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite que Take It Captive te envíe tus revisiones y recordatorios."
           }
         }
       }
@@ -2369,6 +2695,36 @@
         }
       }
     },
+    "Logs that this thought showed up again, so you can watch it lose ground." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anota que este pensamiento volvió, para que lo veas perder terreno."
+          }
+        }
+      }
+    },
+    "Losing ground" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perdiendo terreno"
+          }
+        }
+      }
+    },
+    "MORNING CHECK-IN" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "REVISIÓN DE LA MAÑANA"
+          }
+        }
+      }
+    },
     "Mark overcome" : {
       "localizations" : {
         "es" : {
@@ -2379,12 +2735,32 @@
         }
       }
     },
+    "Marked" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anotado"
+          }
+        }
+      }
+    },
     "Marked overcome" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Marcado como vencido"
+          }
+        }
+      }
+    },
+    "Marked. Now answer it again." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anotado. Ahora respóndele otra vez."
           }
         }
       }
@@ -2420,6 +2796,26 @@
         }
       }
     },
+    "Morning and evening check-ins" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisiones de la mañana y de la noche"
+          }
+        }
+      }
+    },
+    "Morning check-in, 30 seconds" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisión de la mañana, 30 segundos"
+          }
+        }
+      }
+    },
     "Most of the day" : {
       "localizations" : {
         "es" : {
@@ -2436,6 +2832,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Regresar a activos"
+          }
+        }
+      }
+    },
+    "My own" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mi propia voz"
           }
         }
       }
@@ -2541,6 +2947,16 @@
         }
       }
     },
+    "Not mine" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No es mía"
+          }
+        }
+      }
+    },
     "Not now" : {
       "localizations" : {
         "es" : {
@@ -2567,6 +2983,66 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se guardó"
+          }
+        }
+      }
+    },
+    "Not sure? Test it" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Dudas? Pruébalo"
+          }
+        }
+      }
+    },
+    "Not yours. Answer it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No es tuyo. Respóndele."
+          }
+        }
+      }
+    },
+    "Nothing caught today and still waiting." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoy no hay nada atrapado en espera."
+          }
+        }
+      }
+    },
+    "Nothing waiting. Catch a thought from the widget, the Control Center or Siri, and it lands here." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay nada en espera. Atrapa un pensamiento desde el widget, el Centro de control o Siri, y llegará aquí."
+          }
+        }
+      }
+    },
+    "Nothing was caught. Try again when the thought comes." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se atrapó nada. Inténtalo de nuevo cuando llegue el pensamiento."
+          }
+        }
+      }
+    },
+    "Notifications" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notificaciones"
           }
         }
       }
@@ -2611,16 +3087,6 @@
         }
       }
     },
-    "One plan. Everything included." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un solo plan. Todo incluido."
-          }
-        }
-      }
-    },
     "ONE TIME ONLY" : {
       "localizations" : {
         "es" : {
@@ -2631,32 +3097,32 @@
         }
       }
     },
+    "Off sends speak it again reminders through the day instead." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si está desactivado, recibirás recordatorios para decirlo otra vez durante el día."
+          }
+        }
+      }
+    },
+    "One plan. Everything included." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un solo plan. Todo incluido."
+          }
+        }
+      }
+    },
     "Open Settings" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir Configuración"
-          }
-        }
-      }
-    },
-    "Opens in Safari." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se abre en Safari."
-          }
-        }
-      }
-    },
-    "Opens iOS Settings, where you can choose the app's language." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abre la Configuración de iOS, donde puedes elegir el idioma de la app."
           }
         }
       }
@@ -2677,6 +3143,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abre SpeakLife, o su página en el App Store si no está instalada."
+          }
+        }
+      }
+    },
+    "Opens iOS Settings, where you can choose the app's language." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre la Configuración de iOS, donde puedes elegir el idioma de la app."
+          }
+        }
+      }
+    },
+    "Opens in Safari." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se abre en Safari."
           }
         }
       }
@@ -2718,16 +3204,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pensar de más"
-          }
-        }
-      }
-    },
-    "per year" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "al año"
           }
         }
       }
@@ -2788,6 +3264,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compras restauradas"
+          }
+        }
+      }
+    },
+    "QUICK CATCH" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CAPTURA RÁPIDA"
           }
         }
       }
@@ -2883,6 +3369,16 @@
         }
       }
     },
+    "Review the gate" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisa la puerta"
+          }
+        }
+      }
+    },
     "Reviewing your responses" : {
       "localizations" : {
         "es" : {
@@ -2949,16 +3445,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Puntos: %lld"
-          }
-        }
-      }
-    },
-    "Sends your verse and declaration back to you through the day." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Te envía tu versículo y tu declaración a lo largo del día."
           }
         }
       }
@@ -3034,6 +3520,16 @@
         }
       }
     },
+    "Shows three questions from Scripture to test the thought." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muestra tres preguntas de la Escritura para probar el pensamiento."
+          }
+        }
+      }
+    },
     "Shows ways to talk to someone right now." : {
       "localizations" : {
         "es" : {
@@ -3100,16 +3596,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dilo otra vez"
-          }
-        }
-      }
-    },
-    "Speak it again reminders" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recordatorios para decirlo otra vez"
           }
         }
       }
@@ -3360,6 +3846,107 @@
         }
       }
     },
+    "TEST IT" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PRUÉBALO"
+          }
+        }
+      }
+    },
+    "THE BAD NEWS" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LA MALA NOTICIA"
+          }
+        }
+      }
+    },
+    "THE GOOD NEWS" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LA BUENA NOTICIA"
+          }
+        }
+      }
+    },
+    "THE THOUGHT" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EL PENSAMIENTO"
+          }
+        }
+      }
+    },
+    "THOUGHTS TAKEN CAPTIVE" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PENSAMIENTOS LLEVADOS CAUTIVOS"
+          }
+        }
+      }
+    },
+    "THREE TESTS" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TRES PRUEBAS"
+          }
+        }
+      }
+    },
+    "TODAY'S DECLARATION" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LA DECLARACIÓN DE HOY"
+          }
+        }
+      }
+    },
+    "Take It Captive" : {
+      "comment" : "The app's name",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cautivo"
+          }
+        }
+      }
+    },
+    "Take It Captive Premium is active on this device." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cautivo Premium está activo en este dispositivo."
+          }
+        }
+      }
+    },
+    "Take It Captive is not a substitute for professional care." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cautivo no sustituye la atención profesional."
+          }
+        }
+      }
+    },
     "Take every thought captive" : {
       "localizations" : {
         "es" : {
@@ -3380,33 +3967,12 @@
         }
       }
     },
-    "Take It Captive" : {
-      "comment" : "The app's name",
+    "Take it captive, and you take those days back." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cautivo"
-          }
-        }
-      }
-    },
-    "Take It Captive is not a substitute for professional care." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cautivo no sustituye la atención profesional."
-          }
-        }
-      }
-    },
-    "Take It Captive Premium is active on this device." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cautivo Premium está activo en este dispositivo."
+            "value" : "Llévalo cautivo y recuperas esos días."
           }
         }
       }
@@ -3541,6 +4107,16 @@
         }
       }
     },
+    "That's %@ days a year handed to fear." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son %@ días al año entregados al miedo."
+          }
+        }
+      }
+    },
     "That's a lot to carry. You won't carry it alone." : {
       "localizations" : {
         "es" : {
@@ -3571,26 +4147,6 @@
         }
       }
     },
-    "THE BAD NEWS" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LA MALA NOTICIA"
-          }
-        }
-      }
-    },
-    "THE GOOD NEWS" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LA BUENA NOTICIA"
-          }
-        }
-      }
-    },
     "The method" : {
       "localizations" : {
         "es" : {
@@ -3607,16 +4163,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El micrófono no está disponible ahora. Toca Declarar para golpear."
-          }
-        }
-      }
-    },
-    "the middle of your day" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "a mitad del día"
           }
         }
       }
@@ -3781,32 +4327,12 @@
         }
       }
     },
-    "THE THOUGHT" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "EL PENSAMIENTO"
-          }
-        }
-      }
-    },
     "The thought: %@. Jesus answered: %@ %@." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "El pensamiento: %1$@. Jesús respondió: %2$@ %3$@."
-          }
-        }
-      }
-    },
-    "the times it hits hardest" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "cuando más te golpea"
           }
         }
       }
@@ -3881,12 +4407,12 @@
         }
       }
     },
-    "THOUGHTS TAKEN CAPTIVE" : {
+    "Thought" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PENSAMIENTOS LLEVADOS CAUTIVOS"
+            "value" : "Pensamiento"
           }
         }
       }
@@ -3961,6 +4487,16 @@
         }
       }
     },
+    "True, full of life, and it sounds like the Shepherd." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es verdad, está llena de vida y suena como el Pastor."
+          }
+        }
+      }
+    },
     "Try again" : {
       "localizations" : {
         "es" : {
@@ -4031,12 +4567,52 @@
         }
       }
     },
+    "WHAT FEAR IS TAKING" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LO QUE EL MIEDO TE QUITA"
+          }
+        }
+      }
+    },
+    "WHAT YOU TAKE BACK" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LO QUE RECUPERAS"
+          }
+        }
+      }
+    },
+    "WHY IT HAPPENS" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "POR QUÉ PASA"
+          }
+        }
+      }
+    },
     "Want a full morning routine of declarations? Get SpeakLife." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿Quieres una rutina completa de declaraciones cada mañana? Descarga SpeakLife."
+          }
+        }
+      }
+    },
+    "Want a short check-in each morning and evening to guard your mind?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Quieres una revisión corta cada mañana y cada noche para guardar tu mente?"
           }
         }
       }
@@ -4141,16 +4717,6 @@
         }
       }
     },
-    "WHAT FEAR IS TAKING" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LO QUE EL MIEDO TE QUITA"
-          }
-        }
-      }
-    },
     "What if everything falls apart?" : {
       "localizations" : {
         "es" : {
@@ -4181,6 +4747,16 @@
         }
       }
     },
+    "What thought is trying to get in?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué pensamiento está intentando entrar?"
+          }
+        }
+      }
+    },
     "What thought is trying to take ground?" : {
       "localizations" : {
         "es" : {
@@ -4201,12 +4777,22 @@
         }
       }
     },
-    "WHAT YOU TAKE BACK" : {
+    "What's trying to get in today?" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LO QUE RECUPERAS"
+            "value" : "¿Qué está intentando entrar hoy?"
+          }
+        }
+      }
+    },
+    "What's trying to get in today? 30 seconds." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué está intentando entrar hoy? 30 segundos."
           }
         }
       }
@@ -4241,6 +4827,16 @@
         }
       }
     },
+    "Whose voice is this?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿De quién es esta voz?"
+          }
+        }
+      }
+    },
     "Why does this happen?" : {
       "localizations" : {
         "es" : {
@@ -4261,22 +4857,22 @@
         }
       }
     },
-    "WHY IT HAPPENS" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "POR QUÉ PASA"
-          }
-        }
-      }
-    },
     "Writes a rebuke, a verse and a declaration that answer your thought." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escribe una reprensión, un versículo y una declaración que responden a tu pensamiento."
+          }
+        }
+      }
+    },
+    "YOUR TURN" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TU TURNO"
           }
         }
       }
@@ -4351,6 +4947,26 @@
         }
       }
     },
+    "You don't have to carry this alone. Call or text 988, the Suicide and Crisis Lifeline. In an emergency, call 911." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No tienes que cargar con esto a solas. Llama o envía un mensaje al 988, la Línea de Prevención del Suicidio y Crisis. Si es una emergencia, llama al 911."
+          }
+        }
+      }
+    },
+    "You heard His voice. Here's a verse to act on." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escuchaste Su voz. Aquí tienes un versículo para ponerlo en práctica."
+          }
+        }
+      }
+    },
     "You're hungry and alone out here. If You really are the Son of God, take care of Yourself. Turn these stones into bread." : {
       "localizations" : {
         "es" : {
@@ -4377,16 +4993,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No te pasa solo a ti. Y tiene respuesta."
-          }
-        }
-      }
-    },
-    "your evenings" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "por las noches"
           }
         }
       }
@@ -4431,12 +5037,12 @@
         }
       }
     },
-    "your mornings" : {
+    "Your own thought. Bring it to Him and stand on this." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "por las mañanas"
+            "value" : "Es tu propio pensamiento. Llévaselo a Él y afírmate en esto."
           }
         }
       }
@@ -4501,52 +5107,166 @@
         }
       }
     },
-    "YOUR TURN" : {
+    "declaration spoken" : {
+      "comment" : "Line under the big counter when it reads 1. The number is above it, so this leaves the number out.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "TU TURNO"
+            "value" : "declaración pronunciada"
           }
         }
       }
     },
-    "It's taking time that was meant for peace." : {
+    "declarations spoken" : {
+      "comment" : "Line under the big counter when it reads anything but 1. The number is above it, so this leaves the number out.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Te está quitando tiempo que era para la paz."
+            "value" : "declaraciones pronunciadas"
           }
         }
       }
     },
-    "That's %@ days a year handed to fear." : {
+    "friend" : {
+      "comment" : "Echoed as the answer when no name was typed",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Son %@ días al año entregados al miedo."
+            "value" : "Sin nombre"
           }
         }
       }
     },
-    "Fear never had a right to your peace." : {
+    "keeps agreeing with the lie." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El miedo nunca tuvo derecho a tu paz."
+            "value" : "sigue dándole la razón a la mentira."
           }
         }
       }
     },
-    "Take it captive, and you take those days back." : {
+    "last %lld days ago" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "last yesterday"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "last %lld days ago"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "la última, ayer"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "la última hace %lld días"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "last today" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Llévalo cautivo y recuperas esos días."
+            "value" : "la última, hoy"
+          }
+        }
+      }
+    },
+    "per year" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "al año"
+          }
+        }
+      }
+    },
+    "the middle of your day" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "a mitad del día"
+          }
+        }
+      }
+    },
+    "the times it hits hardest" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cuando más te golpea"
+          }
+        }
+      }
+    },
+    "your evenings" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "por las noches"
+          }
+        }
+      }
+    },
+    "your mornings" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "por las mañanas"
+          }
+        }
+      }
+    },
+    "“%@”" : {
+      "comment" : "A thought in quotation marks",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”"
+          }
+        }
+      }
+    },
+    "“It is written.”" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Escrito está.”"
           }
         }
       }

@@ -246,8 +246,18 @@ final class OnboardingViewModel: ObservableObject {
     /// already saved, so the slots lean toward it. Minutes after midnight.
     var reminderPreviewMinutes: [Int] {
         var settings = env?.settings.settings ?? UserSettings()
+        // Check-ins (on by default) replace the speak-it-again reminders.
+        if settings.checkInsEnabled {
+            return CheckInSlot.allCases.map { CheckInPlanner.minutes(for: $0, settings: settings) }
+        }
         settings.hardestHour = resolvedHardestTime.hour
         return ReminderPlanner.dailySlotMinutes(for: settings).map { $0 % 1440 }
+    }
+
+    /// True when "Yes" turns on the morning and evening check-ins rather
+    /// than speak-it-again reminders.
+    var previewsCheckIns: Bool {
+        env?.settings.settings.checkInsEnabled ?? true
     }
 
     // MARK: Navigation

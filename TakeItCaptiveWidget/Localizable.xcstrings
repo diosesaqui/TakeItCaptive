@@ -160,6 +160,96 @@
         }
       },
       "comment": "Widget description in the widget gallery."
+    },
+    "Quick Catch": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captura rápida"
+          }
+        }
+      }
+    },
+    "Catch a thought in seconds. Answer it later.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atrapa un pensamiento en segundos. Respóndele después."
+          }
+        }
+      }
+    },
+    "Catch a thought": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atrapa un pensamiento"
+          }
+        }
+      }
+    },
+    "%lld waiting": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld waiting"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld waiting"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld en espera"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld en espera"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Answer it later": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respóndele después"
+          }
+        }
+      }
+    },
+    "Opens Quick Catch so you can catch a thought in seconds.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre Captura rápida para que atrapes un pensamiento en segundos."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

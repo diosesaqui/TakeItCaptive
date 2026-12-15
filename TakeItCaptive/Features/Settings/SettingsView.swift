@@ -118,7 +118,9 @@ private struct SettingsScreen: View {
 
     private var remindersSection: some View {
         SettingsSection(String(localized: "Reminders"),
-                        footer: String(localized: "The more you speak it, the more you beat it. Mark a thought Overcome to stop its reminders.")) {
+                        footer: model.remindersEnabled && model.checkInsEnabled
+                            ? String(localized: "A morning and an evening check-in. Turn them off to get speak it again reminders through the day instead.")
+                            : String(localized: "The more you speak it, the more you beat it. Mark a thought Overcome to stop its reminders.")) {
             Toggle(isOn: Binding(
                 get: { model.remindersEnabled },
                 set: { newValue in
@@ -126,7 +128,7 @@ private struct SettingsScreen: View {
                     model.setRemindersEnabled(newValue)
                 }
             )) {
-                SettingsRow(title: String(localized: "Speak it again reminders"),
+                SettingsRow(title: String(localized: "Notifications"),
                             systemImage: "bell",
                             accessory: .hidden,
                             insets: false)
@@ -135,16 +137,41 @@ private struct SettingsScreen: View {
             .tint(Theme.Colors.gold)
             .padding(.horizontal, Theme.Space.m)
             .frame(minHeight: Theme.Space.control)
-            .accessibilityHint("Sends your verse and declaration back to you through the day.")
+            .accessibilityHint("Lets Take It Captive send your check-ins and reminders.")
 
             if model.remindersEnabled {
                 SettingsDivider()
-                hardestHourRow
-                SettingsDivider()
-                remindersPerDayRow
+                checkInsRow
+                if !model.checkInsEnabled {
+                    SettingsDivider()
+                    hardestHourRow
+                    SettingsDivider()
+                    remindersPerDayRow
+                }
             }
         }
         .animation(Theme.Motion.select, value: model.remindersEnabled)
+        .animation(Theme.Motion.select, value: model.checkInsEnabled)
+    }
+
+    private var checkInsRow: some View {
+        Toggle(isOn: Binding(
+            get: { model.checkInsEnabled },
+            set: { newValue in
+                Haptics.selection()
+                model.setCheckInsEnabled(newValue)
+            }
+        )) {
+            SettingsRow(title: String(localized: "Morning and evening check-ins"),
+                        systemImage: "sun.horizon",
+                        accessory: .hidden,
+                        insets: false)
+        }
+        .toggleStyle(.switch)
+        .tint(Theme.Colors.gold)
+        .padding(.horizontal, Theme.Space.m)
+        .frame(minHeight: Theme.Space.control)
+        .accessibilityHint("Off sends speak it again reminders through the day instead.")
     }
 
     private var hardestHourRow: some View {

@@ -30,6 +30,16 @@ names. `AnalyticsEventTests` pins them; renaming one breaks a funnel.
 | `declaration_spoken` | A declaration held and spoken (first time or again) | `terrain`, `hold_duration_ms` |
 | `safety_screen_shown` | The crisis screen | |
 
+## Discernment (Whose voice is this? and It came back)
+
+| Event | When | Properties |
+|---|---|---|
+| `thought_sorted` | A thought sorted before its answer, once per submit that passed the crisis check | `verdict` (god / mine / not_mine), `tests_opened`, `terrain` (only when an answer followed) |
+| `thought_recurred` | "It came back" tapped on a saved thought | `terrain`, `times_returned` |
+| `checkin_started` | A morning or evening check-in opened (notification or Home) | `slot` (morning / evening) |
+| `checkin_completed` | Done on a check-in | `slot`, `items_answered` (catches made in the morning; in the evening, came-backs marked plus today's catches answered or let go) |
+| `thought_caught` | A thought caught for later (Quick Catch) | `entry` (app / widget / control / shortcut / checkin). `shortcut` is Siri, the Shortcuts app or the Action button; catches made with the app closed are sent on the next open |
+
 ## Paywall and purchase
 
 | Event | When | Properties |

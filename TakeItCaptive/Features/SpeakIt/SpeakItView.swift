@@ -75,6 +75,11 @@ struct SpeakItView: View {
                               declaration: model.declaration,
                               showsVerse: model.rebuke.isEmpty,
                               appeared: appeared)
+
+            if model.canMarkCameBack {
+                cameBack
+                    .themeAppear(appeared, delay: 0.6)
+            }
         }
         .pinnedActions {
             VStack(spacing: Theme.Space.xs) {
@@ -102,6 +107,29 @@ struct SpeakItView: View {
             }
             .themeAppear(appeared, delay: 0.45)
         }
+    }
+
+    /// "It came back": logs the return of a saved thought, then shows how
+    /// often it has come back.
+    private var cameBack: some View {
+        VStack(spacing: Theme.Space.s) {
+            if model.markedCameBack {
+                Label("Marked. Now answer it again.", systemImage: "checkmark")
+                    .themeText(.caption)
+                    .foregroundColor(Theme.Colors.goldText)
+            } else {
+                QuietButton(title: String(localized: "It came back")) {
+                    Haptics.selection()
+                    Task { @MainActor in await model.markCameBack() }
+                }
+                .accessibilityHint("Logs that this thought showed up again, so you can watch it lose ground.")
+            }
+            if let recurrence = model.recurrence {
+                RecurrenceSummaryView(summary: recurrence)
+                    .padding(.horizontal, Theme.Space.l)
+            }
+        }
+        .frame(maxWidth: .infinity)
     }
 
     private var missingState: some View {

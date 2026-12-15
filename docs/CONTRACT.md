@@ -77,3 +77,24 @@ Features
 - `PaywallPlacement.storm`; `StormEntry`; new `AnalyticsEvent` storm cases.
 - App Group `group.com.Franchiz.TakeItCaptive`, key `storm.progress.v1` (JSON `StormProgress`), read by the widget.
 - URL scheme `takeitcaptive://storm?from=widget`; notification category `STORM_RETURN`, userInfo key `stormReturn`.
+
+## Whose voice is this? and It came back (added Dec 15, 2026)
+
+- `VoiceVerdict` (god, mine, not_mine) and `ThoughtSort` in CaptiveCore; `Answer.verdict`, `Answer.sorted(as:)` (no rebuke unless not_mine).
+- `ThoughtRecord.verdict`, `ThoughtRecord.returnDates`, `RecurrenceSummary`. Core Data model `TakeItCaptive 3` (verdict String, returnDates Binary: JSON seconds since 1970).
+- `StorageService.recordReturn(thoughtID:at:)`, `CaptureHandling.submit(thought:inputMethod:isOnboarding:sort:)` and `markCameBack(thoughtID:)`.
+- `AppRouter.Route.sort(SortBox)` and `replaceTop(with:)`. Home runs the on-device crisis check, then pushes the sort; the sort's answer replaces it.
+- Proxy request field `verdict` (optional). For god and mine the proxy asks for no rebuke and a declaration that agrees with the thought.
+
+## Quick Catch (added Dec 15, 2026)
+
+- CaptiveCore: `CatchEntry`, `CaughtThought`, `QuickCatchInbox` (cap 50, text cut at 1000), `QuickCatcher.catchThought` (crisis check first, nothing stored for a crisis), `QuickCatchLink` (`takeitcaptive://catch?from=widget|control`).
+- App Group key `quickcatch.inbox.v1` (JSON `QuickCatchInbox`), written by `QuickCatchStore` and the App Shortcut, read by the Quick Catch widget (count only).
+- `CatchThoughtIntent` + `TakeItCaptiveShortcuts` ("Catch a thought"), `AppRouter.Cover.quickCatch(CatchEntry)`, `Route.inbox`, `SortBox.inboxItemID` (removed from the Inbox once answered).
+- Widget extension: `QuickCatchWidget` (small, circular, rectangular) and, on iOS 18, `QuickCatchControl` (`OpenURLIntent` to the catch link).
+
+## Morning and evening check-ins (added Dec 15, 2026)
+
+- CaptiveCore: `CheckInSlot` (morning, evening), `CheckInPlanner` (times from the waking window, `replacesSpeakReminders`, `suggestedSlot`), `UserSettings.checkInsEnabled` (default on, also for old saved settings).
+- Notifications: ids `checkin-morning` and `checkin-evening` (daily repeating), category `CHECK_IN`, userInfo key `checkIn`. While check-ins are on, `AppEnvironment.rescheduleReminders` skips the speak-it-again plan.
+- `AppRouter.Route.checkIn(CheckInSlot)`, `openCheckIn(_:)`, `NotificationDelegate.onOpenCheckIn`, `CheckInProgressStore` (last completed date per slot, app defaults).

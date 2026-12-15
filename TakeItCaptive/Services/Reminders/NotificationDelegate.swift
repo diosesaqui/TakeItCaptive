@@ -43,6 +43,11 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate, @u
         didSet { deliverPendingStormIfPossible() }
     }
 
+    /// Opens a morning or evening check-in.
+    @MainActor var onOpenCheckIn: ((CheckInSlot) -> Void)? {
+        didSet { deliverPendingCheckInIfPossible() }
+    }
+
     @MainActor var analytics: AnalyticsTracking? {
         didSet { trackPendingIfPossible() }
     }
@@ -53,6 +58,7 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate, @u
     /// A storm notification tap that arrived before `onOpenStorm` was set.
     /// Only the latest is kept.
     @MainActor private var pendingStormKind: String?
+    @MainActor private var pendingCheckIn: CheckInSlot?
     /// Opens that happened before `analytics` was set.
     @MainActor private var untrackedOpens = 0
     /// Storm notification opens (their kinds) that happened before
@@ -107,6 +113,14 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate, @u
             Task { @MainActor in
                 self.openStorm(kind: stormKind)
             }
+        } else if let slot = NotificationDelegate.checkInSlot(
+            requestIdentifier: request.identifier,
+            userInfo: request.content.userInfo,
+            actionIdentifier: response.actionIdentifier
+        ) {
+            Task { @MainActor in
+                self.openCheckIn(slot)
+            }
         }
         completionHandler()
     }
@@ -157,7 +171,30 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate, @u
         return "unknown"
     }
 
+    /// The check-in a tapped notification opens, or nil.
+    static func checkInSlot(requestIdentifier: String,
+                            userInfo: [AnyHashable: Any],
+                            actionIdentifier: String) -> CheckInSlot? {
+        guard requestIdentifier.hasPrefix(CheckInPlanner.identifierPrefix),
+              actionIdentifier == UNNotificationDefaultActionIdentifier else { return nil }
+        return CheckInPlanner.slot(userInfo: userInfo)
+    }
+
     // MARK: - Main actor
+
+    @MainActor private func openCheckIn(_ slot: CheckInSlot) {
+        if let onOpenCheckIn {
+            onOpenCheckIn(slot)
+        } else {
+            pendingCheckIn = slot
+        }
+    }
+
+    @MainActor private func deliverPendingCheckInIfPossible() {
+        guard let onOpenCheckIn, let slot = pendingCheckIn else { return }
+        pendingCheckIn = nil
+        onOpenCheckIn(slot)
+    }
 
     @MainActor private func open(thoughtID: UUID) {
         if let analytics {

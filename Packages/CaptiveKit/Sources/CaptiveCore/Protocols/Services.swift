@@ -55,6 +55,10 @@ public protocol StorageService: Sendable {
     @discardableResult
     func recordSpoken(thoughtID: UUID, at date: Date) async throws -> ThoughtRecord
     func setOvercome(thoughtID: UUID, _ overcome: Bool, at date: Date) async throws
+    /// "It came back": appends `date` to the thought's `returnDates`.
+    /// Returns the update.
+    @discardableResult
+    func recordReturn(thoughtID: UUID, at date: Date) async throws -> ThoughtRecord
 }
 
 public extension StorageService {
@@ -94,13 +98,18 @@ public struct UserSettings: Codable, Equatable, Sendable {
     /// Answers handed out after onboarding, spoken or not. The free allowance
     /// counts these, so leaving an answer without speaking it still uses it.
     public var answersGivenAfterOnboarding: Int
+    /// Morning and evening check-ins. While on, they replace the repeated
+    /// "speak it again" reminders (`CheckInPlanner.replacesSpeakReminders`).
+    /// On by default, also for settings saved before this existed.
+    public var checkInsEnabled: Bool
 
     public static let remindersPerDayRange = 3...10
 
     public init(name: String = "", topics: [Topic] = [], hardestHour: Int = 21,
                 remindersPerDay: Int = 5, wakeHour: Int = 7, sleepHour: Int = 22,
                 translation: BibleTranslation = .niv, hasCompletedOnboarding: Bool = false,
-                remindersEnabled: Bool = false, answersGivenAfterOnboarding: Int = 0) {
+                remindersEnabled: Bool = false, answersGivenAfterOnboarding: Int = 0,
+                checkInsEnabled: Bool = true) {
         self.name = name
         self.topics = topics
         self.hardestHour = hardestHour
@@ -112,11 +121,12 @@ public struct UserSettings: Codable, Equatable, Sendable {
         self.hasCompletedOnboarding = hasCompletedOnboarding
         self.remindersEnabled = remindersEnabled
         self.answersGivenAfterOnboarding = answersGivenAfterOnboarding
+        self.checkInsEnabled = checkInsEnabled
     }
 
     private enum CodingKeys: String, CodingKey {
         case name, topics, hardestHour, remindersPerDay, wakeHour, sleepHour, translation
-        case hasCompletedOnboarding, remindersEnabled, answersGivenAfterOnboarding
+        case hasCompletedOnboarding, remindersEnabled, answersGivenAfterOnboarding, checkInsEnabled
     }
 
     /// Settings saved by an earlier build have no answer count, so it reads
@@ -133,6 +143,7 @@ public struct UserSettings: Codable, Equatable, Sendable {
         hasCompletedOnboarding = try c.decode(Bool.self, forKey: .hasCompletedOnboarding)
         remindersEnabled = try c.decode(Bool.self, forKey: .remindersEnabled)
         answersGivenAfterOnboarding = try c.decodeIfPresent(Int.self, forKey: .answersGivenAfterOnboarding) ?? 0
+        checkInsEnabled = try c.decodeIfPresent(Bool.self, forKey: .checkInsEnabled) ?? true
     }
 }
 

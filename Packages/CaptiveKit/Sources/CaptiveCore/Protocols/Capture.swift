@@ -40,9 +40,18 @@ public struct SpokenResult: Equatable, Sendable {
 /// allowance check or any answer provider, so no screen can skip it.
 public protocol CaptureHandling: Sendable {
     func submit(thought: String, inputMethod: InputMethod, isOnboarding: Bool) async -> CaptureOutcome
+    /// The same, for a thought the user sorted first ("Whose voice is
+    /// this?"). Safety still runs first. The answer carries the verdict, and
+    /// has no rebuke unless the thought was sorted as not theirs.
+    func submit(thought: String, inputMethod: InputMethod, isOnboarding: Bool,
+                sort: ThoughtSort?) async -> CaptureOutcome
     /// The first speaking of a new answer: stores the thought and counts it.
     func completeCapture(_ answer: Answer, holdDurationMs: Int, isOnboarding: Bool) async throws -> SpokenResult
     /// Speaking an existing thought again (History or a reminder tap).
     func speakAgain(thoughtID: UUID, holdDurationMs: Int) async throws -> SpokenResult
     func setOvercome(thoughtID: UUID, _ overcome: Bool) async throws
+    /// "It came back": one tap when a saved thought returns, instead of
+    /// typing it again. Returns the updated thought.
+    @discardableResult
+    func markCameBack(thoughtID: UUID) async throws -> ThoughtRecord
 }

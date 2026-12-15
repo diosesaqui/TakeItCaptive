@@ -24,6 +24,13 @@ struct TakeItCaptiveApp: App {
         }
         // A storm notification opens the storm flow (it asks first on a new day).
         // The delegate tracks storm_notification_opened itself.
+        // A check-in notification opens its screen (once onboarding is done).
+        NotificationDelegate.shared.onOpenCheckIn = { slot in
+            Task { @MainActor in
+                guard env.settings.settings.hasCompletedOnboarding else { return }
+                router.openCheckIn(slot)
+            }
+        }
         NotificationDelegate.shared.onOpenStorm = { _ in
             Task { @MainActor in
                 guard env.settings.settings.hasCompletedOnboarding else { return }

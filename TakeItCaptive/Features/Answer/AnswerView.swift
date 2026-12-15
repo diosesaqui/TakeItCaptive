@@ -23,6 +23,21 @@ struct AnswerView: View {
             thought
                 .themeAppear(appeared)
 
+            // Sorted thoughts: one line saying how this answer was written.
+            if let verdict = answer.verdict {
+                HStack(alignment: .firstTextBaseline, spacing: Theme.Space.xs) {
+                    Image(systemName: verdict.symbol)
+                        .font(Theme.Fonts.ui(13, weight: .semibold))
+                        .foregroundStyle(Theme.Colors.goldText)
+                        .accessibilityHidden(true)
+                    Text(verdict.answerLead)
+                        .themeText(.bodyEmphasis)
+                        .foregroundColor(Theme.Colors.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .themeAppear(appeared, delay: 0.1)
+            }
+
             AnswerParts(answer: answer, size: .large, appeared: appeared)
         }
         .pinnedActions {

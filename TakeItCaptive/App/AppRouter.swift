@@ -7,6 +7,9 @@ import CaptiveCore
 @MainActor
 final class AppRouter: ObservableObject {
     enum Route: Hashable {
+        /// "Whose voice is this?": the sort before the answer. Its Answer
+        /// screen takes its place (`replaceTop(with:)`).
+        case sort(SortBox)
         case answer(AnswerBox)
         /// Speak it for a brand-new answer (first speaking stores the thought).
         case speakNew(AnswerBox)
@@ -14,6 +17,10 @@ final class AppRouter: ObservableObject {
         case speakAgain(UUID)
         case captured(SpokenBox)
         case history
+        /// Quick Catch: caught thoughts waiting to be answered.
+        case inbox
+        /// Morning ("Guard the gate") or evening ("Review the gate").
+        case checkIn(CheckInSlot)
         case settings
         case howJesusAnswered
     }
@@ -23,11 +30,14 @@ final class AppRouter: ObservableObject {
         case paywall(PaywallPlacement)
         /// A storm round, full screen (Storm mode).
         case storm(StormLaunch)
+        /// Quick Catch, from the widget, the control or the app.
+        case quickCatch(CatchEntry)
         var id: String {
             switch self {
             case .crisis: return "crisis"
             case .paywall(let p): return "paywall-\(p.rawValue)"
             case .storm(let launch): return "storm-\(launch.id.uuidString)"
+            case .quickCatch(let entry): return "quickCatch-\(entry.rawValue)"
             }
         }
     }
@@ -45,6 +55,13 @@ final class AppRouter: ObservableObject {
     @Published var pendingReview: PendingReview?
 
     func push(_ route: Route) { path.append(route) }
+
+    /// Swaps the top screen for `route`, so Back skips the screen it replaced
+    /// (the sort step, once its answer is shown).
+    func replaceTop(with route: Route) {
+        if !path.isEmpty { path.removeLast() }
+        path.append(route)
+    }
     func popToRoot() { path.removeAll() }
 
     /// Back to Home, which then asks for the rating when one was earned.
@@ -72,6 +89,13 @@ final class AppRouter: ObservableObject {
         cover = .storm(launch)
     }
 
+    /// Opened from a check-in notification.
+    func openCheckIn(_ slot: CheckInSlot) {
+        pendingReview = nil
+        cover = nil
+        path = [.checkIn(slot)]
+    }
+
     /// Opened from a "speak it again" notification.
     func openReminder(thoughtID: UUID) {
         pendingReview = nil
@@ -85,6 +109,17 @@ final class AppRouter: ObservableObject {
 struct AnswerBox: Hashable {
     let id = UUID()
     let answer: Answer
+    static func == (l: Self, r: Self) -> Bool { l.id == r.id }
+    func hash(into h: inout Hasher) { h.combine(id) }
+}
+
+/// A thought waiting to be sorted, with how it was entered.
+struct SortBox: Hashable {
+    let id = UUID()
+    let thought: String
+    let inputMethod: InputMethod
+    /// The Quick Catch Inbox item it came from, removed once answered.
+    var inboxItemID: UUID? = nil
     static func == (l: Self, r: Self) -> Bool { l.id == r.id }
     func hash(into h: inout Hasher) { h.combine(id) }
 }

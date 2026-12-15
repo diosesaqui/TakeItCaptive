@@ -24,8 +24,14 @@ final class HomeViewModel: ObservableObject {
     @Published private(set) var sky: SkyState
     /// Whole hours of clear sky left ("Clear for 14 hours"); nil unless clear.
     @Published private(set) var clearHoursLeft: Int?
+    /// Quick Catch: caught thoughts waiting in the Inbox.
+    @Published private(set) var caughtCount = 0
+    /// The check-in Home offers now (morning until noon, evening from 5 PM,
+    /// until it's done that day).
+    @Published private(set) var suggestedCheckIn: CheckInSlot?
 
     private let capture: CaptureHandling
+    private let safety: SafetyChecking
     private let storage: StorageService
     private let speech: SpeechTranscribing
     private let stormProgress: StormProgressStore
@@ -35,9 +41,10 @@ final class HomeViewModel: ObservableObject {
     /// Whatever was in the field before dictation started.
     private var textBeforeDictation = ""
 
-    init(capture: CaptureHandling, storage: StorageService, speech: SpeechTranscribing,
+    init(capture: CaptureHandling, safety: SafetyChecking, storage: StorageService, speech: SpeechTranscribing,
          stormProgress: StormProgressStore = .shared) {
         self.capture = capture
+        self.safety = safety
         self.storage = storage
         self.speech = speech
         self.stormProgress = stormProgress
@@ -65,6 +72,15 @@ final class HomeViewModel: ObservableObject {
             totalSpoken = total + max(0, stormProgress.progress.uncountedWins)
         }
         hasLoadedCounter = true
+    }
+
+    // MARK: - Quick Catch
+
+    func refreshInbox() {
+        let count = QuickCatchStore.shared.count
+        if count != caughtCount { caughtCount = count }
+        let slot = CheckInProgressStore.shared.suggestedSlot()
+        if slot != suggestedCheckIn { suggestedCheckIn = slot }
     }
 
     // MARK: - Sky
@@ -125,6 +141,35 @@ final class HomeViewModel: ObservableObject {
     }
 
     // MARK: - Submit
+
+    /// What "Answer it" leads to.
+    enum SubmitStep {
+        /// Clear of the crisis check: sort it first ("Whose voice is this?").
+        case sort(thought: String, inputMethod: InputMethod)
+        /// The capture service's own outcome (here only for a crisis entry).
+        case outcome(CaptureOutcome)
+    }
+
+    /// The crisis check runs on the phone first, so a crisis entry never
+    /// reaches the sort screen; anything else goes to the sort, which sends
+    /// it for its answer (and `CaptureService` checks safety again there).
+    /// Returns nil when there was nothing to submit.
+    func submitForSort() async -> SubmitStep? {
+        stopDictation()
+        let thought = trimmedText
+        guard !thought.isEmpty, !isSubmitting else { return nil }
+        notice = nil
+        declinedMessage = nil
+        if safety.assess(thought) == .crisis {
+            guard let outcome = await submit() else { return nil }
+            return .outcome(outcome)
+        }
+        let method: InputMethod = usedVoice ? .voice : .typed
+        // Home is empty when they come back; the sort screen keeps the words.
+        text = ""
+        usedVoice = false
+        return .sort(thought: thought, inputMethod: method)
+    }
 
     /// Runs the thought through the capture service (safety first, inside the
     /// service). Returns nil when there was nothing to submit.
