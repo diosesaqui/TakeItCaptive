@@ -92,3 +92,9 @@ Features
 - App Group key `quickcatch.inbox.v1` (JSON `QuickCatchInbox`), written by `QuickCatchStore` and the App Shortcut, read by the Quick Catch widget (count only).
 - `CatchThoughtIntent` + `TakeItCaptiveShortcuts` ("Catch a thought"), `AppRouter.Cover.quickCatch(CatchEntry)`, `Route.inbox`, `SortBox.inboxItemID` (removed from the Inbox once answered).
 - Widget extension: `QuickCatchWidget` (small, circular, rectangular) and, on iOS 18, `QuickCatchControl` (`OpenURLIntent` to the catch link).
+
+## Morning and evening check-ins (added Dec 15, 2026)
+
+- CaptiveCore: `CheckInSlot` (morning, evening), `CheckInPlanner` (times from the waking window, `replacesSpeakReminders`, `suggestedSlot`), `UserSettings.checkInsEnabled` (default on, also for old saved settings).
+- Notifications: ids `checkin-morning` and `checkin-evening` (daily repeating), category `CHECK_IN`, userInfo key `checkIn`. While check-ins are on, `AppEnvironment.rescheduleReminders` skips the speak-it-again plan.
+- `AppRouter.Route.checkIn(CheckInSlot)`, `openCheckIn(_:)`, `NotificationDelegate.onOpenCheckIn`, `CheckInProgressStore` (last completed date per slot, app defaults).

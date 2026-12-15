@@ -17,6 +17,8 @@ final class SettingsViewModel: ObservableObject {
     @Published private(set) var remindersEnabled: Bool
     @Published private(set) var hardestHour: Int
     @Published private(set) var remindersPerDay: Int
+    /// Morning and evening check-ins (in place of speak-it-again reminders).
+    @Published private(set) var checkInsEnabled: Bool
     @Published private(set) var isSubscribed: Bool
     @Published private(set) var isRestoring = false
     @Published var restoreOutcome: RestoreOutcome?
@@ -35,6 +37,7 @@ final class SettingsViewModel: ObservableObject {
         self.remindersEnabled = current.remindersEnabled
         self.hardestHour = current.hardestHour
         self.remindersPerDay = current.remindersPerDay
+        self.checkInsEnabled = current.checkInsEnabled
         self.isSubscribed = environment.subscriptions.isSubscribedNow
         premiumObserver = environment.subscriptions.premiumChanges.sink { [weak self] premium in
             self?.isSubscribed = premium
@@ -48,6 +51,7 @@ final class SettingsViewModel: ObservableObject {
         remindersEnabled = current.remindersEnabled
         hardestHour = current.hardestHour
         remindersPerDay = current.remindersPerDay
+        checkInsEnabled = current.checkInsEnabled
         isSubscribed = environment.subscriptions.isSubscribedNow
     }
 
@@ -70,6 +74,13 @@ final class SettingsViewModel: ObservableObject {
             environment.settings.update { $0.remindersEnabled = enabled }
             await environment.rescheduleReminders()
         }
+    }
+
+    func setCheckInsEnabled(_ enabled: Bool) {
+        guard enabled != checkInsEnabled else { return }
+        checkInsEnabled = enabled
+        environment.settings.update { $0.checkInsEnabled = enabled }
+        reschedule()
     }
 
     func setHardestHour(_ hour: Int) {

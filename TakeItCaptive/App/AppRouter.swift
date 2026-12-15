@@ -19,6 +19,8 @@ final class AppRouter: ObservableObject {
         case history
         /// Quick Catch: caught thoughts waiting to be answered.
         case inbox
+        /// Morning ("Guard the gate") or evening ("Review the gate").
+        case checkIn(CheckInSlot)
         case settings
         case howJesusAnswered
     }
@@ -85,6 +87,13 @@ final class AppRouter: ObservableObject {
     func startStorm(_ launch: StormLaunch) {
         pendingReview = nil
         cover = .storm(launch)
+    }
+
+    /// Opened from a check-in notification.
+    func openCheckIn(_ slot: CheckInSlot) {
+        pendingReview = nil
+        cover = nil
+        path = [.checkIn(slot)]
     }
 
     /// Opened from a "speak it again" notification.

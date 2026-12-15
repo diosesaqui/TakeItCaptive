@@ -3353,16 +3353,6 @@
         }
       }
     },
-    "Sends your verse and declaration back to you through the day." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Te envía tu versículo y tu declaración a lo largo del día."
-          }
-        }
-      }
-    },
     "Settings" : {
       "localizations" : {
         "es" : {
@@ -3520,16 +3510,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dilo otra vez"
-          }
-        }
-      }
-    },
-    "Speak it again reminders" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recordatorios para decirlo otra vez"
           }
         }
       }
@@ -5748,6 +5728,206 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "Guard the gate" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda la puerta"
+          }
+        }
+      }
+    },
+    "Review the gate" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisa la puerta"
+          }
+        }
+      }
+    },
+    "What's trying to get in today? 30 seconds." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué está intentando entrar hoy? 30 segundos."
+          }
+        }
+      }
+    },
+    "Answer what you caught today and mark what came back. 60 seconds." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Responde lo que atrapaste hoy y marca lo que volvió. 60 segundos."
+          }
+        }
+      }
+    },
+    "MORNING CHECK-IN" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "REVISIÓN DE LA MAÑANA"
+          }
+        }
+      }
+    },
+    "EVENING CHECK-IN" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "REVISIÓN DE LA NOCHE"
+          }
+        }
+      }
+    },
+    "What's trying to get in today?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué está intentando entrar hoy?"
+          }
+        }
+      }
+    },
+    "Caught. Answer it tonight, or now from your Inbox." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atrapado. Respóndele esta noche o ahora desde tu bandeja."
+          }
+        }
+      }
+    },
+    "TODAY'S DECLARATION" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LA DECLARACIÓN DE HOY"
+          }
+        }
+      }
+    },
+    "CAUGHT TODAY" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ATRAPADO HOY"
+          }
+        }
+      }
+    },
+    "Nothing caught today and still waiting." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoy no hay nada atrapado en espera."
+          }
+        }
+      }
+    },
+    "DID ANY COME BACK?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿VOLVIÓ ALGUNO?"
+          }
+        }
+      }
+    },
+    "Marked" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anotado"
+          }
+        }
+      }
+    },
+    "Morning check-in, 30 seconds" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisión de la mañana, 30 segundos"
+          }
+        }
+      }
+    },
+    "Evening check-in, 60 seconds" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisión de la noche, 60 segundos"
+          }
+        }
+      }
+    },
+    "A morning and an evening check-in. Turn them off to get speak it again reminders through the day instead." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una revisión en la mañana y otra en la noche. Desactívalas para recibir en su lugar recordatorios para decirlo otra vez durante el día."
+          }
+        }
+      }
+    },
+    "Notifications" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notificaciones"
+          }
+        }
+      }
+    },
+    "Lets Take It Captive send your check-ins and reminders." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite que Take It Captive te envíe tus revisiones y recordatorios."
+          }
+        }
+      }
+    },
+    "Morning and evening check-ins" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisiones de la mañana y de la noche"
+          }
+        }
+      }
+    },
+    "Off sends speak it again reminders through the day instead." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si está desactivado, recibirás recordatorios para decirlo otra vez durante el día."
           }
         }
       }

@@ -25,6 +25,9 @@ final class AppEnvironment: ObservableObject {
     let stormNotifications: StormNotificationService
     // Quick Catch
     let quickCatch: QuickCatchStore
+    // Check-ins
+    let checkIns: CheckInNotificationService
+    let checkInProgress: CheckInProgressStore
 
     /// Live wiring.
     init() {
@@ -66,6 +69,8 @@ final class AppEnvironment: ObservableObject {
         self.stormProgress = StormProgressStore.shared
         self.stormNotifications = StormNotificationService()
         self.quickCatch = QuickCatchStore.shared
+        self.checkIns = CheckInNotificationService()
+        self.checkInProgress = CheckInProgressStore.shared
         self.library = library
         self.bible = bible
         self.settings = settings
@@ -151,7 +156,13 @@ final class AppEnvironment: ObservableObject {
         if progress.hasPlayedStorm {
             speakSettings.remindersEnabled = false
         }
+        // The morning and evening check-ins replace the repeated "speak it
+        // again" reminders while they are on.
+        if CheckInPlanner.replacesSpeakReminders(current) {
+            speakSettings.remindersEnabled = false
+        }
         await reminders.reschedule(thoughts: thoughts, settings: speakSettings, isSubscribed: subscribed)
         await stormNotifications.reschedule(progress: progress, settings: current)
+        await checkIns.reschedule(settings: current)
     }
 }

@@ -71,6 +71,11 @@ public enum AnalyticsEvent: Equatable, Sendable {
     case thoughtRecurred(terrain: Terrain?, timesReturned: Int)
     /// A thought caught for later (Quick Catch). Never its text.
     case thoughtCaught(entry: CatchEntry)
+    /// A check-in screen opened (from its notification or Home).
+    case checkinStarted(slot: CheckInSlot)
+    /// A check-in finished. `itemsAnswered`: catches answered or let go, and
+    /// thoughts marked "It came back", during it.
+    case checkinCompleted(slot: CheckInSlot, itemsAnswered: Int)
 
     public enum SubscriptionEventKind: String, Sendable {
         case trialStarted = "trial_started"
@@ -120,6 +125,8 @@ public enum AnalyticsEvent: Equatable, Sendable {
         case .thoughtSorted: return "thought_sorted"
         case .thoughtRecurred: return "thought_recurred"
         case .thoughtCaught: return "thought_caught"
+        case .checkinStarted: return "checkin_started"
+        case .checkinCompleted: return "checkin_completed"
         }
     }
 
@@ -202,6 +209,10 @@ public enum AnalyticsEvent: Equatable, Sendable {
             return p
         case let .thoughtCaught(entry):
             return ["entry": entry.rawValue]
+        case let .checkinStarted(slot):
+            return ["slot": slot.rawValue]
+        case let .checkinCompleted(slot, itemsAnswered):
+            return ["slot": slot.rawValue, "items_answered": String(itemsAnswered)]
         }
     }
 }

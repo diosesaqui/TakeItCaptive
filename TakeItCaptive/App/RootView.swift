@@ -98,6 +98,8 @@ struct RootView: View {
             HistoryView(env: env)
         case .inbox:
             InboxView(env: env)
+        case .checkIn(let slot):
+            CheckInView(slot: slot, env: env)
         case .settings:
             SettingsView()
         case .howJesusAnswered:
