@@ -10,7 +10,27 @@ struct SortView: View {
     @StateObject private var model: SortViewModel
     @State private var appeared = false
 
-    private let tests = SortViewModel.tests
+    /// One of the three tests, one tap away under the choices. The verse is
+    /// read from the bundled Bible in the app's language, never typed here.
+    struct VoiceTest: Identifiable {
+        let id: Int
+        let question: String
+        let verse: BundledVerse
+    }
+
+    /// Philippians 4:8, John 10:10, John 10:27.
+    static var tests: [VoiceTest] {
+        [
+            VoiceTest(id: 1, question: String(localized: "Is it true by God's Word?"),
+                      verse: BundledVerse(ScriptureRef.philippians4v8)),
+            VoiceTest(id: 2, question: String(localized: "Does it steal, kill or destroy, or bring life?"),
+                      verse: BundledVerse(ScriptureRef.john10v10)),
+            VoiceTest(id: 3, question: String(localized: "Does it sound like the Shepherd?"),
+                      verse: BundledVerse(ScriptureRef.john10v27)),
+        ]
+    }
+
+    private let tests = SortView.tests
 
     @MainActor
     init(thought: String, inputMethod: InputMethod, env: AppEnvironment) {
