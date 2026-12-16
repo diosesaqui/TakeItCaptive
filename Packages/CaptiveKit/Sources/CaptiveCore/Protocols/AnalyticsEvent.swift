@@ -71,11 +71,13 @@ public enum AnalyticsEvent: Equatable, Sendable {
     case thoughtRecurred(terrain: Terrain?, timesReturned: Int)
     /// A thought caught for later (Quick Catch). Never its text.
     case thoughtCaught(entry: CatchEntry)
-    /// A check-in screen opened (from its notification or Home).
+    /// A check-in opened on Home (from its card or its notification).
     case checkinStarted(slot: CheckInSlot)
-    /// A check-in finished. `itemsAnswered`: catches answered or let go, and
-    /// thoughts marked "It came back", during it.
+    /// A check-in's last question answered. `itemsAnswered`: questions
+    /// answered yes (something was talking, or a thought came back).
     case checkinCompleted(slot: CheckInSlot, itemsAnswered: Int)
+    /// A check-in question on Home answered ("Is your body talking to you?").
+    case checkinQuestionAnswered(slot: CheckInSlot, question: GateQuestion, reply: GateReply)
 
     public enum SubscriptionEventKind: String, Sendable {
         case trialStarted = "trial_started"
@@ -127,6 +129,7 @@ public enum AnalyticsEvent: Equatable, Sendable {
         case .thoughtCaught: return "thought_caught"
         case .checkinStarted: return "checkin_started"
         case .checkinCompleted: return "checkin_completed"
+        case .checkinQuestionAnswered: return "checkin_question_answered"
         }
     }
 
@@ -213,6 +216,8 @@ public enum AnalyticsEvent: Equatable, Sendable {
             return ["slot": slot.rawValue]
         case let .checkinCompleted(slot, itemsAnswered):
             return ["slot": slot.rawValue, "items_answered": String(itemsAnswered)]
+        case let .checkinQuestionAnswered(slot, question, reply):
+            return ["slot": slot.rawValue, "question": question.rawValue, "answer": reply.rawValue]
         }
     }
 }

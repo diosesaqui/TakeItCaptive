@@ -11,6 +11,8 @@ struct HomeView: View {
 
     @EnvironmentObject private var router: AppRouter
     @StateObject private var model: HomeViewModel
+    /// The morning or evening check-in, asked right here on Home.
+    @StateObject private var gate: GateCheckInModel
     @Environment(\.requestReview) private var requestReview
     @Environment(\.scenePhase) private var scenePhase
     @FocusState private var fieldFocused: Bool
@@ -29,6 +31,9 @@ struct HomeView: View {
             storage: env.storage,
             speech: env.speech
         ))
+        _gate = StateObject(wrappedValue: GateCheckInModel(
+            capture: env.capture, storage: env.storage, quickCatch: env.quickCatch,
+            progress: env.checkInProgress, safety: env.safety, analytics: env.analytics))
         analytics = env.analytics
     }
 
@@ -42,7 +47,11 @@ struct HomeView: View {
                 VStack(spacing: 0) {
                     skyArea
 
-                    if let slot = model.suggestedCheckIn {
+                    if gate.isOpen {
+                        GateCheckInCard(model: gate) { model.refreshInbox() }
+                            .padding(.top, Theme.Space.l)
+                            .transition(.opacity)
+                    } else if let slot = model.suggestedCheckIn {
                         checkInBanner(slot)
                             .padding(.top, Theme.Space.l)
                             .transition(.opacity)
@@ -87,6 +96,7 @@ struct HomeView: View {
                     .padding(.top, Theme.Space.xl)
                 }
                 .animation(.easeOut(duration: 0.25), value: model.notice)
+                .animation(.easeOut(duration: 0.25), value: gate.isOpen)
                 .animation(.easeOut(duration: 0.25), value: model.declinedMessage)
             }
             .scrollDismissesKeyboard(.interactively)
@@ -110,6 +120,8 @@ struct HomeView: View {
         // A rating request Captured earned is made here, once Home is back
         // on screen, never over the "Taken captive" moment.
         .task(id: router.pendingReview) { await requestPendingReview() }
+        // A tapped check-in notification opens its questions here.
+        .task(id: router.requestedCheckIn) { await openRequestedCheckIn() }
         .onAppear {
             appeared = true
             isOnScreen = true
@@ -119,6 +131,7 @@ struct HomeView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: .quickCatchDidChange)) { _ in
             model.refreshInbox()
+            gate.refreshFromInbox()
         }
         .onReceive(NotificationCenter.default.publisher(for: .thoughtsDidChange)) { _ in
             Task { @MainActor in await model.refreshCounter() }
@@ -232,9 +245,11 @@ struct HomeView: View {
     // MARK: - Quick Catch
 
     /// "Guard the gate" in the morning, "Review the gate" in the evening.
+    /// A tap opens its questions right here, in place of the card.
     private func checkInBanner(_ slot: CheckInSlot) -> some View {
         Button {
-            router.push(.checkIn(slot))
+            fieldFocused = false
+            Task { @MainActor in await gate.open(slot) }
         } label: {
             HStack(spacing: Theme.Space.s) {
                 Image(systemName: slot == .morning ? "sunrise.fill" : "moon.stars.fill")
@@ -245,8 +260,8 @@ struct HomeView: View {
                     Text(slot == .morning ? String(localized: "Guard the gate") : String(localized: "Review the gate"))
                         .themeText(.bodyEmphasis)
                         .foregroundColor(Theme.Colors.textPrimary)
-                    Text(slot == .morning ? String(localized: "Morning check-in, 30 seconds")
-                                          : String(localized: "Evening check-in, 60 seconds"))
+                    Text(slot == .morning ? String(localized: "Morning check-in, 5 quick questions")
+                                          : String(localized: "Evening check-in, under a minute"))
                         .themeText(.caption)
                         .foregroundColor(Theme.Colors.textSecondary)
                 }
@@ -285,6 +300,13 @@ struct HomeView: View {
             .premiumGlass(cornerRadius: Theme.Radius.medium, interactive: true)
         }
         .buttonStyle(GoldPressStyle(scale: 0.98, haptic: .selection))
+    }
+
+    private func openRequestedCheckIn() async {
+        guard let slot = router.requestedCheckIn else { return }
+        router.requestedCheckIn = nil
+        fieldFocused = false
+        await gate.open(slot)
     }
 
     // MARK: - Counter

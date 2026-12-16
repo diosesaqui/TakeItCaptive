@@ -801,6 +801,22 @@
         }
       }
     },
+    "%lld of %lld" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld de %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld"
+          }
+        }
+      }
+    },
     "%lld of %lld · The thought" : {
       "localizations" : {
         "es" : {
@@ -1079,6 +1095,16 @@
         }
       }
     },
+    "A thought that slipped past this morning." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un pensamiento que se coló desde esta mañana."
+          }
+        }
+      }
+    },
     "About" : {
       "localizations" : {
         "es" : {
@@ -1189,16 +1215,6 @@
         }
       }
     },
-    "Answer what you caught today and mark what came back. 60 seconds." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Responde lo que atrapaste hoy y marca lo que volvió. 60 segundos."
-          }
-        }
-      }
-    },
     "Answered in under a minute" : {
       "localizations" : {
         "es" : {
@@ -1240,6 +1256,27 @@
         }
       }
     },
+    "Anything you don't answer now waits in your Inbox." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo que no respondas ahora te espera en tu bandeja."
+          }
+        }
+      }
+    },
+    "Are thoughts coming that don't line up with God's word?" : {
+      "comment" : "Morning check-in question",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Te llegan pensamientos que no se alinean con la Palabra de Dios?"
+          }
+        }
+      }
+    },
     "At night" : {
       "localizations" : {
         "es" : {
@@ -1256,6 +1293,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "VÉNCELO"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atrás"
           }
         }
       }
@@ -1330,22 +1377,22 @@
         }
       }
     },
+    "Bills, debt, a number that keeps you up." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuentas, deudas, un número que no te deja dormir."
+          }
+        }
+      }
+    },
     "Bow down to me and all of this is yours." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Póstrate ante mí y todo esto es tuyo."
-          }
-        }
-      }
-    },
-    "CAUGHT TODAY" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ATRAPADO HOY"
           }
         }
       }
@@ -1500,16 +1547,6 @@
         }
       }
     },
-    "Caught. Answer it tonight, or now from your Inbox." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Atrapado. Respóndele esta noche o ahora desde tu bandeja."
-          }
-        }
-      }
-    },
     "Change the thought" : {
       "localizations" : {
         "es" : {
@@ -1577,6 +1614,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cerrar"
+          }
+        }
+      }
+    },
+    "Close the check-in" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerrar la revisión"
           }
         }
       }
@@ -1655,16 +1702,6 @@
         }
       }
     },
-    "DID ANY COME BACK?" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿VOLVIÓ ALGUNO?"
-          }
-        }
-      }
-    },
     "Day and night" : {
       "localizations" : {
         "es" : {
@@ -1713,6 +1750,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El dictado no está disponible ahora. Puedes escribir tu pensamiento."
+          }
+        }
+      }
+    },
+    "Did any of these come back today?" : {
+      "comment" : "Evening check-in question",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Volvió alguno de estos hoy?"
+          }
+        }
+      }
+    },
+    "Did anything come back today? Under a minute." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Volvió algo hoy? Menos de un minuto."
+          }
+        }
+      }
+    },
+    "Did anything else try to get in today?" : {
+      "comment" : "Evening check-in question",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Algo más intentó entrar hoy?"
           }
         }
       }
@@ -1817,12 +1886,12 @@
         }
       }
     },
-    "Evening check-in, 60 seconds" : {
+    "Evening check-in, under a minute" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Revisión de la noche, 60 segundos"
+            "value" : "Revisión de la noche, menos de un minuto"
           }
         }
       }
@@ -1942,6 +2011,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El miedo intenta engañarte para que aceptes una mentira sobre cómo termina esto. Pero Dios ya habló, y Su palabra es la última palabra."
+          }
+        }
+      }
+    },
+    "Fear, shame, condemnation, \"you're not enough.\"" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miedo, vergüenza, condenación, «no eres suficiente»."
           }
         }
       }
@@ -2164,6 +2243,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aquí hay uno que muchos nombran. Hazlo tuyo o déjalo así."
+          }
+        }
+      }
+    },
+    "Here's what's talking. Answer it now:" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esto es lo que te está hablando. Respóndele ahora:"
           }
         }
       }
@@ -2439,12 +2528,56 @@
         }
       }
     },
+    "Is a person or a conversation talking to you?" : {
+      "comment" : "Morning check-in question",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Una persona o una conversación te está hablando?"
+          }
+        }
+      }
+    },
     "Is it true by God's Word?" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿Es verdad según la Palabra de Dios?"
+          }
+        }
+      }
+    },
+    "Is tomorrow talking to you?" : {
+      "comment" : "Morning check-in question",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿El mañana te está hablando?"
+          }
+        }
+      }
+    },
+    "Is your bank account talking to you?" : {
+      "comment" : "Morning check-in question",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Tu cuenta de banco te está hablando?"
+          }
+        }
+      }
+    },
+    "Is your body talking to you?" : {
+      "comment" : "Morning check-in question",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Tu cuerpo te está hablando?"
           }
         }
       }
@@ -2806,12 +2939,12 @@
         }
       }
     },
-    "Morning check-in, 30 seconds" : {
+    "Morning check-in, 5 quick questions" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Revisión de la mañana, 30 segundos"
+            "value" : "Revisión de la mañana, 5 preguntas rápidas"
           }
         }
       }
@@ -2903,6 +3036,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nómbralo. Respóndelo. Véncelo."
+          }
+        }
+      }
+    },
+    "Next" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siguiente"
+          }
+        }
+      }
+    },
+    "No" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No"
           }
         }
       }
@@ -3007,16 +3160,6 @@
         }
       }
     },
-    "Nothing caught today and still waiting." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hoy no hay nada atrapado en espera."
-          }
-        }
-      }
-    },
     "Nothing waiting. Catch a thought from the widget, the Control Center or Siri, and it lands here." : {
       "localizations" : {
         "es" : {
@@ -3027,12 +3170,32 @@
         }
       }
     },
+    "Nothing waiting. The gate held today." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada pendiente. La puerta resistió hoy."
+          }
+        }
+      }
+    },
     "Nothing was caught. Try again when the thought comes." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se atrapó nada. Inténtalo de nuevo cuando llegue el pensamiento."
+          }
+        }
+      }
+    },
+    "Nothing's pushing at the gate right now. Keep it shut today." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada está empujando la puerta ahora. Mantenla cerrada hoy."
           }
         }
       }
@@ -3204,6 +3367,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pensar de más"
+          }
+        }
+      }
+    },
+    "Pain, tiredness, a symptom, a craving." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dolor, cansancio, un síntoma, un antojo."
           }
         }
       }
@@ -3550,6 +3723,16 @@
         }
       }
     },
+    "Something someone said, a fight, a silence." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algo que alguien dijo, una pelea, un silencio."
+          }
+        }
+      }
+    },
     "Something went wrong" : {
       "localizations" : {
         "es" : {
@@ -3751,6 +3934,16 @@
         }
       }
     },
+    "Still waiting to be answered:" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todavía esperan respuesta:"
+          }
+        }
+      }
+    },
     "Stop dictation" : {
       "localizations" : {
         "es" : {
@@ -3906,16 +4099,6 @@
         }
       }
     },
-    "TODAY'S DECLARATION" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LA DECLARACIÓN DE HOY"
-          }
-        }
-      }
-    },
     "Take It Captive" : {
       "comment" : "The app's name",
       "localizations" : {
@@ -4043,6 +4226,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Habla con alguien ahora mismo."
+          }
+        }
+      }
+    },
+    "Tap any that came back, then Next." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca los que volvieron y luego Siguiente."
           }
         }
       }
@@ -4737,6 +4930,26 @@
         }
       }
     },
+    "What is it saying?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué te está diciendo?"
+          }
+        }
+      }
+    },
+    "What it's saying" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo que te está diciendo"
+          }
+        }
+      }
+    },
     "What storm are you facing today?" : {
       "localizations" : {
         "es" : {
@@ -4777,22 +4990,12 @@
         }
       }
     },
-    "What's trying to get in today?" : {
+    "What's coming, what could go wrong." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¿Qué está intentando entrar hoy?"
-          }
-        }
-      }
-    },
-    "What's trying to get in today? 30 seconds." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿Qué está intentando entrar hoy? 30 segundos."
+            "value" : "Lo que viene, lo que podría salir mal."
           }
         }
       }
@@ -4883,6 +5086,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anual"
+          }
+        }
+      }
+    },
+    "Yes" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sí"
           }
         }
       }
@@ -4993,6 +5206,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No te pasa solo a ti. Y tiene respuesta."
+          }
+        }
+      }
+    },
+    "Your body, your bank account, your thoughts: is anything talking to you? 5 quick questions." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu cuerpo, tu cuenta de banco, tus pensamientos: ¿algo te está hablando? 5 preguntas rápidas."
           }
         }
       }
@@ -5125,6 +5348,66 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "declaraciones pronunciadas"
+          }
+        }
+      }
+    },
+    "e.g. God is tired of me." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. ej. Dios está cansado de mí."
+          }
+        }
+      }
+    },
+    "e.g. I'll never change." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. ej. Nunca voy a cambiar."
+          }
+        }
+      }
+    },
+    "e.g. There won't be enough this month." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. ej. No va a alcanzar este mes."
+          }
+        }
+      }
+    },
+    "e.g. They don't really care about me." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. ej. En realidad no les importo."
+          }
+        }
+      }
+    },
+    "e.g. This pain means something is really wrong." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. ej. Este dolor significa que algo anda muy mal."
+          }
+        }
+      }
+    },
+    "e.g. Tomorrow is going to fall apart." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. ej. Mañana todo se va a derrumbar."
           }
         }
       }

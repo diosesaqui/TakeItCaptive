@@ -19,8 +19,6 @@ final class AppRouter: ObservableObject {
         case history
         /// Quick Catch: caught thoughts waiting to be answered.
         case inbox
-        /// Morning ("Guard the gate") or evening ("Review the gate").
-        case checkIn(CheckInSlot)
         case settings
         case howJesusAnswered
     }
@@ -53,6 +51,10 @@ final class AppRouter: ObservableObject {
     @Published var cover: Cover?
     /// Set by `popToRoot(requestingReview:)`; Home takes it and clears it.
     @Published var pendingReview: PendingReview?
+    /// A check-in to open on Home (its notification was tapped). The
+    /// check-ins are asked right on Home, not on a screen of their own; Home
+    /// takes this and clears it.
+    @Published var requestedCheckIn: CheckInSlot?
 
     func push(_ route: Route) { path.append(route) }
 
@@ -89,11 +91,13 @@ final class AppRouter: ObservableObject {
         cover = .storm(launch)
     }
 
-    /// Opened from a check-in notification.
+    /// Opened from a check-in notification: back to Home, which opens the
+    /// check-in's questions there.
     func openCheckIn(_ slot: CheckInSlot) {
         pendingReview = nil
         cover = nil
-        path = [.checkIn(slot)]
+        path = []
+        requestedCheckIn = slot
     }
 
     /// Opened from a "speak it again" notification.

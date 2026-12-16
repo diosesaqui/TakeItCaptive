@@ -14,7 +14,7 @@ public enum CatchEntry: String, Codable, CaseIterable, Sendable, Hashable {
     /// The "Catch a thought" App Shortcut: Siri, the Shortcuts app or the
     /// Action button. iOS doesn't tell the app which of the three ran it.
     case shortcut
-    /// The morning check-in's "What's trying to get in today?"
+    /// A check-in question answered yes on Home ("Is your body talking to you?").
     case checkin
 }
 

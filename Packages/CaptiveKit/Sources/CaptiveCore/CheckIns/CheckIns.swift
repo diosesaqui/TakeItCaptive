@@ -5,11 +5,11 @@ import Foundation
 /// The two daily check-ins (analytics `slot`). Raw values are stored and
 /// sent to analytics, so never rename one.
 public enum CheckInSlot: String, Codable, CaseIterable, Sendable, Hashable {
-    /// "Guard the gate": 30 seconds. What's trying to get in today, and
-    /// today's declaration.
+    /// "Guard the gate": five questions on Home (body, bank account, God's
+    /// word, people, tomorrow); each yes is caught and ready to answer.
     case morning
-    /// "Review the gate": 60 seconds. Answer what was caught today and mark
-    /// what came back.
+    /// "Review the gate": did any come back, did anything else get in, and
+    /// what's still waiting to be answered.
     case evening
 }
 
