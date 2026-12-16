@@ -43,10 +43,10 @@ final class CheckInNotificationService: @unchecked Sendable {
         switch slot {
         case .morning:
             content.title = String(localized: "Guard the gate")
-            content.body = String(localized: "What's trying to get in today? 30 seconds.")
+            content.body = String(localized: "Your body, your bank account, your thoughts: is anything talking to you? 5 quick questions.")
         case .evening:
             content.title = String(localized: "Review the gate")
-            content.body = String(localized: "Answer what you caught today and mark what came back. 60 seconds.")
+            content.body = String(localized: "Did anything come back today? Under a minute.")
         }
         content.sound = .default
         content.categoryIdentifier = categoryIdentifier
