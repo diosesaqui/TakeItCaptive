@@ -28,14 +28,6 @@ final class AnalyticsEventTests: XCTestCase {
         XCTAssertEqual(AnalyticsEvent.subscription(.trialStarted, details: nil).name, "sub_trial_started")
     }
 
-    func testFallbackOfferViewedCarriesThePlacement() {
-        XCTAssertEqual(AnalyticsEvent.fallbackOfferViewed(placement: .allowance).name, "fallback_offer_viewed")
-        XCTAssertEqual(AnalyticsEvent.fallbackOfferViewed(placement: .allowance).properties,
-                       ["placement": "allowance"])
-        XCTAssertEqual(AnalyticsEvent.fallbackOfferViewed(placement: .onboarding).properties,
-                       ["placement": "onboarding"])
-    }
-
     func testPaywallViewedCarriesPlanAndTrialEligibility() {
         let event = AnalyticsEvent.paywallViewed(placement: .onboarding, priceShown: "$29.99",
                                                  plan: .annual, trialEligible: true)
@@ -60,5 +52,13 @@ final class AnalyticsEventTests: XCTestCase {
                                                                  granted: true).properties,
                        ["placement": "settings", "allow_tapped": "true", "granted": "true"])
         XCTAssertEqual(AnalyticsEvent.answerLimitReached(answersUsed: 1).properties, ["answers_used": "1"])
+    }
+
+    func testFallbackOfferViewedCarriesThePlacement() {
+        XCTAssertEqual(AnalyticsEvent.fallbackOfferViewed(placement: .allowance).name, "fallback_offer_viewed")
+        XCTAssertEqual(AnalyticsEvent.fallbackOfferViewed(placement: .allowance).properties,
+                       ["placement": "allowance"])
+        XCTAssertEqual(AnalyticsEvent.fallbackOfferViewed(placement: .onboarding).properties,
+                       ["placement": "onboarding"])
     }
 }
