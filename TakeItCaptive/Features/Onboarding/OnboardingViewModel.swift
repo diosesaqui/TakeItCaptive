@@ -19,6 +19,10 @@
 //  do with it, age range, what it's costing and reviewing; four story
 //  screens became two, and good news took in the promise.
 //
+//  Saves its place after every step (Dec 2026), so closing the app partway
+//  reopens the same screen instead of the intro. `OnboardingResume` in
+//  CaptiveCore picks the step; the saved progress is cleared at the finish.
+//
 //  Holds no view code. Services come from AppEnvironment, set once by
 //  `configure(_:)` when the flow appears.
 //
@@ -184,6 +188,14 @@ final class OnboardingViewModel: ObservableObject {
     private var lastLoggedStep: Step?
     private var finished = false
 
+    /// Where `OnboardingProgress` is kept between launches.
+    static let progressKey = "onboarding.progress"
+    private let defaults: UserDefaults
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+    }
+
     // MARK: Setup
 
     func configure(_ env: AppEnvironment) {
@@ -191,7 +203,50 @@ final class OnboardingViewModel: ObservableObject {
         self.env = env
         let saved = env.settings.settings
         if name.isEmpty { name = saved.name }
-        logStepViewed()
+        resumeIfSaved(settings: saved)
+        stepChanged()
+    }
+
+    /// Reopens where they left off when the app was closed partway. Topics
+    /// and their name come back from settings, the rest from the saved progress.
+    private func resumeIfSaved(settings: UserSettings) {
+        guard let progress = loadProgress(),
+              let resumedName = OnboardingResume.stepName(for: progress,
+                                                          order: Step.allCases.map(\.analyticsName),
+                                                          hasTopics: !settings.topics.isEmpty),
+              let resumed = Step.allCases.first(where: { $0.analyticsName == resumedName }) else { return }
+        topics = settings.topics
+        hardestTime = progress.hardestTime.flatMap(HardestTime.init(rawValue:))
+        replay = progress.replayHours.flatMap(Replay.init(rawValue:))
+        hasSpoken = progress.hasSpoken
+        introBeat = Self.introLines.count - 1
+        step = resumed
+        env?.analytics.track(.onboardingResumed(step: resumed.rawValue, name: resumed.analyticsName))
+    }
+
+    // MARK: Saved progress
+
+    /// They spoke their first declaration in this or an earlier launch.
+    private var hasSpoken = false
+
+    private func loadProgress() -> OnboardingProgress? {
+        guard let data = defaults.data(forKey: Self.progressKey) else { return nil }
+        return try? JSONDecoder().decode(OnboardingProgress.self, from: data)
+    }
+
+    private func saveProgress() {
+        guard !finished else { return }
+        let progress = OnboardingProgress(stepName: step.analyticsName,
+                                          hardestTime: hardestTime?.rawValue,
+                                          replayHours: replay?.hours,
+                                          hasSpoken: hasSpoken || spoken != nil)
+        if let data = try? JSONEncoder().encode(progress) {
+            defaults.set(data, forKey: Self.progressKey)
+        }
+    }
+
+    private func clearProgress() {
+        defaults.removeObject(forKey: Self.progressKey)
     }
 
     // MARK: Derived
@@ -266,7 +321,7 @@ final class OnboardingViewModel: ObservableObject {
     func advance(from: Step) {
         guard step == from, let next = Step(rawValue: from.rawValue + 1) else { return }
         step = next
-        logStepViewed()
+        stepChanged()
     }
 
     func tapIntro() {
@@ -276,6 +331,12 @@ final class OnboardingViewModel: ObservableObject {
         } else {
             advance(from: .intro)
         }
+    }
+
+    /// Saves their place, then logs the step once.
+    private func stepChanged() {
+        saveProgress()
+        logStepViewed()
     }
 
     private func logStepViewed() {
@@ -362,7 +423,7 @@ final class OnboardingViewModel: ObservableObject {
             // TODO(capture): remove once CaptureService is confirmed to never
             // return needsPaywall for isOnboarding.
             step = .reminder
-            logStepViewed()
+            stepChanged()
         }
     }
 
@@ -393,6 +454,10 @@ final class OnboardingViewModel: ObservableObject {
         errorMessage = nil
         do {
             spoken = try await env.capture.completeCapture(answer, holdDurationMs: holdDurationMs, isOnboarding: true)
+            // Saved now, not at the next step: a close on Beat it must not
+            // send them back to answer the same thought again.
+            hasSpoken = true
+            saveProgress()
             // No haptic here: the capture haptic fires once, from the mic on a
             // counted release, or from the Beat it screen for the tap path.
         } catch {
@@ -440,6 +505,7 @@ final class OnboardingViewModel: ObservableObject {
     func finish() {
         guard !finished else { return }
         finished = true
+        clearProgress()
         env?.settings.update { $0.hasCompletedOnboarding = true }
         if let env {
             env.analytics.track(.onboardingCompleted(subscribed: env.subscriptions.isSubscribedNow))
