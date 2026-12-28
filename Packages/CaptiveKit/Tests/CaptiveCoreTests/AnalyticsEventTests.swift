@@ -53,4 +53,12 @@ final class AnalyticsEventTests: XCTestCase {
                        ["placement": "settings", "allow_tapped": "true", "granted": "true"])
         XCTAssertEqual(AnalyticsEvent.answerLimitReached(answersUsed: 1).properties, ["answers_used": "1"])
     }
+
+    func testFallbackOfferViewedCarriesThePlacement() {
+        XCTAssertEqual(AnalyticsEvent.fallbackOfferViewed(placement: .allowance).name, "fallback_offer_viewed")
+        XCTAssertEqual(AnalyticsEvent.fallbackOfferViewed(placement: .allowance).properties,
+                       ["placement": "allowance"])
+        XCTAssertEqual(AnalyticsEvent.fallbackOfferViewed(placement: .onboarding).properties,
+                       ["placement": "onboarding"])
+    }
 }
