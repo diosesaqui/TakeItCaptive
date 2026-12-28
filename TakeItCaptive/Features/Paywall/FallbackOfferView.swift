@@ -2,10 +2,11 @@
 //  FallbackOfferView.swift
 //  TakeItCaptive
 //
-//  The one-time offer shown the first time the onboarding paywall is closed
-//  (SpeakLife's dismissed-paywall gift, here $19.99 for the first year, then
-//  $29.99/year). Shown once ever. "No thanks" is the second close and ends
-//  onboarding; a swipe down returns to the paywall.
+//  The offer shown when the paywall is closed (SpeakLife's dismissed-paywall
+//  gift, here $19.99 for the first year, then $29.99/year): the first
+//  onboarding close, and a free-limit close at most once a day
+//  (`FallbackOfferPolicy`). "No thanks" is the second close and ends the
+//  paywall; a swipe down returns to it.
 //
 
 import SwiftUI
@@ -18,6 +19,13 @@ struct FallbackOfferView: View {
     @State private var contentHeight: CGFloat = 0
 
     private var offer: PlanOffer? { model.fallbackOffer }
+
+    /// It can show again at the free limit, so it never says "one time only".
+    private var title: String {
+        model.placement == .allowance
+            ? String(localized: "Keep going for less")
+            : String(localized: "Before you go")
+    }
 
     /// "$19.99 for your first year"
     private var introLine: String {
@@ -37,8 +45,8 @@ struct FallbackOfferView: View {
                     CaptiveMark(revealed: true, glow: true, haptic: false)
                         .frame(width: 76, height: 76)
                     VStack(spacing: Theme.Space.xs) {
-                        ThemeEyebrow(String(localized: "ONE TIME ONLY"))
-                        Text("Before you go")
+                        ThemeEyebrow(String(localized: "YOUR FIRST YEAR"))
+                        Text(title)
                             .themeText(.title)
                             .foregroundColor(Theme.Colors.textPrimary)
                             .multilineTextAlignment(.center)

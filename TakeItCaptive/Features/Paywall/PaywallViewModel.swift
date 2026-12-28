@@ -6,8 +6,9 @@
 //  inheritance paywall: it loads the yearly plan and this account's trial
 //  eligibility together, so the screen never shows a price or the word
 //  "free" it then has to take back (the onlyShowYearly pattern: one plan,
-//  annual only). It also owns the one-time $19.99 fallback offer shown the
-//  first time the onboarding paywall is closed.
+//  annual only). It also owns the $19.99 first-year fallback offer, shown the
+//  first time the onboarding paywall is closed and, at most once a day, when
+//  the free-limit paywall is closed (`FallbackOfferPolicy`).
 //
 //  Talks only to the injected SubscriptionService, StorageService,
 //  ReminderScheduling and AnalyticsTracking. No StoreKit types here.
@@ -48,8 +49,10 @@ final class PaywallViewModel: ObservableObject {
     private var isHandlingPurchase = false
     private var premiumObserver: AnyCancellable?
 
-    /// The fallback offer is shown once ever, across launches.
+    /// The onboarding close shows the fallback offer once ever, across launches.
     static let fallbackShownKey = "paywall.fallbackOfferShown"
+    /// When the free-limit close last showed it (seconds since 1970).
+    static let fallbackShownAtLimitKey = "paywall.fallbackOfferShownAtLimit"
 
     init(placement: PaywallPlacement) {
         self.placement = placement
@@ -260,14 +263,14 @@ final class PaywallViewModel: ObservableObject {
 
     // MARK: Close
 
-    /// The X. In onboarding the first close shows the one-time $19.99
-    /// first-year offer (when this account can get it); every other close
-    /// finishes.
+    /// The X. Opens the $19.99 first-year offer when `FallbackOfferPolicy`
+    /// says so (the first onboarding close; a free-limit close at most once a
+    /// day); every other close finishes.
     func close() {
         guard !isPurchasing else { return }
-        if placement == .onboarding, env?.subscriptions.isSubscribedNow != true, canShowFallback {
-            UserDefaults.standard.set(true, forKey: Self.fallbackShownKey)
-            env?.analytics.track(.fallbackOfferViewed)
+        if !showsFallback, canShowFallback {
+            recordFallbackShown()
+            env?.analytics.track(.fallbackOfferViewed(placement: placement))
             showsFallback = true
             return
         }
@@ -283,11 +286,27 @@ final class PaywallViewModel: ObservableObject {
     }
 
     private var canShowFallback: Bool {
-        guard !UserDefaults.standard.bool(forKey: Self.fallbackShownKey) else { return false }
+        let defaults = UserDefaults.standard
+        let lastAtLimit = defaults.object(forKey: Self.fallbackShownAtLimitKey) as? Double
         // Intro offers are one per subscription group: an account that has
         // had the trial cannot get the $19.99 year either, so don't show it.
-        guard let fallbackOffer, fallbackOffer.isIntroEligible else { return false }
-        return true
+        return FallbackOfferPolicy.shouldShow(
+            placement: placement,
+            isSubscribed: env?.subscriptions.isSubscribedNow == true,
+            isEligible: fallbackOffer?.isIntroEligible == true,
+            shownInOnboarding: defaults.bool(forKey: Self.fallbackShownKey),
+            lastShownAtFreeLimit: lastAtLimit.map(Date.init(timeIntervalSince1970:)))
+    }
+
+    private func recordFallbackShown() {
+        switch placement {
+        case .onboarding:
+            UserDefaults.standard.set(true, forKey: Self.fallbackShownKey)
+        case .allowance:
+            UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: Self.fallbackShownAtLimitKey)
+        case .settings, .storm:
+            break
+        }
     }
 
     /// The plan as analytics names it.

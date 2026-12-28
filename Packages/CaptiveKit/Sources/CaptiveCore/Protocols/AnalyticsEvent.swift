@@ -17,10 +17,11 @@ public enum AnalyticsEvent: Equatable, Sendable {
     case paywallViewed(placement: PaywallPlacement, priceShown: String, plan: SubscriptionPlan, trialEligible: Bool)
     /// The App Store plans didn't load, so the paywall showed its retry state.
     case paywallLoadFailed(placement: PaywallPlacement)
-    case fallbackOfferViewed
+    /// The $19.99 first-year offer opened (`FallbackOfferPolicy`).
+    case fallbackOfferViewed(placement: PaywallPlacement)
     /// The X on the paywall or "No thanks" on the fallback offer, when it
-    /// closes the paywall (not the first onboarding close, which opens the
-    /// fallback offer and logs `fallback_offer_viewed`).
+    /// closes the paywall (not a close that opens the fallback offer, which
+    /// logs `fallback_offer_viewed`).
     case paywallClosed(placement: PaywallPlacement, stage: PaywallStage)
     /// The buy button was tapped and Apple's purchase sheet is opening.
     case purchaseStarted(placement: PaywallPlacement, plan: SubscriptionPlan, trialEligible: Bool)
@@ -155,8 +156,10 @@ public enum AnalyticsEvent: Equatable, Sendable {
             var p = ["hold_duration_ms": String(hold)]
             if let terrain { p["terrain"] = terrain.rawValue }
             return p
-        case .safetyScreenShown, .fallbackOfferViewed, .reminderOpened, .appFirstOpened, .stormLimitReached:
+        case .safetyScreenShown, .reminderOpened, .appFirstOpened, .stormLimitReached:
             return [:]
+        case let .fallbackOfferViewed(placement):
+            return ["placement": placement.rawValue]
         case let .paywallViewed(placement, price, plan, trialEligible):
             return ["placement": placement.rawValue, "price_shown": price, "plan": plan.rawValue,
                     "trial_eligible": String(trialEligible)]

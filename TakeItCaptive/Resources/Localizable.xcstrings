@@ -2692,6 +2692,16 @@
         }
       }
     },
+    "Keep going for less" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sigue por menos"
+          }
+        }
+      }
+    },
     "Keep speaking. Take as long as you need." : {
       "localizations" : {
         "es" : {
@@ -3246,16 +3256,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aceptar"
-          }
-        }
-      }
-    },
-    "ONE TIME ONLY" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SOLO UNA VEZ"
           }
         }
       }
@@ -5066,6 +5066,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escribe una reprensión, un versículo y una declaración que responden a tu pensamiento."
+          }
+        }
+      }
+    },
+    "YOUR FIRST YEAR" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TU PRIMER AÑO"
           }
         }
       }

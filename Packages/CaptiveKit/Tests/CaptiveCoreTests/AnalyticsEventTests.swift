@@ -28,6 +28,14 @@ final class AnalyticsEventTests: XCTestCase {
         XCTAssertEqual(AnalyticsEvent.subscription(.trialStarted, details: nil).name, "sub_trial_started")
     }
 
+    func testFallbackOfferViewedCarriesThePlacement() {
+        XCTAssertEqual(AnalyticsEvent.fallbackOfferViewed(placement: .allowance).name, "fallback_offer_viewed")
+        XCTAssertEqual(AnalyticsEvent.fallbackOfferViewed(placement: .allowance).properties,
+                       ["placement": "allowance"])
+        XCTAssertEqual(AnalyticsEvent.fallbackOfferViewed(placement: .onboarding).properties,
+                       ["placement": "onboarding"])
+    }
+
     func testPaywallViewedCarriesPlanAndTrialEligibility() {
         let event = AnalyticsEvent.paywallViewed(placement: .onboarding, priceShown: "$29.99",
                                                  plan: .annual, trialEligible: true)
