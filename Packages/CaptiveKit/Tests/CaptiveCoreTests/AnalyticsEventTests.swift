@@ -9,6 +9,7 @@ final class AnalyticsEventTests: XCTestCase {
         XCTAssertEqual(AnalyticsEvent.appFirstOpened.name, "app_first_opened")
         XCTAssertEqual(AnalyticsEvent.appOpened(fromBackground: true).name, "app_opened")
         XCTAssertEqual(AnalyticsEvent.onboardingCompleted(subscribed: false).name, "onboarding_completed")
+        XCTAssertEqual(AnalyticsEvent.onboardingResumed(step: 13, name: "paywall").name, "onboarding_resumed")
         XCTAssertEqual(AnalyticsEvent.reminderPermissionAnswered(placement: .onboarding, allowTapped: true,
                                                                  granted: false).name,
                        "reminder_permission_answered")
@@ -26,6 +27,11 @@ final class AnalyticsEventTests: XCTestCase {
         XCTAssertEqual(AnalyticsEvent.restoreFinished(placement: .settings, restored: true).name, "restore_finished")
         XCTAssertEqual(AnalyticsEvent.subscription(.autoRenewOff, details: nil).name, "sub_auto_renew_off")
         XCTAssertEqual(AnalyticsEvent.subscription(.trialStarted, details: nil).name, "sub_trial_started")
+    }
+
+    func testOnboardingResumedCarriesTheStep() {
+        XCTAssertEqual(AnalyticsEvent.onboardingResumed(step: 8, name: "your_turn").properties,
+                       ["step_number": "8", "step_name": "your_turn"])
     }
 
     func testPaywallViewedCarriesPlanAndTrialEligibility() {

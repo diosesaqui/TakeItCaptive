@@ -5,6 +5,9 @@ import Foundation
 /// and never the thought itself, can reach analytics.
 public enum AnalyticsEvent: Equatable, Sendable {
     case onboardingStepViewed(step: Int, name: String)
+    /// The app reopened onboarding where they left off after it was closed
+    /// partway. `onboarding_step_viewed` for the same step follows.
+    case onboardingResumed(step: Int, name: String)
     case onboardingTopicsSelected(topics: [Topic])
     case captureSubmitted(terrain: Terrain?, inputMethod: InputMethod, isFirstCapture: Bool, language: AppLanguage)
     /// `reviewedLines`: a written line failed the house rules or its verse
@@ -92,6 +95,7 @@ public enum AnalyticsEvent: Equatable, Sendable {
     public var name: String {
         switch self {
         case .onboardingStepViewed: return "onboarding_step_viewed"
+        case .onboardingResumed: return "onboarding_resumed"
         case .onboardingTopicsSelected: return "onboarding_topics_selected"
         case .captureSubmitted: return "capture_submitted"
         case .answerShown: return "answer_shown"
@@ -136,7 +140,8 @@ public enum AnalyticsEvent: Equatable, Sendable {
     /// Only enums, numbers and fixed strings. Never user text.
     public var properties: [String: String] {
         switch self {
-        case let .onboardingStepViewed(step, name):
+        case let .onboardingStepViewed(step, name),
+             let .onboardingResumed(step, name):
             return ["step_number": String(step), "step_name": name]
         case let .onboardingTopicsSelected(topics):
             return ["topics": topics.map(\.rawValue).joined(separator: ",")]
